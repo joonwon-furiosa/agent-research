@@ -10,6 +10,8 @@ live, mock. Mock needs no hardware or network.
 """
 
 import asyncio
+import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -19,7 +21,7 @@ from dataclasses import dataclass, field
 from typing import Any, AsyncIterator
 
 import httpx
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -81,7 +83,7 @@ N_CLUSTERS = int(env("N_CLUSTERS", "5"))
 MAP_CONCURRENCY = int(env("MAP_CONCURRENCY", "24"))
 MAX_TOKENS = int(env("MAX_TOKENS", "900"))
 REQUEST_TIMEOUT = float(env("REQUEST_TIMEOUT", "180"))
-ARXIV_API = env("ARXIV_API", "http://export.arxiv.org/api/query")
+ARXIV_API = env("ARXIV_API", "https://export.arxiv.org/api/query")
 POWER = {"furiosaWatts": int(env("FURIOSA_WATTS", "1200")),
          "gpuWatts": int(env("GPU_WATTS", "5600"))}
 
@@ -92,7 +94,18 @@ TOP_P = float(env("TOP_P", "1"))
 SEED = int(env("SEED", "0"))
 DB_PATH = env("DB_PATH", os.path.join(BASE_DIR, "data", "papers.json"))
 ANALYSIS_PATH = env("ANALYSIS_PATH", os.path.join(BASE_DIR, "data", "analysis.json"))
+RUNS_DIR = env("RUNS_DIR", os.path.join(BASE_DIR, "data", "runs"))
+CARDS_DIR = env("CARDS_DIR", os.path.join(BASE_DIR, "data", "cards"))
+REPORTS_DIR = env("REPORTS_DIR", os.path.join(BASE_DIR, "data", "reports"))
 DB_SOURCE = "none"
+
+
+def build_paper_text(title: str, authors: list[str], abstract: str) -> str:
+    return "\n\n".join([
+        f"Title: {title}",
+        f"Authors: {', '.join(authors)}",
+        f"Abstract: {abstract}",
+    ])
 
 
 def _load_analysis_spec() -> None:
@@ -125,6 +138,68 @@ def load_db() -> dict[str, Any] | None:
         return None
 
 
+def ensure_artifact_dirs() -> None:
+    for path in (RUNS_DIR, CARDS_DIR, REPORTS_DIR):
+        os.makedirs(path, exist_ok=True)
+
+
+def canonical_json(data: Any) -> str:
+    return json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+def short_hash(data: Any) -> str:
+    return hashlib.sha256(canonical_json(data).encode("utf-8")).hexdigest()[:12]
+
+
+def db_summary(db: dict[str, Any] | None = None) -> dict[str, Any]:
+    db = db if db is not None else load_db()
+    papers = (db or {}).get("papers") or []
+    text_count = sum(1 for p in papers if str(p.get("text", "")).strip())
+    return {
+        "present": bool(db),
+        "source": (db or {}).get("source"),
+        "count": (db or {}).get("count", len(papers) if papers else None),
+        "topic": (db or {}).get("topic"),
+        "textCount": text_count,
+        "fingerprint": short_hash(papers) if papers else None,
+        "path": os.path.relpath(DB_PATH, BASE_DIR),
+    }
+
+
+def analysis_summary() -> dict[str, Any]:
+    return {
+        "path": os.path.relpath(ANALYSIS_PATH, BASE_DIR),
+        "analystCount": len(ANALYSTS),
+        "clusterCount": N_CLUSTERS,
+        "decoding": {"temperature": TEMPERATURE, "top_p": TOP_P, "seed": SEED},
+        "fingerprint": short_hash({
+            "analysts": ANALYSTS,
+            "n_clusters": N_CLUSTERS,
+            "decoding": {"temperature": TEMPERATURE, "top_p": TOP_P, "seed": SEED},
+        }),
+    }
+
+
+def make_run_id(topic: str, max_papers: int) -> str:
+    ts = dt.datetime.utcnow().strftime("%Y%m%dT%H%M%SZ")
+    suffix = short_hash({"topic": topic, "max_papers": max_papers, "db": db_summary(), "analysis": analysis_summary()})[:8]
+    return f"{ts}-{suffix}"
+
+
+def write_json(path: str, data: Any) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = f"{path}.tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+    os.replace(tmp, path)
+
+
+def append_jsonl(path: str, data: Any) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "a", encoding="utf-8") as f:
+        f.write(canonical_json(data) + "\n")
+
+
 _load_analysis_spec()
 
 app = FastAPI(title="Research Swarm v2")
@@ -142,6 +217,7 @@ TECH_KEYWORDS = ["quantization", "kv-cache", "speculative", "mixture-of-experts"
 class Run:
     topic: str
     max_papers: int
+    run_id: str
     queue: asyncio.Queue = field(default_factory=asyncio.Queue)
     mode: str = "auto"
     client: Any = None
@@ -153,9 +229,63 @@ class Run:
     finished: bool = False
     t0: float = field(default_factory=time.time)
     agent_count: int = 0
+    event_seq: int = 0
+    cards: list[dict[str, Any]] = field(default_factory=list)
+    clusters: list[dict[str, Any]] = field(default_factory=list)
+    analyses: dict[str, str] = field(default_factory=dict)
+    report: str = ""
+    gate: dict[str, Any] = field(default_factory=dict)
 
     async def emit(self, event: str, data: dict[str, Any]) -> None:
-        await self.queue.put({"event": event, "data": data})
+        self.event_seq += 1
+        payload = {"seq": self.event_seq, "event": event, "data": data}
+        append_jsonl(self.events_path, payload)
+        await self.queue.put(payload)
+
+    @property
+    def events_path(self) -> str:
+        return os.path.join(RUNS_DIR, f"{self.run_id}.jsonl")
+
+    @property
+    def manifest_path(self) -> str:
+        return os.path.join(RUNS_DIR, f"{self.run_id}.manifest.json")
+
+    @property
+    def cards_path(self) -> str:
+        return os.path.join(CARDS_DIR, f"{self.run_id}.json")
+
+    @property
+    def report_path(self) -> str:
+        return os.path.join(REPORTS_DIR, f"{self.run_id}.md")
+
+
+def run_artifact_refs(run: Run) -> dict[str, str]:
+    return {
+        "events": os.path.relpath(run.events_path, BASE_DIR),
+        "manifest": os.path.relpath(run.manifest_path, BASE_DIR),
+        "cards": os.path.relpath(run.cards_path, BASE_DIR),
+        "report": os.path.relpath(run.report_path, BASE_DIR),
+    }
+
+
+def write_run_manifest(run: Run, status: str) -> None:
+    write_json(run.manifest_path, {
+        "runId": run.run_id,
+        "status": status,
+        "topic": run.topic,
+        "mode": run.mode,
+        "maxPapers": run.max_papers,
+        "paperCount": len(run.cards) or run.max_papers,
+        "agentCount": run.agent_count,
+        "tokensIn": run.tokens_in,
+        "tokensOut": run.tokens_out,
+        "energyWh": round(run.energy_wh, 4),
+        "elapsedSeconds": round(time.time() - run.t0, 2),
+        "db": db_summary(),
+        "analysis": analysis_summary(),
+        "artifacts": run_artifact_refs(run),
+        "updated": dt.datetime.utcnow().isoformat() + "Z",
+    })
 
 
 async def register(run: Run, aid: str, role: str, group: str, model: str, paper_id=None) -> None:
@@ -188,15 +318,57 @@ async def index() -> FileResponse:
 
 @app.get("/api/config")
 async def config() -> dict[str, Any]:
-    db = load_db()
     return {
         "endpoints": {k: e.__dict__ for k, e in ENDPOINTS.items()},
         "analysts": ANALYSTS, "milestones": MILESTONES, "power": POWER,
         "maxPapers": MAX_PAPERS, "mode": MODE,
         "decoding": {"temperature": TEMPERATURE, "top_p": TOP_P, "seed": SEED},
-        "db": {"present": bool(db), "source": (db or {}).get("source"),
-               "count": (db or {}).get("count"), "topic": (db or {}).get("topic")},
+        "db": db_summary(),
+        "analysis": analysis_summary(),
+        "artifacts": {
+            "runsDir": os.path.relpath(RUNS_DIR, BASE_DIR),
+            "cardsDir": os.path.relpath(CARDS_DIR, BASE_DIR),
+            "reportsDir": os.path.relpath(REPORTS_DIR, BASE_DIR),
+        },
     }
+
+
+@app.get("/api/runs")
+async def runs() -> dict[str, Any]:
+    ensure_artifact_dirs()
+    items: list[dict[str, Any]] = []
+    for name in sorted(os.listdir(RUNS_DIR), reverse=True):
+        if not name.endswith(".manifest.json"):
+            continue
+        path = os.path.join(RUNS_DIR, name)
+        try:
+            with open(path, encoding="utf-8") as f:
+                items.append(json.load(f))
+        except Exception:
+            continue
+        if len(items) >= 20:
+            break
+    return {"runs": items}
+
+
+@app.get("/api/runs/{run_id}")
+async def run_detail(run_id: str) -> dict[str, Any]:
+    if not re.fullmatch(r"[0-9TZa-f-]+", run_id):
+        raise HTTPException(status_code=400, detail="invalid run id")
+    manifest_path = os.path.join(RUNS_DIR, f"{run_id}.manifest.json")
+    events_path = os.path.join(RUNS_DIR, f"{run_id}.jsonl")
+    if not os.path.exists(events_path):
+        raise HTTPException(status_code=404, detail="run not found")
+    manifest: dict[str, Any] = {}
+    if os.path.exists(manifest_path):
+        with open(manifest_path, encoding="utf-8") as f:
+            manifest = json.load(f)
+    events = []
+    with open(events_path, encoding="utf-8") as f:
+        for line in f:
+            if line.strip():
+                events.append(json.loads(line))
+    return {"run": manifest, "events": events}
 
 
 @app.post("/api/research")
@@ -221,7 +393,9 @@ async def sse_stream(events: AsyncIterator[dict[str, Any]]) -> AsyncIterator[str
 # Orchestration driver
 # --------------------------------------------------------------------------- #
 async def event_source(topic: str, max_papers: int) -> AsyncIterator[dict[str, Any]]:
-    run = Run(topic=topic, max_papers=max_papers)
+    ensure_artifact_dirs()
+    run = Run(topic=topic, max_papers=max_papers, run_id=make_run_id(topic, max_papers))
+    write_run_manifest(run, status="running")
     worker = asyncio.create_task(_run_all(run))
     while True:
         event = await run.queue.get()
@@ -238,32 +412,41 @@ async def _run_all(run: Run) -> None:
         run.mode = await resolve_mode(client)
         planned = 1 + 1 + run.max_papers + 1 + len(ANALYSTS) + N_CLUSTERS + 1 + 1
         await run.emit("run_start", {
-            "topic": run.topic, "mode": run.mode,
+            "runId": run.run_id, "topic": run.topic, "mode": run.mode,
             "endpoints": {k: e.__dict__ for k, e in ENDPOINTS.items()},
             "milestones": MILESTONES, "plannedAgents": planned, "power": POWER,
+            "db": db_summary(), "analysis": analysis_summary(),
+            "artifacts": run_artifact_refs(run),
         })
         sampler = asyncio.create_task(power_sampler(run))
         try:
             await phase_plan(run)
             papers = await phase_ingest(run)
-            cards = await phase_map(run, papers)
-            clusters = make_clusters(cards, N_CLUSTERS)
-            await run.emit("cluster_done", {"clusters": clusters})
-            analyses = await phase_analyze(run, cards, clusters)
-            report = await phase_synthesize(run, cards, analyses)
-            gate = quality_gate(cards, report, clusters)
-            await run.emit("gate_result", gate)
+            run.cards = await phase_map(run, papers)
+            write_json(run.cards_path, {"runId": run.run_id, "cards": run.cards})
+            run.clusters = make_clusters(run.cards, N_CLUSTERS)
+            await run.emit("cluster_done", {"clusters": run.clusters})
+            run.analyses = await phase_analyze(run, run.cards, run.clusters)
+            run.report = await phase_synthesize(run, run.cards, run.analyses)
+            run.gate = quality_gate(run.cards, run.report, run.clusters)
+            await run.emit("gate_result", run.gate)
         except Exception as exc:  # pragma: no cover
             await run.emit("error", {"message": f"{type(exc).__name__}: {exc}"})
         finally:
             run.finished = True
             sampler.cancel()
+            if run.report:
+                os.makedirs(os.path.dirname(run.report_path), exist_ok=True)
+                with open(run.report_path, "w", encoding="utf-8") as f:
+                    f.write(run.report)
             await run.emit("run_complete", {
-                "elapsedSeconds": round(time.time() - run.t0, 2),
-                "paperCount": run.max_papers, "agentCount": run.agent_count,
+                "runId": run.run_id, "elapsedSeconds": round(time.time() - run.t0, 2),
+                "paperCount": len(run.cards) or run.max_papers, "agentCount": run.agent_count,
                 "totalTokensIn": run.tokens_in, "totalTokensOut": run.tokens_out,
                 "energyWh": round(run.energy_wh, 4), "mode": run.mode,
+                "artifacts": run_artifact_refs(run),
             })
+            write_run_manifest(run, status="complete")
             await run.queue.put(None)
 
 
@@ -343,7 +526,7 @@ async def live_stream(run: Run, endpoint: ModelEndpoint, prompt: str, aid: str,
             {"role": "system", "content": "You are concise and accurate. Do not reveal chain-of-thought."},
             {"role": "user", "content": f"/no_think\n{prompt}"},
         ],
-        "temperature": TEMPERATURE, "top_p": TOP_P, "seed": SEED,
+        "temperature": TEMPERATURE, "top_p": TOP_P, "seed": SEED, "n": 1,
         "max_tokens": max_tokens, "stream": True,
         "stream_options": {"include_usage": True},
     }
@@ -415,8 +598,11 @@ async def phase_ingest(run: Run) -> list[dict[str, Any]]:
     # 3) Fallback: deterministic synthetic corpus
     if not papers:
         papers = mock.generate_mock_papers(run.topic, run.max_papers)
+        for p in papers:
+            p.setdefault("text", build_paper_text(p.get("title", ""), p.get("authors", []), p.get("abstract", "")))
+            p.setdefault("text_source", "synthetic_abstract")
     for p in papers:
-        await run.emit("paper_found", {k: p[k] for k in ("id", "title", "year", "url")})
+        await run.emit("paper_found", {k: p.get(k) for k in ("id", "title", "year", "url", "text_source")})
     await run.emit("agent_status", {"id": "ingest", "status": "done"})
     await ms_done(run, "ingest")
     return papers
@@ -428,28 +614,29 @@ async def phase_map(run: Run, papers: list[dict[str, Any]]) -> list[dict[str, An
         wkey = WORKER_KEYS[i % len(WORKER_KEYS)]
         await register(run, f"map-{p['id']}", "Extractor", "map", ENDPOINTS[wkey].model, p["id"])
     sem = asyncio.Semaphore(MAP_CONCURRENCY)
-    cards: list[dict[str, Any]] = []
+    cards: list[dict[str, Any] | None] = [None] * len(papers)
     done = {"n": 0}
 
     async def one(i: int, p: dict[str, Any]) -> None:
         wkey = WORKER_KEYS[i % len(WORKER_KEYS)]
         aid = f"map-{p['id']}"
+        source_text = p.get("text") or p.get("abstract", "")
         prompt = ("Extract a structured card. Return JSON only with keys problem, method, datasets, "
-                  f"metrics, results, limitations, hardware.\nTitle: {p['title']}\nAbstract: {p['abstract']}")
+                  f"metrics, results, limitations, hardware.\nDocument:\n{source_text}")
         async with sem:
             text = await stream_agent(run, wkey, prompt, aid, "card", p, max_tokens=400)
         parsed = parse_json_object(text)
         card = {"paperId": p["id"], "title": p["title"], "year": p.get("year", ""),
                 "url": p.get("url", ""), "modelKey": wkey,
                 **{f: parsed.get(f, "") for f in ("problem", "method", "datasets", "metrics", "results", "limitations", "hardware")}}
-        cards.append(card)
+        cards[i] = card
         done["n"] += 1
         await run.emit("card_done", {"agentId": aid, "card": card})
         await run.emit("map_progress", {"completed": done["n"], "total": len(papers)})
 
     await asyncio.gather(*[one(i, p) for i, p in enumerate(papers)])
     await ms_done(run, "map")
-    return cards
+    return [c for c in cards if c is not None]
 
 
 async def phase_analyze(run: Run, cards: list[dict[str, Any]], clusters: list[dict[str, Any]]) -> dict[str, str]:
@@ -463,26 +650,28 @@ async def phase_analyze(run: Run, cards: list[dict[str, Any]], clusters: list[di
         await register(run, f"dd-{c['id']}", f"Deep-dive: {c['label']}", "deepdive", ENDPOINTS[wkey].model)
     await register(run, "grounding", "Grounding Critic", "grounding", ENDPOINTS["sub2"].model)
 
-    analyses: dict[str, str] = {}
-
-    async def analyst(i: int, a: dict[str, str]) -> None:
+    async def analyst(i: int, a: dict[str, str]) -> tuple[str, str, str]:
         wkey = WORKER_KEYS[i % len(WORKER_KEYS)]
         prompt = (f"You are the {a['name']} for '{run.topic}'. Task: {a['focus']} Use only the cards. "
                   f"Cite ids like [#id]. <160 words.\nCards:\n{blob}")
-        analyses[a["key"]] = await stream_agent(run, wkey, prompt, f"an-{a['key']}", "analyst", a["name"], max_tokens=500)
-        await run.emit("analyst_done", {"analyst": a["key"], "name": a["name"], "text": analyses[a["key"]]})
+        text = await stream_agent(run, wkey, prompt, f"an-{a['key']}", "analyst", a["name"], max_tokens=500)
+        return a["key"], a["name"], text
 
-    async def deepdive(i: int, c: dict[str, Any]) -> None:
+    async def deepdive(i: int, c: dict[str, Any]) -> tuple[str, str, str]:
         wkey = WORKER_KEYS[i % len(WORKER_KEYS)]
         sub = compact_cards([card for card in cards if card["paperId"] in c["paperIds"]])
         prompt = (f"Deep-dive on cluster '{c['label']}' for '{run.topic}'. Compare methods and results. "
                   f"Cite [#id]. <150 words.\nCards:\n{sub}")
-        analyses[f"cluster:{c['id']}"] = await stream_agent(run, wkey, prompt, f"dd-{c['id']}", "analyst", c["label"], max_tokens=400)
-        await run.emit("analyst_done", {"analyst": f"cluster:{c['id']}", "name": f"Deep-dive: {c['label']}", "text": analyses[f"cluster:{c['id']}"]})
+        text = await stream_agent(run, wkey, prompt, f"dd-{c['id']}", "analyst", c["label"], max_tokens=400)
+        return f"cluster:{c['id']}", f"Deep-dive: {c['label']}", text
 
     tasks = [analyst(i, a) for i, a in enumerate(ANALYSTS)]
     tasks += [deepdive(i, c) for i, c in enumerate(clusters)]
-    await asyncio.gather(*tasks)
+    results = await asyncio.gather(*tasks)
+    analyses: dict[str, str] = {}
+    for key, name, text in results:
+        analyses[key] = text
+        await run.emit("analyst_done", {"analyst": key, "name": name, "text": text})
 
     gprompt = ("You are the grounding critic. Given the analyst notes, list which claims are well-grounded "
                f"in cited papers and which are not. <120 words.\n{chr(10).join(analyses.values())[:4000]}")
@@ -546,12 +735,17 @@ def parse_arxiv_atom(xml_text: str) -> list[dict[str, Any]]:
     except ET.ParseError:
         return out
     for idx, e in enumerate(root.findall("a:entry", ns), start=1):
+        title = re.sub(r"\s+", " ", (e.findtext("a:title", "", ns) or "").strip())
+        authors = [(a.findtext("a:name", "", ns) or "").strip() for a in e.findall("a:author", ns)][:6]
+        abstract = re.sub(r"\s+", " ", (e.findtext("a:summary", "", ns) or "").strip())
         out.append({
             "id": idx,
-            "title": re.sub(r"\s+", " ", (e.findtext("a:title", "", ns) or "").strip()),
-            "authors": [(a.findtext("a:name", "", ns) or "").strip() for a in e.findall("a:author", ns)][:6],
+            "title": title,
+            "authors": authors,
             "year": (e.findtext("a:published", "", ns) or "")[:4],
-            "abstract": re.sub(r"\s+", " ", (e.findtext("a:summary", "", ns) or "").strip()),
+            "abstract": abstract,
+            "text": build_paper_text(title, authors, abstract),
+            "text_source": "arxiv_abstract",
             "url": (e.findtext("a:id", "", ns) or "").strip(),
         })
     return out

@@ -1,6 +1,6 @@
 {
   "topic": "efficient LLM inference on NPUs",
-  "n_clusters": 3,
+  "n_clusters": 5,
   "decoding": {
     "temperature": 0,
     "top_p": 1,

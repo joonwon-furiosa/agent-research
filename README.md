@@ -35,9 +35,10 @@ Telemetry (every stage): power (furiosa-smi → Wh) + tokens in/out
 For a fair GPU-vs-Furiosa comparison every run must analyze the **same papers in
 the same order** and decode **deterministically**:
 
-- `data/papers.json` — the canonical corpus (the "DB"), built once with `build_db.py`. `phase_ingest` always loads it, so the input is frozen.
+- `data/papers.json` — the canonical corpus (the "DB"), built once with `build_db.py`. `phase_ingest` always loads it, so the input is frozen. Every paper includes a `text` field; today it is `title + authors + abstract` with `text_source=arxiv_abstract`.
 - `data/analysis.json` — the fixed analysis spec (8 angles, 5 clusters) and the decoding config.
-- Decoding is **greedy**: `temperature=0`, `top_p=1`, fixed `seed=0` (sent on every model call). Clustering and worker assignment are keyword/index based, so they're deterministic too. This makes Furiosa and a GPU follow the same logical path (bit-identical output additionally needs identical weights/precision/kernels).
+- Decoding is **greedy**: `temperature=0`, `top_p=1`, `n=1`, fixed `seed=0` (sent on every model call). Clustering, worker assignment, card ordering, and synthesis section ordering are deterministic too. This makes Furiosa and a GPU follow the same logical path (bit-identical output additionally needs identical weights/precision/kernels).
+- Each run writes replayable artifacts: `data/runs/<run_id>.jsonl`, `data/runs/<run_id>.manifest.json`, `data/cards/<run_id>.json`, and `data/reports/<run_id>.md`.
 
 Build / refresh the DB:
 
@@ -61,6 +62,8 @@ python build_db.py          # (optional) fetch real papers; a synthetic DB alrea
 ```
 
 Open `http://<host>:8080`. The comparator view is at `/static/comparator.html`.
+The main UI shows DB fingerprint, greedy decoding settings, the current `run_id`,
+and a replay selector for saved runs.
 
 ## Run modes — `RESEARCH_MODE`
 
@@ -87,6 +90,8 @@ deterministic mock so a laptop can still show the full flow.
 | `POST /api/research` | SSE stream of the whole run (events below) |
 | `GET /api/monitor` | `furiosa-smi` device power/temp snapshot |
 | `GET /api/config` | endpoints, analysts, milestones, power, mode |
+| `GET /api/runs` | latest saved run manifests for replay |
+| `GET /api/runs/{run_id}` | saved SSE events for one run |
 
 ### SSE events
 
@@ -101,11 +106,17 @@ deterministic mock so a laptop can still show the full flow.
 
 ```
 app.py              backend orchestration (phases, telemetry, live/mock)
+build_db.py         canonical DB builder (arXiv/synthetic + text field)
 mock.py             offline dataset + synthetic streaming/power
 static/index.html   live demo UI
 static/app.js       SSE consumer + swarm grid + HUD + report
 static/styles.css   dark FuriosaAI theme
 static/comparator.html   Furiosa-vs-GPU energy comparator
+data/papers.json    fixed corpus DB
+data/analysis.json  fixed analyst/decoding spec
+data/runs/          replayable SSE event logs (generated)
+data/cards/         per-run extracted cards (generated)
+data/reports/       per-run final reports (generated)
 run.sh  .env.example  requirements.txt
 ```
 

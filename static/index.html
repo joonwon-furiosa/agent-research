@@ -24,6 +24,17 @@
     <span id="status" class="status">Ready</span>
   </section>
 
+  <section class="config-strip">
+    <div><span class="k">DB</span><span id="db-status">loading…</span></div>
+    <div><span class="k">Decoding</span><span id="decoding-status">loading…</span></div>
+    <div><span class="k">Run</span><span id="run-id">none</span></div>
+    <div class="replay-box">
+      <span class="k">Replay</span>
+      <select id="run-history"></select>
+      <button id="replay-run" class="secondary" disabled>Replay run</button>
+    </div>
+  </section>
+
   <section class="hud">
     <div class="metric"><span class="lbl">Current power</span><span class="val" id="m-watt">— W</span></div>
     <div class="metric"><span class="lbl">Cumulative energy</span><span class="val teal" id="m-wh">0.00 Wh</span></div>

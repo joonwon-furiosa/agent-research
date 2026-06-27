@@ -7,6 +7,8 @@ const state = {
 const el = {
   topic: $("#topic"), maxPapers: $("#max-papers"), run: $("#run"), status: $("#status"),
   modeBadge: $("#mode-badge"), steps: $("#steps"),
+  dbStatus: $("#db-status"), decodingStatus: $("#decoding-status"), runId: $("#run-id"),
+  runHistory: $("#run-history"), replayRun: $("#replay-run"),
   watt: $("#m-watt"), wh: $("#m-wh"), tinEl: $("#m-tin"), toutEl: $("#m-tout"),
   activeEl: $("#m-active"), elapsed: $("#m-elapsed"),
   swarm: $("#swarm"), agentCount: $("#agent-count"), agentDetail: $("#agent-detail"),
@@ -23,10 +25,13 @@ async function init() {
     state.gpuWatts = cfg.power.gpuWatts; state.furiosaWatts = cfg.power.furiosaWatts;
     state.milestones = cfg.milestones || ["plan", "ingest", "map", "analyze", "synthesize"];
     setMode(cfg.mode);
+    renderConfig(cfg);
     el.maxPapers.value = cfg.maxPapers;
     buildSteps();
   } catch (e) { state.milestones = ["plan", "ingest", "map", "analyze", "synthesize"]; buildSteps(); }
   el.run.addEventListener("click", run);
+  el.replayRun.addEventListener("click", replaySelectedRun);
+  await loadRuns();
   drawChart();
   state.monitorTimer = setInterval(pollMonitor, 3000);
   pollMonitor();
@@ -39,6 +44,28 @@ function setMode(mode) {
 function buildSteps() {
   el.steps.innerHTML = state.milestones.map((m, i) =>
     `<div class="step" data-k="${m}"><span class="n">${i + 1} · ${m}</span><span class="wh"></span></div>`).join("");
+}
+
+function renderConfig(cfg) {
+  const db = cfg.db || {};
+  const dec = cfg.decoding || {};
+  const text = db.present ? `${db.source} · ${db.count} papers · text ${db.textCount}/${db.count} · ${db.fingerprint}` : "missing";
+  el.dbStatus.textContent = text;
+  el.decodingStatus.textContent = `greedy temp=${dec.temperature} top_p=${dec.top_p} seed=${dec.seed}`;
+}
+
+async function loadRuns() {
+  try {
+    const data = await (await fetch("/api/runs", { cache: "no-store" })).json();
+    const runs = data.runs || [];
+    el.runHistory.innerHTML = runs.length
+      ? runs.map((r) => `<option value="${escAttr(r.runId)}">${esc(r.runId)} · ${esc(r.status)} · ${esc(r.topic || "")}</option>`).join("")
+      : `<option value="">No saved runs</option>`;
+    el.replayRun.disabled = !runs.length || state.running;
+  } catch (_) {
+    el.runHistory.innerHTML = `<option value="">Replay unavailable</option>`;
+    el.replayRun.disabled = true;
+  }
 }
 
 async function run() {
@@ -54,13 +81,31 @@ async function run() {
     });
     await consumeSSE(res, onEvent);
   } catch (e) { el.status.textContent = "Error: " + e.message; }
-  finally { state.running = false; el.run.disabled = false; clearInterval(state.timer); }
+  finally { state.running = false; el.run.disabled = false; clearInterval(state.timer); await loadRuns(); }
+}
+
+async function replaySelectedRun() {
+  const id = el.runHistory.value;
+  if (!id || state.running) return;
+  reset();
+  state.running = true; el.run.disabled = true; el.replayRun.disabled = true;
+  el.status.textContent = `Replaying ${id}`;
+  try {
+    const data = await (await fetch(`/api/runs/${encodeURIComponent(id)}`, { cache: "no-store" })).json();
+    for (const item of data.events || []) onEvent(item.event, item.data || {});
+    el.status.textContent = `Replay loaded · ${id}`;
+  } catch (e) {
+    el.status.textContent = "Replay error: " + e.message;
+  } finally {
+    state.running = false; el.run.disabled = false; await loadRuns();
+  }
 }
 
 function reset() {
   state.agents.clear(); state.tin = 0; state.tout = 0; state.active = 0; state.wh = 0; state.powerHist = [];
   el.swarm.innerHTML = ""; el.plan.textContent = ""; el.tails.innerHTML = ""; el.papers.innerHTML = "";
   el.clusters.innerHTML = ""; el.activity.innerHTML = ""; el.report.textContent = ""; el.gate.textContent = "";
+  el.runId.textContent = "none";
   el.agentCount.textContent = "0"; el.paperCount.textContent = "0"; el.mapProgress.textContent = "0/0";
   el.tinEl.textContent = "0"; el.toutEl.textContent = "0"; el.activeEl.textContent = "0"; el.wh.textContent = "0.00 Wh";
   document.querySelectorAll(".step").forEach((s) => { s.className = "step"; s.querySelector(".wh").textContent = ""; });
@@ -85,7 +130,12 @@ async function consumeSSE(res, cb) {
 
 function onEvent(ev, d) {
   switch (ev) {
-    case "run_start": setMode(d.mode); el.status.textContent = `Running (${d.mode}) · ~${d.plannedAgents} agents`; break;
+    case "run_start":
+      setMode(d.mode); el.runId.textContent = d.runId || "none";
+      if (d.db || d.analysis) renderConfig({ db: d.db || {}, decoding: (d.analysis || {}).decoding || {} });
+      el.status.textContent = `Running (${d.mode}) · ~${d.plannedAgents} agents`;
+      break;
+    case "db_loaded": logAct(`db ✓ ${d.source} · ${d.count} papers · ${d.topic}`); break;
     case "agent_register": registerAgent(d); break;
     case "agent_status": setAgentStatus(d.id, d.status); break;
     case "agent_delta": onDelta(d.id, d.delta); break;
@@ -101,7 +151,7 @@ function onEvent(ev, d) {
     case "power_sample": onPower(d); break;
     case "gate_result": showGate(d); break;
     case "run_complete": onComplete(d); break;
-    case "error": case "agent_error": logAct("⚠ " + (d.message || d.id)); break;
+    case "error": case "agent_error": logAct("! " + (d.message || d.id)); break;
   }
 }
 
@@ -178,7 +228,9 @@ function showGate(g) {
 }
 function onComplete(d) {
   el.status.textContent = `Done (${d.mode}) · ${d.agentCount} agents · ${d.paperCount} papers · ${d.elapsedSeconds}s · ${d.energyWh} Wh`;
+  if (d.runId) el.runId.textContent = d.runId;
   el.tinEl.textContent = fmt(d.totalTokensIn); el.toutEl.textContent = fmt(d.totalTokensOut);
+  if (d.artifacts) logAct(`artifacts ✓ ${d.artifacts.events} · ${d.artifacts.report}`);
 }
 
 function onPower(d) {
@@ -227,3 +279,4 @@ function drawChart() {
 
 function trunc(s, n) { s = String(s || ""); return s.length > n ? s.slice(0, n - 1) + "…" : s; }
 function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function escAttr(s) { return esc(s).replace(/'/g, "&#39;"); }
