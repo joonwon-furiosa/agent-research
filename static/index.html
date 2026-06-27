@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Research Swarm — FuriosaAI Live Demo</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+<main class="shell">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">FuriosaAI Live Demo</p>
+      <h1>Research Swarm <span id="mode-badge" class="badge">…</span></h1>
+      <p class="subtitle">A Qwen3 32B master dispatches 60+ Llama 3.1 8B &amp; Qwen3 8B agents to ingest papers, extract, analyze from many angles, and synthesize — on a fraction of the power.</p>
+    </div>
+    <a class="cmp-link" href="/static/comparator.html" target="_blank" rel="noopener">Open comparator ↗</a>
+  </header>
+
+  <section class="controls">
+    <input id="topic" type="text" value="efficient LLM inference on NPUs" placeholder="Research topic…" />
+    <label>papers <input id="max-papers" type="number" value="50" min="5" max="100" /></label>
+    <button id="run">Run swarm</button>
+    <span id="status" class="status">Ready</span>
+  </section>
+
+  <section class="hud">
+    <div class="metric"><span class="lbl">Current power</span><span class="val" id="m-watt">— W</span></div>
+    <div class="metric"><span class="lbl">Cumulative energy</span><span class="val teal" id="m-wh">0.00 Wh</span></div>
+    <div class="metric"><span class="lbl">Tokens in</span><span class="val blue" id="m-tin">0</span></div>
+    <div class="metric"><span class="lbl">Tokens out</span><span class="val green" id="m-tout">0</span></div>
+    <div class="metric"><span class="lbl">Active agents</span><span class="val" id="m-active">0</span></div>
+    <div class="metric"><span class="lbl">Elapsed</span><span class="val" id="m-elapsed">0.0s</span></div>
+  </section>
+
+  <section class="steps" id="steps"></section>
+
+  <section class="grid2">
+    <article class="panel">
+      <h2>Agent swarm <span class="pill" id="agent-count">0</span>
+        <span class="legend"><i class="dot queued"></i>queued <i class="dot streaming"></i>streaming <i class="dot done"></i>done <i class="dot error"></i>error</span>
+      </h2>
+      <div id="swarm" class="swarm"></div>
+      <div id="agent-detail" class="agent-detail">hover an agent…</div>
+    </article>
+
+    <article class="panel">
+      <h2>Live streams</h2>
+      <div class="substream">
+        <div class="sublabel">Master plan</div>
+        <pre id="plan" class="stream"></pre>
+      </div>
+      <div class="substream">
+        <div class="sublabel">Workers streaming now</div>
+        <div id="stream-tail" class="tails"></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="grid2">
+    <article class="panel">
+      <h2>Papers <span class="pill" id="paper-count">0</span> · Map <span class="pill" id="map-progress">0/0</span></h2>
+      <ul id="papers" class="papers"></ul>
+    </article>
+    <article class="panel">
+      <h2>Clusters &amp; activity</h2>
+      <div id="clusters" class="clusters"></div>
+      <div id="activity" class="activity"></div>
+    </article>
+  </section>
+
+  <section class="panel">
+    <h2>Live power <span class="hint">watts over time · y-axis 0…GPU ×8</span></h2>
+    <canvas id="power-chart" height="120"></canvas>
+  </section>
+
+  <section class="panel">
+    <h2>Synthesized report <span class="pill" id="gate"></span></h2>
+    <pre id="report" class="stream report"></pre>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

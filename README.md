@@ -1,1 +1,96 @@
-# agent-research
+# Research Swarm
+
+A FuriosaAI live demo of a **large agentic swarm**. A `Qwen3 32B` master
+orchestrates **60+ worker agents** (`Llama 3.1 8B` + `Qwen3 8B`) that, for a
+single topic, ingest ~50 papers, extract a structured card per paper (map),
+cluster them, analyze from **8 angles + 5 per-cluster deep-dives**, ground the
+claims, and synthesize a report — streaming every agent's tokens to the browser
+over SSE, with **live `furiosa-smi` power** integrated into watt-hours.
+
+The point of the demo: dozens of agents run mass inference concurrently while
+total power stays flat (~1.2 kW) — and you can see it, in real time, next to a
+GPU comparison.
+
+## Concept workflow
+
+```
+Topic
+  └─ ① Qwen3 32B Master  — plan · cluster · synthesize · quality gate
+       └─ ② Ingest → Knowledge DB        (arXiv 50 papers · mock fallback)
+            └─ ③ Map Extractor ×50       (Llama 8B · Qwen3 8B — per-paper cards)
+                 └─ Cluster · taxonomy
+                      ├─ ④ Analyst bots ×8         (8 angles in parallel)
+                      └─    Cluster deep-dive ×5    (top-5 themes)
+                           └─ Grounding critic
+                                └─ ⑤ Report Synthesizer → Final report
+
+Telemetry (every stage): power (furiosa-smi → Wh) + tokens in/out
+                         → SSE → live visualization (swarm grid · streams · HUD · comparator)
+```
+
+50 papers → **67 agents**: master 1 · ingest 1 · map 50 · analysts 8 · deep-dives 5 · grounding 1 · synthesis 1. Scales with `MAX_PAPERS` (100 → 117).
+
+## Quick start
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env        # edit endpoints if needed
+./run.sh                    # or: uvicorn app:app --host 0.0.0.0 --port 8080
+```
+
+Open `http://<host>:8080`. The comparator view is at `/static/comparator.html`.
+
+## Run modes — `RESEARCH_MODE`
+
+| mode | behavior |
+|------|----------|
+| `auto` (default) | health-check the master endpoint; **live** if reachable, else **mock** |
+| `live` | call the real Qwen3 32B / Llama 3.1 8B / Qwen3 8B endpoints + arXiv |
+| `mock` | bundled 50-paper dataset + synthetic streaming + synthetic power — no hardware/network |
+
+`auto` means the demo always runs: if the FuriosaAI endpoints are up, it uses
+them and reports real `furiosa-smi` power; otherwise it falls back to a
+deterministic mock so a laptop can still show the full flow.
+
+## Running on the real FuriosaAI box
+
+1. Ensure the three vLLM/OpenAI-compatible endpoints are serving (ports 8000/8001/8002 by default) and `furiosa-smi` is on `PATH`.
+2. Set `RESEARCH_MODE=live` (or leave `auto`) and the `*_BASE_URL` / `*_MODEL` in `.env`.
+3. `./run.sh` and open the page; the HUD shows measured power and accumulated Wh.
+
+## API
+
+| route | description |
+|-------|-------------|
+| `POST /api/research` | SSE stream of the whole run (events below) |
+| `GET /api/monitor` | `furiosa-smi` device power/temp snapshot |
+| `GET /api/config` | endpoints, analysts, milestones, power, mode |
+
+### SSE events
+
+`run_start` · `agent_register` (builds the 60+ grid) · `agent_status` ·
+`agent_delta` (token stream) · `token_usage` · `milestone_start` /
+`milestone_done` (elapsed, cumulative tokens, energy Wh) · `paper_found` ·
+`map_progress` · `card_done` · `cluster_done` · `analyst_done` ·
+`report_delta` / `synthesis_complete` · `power_sample` (watts, cumWh) ·
+`gate_result` · `run_complete`.
+
+## Layout
+
+```
+app.py              backend orchestration (phases, telemetry, live/mock)
+mock.py             offline dataset + synthetic streaming/power
+static/index.html   live demo UI
+static/app.js       SSE consumer + swarm grid + HUD + report
+static/styles.css   dark FuriosaAI theme
+static/comparator.html   Furiosa-vs-GPU energy comparator
+run.sh  .env.example  requirements.txt
+```
+
+## Roadmap
+
+- Full-text PDF download + chunking + embeddings (vector-DB RAG) beyond abstracts.
+- Quality-gate re-run loop (auto re-ingest / re-analyze weak clusters).
+- Replace illustrative GPU power/speed with measured `nvidia-smi` benchmarks.
+- Export report to PDF.

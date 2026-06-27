@@ -1,0 +1,602 @@
+"""Research Swarm v2 — FastAPI backend.
+
+A Qwen3 32B master orchestrates 60+ worker agents (Llama 3.1 8B + Qwen3 8B) to
+ingest ~50 papers, extract structured cards (map), cluster, analyze from 8 angles
+plus per-cluster deep-dives, ground claims, and synthesize a report — streaming
+every agent's tokens over SSE, with live furiosa-smi power integrated into Wh.
+
+Runs in three modes (RESEARCH_MODE env): auto (default; live, falls back to mock),
+live, mock. Mock needs no hardware or network.
+"""
+
+import asyncio
+import json
+import os
+import re
+import time
+import xml.etree.ElementTree as ET
+from dataclasses import dataclass, field
+from typing import Any, AsyncIterator
+
+import httpx
+from fastapi import FastAPI, Request
+from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
+
+import mock
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+STATIC_DIR = os.path.join(BASE_DIR, "static")
+
+
+def env(name: str, default: str) -> str:
+    return os.environ.get(name, default)
+
+
+@dataclass(frozen=True)
+class ModelEndpoint:
+    key: str
+    role: str
+    label: str
+    base_url: str
+    model: str
+
+    @property
+    def chat_url(self) -> str:
+        return f"{self.base_url.rstrip('/')}/chat/completions"
+
+    @property
+    def models_url(self) -> str:
+        return f"{self.base_url.rstrip('/')}/models"
+
+
+ENDPOINTS = {
+    "main": ModelEndpoint("main", "master", env("MAIN_LABEL", "Qwen3 32B Master"),
+                          env("MAIN_BASE_URL", "http://127.0.0.1:8000/v1"),
+                          env("MAIN_MODEL", "furiosa-ai/Qwen3-32B-FP8")),
+    "sub1": ModelEndpoint("sub1", "worker", env("SUB1_LABEL", "Llama 3.1 8B Worker"),
+                          env("SUB1_BASE_URL", "http://127.0.0.1:8001/v1"),
+                          env("SUB1_MODEL", "furiosa-ai/Llama-3.1-8B-Instruct")),
+    "sub2": ModelEndpoint("sub2", "worker", env("SUB2_LABEL", "Qwen3 8B Worker"),
+                          env("SUB2_BASE_URL", "http://127.0.0.1:8002/v1"),
+                          env("SUB2_MODEL", "Qwen/Qwen3-8B-FP8")),
+}
+WORKER_KEYS = ["sub1", "sub2"]
+
+ANALYSTS = [
+    {"key": "methodology", "name": "Methodology Analyst", "focus": "Classify approaches and core techniques."},
+    {"key": "benchmarks", "name": "Benchmark Aggregator", "focus": "Aggregate performance/efficiency numbers."},
+    {"key": "trends", "name": "Trend & Timeline Analyst", "focus": "How the field evolved by year."},
+    {"key": "consensus", "name": "Consensus vs Conflict Finder", "focus": "Where papers agree/contradict."},
+    {"key": "gaps", "name": "Gap & Open-Problem Finder", "focus": "Open problems not addressed."},
+    {"key": "reproducibility", "name": "Reproducibility Checker", "focus": "Code/data/checkpoint availability."},
+    {"key": "taxonomy", "name": "Taxonomy / Clustering", "focus": "Theme structure of the corpus."},
+    {"key": "grounding", "name": "Evidence-Grounding Critic", "focus": "Map claims to sources; flag unsupported."},
+]
+MILESTONES = ["plan", "ingest", "map", "analyze", "synthesize"]
+
+MODE = env("RESEARCH_MODE", "auto")  # auto | live | mock
+MAX_PAPERS = int(env("MAX_PAPERS", "50"))
+N_CLUSTERS = int(env("N_CLUSTERS", "5"))
+MAP_CONCURRENCY = int(env("MAP_CONCURRENCY", "24"))
+MAX_TOKENS = int(env("MAX_TOKENS", "900"))
+REQUEST_TIMEOUT = float(env("REQUEST_TIMEOUT", "180"))
+ARXIV_API = env("ARXIV_API", "http://export.arxiv.org/api/query")
+POWER = {"furiosaWatts": int(env("FURIOSA_WATTS", "1200")),
+         "gpuWatts": int(env("GPU_WATTS", "5600"))}
+
+app = FastAPI(title="Research Swarm v2")
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+
+TECH_KEYWORDS = ["quantization", "kv-cache", "speculative", "mixture-of-experts", "moe",
+                 "flashattention", "attention", "pruning", "distillation", "batching",
+                 "parallelism", "fp8", "int8", "low-rank", "sparse"]
+
+
+# --------------------------------------------------------------------------- #
+# Run state + event emitter
+# --------------------------------------------------------------------------- #
+@dataclass
+class Run:
+    topic: str
+    max_papers: int
+    queue: asyncio.Queue = field(default_factory=asyncio.Queue)
+    mode: str = "auto"
+    client: Any = None
+    tokens_in: int = 0
+    tokens_out: int = 0
+    energy_wh: float = 0.0
+    watts: float = 0.0
+    active: int = 0
+    finished: bool = False
+    t0: float = field(default_factory=time.time)
+    agent_count: int = 0
+
+    async def emit(self, event: str, data: dict[str, Any]) -> None:
+        await self.queue.put({"event": event, "data": data})
+
+
+async def register(run: Run, aid: str, role: str, group: str, model: str, paper_id=None) -> None:
+    run.agent_count += 1
+    await run.emit("agent_register", {"id": aid, "role": role, "group": group, "model": model, "paperId": paper_id})
+    await run.emit("agent_status", {"id": aid, "status": "queued"})
+
+
+async def ms_start(run: Run, key: str) -> None:
+    await run.emit("milestone_start", {"key": key})
+
+
+async def ms_done(run: Run, key: str) -> None:
+    await run.emit("milestone_done", {
+        "key": key,
+        "elapsedSeconds": round(time.time() - run.t0, 2),
+        "cumTokensIn": run.tokens_in,
+        "cumTokensOut": run.tokens_out,
+        "energyWh": round(run.energy_wh, 4),
+    })
+
+
+# --------------------------------------------------------------------------- #
+# HTTP routes
+# --------------------------------------------------------------------------- #
+@app.get("/")
+async def index() -> FileResponse:
+    return FileResponse(os.path.join(STATIC_DIR, "index.html"))
+
+
+@app.get("/api/config")
+async def config() -> dict[str, Any]:
+    return {
+        "endpoints": {k: e.__dict__ for k, e in ENDPOINTS.items()},
+        "analysts": ANALYSTS, "milestones": MILESTONES, "power": POWER,
+        "maxPapers": MAX_PAPERS, "mode": MODE,
+    }
+
+
+@app.post("/api/research")
+async def research(request: Request) -> StreamingResponse:
+    body = await request.json()
+    topic = str(body.get("topic", "")).strip() or "efficient LLM inference on NPUs"
+    max_papers = int(body.get("maxPapers", MAX_PAPERS))
+    return StreamingResponse(
+        sse_stream(event_source(topic, max_papers)),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
+
+
+async def sse_stream(events: AsyncIterator[dict[str, Any]]) -> AsyncIterator[str]:
+    async for event in events:
+        yield f"event: {event['event']}\n"
+        yield f"data: {json.dumps(event['data'], ensure_ascii=False)}\n\n"
+
+
+# --------------------------------------------------------------------------- #
+# Orchestration driver
+# --------------------------------------------------------------------------- #
+async def event_source(topic: str, max_papers: int) -> AsyncIterator[dict[str, Any]]:
+    run = Run(topic=topic, max_papers=max_papers)
+    worker = asyncio.create_task(_run_all(run))
+    while True:
+        event = await run.queue.get()
+        if event is None:
+            break
+        yield event
+    await worker
+
+
+async def _run_all(run: Run) -> None:
+    limits = httpx.Limits(max_connections=128, max_keepalive_connections=64)
+    async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT, limits=limits, trust_env=False) as client:
+        run.client = client
+        run.mode = await resolve_mode(client)
+        planned = 1 + 1 + run.max_papers + 1 + len(ANALYSTS) + N_CLUSTERS + 1 + 1
+        await run.emit("run_start", {
+            "topic": run.topic, "mode": run.mode,
+            "endpoints": {k: e.__dict__ for k, e in ENDPOINTS.items()},
+            "milestones": MILESTONES, "plannedAgents": planned, "power": POWER,
+        })
+        sampler = asyncio.create_task(power_sampler(run))
+        try:
+            await phase_plan(run)
+            papers = await phase_ingest(run)
+            cards = await phase_map(run, papers)
+            clusters = make_clusters(cards, N_CLUSTERS)
+            await run.emit("cluster_done", {"clusters": clusters})
+            analyses = await phase_analyze(run, cards, clusters)
+            report = await phase_synthesize(run, cards, analyses)
+            gate = quality_gate(cards, report, clusters)
+            await run.emit("gate_result", gate)
+        except Exception as exc:  # pragma: no cover
+            await run.emit("error", {"message": f"{type(exc).__name__}: {exc}"})
+        finally:
+            run.finished = True
+            sampler.cancel()
+            await run.emit("run_complete", {
+                "elapsedSeconds": round(time.time() - run.t0, 2),
+                "paperCount": run.max_papers, "agentCount": run.agent_count,
+                "totalTokensIn": run.tokens_in, "totalTokensOut": run.tokens_out,
+                "energyWh": round(run.energy_wh, 4), "mode": run.mode,
+            })
+            await run.queue.put(None)
+
+
+async def resolve_mode(client: httpx.AsyncClient) -> str:
+    if MODE in ("live", "mock"):
+        return MODE
+    try:
+        r = await client.get(ENDPOINTS["main"].models_url, timeout=3)
+        return "live" if r.status_code < 500 else "mock"
+    except Exception:
+        return "mock"
+
+
+# --------------------------------------------------------------------------- #
+# Power sampler (integrates W -> Wh)
+# --------------------------------------------------------------------------- #
+async def power_sampler(run: Run) -> None:
+    last = time.time()
+    try:
+        while not run.finished:
+            await asyncio.sleep(1.0)
+            now = time.time()
+            dt = now - last
+            last = now
+            w = await live_total_power() if run.mode == "live" else mock.mock_power(run.active)
+            run.watts = w
+            run.energy_wh += w * dt / 3600.0
+            await run.emit("power_sample", {"watts": round(w, 1), "cumWh": round(run.energy_wh, 4), "ts": now})
+    except asyncio.CancelledError:
+        pass
+
+
+async def live_total_power() -> float:
+    info = await run_command("furiosa-smi", "info")
+    devices = parse_device_info(info)
+    return round(sum(float(d.get("powerW") or 0) for d in devices.values()), 2)
+
+
+# --------------------------------------------------------------------------- #
+# Unified streaming agent call (live or mock)
+# --------------------------------------------------------------------------- #
+async def stream_agent(run: Run, endpoint_key: str, prompt: str, aid: str,
+                       kind: str, ctx: Any = "", max_tokens: int = MAX_TOKENS,
+                       report: bool = False) -> str:
+    endpoint = ENDPOINTS[endpoint_key]
+    await run.emit("agent_status", {"id": aid, "status": "streaming"})
+    run.active += 1
+    text = ""
+    try:
+        if run.mode == "live":
+            text, usage = await live_stream(run, endpoint, prompt, aid, max_tokens, report)
+        else:
+            out = mock.mock_card(ctx) if kind == "card" else mock.mock_text(kind, str(ctx))
+            async for d in mock.mock_stream(out):
+                text += d
+                await run.emit("agent_delta", {"id": aid, "delta": d})
+                if report:
+                    await run.emit("report_delta", {"delta": d})
+            usage = mock.mock_usage(prompt, text)
+    except Exception as exc:
+        await run.emit("agent_error", {"id": aid, "message": str(exc)})
+        usage = {"promptTokens": 0, "completionTokens": 0}
+    finally:
+        run.active -= 1
+    run.tokens_in += usage["promptTokens"]
+    run.tokens_out += usage["completionTokens"]
+    await run.emit("token_usage", {"id": aid, **usage})
+    await run.emit("agent_status", {"id": aid, "status": "done"})
+    return text
+
+
+async def live_stream(run: Run, endpoint: ModelEndpoint, prompt: str, aid: str,
+                      max_tokens: int, report: bool) -> tuple[str, dict[str, int]]:
+    payload = {
+        "model": endpoint.model,
+        "messages": [
+            {"role": "system", "content": "You are concise and accurate. Do not reveal chain-of-thought."},
+            {"role": "user", "content": f"/no_think\n{prompt}"},
+        ],
+        "temperature": 0.1, "max_tokens": max_tokens, "stream": True,
+        "stream_options": {"include_usage": True},
+    }
+    text = ""
+    usage: dict[str, int] | None = None
+    async with run.client.stream("POST", endpoint.chat_url, json=payload) as response:
+        response.raise_for_status()
+        async for line in response.aiter_lines():
+            if not line.startswith("data:"):
+                continue
+            data = line.removeprefix("data:").strip()
+            if data == "[DONE]":
+                break
+            try:
+                chunk = json.loads(data)
+            except json.JSONDecodeError:
+                continue
+            if chunk.get("usage"):
+                u = chunk["usage"]
+                usage = {"promptTokens": int(u.get("prompt_tokens", 0)),
+                         "completionTokens": int(u.get("completion_tokens", 0))}
+            choices = chunk.get("choices") or [{}]
+            content = choices[0].get("delta", {}).get("content")
+            if content:
+                text += content
+                await run.emit("agent_delta", {"id": aid, "delta": content})
+                if report:
+                    await run.emit("report_delta", {"delta": content})
+    if usage is None:
+        usage = {"promptTokens": max(1, len(prompt) // 4), "completionTokens": max(1, len(text) // 4)}
+    return text, usage
+
+
+# --------------------------------------------------------------------------- #
+# Phases
+# --------------------------------------------------------------------------- #
+async def phase_plan(run: Run) -> None:
+    await ms_start(run, "plan")
+    await register(run, "master", "Chief Orchestrator", "master", ENDPOINTS["main"].model)
+    prompt = (f"You are the master orchestrator. Topic: {run.topic}. Write a <100-word plan covering "
+              "ingest 50 papers, per-paper card extraction, clustering, 8 analyst angles + per-cluster "
+              "deep-dives, and grounded synthesis.")
+    await stream_agent(run, "main", prompt, "master", "plan", run.topic, max_tokens=240)
+    await ms_done(run, "plan")
+
+
+async def phase_ingest(run: Run) -> list[dict[str, Any]]:
+    await ms_start(run, "ingest")
+    await register(run, "ingest", "Fetcher", "ingest", "system")
+    await run.emit("agent_status", {"id": "ingest", "status": "streaming"})
+    papers: list[dict[str, Any]] = []
+    if run.mode == "live":
+        try:
+            r = await run.client.get(ARXIV_API, params={
+                "search_query": f"all:{run.topic}", "start": 0, "max_results": run.max_papers,
+                "sortBy": "relevance", "sortOrder": "descending"})
+            r.raise_for_status()
+            papers = parse_arxiv_atom(r.text)
+        except Exception as exc:
+            await run.emit("agent_error", {"id": "ingest", "message": f"arxiv: {exc}; using mock"})
+    if not papers:
+        papers = mock.generate_mock_papers(run.topic, run.max_papers)
+    for p in papers:
+        await run.emit("paper_found", {k: p[k] for k in ("id", "title", "year", "url")})
+    await run.emit("agent_status", {"id": "ingest", "status": "done"})
+    await ms_done(run, "ingest")
+    return papers
+
+
+async def phase_map(run: Run, papers: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    await ms_start(run, "map")
+    for i, p in enumerate(papers):
+        wkey = WORKER_KEYS[i % len(WORKER_KEYS)]
+        await register(run, f"map-{p['id']}", "Extractor", "map", ENDPOINTS[wkey].model, p["id"])
+    sem = asyncio.Semaphore(MAP_CONCURRENCY)
+    cards: list[dict[str, Any]] = []
+    done = {"n": 0}
+
+    async def one(i: int, p: dict[str, Any]) -> None:
+        wkey = WORKER_KEYS[i % len(WORKER_KEYS)]
+        aid = f"map-{p['id']}"
+        prompt = ("Extract a structured card. Return JSON only with keys problem, method, datasets, "
+                  f"metrics, results, limitations, hardware.\nTitle: {p['title']}\nAbstract: {p['abstract']}")
+        async with sem:
+            text = await stream_agent(run, wkey, prompt, aid, "card", p, max_tokens=400)
+        parsed = parse_json_object(text)
+        card = {"paperId": p["id"], "title": p["title"], "year": p.get("year", ""),
+                "url": p.get("url", ""), "modelKey": wkey,
+                **{f: parsed.get(f, "") for f in ("problem", "method", "datasets", "metrics", "results", "limitations", "hardware")}}
+        cards.append(card)
+        done["n"] += 1
+        await run.emit("card_done", {"agentId": aid, "card": card})
+        await run.emit("map_progress", {"completed": done["n"], "total": len(papers)})
+
+    await asyncio.gather(*[one(i, p) for i, p in enumerate(papers)])
+    await ms_done(run, "map")
+    return cards
+
+
+async def phase_analyze(run: Run, cards: list[dict[str, Any]], clusters: list[dict[str, Any]]) -> dict[str, str]:
+    await ms_start(run, "analyze")
+    blob = compact_cards(cards)
+    for i, a in enumerate(ANALYSTS):
+        wkey = WORKER_KEYS[i % len(WORKER_KEYS)]
+        await register(run, f"an-{a['key']}", a["name"], "analyst", ENDPOINTS[wkey].model)
+    for i, c in enumerate(clusters):
+        wkey = WORKER_KEYS[i % len(WORKER_KEYS)]
+        await register(run, f"dd-{c['id']}", f"Deep-dive: {c['label']}", "deepdive", ENDPOINTS[wkey].model)
+    await register(run, "grounding", "Grounding Critic", "grounding", ENDPOINTS["sub2"].model)
+
+    analyses: dict[str, str] = {}
+
+    async def analyst(i: int, a: dict[str, str]) -> None:
+        wkey = WORKER_KEYS[i % len(WORKER_KEYS)]
+        prompt = (f"You are the {a['name']} for '{run.topic}'. Task: {a['focus']} Use only the cards. "
+                  f"Cite ids like [#id]. <160 words.\nCards:\n{blob}")
+        analyses[a["key"]] = await stream_agent(run, wkey, prompt, f"an-{a['key']}", "analyst", a["name"], max_tokens=500)
+        await run.emit("analyst_done", {"analyst": a["key"], "name": a["name"], "text": analyses[a["key"]]})
+
+    async def deepdive(i: int, c: dict[str, Any]) -> None:
+        wkey = WORKER_KEYS[i % len(WORKER_KEYS)]
+        sub = compact_cards([card for card in cards if card["paperId"] in c["paperIds"]])
+        prompt = (f"Deep-dive on cluster '{c['label']}' for '{run.topic}'. Compare methods and results. "
+                  f"Cite [#id]. <150 words.\nCards:\n{sub}")
+        analyses[f"cluster:{c['id']}"] = await stream_agent(run, wkey, prompt, f"dd-{c['id']}", "analyst", c["label"], max_tokens=400)
+        await run.emit("analyst_done", {"analyst": f"cluster:{c['id']}", "name": f"Deep-dive: {c['label']}", "text": analyses[f"cluster:{c['id']}"]})
+
+    tasks = [analyst(i, a) for i, a in enumerate(ANALYSTS)]
+    tasks += [deepdive(i, c) for i, c in enumerate(clusters)]
+    await asyncio.gather(*tasks)
+
+    gprompt = ("You are the grounding critic. Given the analyst notes, list which claims are well-grounded "
+               f"in cited papers and which are not. <120 words.\n{chr(10).join(analyses.values())[:4000]}")
+    await stream_agent(run, "sub2", gprompt, "grounding", "analyst", "grounding", max_tokens=300)
+    await ms_done(run, "analyze")
+    return analyses
+
+
+async def phase_synthesize(run: Run, cards: list[dict[str, Any]], analyses: dict[str, str]) -> str:
+    await ms_start(run, "synthesize")
+    await register(run, "synth", "Report Synthesizer", "synthesis", ENDPOINTS["main"].model)
+    sections = "\n\n".join(f"## {k}\n{v}" for k, v in analyses.items())
+    prompt = (f"Write the final research report on '{run.topic}'. Sections: Executive summary, Taxonomy, "
+              "Comparison table, Trends, Consensus & open debates, Gaps & future directions. Keep [#id] "
+              f"citations. Markdown.\n\nAnalyst sections:\n{sections[:6000]}")
+    report = await stream_agent(run, "main", prompt, "synth", "report", "", max_tokens=MAX_TOKENS, report=True)
+    await run.emit("synthesis_complete", {"agent": "synth"})
+    await ms_done(run, "synthesize")
+    return report
+
+
+# --------------------------------------------------------------------------- #
+# Clustering + quality gate
+# --------------------------------------------------------------------------- #
+def make_clusters(cards: list[dict[str, Any]], n: int) -> list[dict[str, Any]]:
+    buckets: dict[str, list[int]] = {}
+    for c in cards:
+        text = f"{c['title']} {c.get('method','')}".lower()
+        key = next((kw for kw in TECH_KEYWORDS if kw in text), "other")
+        buckets.setdefault(key, []).append(c["paperId"])
+    ordered = sorted(buckets.items(), key=lambda kv: len(kv[1]), reverse=True)[:n]
+    label_map = {"kv-cache": "KV-cache compression", "moe": "Mixture-of-Experts",
+                 "fp8": "FP8 quantization", "int8": "INT8 inference"}
+    return [{"id": i + 1, "label": label_map.get(k, k.title()), "paperIds": ids}
+            for i, (k, ids) in enumerate(ordered)]
+
+
+def quality_gate(cards: list[dict[str, Any]], report: str, clusters: list[dict[str, Any]]) -> dict[str, Any]:
+    if not cards:
+        return {"pass": False, "coverage": 0.0, "groundedRate": 0.0, "clusterCoverage": 0.0, "reason": "no cards"}
+    filled = sum(1 for c in cards if all(str(c.get(f, "")).strip() for f in ("problem", "method", "results")))
+    coverage = round(filled / len(cards), 3)
+    cited = set(int(x) for x in re.findall(r"#(\d+)", report))
+    grounded = round(len(cited) / len(cards), 3)
+    clustered = sum(len(c["paperIds"]) for c in clusters)
+    cluster_cov = round(clustered / len(cards), 3)
+    passed = coverage >= 0.7 and grounded >= 0.2
+    return {"pass": passed, "coverage": coverage, "groundedRate": grounded,
+            "clusterCoverage": cluster_cov, "citedPapers": len(cited),
+            "reason": "ok" if passed else "below threshold → expand / re-analyze weak clusters"}
+
+
+# --------------------------------------------------------------------------- #
+# Helpers
+# --------------------------------------------------------------------------- #
+def parse_arxiv_atom(xml_text: str) -> list[dict[str, Any]]:
+    ns = {"a": "http://www.w3.org/2005/Atom"}
+    out: list[dict[str, Any]] = []
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError:
+        return out
+    for idx, e in enumerate(root.findall("a:entry", ns), start=1):
+        out.append({
+            "id": idx,
+            "title": re.sub(r"\s+", " ", (e.findtext("a:title", "", ns) or "").strip()),
+            "authors": [(a.findtext("a:name", "", ns) or "").strip() for a in e.findall("a:author", ns)][:6],
+            "year": (e.findtext("a:published", "", ns) or "")[:4],
+            "abstract": re.sub(r"\s+", " ", (e.findtext("a:summary", "", ns) or "").strip()),
+            "url": (e.findtext("a:id", "", ns) or "").strip(),
+        })
+    return out
+
+
+def compact_cards(cards: list[dict[str, Any]], limit: int = 120) -> str:
+    return "\n".join(
+        f"[#{c['paperId']}] {c['title']} ({c.get('year','')}) | method: {preview(c.get('method',''),limit)} | "
+        f"results: {preview(c.get('results',''),limit)}" for c in cards)
+
+
+def preview(text: str, limit: int = 120) -> str:
+    s = re.sub(r"\s+", " ", str(text)).strip()
+    return s if len(s) <= limit else s[:limit - 1].rstrip() + "…"
+
+
+def clean_model_text(text: str) -> str:
+    t = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL | re.IGNORECASE)
+    return t.strip().removeprefix("```json").removeprefix("```").removesuffix("```").strip()
+
+
+def parse_json_object(text: str) -> dict[str, Any]:
+    cleaned = clean_model_text(text)
+    try:
+        return json.loads(cleaned)
+    except json.JSONDecodeError:
+        m = re.search(r"\{.*\}", cleaned, re.DOTALL)
+        if m:
+            try:
+                return json.loads(m.group(0))
+            except json.JSONDecodeError:
+                pass
+    return {}
+
+
+# --------------------------------------------------------------------------- #
+# furiosa-smi monitor
+# --------------------------------------------------------------------------- #
+@app.get("/api/monitor")
+async def monitor() -> dict[str, Any]:
+    info, status = await asyncio.gather(run_command("furiosa-smi", "info"), run_command("furiosa-smi", "status"))
+    devices = parse_device_info(info)
+    merge_device_status(devices, status)
+    return {
+        "timestamp": time.time(),
+        "devices": [devices[k] for k in sorted(devices, key=lambda n: int(n.removeprefix("npu")))],
+        "summary": {
+            "rngdCount": len(devices),
+            "totalPowerW": round(sum(float(d.get("powerW") or 0) for d in devices.values()), 2),
+            "avgTempC": round(sum(float(d.get("tempC") or 0) for d in devices.values()) / max(len(devices), 1), 2),
+        },
+    }
+
+
+async def run_command(*args: str) -> str:
+    try:
+        p = await asyncio.create_subprocess_exec(*args, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE)
+        out, err = await asyncio.wait_for(p.communicate(), timeout=5)
+    except Exception as exc:
+        return f"ERROR: {exc}"
+    return out.decode(errors="replace") if not p.returncode else err.decode(errors="replace")
+
+
+def split_row(line: str) -> list[str]:
+    return [c.strip() for c in line.strip().strip("|").split("|")] if line.startswith("|") else []
+
+
+def parse_device_info(output: str) -> dict[str, dict[str, Any]]:
+    devices: dict[str, dict[str, Any]] = {}
+    for line in output.splitlines():
+        cells = split_row(line)
+        if len(cells) < 6 or cells[1] == "Device" or not cells[1].startswith("npu"):
+            continue
+        pm = re.search(r"([\d.]+)", cells[4])
+        tm = re.search(r"([\d.]+)", cells[3])
+        devices[cells[1]] = {"arch": cells[0], "device": cells[1], "firmware": cells[2],
+                             "tempC": float(tm.group(1)) if tm else None,
+                             "powerW": float(pm.group(1)) if pm else None,
+                             "liveness": "unknown", "avgCoreUtilization": None}
+    return devices
+
+
+def merge_device_status(devices: dict[str, dict[str, Any]], output: str) -> None:
+    current = None
+    cores: dict[str, list[float]] = {d: [] for d in devices}
+    for line in output.splitlines():
+        cells = split_row(line)
+        if len(cells) < 5:
+            continue
+        if cells[0] == "rngd" and cells[1].startswith("npu"):
+            current = cells[1]
+            if current in devices:
+                devices[current]["liveness"] = cells[2]
+        um = re.search(r"Core\s+\d+:\s+([\d.]+)%", cells[-1])
+        if um and current in cores:
+            cores[current].append(float(um.group(1)))
+    for d, vals in cores.items():
+        if vals:
+            devices[d]["avgCoreUtilization"] = round(sum(vals) / len(vals), 2)
+
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=int(env("PORT", "8080")))

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FuriosaAI vs GPU — Comparator</title>
+<style>
+  :root{--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:#0b0b0d;color:#ececec;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1000px;margin:0 auto;padding:26px 22px 50px}
+  .eyebrow{color:#5dcaa5;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px}
+  h1{margin:0 0 6px;font-size:26px}
+  .sub{color:#9a9aa2;font-size:14px;margin:0 0 20px;max-width:680px}
+  button{background:#1d9e75;color:#04221b;border:none;font-weight:600;border-radius:8px;padding:9px 16px;font-size:13px;cursor:pointer}
+  button.ghost{background:#141417;color:#ececec;border:1px solid #2a2a30}
+  .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+  .panel{background:#0d0d0f;border-radius:12px;padding:14px}
+  .panel.f{border:1px solid #14463a}.panel.g{border:1px solid #4a1f1f}
+  .big{font-size:30px;font-weight:500;font-family:var(--mono);margin:4px 0 12px}
+  .miles{display:flex;flex-direction:column;gap:5px}
+  .mile{display:flex;align-items:center;gap:8px;font-size:12px}
+  .dot{width:18px;height:18px;border-radius:50%;border:2px solid #2a2a30;display:flex;align-items:center;justify-content:center;font-size:10px;color:#5f5e5a;flex:none}
+  .nm{color:#9a9aa2;flex:1}.st{font-family:var(--mono);font-size:10px;color:#5f5e5a}
+  canvas{width:100%;display:block}
+  .note{font-size:11px;color:#6b6b72;margin-top:8px}
+  @media(max-width:720px){.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">FuriosaAI Live Demo</p>
+  <h1>Furiosa vs GPU — 마일스톤·전력 비교기</h1>
+  <p class="sub">동일한 리서치 워크플로를 양쪽에서 동시에 실행합니다. 마일스톤 완료 속도와 누적 에너지가 어떻게 갈라지는지 보여줍니다. 토글로 "이번 실행 에너지(Wh) ↔ 1만 회 실행 전기요금(₩)"을 전환하세요.</p>
+
+  <div class="row">
+    <div style="font-size:13px;color:#9a9aa2">같은 작업 · 동시 실행</div>
+    <div style="display:flex;gap:6px">
+      <button id="cm-e">이번 실행 (Wh)</button>
+      <button id="cm-c" class="ghost">1만 회 (₩)</button>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="panel f">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="width:9px;height:9px;border-radius:50%;background:#1d9e75"></span><b style="font-size:14px;color:#5dcaa5">FuriosaAI RNGD ×8</b></div>
+      <div style="font-size:11px;color:#5f5e5a;font-family:var(--mono)">현재 <span id="f-w">0</span> W · <span id="f-t">0.0</span>s</div>
+      <div class="big" style="color:#5dcaa5"><span id="f-m">0.00</span> <span class="cm-u" style="font-size:14px;color:#9a9aa2">Wh</span></div>
+      <div id="f-miles" class="miles"></div>
+    </div>
+    <div class="panel g">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span style="width:9px;height:9px;border-radius:50%;background:#e24b4a"></span><b style="font-size:14px;color:#f09595">동급 GPU ×8</b></div>
+      <div style="font-size:11px;color:#5f5e5a;font-family:var(--mono)">현재 <span id="g-w">0</span> W · <span id="g-t">0.0</span>s</div>
+      <div class="big" style="color:#f09595"><span id="g-m">0.00</span> <span class="cm-u" style="font-size:14px;color:#9a9aa2">Wh</span></div>
+      <div id="g-miles" class="miles"></div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-bottom:12px">
+    <div style="font-size:12px;color:#9a9aa2;font-family:var(--mono);margin-bottom:8px">누적 <span class="cm-axis">에너지</span> 추이 · <span style="color:#1d9e75">● Furiosa</span> &nbsp;<span style="color:#e24b4a">● GPU</span></div>
+    <canvas id="cm-chart" height="160"></canvas>
+    <div id="cm-sum" style="font-size:12px;color:#9a9aa2;margin-top:8px">가동하면 결과가 표시됩니다.</div>
+  </div>
+
+  <div style="display:flex;gap:10px">
+    <button id="cm-run" style="flex:1">동시 가동</button>
+    <button id="cm-reset" class="ghost" style="flex:1">초기화</button>
+  </div>
+  <div class="note">FuriosaAI 전력은 furiosa-smi 실측 연동 대상 · GPU 전력(5,600W=8×700W TDP)·속도(1.15×)는 예시값 → 실제 벤치마크로 교체</div>
+</div>
+<script>
+(function(){
+  var MILES=[{n:'계획',s:1.2},{n:'수집',s:1.6},{n:'Map',s:2.6},{n:'분석',s:2.2},{n:'종합',s:1.6},{n:'리포트',s:0.6}];
+  var PF=[0.4,0.55,1.0,0.95,0.7,0.45];
+  var TARIFF=0.15, RUNS=10000, mode='e';
+  function mk(host){var arr=[];MILES.forEach(function(m,i){var d=document.createElement('div');d.className='mile';d.innerHTML='<span class="dot">'+(i+1)+'</span><span class="nm">'+m.n+'</span><span class="st"></span>';host.appendChild(d);arr.push(d);});return arr;}
+  var fM=mk(document.getElementById('f-miles')),gM=mk(document.getElementById('g-miles'));
+  var canvas=document.getElementById('cm-chart'),ctx=canvas.getContext('2d');
+  function tot(P,sf){var wh=0,t=0;for(var i=0;i<MILES.length;i++){var d=MILES[i].s*sf;wh+=P*PF[i]*d/3600;t+=d;}return{wh:wh,t:t};}
+  var GG=tot(5600,1.15),MAXT=GG.t,MAXWH=GG.wh;
+  function sys(P,sf){return{P:P,sf:sf,phase:-1,pc:0,t:0,wh:0,w:0,done:false};}
+  var F,G,running=false,t0=0,hist=[];
+  function reset(){F=sys(1200,1.0);G=sys(5600,1.15);running=false;hist=[];
+    [fM,gM].forEach(function(arr){arr.forEach(function(d,i){var dot=d.querySelector('.dot');dot.style.borderColor='#2a2a30';dot.style.background='transparent';dot.style.color='#5f5e5a';dot.textContent=(i+1);d.querySelector('.st').textContent='';d.querySelector('.nm').style.color='#9a9aa2';});});
+    render();draw();document.getElementById('cm-sum').textContent='가동하면 결과가 표시됩니다.';document.getElementById('cm-run').textContent='동시 가동';}
+  function stepSys(s,arr,dt){
+    if(s.done)return;if(s.phase<0)s.phase=0;
+    s.t+=dt;s.pc+=dt;s.w=s.P*PF[s.phase];s.wh+=s.w*dt/3600;
+    var dur=MILES[s.phase].s*s.sf;
+    if(s.pc>=dur){var dot=arr[s.phase].querySelector('.dot');dot.style.borderColor='#1d9e75';dot.style.background='#0f6e56';dot.style.color='#e1f5ee';dot.innerHTML='✓';
+      arr[s.phase].querySelector('.nm').style.color='#cfcfd4';arr[s.phase].querySelector('.st').textContent=s.t.toFixed(1)+'s · '+fmt(s.wh);
+      s.phase++;s.pc=0;if(s.phase>5){s.done=true;s.w=0;}}
+    else{arr[s.phase].querySelector('.dot').style.borderColor='#5dcaa5';arr[s.phase].querySelector('.nm').style.color='#cfcfd4';}
+  }
+  function val(wh){return mode==='e'?wh:wh*TARIFF*RUNS;}
+  function fmt(wh){var v=val(wh);return mode==='e'?v.toFixed(2)+' Wh':'₩'+Math.round(v).toLocaleString();}
+  function fmtAxis(v){return mode==='e'?(v>=10?v.toFixed(0):v.toFixed(1)):'₩'+Math.round(v).toLocaleString();}
+  function render(){
+    document.getElementById('f-w').textContent=Math.round(F.w);document.getElementById('g-w').textContent=Math.round(G.w);
+    document.getElementById('f-t').textContent=F.t.toFixed(1);document.getElementById('g-t').textContent=G.t.toFixed(1);
+    document.getElementById('f-m').textContent=mode==='e'?val(F.wh).toFixed(2):Math.round(val(F.wh)).toLocaleString();
+    document.getElementById('g-m').textContent=mode==='e'?val(G.wh).toFixed(2):Math.round(val(G.wh)).toLocaleString();
+    document.querySelectorAll('.cm-u').forEach(function(e){e.textContent=mode==='e'?'Wh':'₩';});
+    document.querySelector('.cm-axis').textContent=mode==='e'?'에너지':'전기요금(1만 회)';
+  }
+  function draw(){
+    var W=canvas.clientWidth||600;canvas.width=W;var H=canvas.height;ctx.clearRect(0,0,W,H);
+    var padL=52,padB=18,padT=8,maxT=MAXT,maxV=val(MAXWH)*1.05;
+    ctx.font='10px ui-monospace,Menlo,monospace';ctx.textBaseline='middle';
+    for(var g=0;g<=4;g++){var vy=maxV*g/4,y=(H-padB)-(vy/maxV)*(H-padB-padT);
+      ctx.strokeStyle='#1c1c21';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(W,y);ctx.stroke();
+      ctx.fillStyle='#5f5e5a';ctx.textAlign='right';ctx.fillText(fmtAxis(vy),padL-6,y);}
+    function xx(t){return padL+t/maxT*(W-padL);}
+    function yy(v){return (H-padB)-(v/maxV)*(H-padB-padT);}
+    function plot(key,col,fill){if(hist.length<2)return;
+      ctx.beginPath();ctx.moveTo(xx(hist[0].t),yy(0));
+      hist.forEach(function(p){ctx.lineTo(xx(p.t),yy(val(p[key])));});
+      ctx.lineTo(xx(hist[hist.length-1].t),yy(0));ctx.closePath();ctx.fillStyle=fill;ctx.fill();
+      ctx.beginPath();hist.forEach(function(p,i){var X=xx(p.t),Y=yy(val(p[key]));i?ctx.lineTo(X,Y):ctx.moveTo(X,Y);});ctx.strokeStyle=col;ctx.lineWidth=2;ctx.stroke();}
+    plot('g','#e24b4a','rgba(226,75,74,0.12)');
+    plot('f','#1d9e75','rgba(29,158,117,0.16)');
+  }
+  function loop(ts){
+    if(!t0)t0=ts;var dt=Math.min((ts-t0)/1000,0.05);t0=ts;
+    if(running){if(hist.length===0)hist.push({t:0,f:0,g:0});
+      stepSys(F,fM,dt);stepSys(G,gM,dt);hist.push({t:Math.max(F.t,G.t),f:F.wh,g:G.wh});
+      if(F.done&&G.done){running=false;summary();document.getElementById('cm-run').textContent='동시 가동';}
+      render();draw();}
+    requestAnimationFrame(loop);
+  }
+  function summary(){var r=(G.wh/Math.max(F.wh,0.0001));
+    document.getElementById('cm-sum').innerHTML='완료 — Furiosa '+F.t.toFixed(1)+'s · '+fmt(F.wh)+' vs GPU '+G.t.toFixed(1)+'s · '+fmt(G.wh)+' &nbsp;→&nbsp; <b style="color:#5dcaa5">에너지 '+r.toFixed(1)+'× 절감</b>, 완료 '+(G.t-F.t).toFixed(1)+'s 빠름';}
+  document.getElementById('cm-run').onclick=function(){if(!running){if(F.done||F.phase<0)reset();running=true;t0=0;this.textContent='정지';}else{running=false;this.textContent='동시 가동';}};
+  document.getElementById('cm-reset').onclick=reset;
+  function setMode(m){mode=m;document.getElementById('cm-e').className=m==='e'?'':'ghost';document.getElementById('cm-c').className=m==='c'?'':'ghost';render();draw();if(F.done&&G.done)summary();}
+  document.getElementById('cm-e').onclick=function(){setMode('e');};
+  document.getElementById('cm-c').onclick=function(){setMode('c');};
+  reset();setMode('e');requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
