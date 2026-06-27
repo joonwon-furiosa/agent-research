@@ -3,6 +3,7 @@ const state = {
   running: false, agents: new Map(), tin: 0, tout: 0, active: 0,
   watts: 0, wh: 0, t0: 0, timer: null, monitorTimer: null,
   gpuWatts: 5600, furiosaWatts: 1200, powerHist: [], milestones: [],
+  endpoints: {}, devices: [],
 };
 const el = {
   topic: $("#topic"), maxPapers: $("#max-papers"), run: $("#run"), status: $("#status"),
@@ -12,6 +13,7 @@ const el = {
   watt: $("#m-watt"), wh: $("#m-wh"), tinEl: $("#m-tin"), toutEl: $("#m-tout"),
   activeEl: $("#m-active"), elapsed: $("#m-elapsed"),
   swarm: $("#swarm"), agentCount: $("#agent-count"), agentDetail: $("#agent-detail"),
+  roleLanes: $("#role-lanes"), endpointLoad: $("#endpoint-load"), rngdGrid: $("#rngd-grid"),
   plan: $("#plan"), tails: $("#stream-tail"), papers: $("#papers"), paperCount: $("#paper-count"),
   mapProgress: $("#map-progress"), clusters: $("#clusters"), activity: $("#activity"),
   report: $("#report"), gate: $("#gate"), chart: $("#power-chart"),
@@ -24,10 +26,14 @@ async function init() {
     const cfg = await (await fetch("/api/config")).json();
     state.gpuWatts = cfg.power.gpuWatts; state.furiosaWatts = cfg.power.furiosaWatts;
     state.milestones = cfg.milestones || ["plan", "ingest", "map", "analyze", "synthesize"];
+    state.endpoints = cfg.endpoints || {};
     setMode(cfg.mode);
     renderConfig(cfg);
     el.maxPapers.value = cfg.maxPapers;
     buildSteps();
+    renderRoleLanes();
+    renderEndpointLoad();
+    renderRngdGrid([]);
   } catch (e) { state.milestones = ["plan", "ingest", "map", "analyze", "synthesize"]; buildSteps(); }
   el.run.addEventListener("click", run);
   el.replayRun.addEventListener("click", replaySelectedRun);
@@ -43,7 +49,11 @@ function setMode(mode) {
 }
 function buildSteps() {
   el.steps.innerHTML = state.milestones.map((m, i) =>
-    `<div class="step" data-k="${m}"><span class="n">${i + 1} · ${m}</span><span class="wh"></span></div>`).join("");
+    `<div class="step" data-k="${m}">
+      <span class="n">${i + 1} · ${m}</span>
+      <span class="tok">0 tok</span>
+      <span class="wh">0.00 Wh</span>
+    </div>`).join("");
 }
 
 function renderConfig(cfg) {
@@ -108,7 +118,12 @@ function reset() {
   el.runId.textContent = "none";
   el.agentCount.textContent = "0"; el.paperCount.textContent = "0"; el.mapProgress.textContent = "0/0";
   el.tinEl.textContent = "0"; el.toutEl.textContent = "0"; el.activeEl.textContent = "0"; el.wh.textContent = "0.00 Wh";
-  document.querySelectorAll(".step").forEach((s) => { s.className = "step"; s.querySelector(".wh").textContent = ""; });
+  document.querySelectorAll(".step").forEach((s) => {
+    s.className = "step";
+    s.querySelector(".tok").textContent = "0 tok";
+    s.querySelector(".wh").textContent = "0.00 Wh";
+  });
+  renderRoleLanes(); renderEndpointLoad(); renderRngdGrid(state.devices || []);
 }
 
 async function consumeSSE(res, cb) {
@@ -158,17 +173,19 @@ function onEvent(ev, d) {
 function registerAgent(d) {
   const cell = document.createElement("div");
   cell.className = `cell queued g-${d.group}`;
-  cell.title = `${d.id} · ${d.role}\n${d.model || ""}`;
+  cell.title = `${d.id} · ${d.role}\n${d.endpointLabel || ""} · ${(d.devices || []).join(", ")}\n${d.model || ""}`;
   cell.addEventListener("mouseenter", () => showAgent(d.id));
   el.swarm.appendChild(cell);
   state.agents.set(d.id, { ...d, status: "queued", tin: 0, tout: 0, tail: "", cell });
   el.agentCount.textContent = state.agents.size;
+  renderRoleLanes(); renderEndpointLoad(); renderRngdGrid(state.devices || []);
 }
 function setAgentStatus(id, status) {
   const a = state.agents.get(id); if (!a) return;
   a.cell.className = `cell ${status} g-${a.group}`; a.status = status;
   state.active = [...state.agents.values()].filter((x) => x.status === "streaming").length;
   el.activeEl.textContent = state.active;
+  renderRoleLanes(); renderEndpointLoad(); renderRngdGrid(state.devices || []);
   if (status === "streaming" && !isMain(id)) addTail(id);
   if (status === "done" || status === "error") removeTail(id);
 }
@@ -201,12 +218,16 @@ function cssId(id) { return id.replace(/[^a-zA-Z0-9_-]/g, "_"); }
 
 function showAgent(id) {
   const a = state.agents.get(id); if (!a) return;
-  el.agentDetail.textContent = `${a.id} · ${a.role} · ${a.status} · in ${a.tin} / out ${a.tout}${a.model ? " · " + a.model : ""}`;
+  el.agentDetail.textContent = `${a.id} · ${a.role} · ${a.status} · ${a.endpointLabel || "system"} · ${(a.devices || []).join(",") || "no rngd"} · in ${a.tin} / out ${a.tout}${a.model ? " · " + a.model : ""}`;
 }
 function setStep(key, cls) { const s = el.steps.querySelector(`[data-k="${key}"]`); if (s) s.classList.add(cls); }
 function stampStep(d) {
   const s = el.steps.querySelector(`[data-k="${d.key}"]`);
-  if (s) { s.classList.remove("active"); s.classList.add("done"); s.querySelector(".wh").textContent = `${d.energyWh} Wh`; }
+  if (s) {
+    s.classList.remove("active"); s.classList.add("done");
+    s.querySelector(".tok").textContent = `${fmt(d.deltaTokensTotal || 0)} tok`;
+    s.querySelector(".wh").textContent = `${Number(d.deltaEnergyWh || 0).toFixed(2)} Wh`;
+  }
 }
 function addPaper(p) {
   const li = document.createElement("li");
@@ -235,8 +256,10 @@ function onComplete(d) {
 
 function onPower(d) {
   state.watts = d.watts; state.wh = d.cumWh;
+  if (Array.isArray(d.devices)) state.devices = d.devices;
   el.watt.textContent = `${fmt(d.watts)} W`; el.wh.textContent = `${d.cumWh.toFixed(2)} Wh`;
   state.powerHist.push(d.watts); if (state.powerHist.length > 120) state.powerHist.shift();
+  renderRngdGrid(state.devices || []);
   drawChart();
 }
 async function pollMonitor() {
@@ -244,9 +267,78 @@ async function pollMonitor() {
   try {
     const d = await (await fetch("/api/monitor", { cache: "no-store" })).json();
     const w = (d.summary && d.summary.totalPowerW) || 0;
+    state.devices = d.devices || state.devices || [];
     el.watt.textContent = `${fmt(w)} W`;
+    renderRngdGrid(state.devices);
     if (w > 0) { state.powerHist.push(w); if (state.powerHist.length > 120) state.powerHist.shift(); drawChart(); }
   } catch (_) {}
+}
+
+function renderRoleLanes() {
+  const groups = [
+    ["master", "Master"],
+    ["ingest", "Ingest"],
+    ["map", "Map extractors"],
+    ["analyst", "Analysts"],
+    ["deepdive", "Deep dives"],
+    ["grounding", "Grounding"],
+    ["synthesis", "Synthesis"],
+  ];
+  el.roleLanes.innerHTML = groups.map(([key, label]) => {
+    const agents = [...state.agents.values()].filter((a) => a.group === key);
+    const streaming = agents.filter((a) => a.status === "streaming").length;
+    const done = agents.filter((a) => a.status === "done").length;
+    const pct = agents.length ? Math.round((done / agents.length) * 100) : 0;
+    return `<div class="role-lane">
+      <div class="lane-top"><b>${label}</b><span>${streaming}/${agents.length} active</span></div>
+      <div class="lane-bar"><i style="width:${pct}%"></i></div>
+    </div>`;
+  }).join("");
+}
+
+function renderEndpointLoad() {
+  const keys = ["main", "sub1", "sub2"];
+  el.endpointLoad.innerHTML = keys.map((key) => {
+    const ep = state.endpoints[key] || {};
+    const agents = [...state.agents.values()].filter((a) => a.endpointKey === key);
+    const active = agents.filter((a) => a.status === "streaming").length;
+    const tokens = agents.reduce((n, a) => n + (a.tin || 0) + (a.tout || 0), 0);
+    return `<div class="endpoint-card ep-${key}">
+      <b>${esc(ep.label || key)}</b>
+      <span>${esc((ep.devices || []).join(", ") || "no rngd")}</span>
+      <em>${active} active · ${agents.length} agents · ${fmt(tokens)} tok</em>
+    </div>`;
+  }).join("");
+}
+
+function renderRngdGrid(devices) {
+  const activeByDevice = new Map();
+  for (const a of state.agents.values()) {
+    if (a.status !== "streaming") continue;
+    for (const d of a.devices || []) activeByDevice.set(d, (activeByDevice.get(d) || 0) + 1);
+  }
+  const known = new Map((devices || []).map((d) => [d.device, d]));
+  const names = [...new Set([
+    ...Array.from({ length: 8 }, (_, i) => `npu${i}`),
+    ...known.keys(),
+  ])].sort((a, b) => Number(a.replace("npu", "")) - Number(b.replace("npu", "")));
+  el.rngdGrid.innerHTML = names.map((name) => {
+    const d = known.get(name) || { device: name, powerW: 0, tempC: null };
+    const active = activeByDevice.get(name) || 0;
+    const endpoint = endpointForDevice(name);
+    return `<div class="rngd-card ${active ? "hot" : ""}">
+      <div class="rngd-head"><b>${esc(name)}</b><span>${esc(endpoint)}</span></div>
+      <div class="rngd-w">${fmt(d.powerW || 0)} W</div>
+      <div class="rngd-foot">${active} active agents${d.tempC != null ? ` · ${Math.round(d.tempC)} C` : ""}</div>
+    </div>`;
+  }).join("");
+}
+
+function endpointForDevice(device) {
+  for (const [key, ep] of Object.entries(state.endpoints || {})) {
+    if ((ep.devices || []).includes(device)) return key;
+  }
+  return "idle";
 }
 
 function drawChart() {

@@ -35,6 +35,10 @@ def env(name: str, default: str) -> str:
     return os.environ.get(name, default)
 
 
+def env_list(name: str, default: str) -> list[str]:
+    return [x.strip() for x in env(name, default).split(",") if x.strip()]
+
+
 @dataclass(frozen=True)
 class ModelEndpoint:
     key: str
@@ -42,6 +46,7 @@ class ModelEndpoint:
     label: str
     base_url: str
     model: str
+    devices: list[str]
 
     @property
     def chat_url(self) -> str:
@@ -55,13 +60,16 @@ class ModelEndpoint:
 ENDPOINTS = {
     "main": ModelEndpoint("main", "master", env("MAIN_LABEL", "Qwen3 32B Master"),
                           env("MAIN_BASE_URL", "http://127.0.0.1:8000/v1"),
-                          env("MAIN_MODEL", "furiosa-ai/Qwen3-32B-FP8")),
+                          env("MAIN_MODEL", "furiosa-ai/Qwen3-32B-FP8"),
+                          env_list("MAIN_DEVICES", "npu0,npu1,npu2,npu3")),
     "sub1": ModelEndpoint("sub1", "worker", env("SUB1_LABEL", "Llama 3.1 8B Worker"),
                           env("SUB1_BASE_URL", "http://127.0.0.1:8001/v1"),
-                          env("SUB1_MODEL", "furiosa-ai/Llama-3.1-8B-Instruct")),
+                          env("SUB1_MODEL", "furiosa-ai/Llama-3.1-8B-Instruct"),
+                          env_list("SUB1_DEVICES", "npu4,npu5")),
     "sub2": ModelEndpoint("sub2", "worker", env("SUB2_LABEL", "Qwen3 8B Worker"),
                           env("SUB2_BASE_URL", "http://127.0.0.1:8002/v1"),
-                          env("SUB2_MODEL", "Qwen/Qwen3-8B-FP8")),
+                          env("SUB2_MODEL", "Qwen/Qwen3-8B-FP8"),
+                          env_list("SUB2_DEVICES", "npu6,npu7")),
 }
 WORKER_KEYS = ["sub1", "sub2"]
 
@@ -230,6 +238,7 @@ class Run:
     t0: float = field(default_factory=time.time)
     agent_count: int = 0
     event_seq: int = 0
+    milestone_marks: dict[str, dict[str, float]] = field(default_factory=dict)
     cards: list[dict[str, Any]] = field(default_factory=list)
     clusters: list[dict[str, Any]] = field(default_factory=list)
     analyses: dict[str, str] = field(default_factory=dict)
@@ -288,23 +297,45 @@ def write_run_manifest(run: Run, status: str) -> None:
     })
 
 
-async def register(run: Run, aid: str, role: str, group: str, model: str, paper_id=None) -> None:
+async def register(run: Run, aid: str, role: str, group: str, model: str,
+                   paper_id=None, endpoint_key: str | None = None) -> None:
     run.agent_count += 1
-    await run.emit("agent_register", {"id": aid, "role": role, "group": group, "model": model, "paperId": paper_id})
+    endpoint = ENDPOINTS.get(endpoint_key or "")
+    await run.emit("agent_register", {
+        "id": aid, "role": role, "group": group, "model": model, "paperId": paper_id,
+        "endpointKey": endpoint.key if endpoint else endpoint_key,
+        "endpointLabel": endpoint.label if endpoint else "system",
+        "devices": endpoint.devices if endpoint else [],
+    })
     await run.emit("agent_status", {"id": aid, "status": "queued"})
 
 
 async def ms_start(run: Run, key: str) -> None:
+    run.milestone_marks[key] = {
+        "tokens_in": run.tokens_in,
+        "tokens_out": run.tokens_out,
+        "energy_wh": run.energy_wh,
+        "ts": time.time(),
+    }
     await run.emit("milestone_start", {"key": key})
 
 
 async def ms_done(run: Run, key: str) -> None:
+    mark = run.milestone_marks.get(key, {})
+    delta_in = run.tokens_in - int(mark.get("tokens_in", run.tokens_in))
+    delta_out = run.tokens_out - int(mark.get("tokens_out", run.tokens_out))
+    delta_wh = run.energy_wh - float(mark.get("energy_wh", run.energy_wh))
     await run.emit("milestone_done", {
         "key": key,
         "elapsedSeconds": round(time.time() - run.t0, 2),
+        "stepSeconds": round(time.time() - float(mark.get("ts", time.time())), 2),
         "cumTokensIn": run.tokens_in,
         "cumTokensOut": run.tokens_out,
+        "deltaTokensIn": delta_in,
+        "deltaTokensOut": delta_out,
+        "deltaTokensTotal": delta_in + delta_out,
         "energyWh": round(run.energy_wh, 4),
+        "deltaEnergyWh": round(delta_wh, 4),
     })
 
 
@@ -471,18 +502,30 @@ async def power_sampler(run: Run) -> None:
             now = time.time()
             dt = now - last
             last = now
-            w = await live_total_power() if run.mode == "live" else mock.mock_power(run.active)
+            if run.mode == "live":
+                w, devices = await live_power_snapshot()
+            else:
+                w, devices = mock.mock_power(run.active), []
             run.watts = w
             run.energy_wh += w * dt / 3600.0
-            await run.emit("power_sample", {"watts": round(w, 1), "cumWh": round(run.energy_wh, 4), "ts": now})
+            await run.emit("power_sample", {
+                "watts": round(w, 1), "cumWh": round(run.energy_wh, 4),
+                "ts": now, "devices": devices,
+            })
     except asyncio.CancelledError:
         pass
 
 
 async def live_total_power() -> float:
+    total, _ = await live_power_snapshot()
+    return total
+
+
+async def live_power_snapshot() -> tuple[float, list[dict[str, Any]]]:
     info = await run_command("furiosa-smi", "info")
     devices = parse_device_info(info)
-    return round(sum(float(d.get("powerW") or 0) for d in devices.values()), 2)
+    ordered = [devices[k] for k in sorted(devices, key=lambda n: int(n.removeprefix("npu")))]
+    return round(sum(float(d.get("powerW") or 0) for d in ordered), 2), ordered
 
 
 # --------------------------------------------------------------------------- #
@@ -565,7 +608,7 @@ async def live_stream(run: Run, endpoint: ModelEndpoint, prompt: str, aid: str,
 # --------------------------------------------------------------------------- #
 async def phase_plan(run: Run) -> None:
     await ms_start(run, "plan")
-    await register(run, "master", "Chief Orchestrator", "master", ENDPOINTS["main"].model)
+    await register(run, "master", "Chief Orchestrator", "master", ENDPOINTS["main"].model, endpoint_key="main")
     prompt = (f"You are the master orchestrator. Topic: {run.topic}. Write a <100-word plan covering "
               "ingest 50 papers, per-paper card extraction, clustering, 8 analyst angles + per-cluster "
               "deep-dives, and grounded synthesis.")
@@ -612,7 +655,7 @@ async def phase_map(run: Run, papers: list[dict[str, Any]]) -> list[dict[str, An
     await ms_start(run, "map")
     for i, p in enumerate(papers):
         wkey = WORKER_KEYS[i % len(WORKER_KEYS)]
-        await register(run, f"map-{p['id']}", "Extractor", "map", ENDPOINTS[wkey].model, p["id"])
+        await register(run, f"map-{p['id']}", "Extractor", "map", ENDPOINTS[wkey].model, p["id"], endpoint_key=wkey)
     sem = asyncio.Semaphore(MAP_CONCURRENCY)
     cards: list[dict[str, Any] | None] = [None] * len(papers)
     done = {"n": 0}
@@ -644,11 +687,11 @@ async def phase_analyze(run: Run, cards: list[dict[str, Any]], clusters: list[di
     blob = compact_cards(cards)
     for i, a in enumerate(ANALYSTS):
         wkey = WORKER_KEYS[i % len(WORKER_KEYS)]
-        await register(run, f"an-{a['key']}", a["name"], "analyst", ENDPOINTS[wkey].model)
+        await register(run, f"an-{a['key']}", a["name"], "analyst", ENDPOINTS[wkey].model, endpoint_key=wkey)
     for i, c in enumerate(clusters):
         wkey = WORKER_KEYS[i % len(WORKER_KEYS)]
-        await register(run, f"dd-{c['id']}", f"Deep-dive: {c['label']}", "deepdive", ENDPOINTS[wkey].model)
-    await register(run, "grounding", "Grounding Critic", "grounding", ENDPOINTS["sub2"].model)
+        await register(run, f"dd-{c['id']}", f"Deep-dive: {c['label']}", "deepdive", ENDPOINTS[wkey].model, endpoint_key=wkey)
+    await register(run, "grounding", "Grounding Critic", "grounding", ENDPOINTS["sub2"].model, endpoint_key="sub2")
 
     async def analyst(i: int, a: dict[str, str]) -> tuple[str, str, str]:
         wkey = WORKER_KEYS[i % len(WORKER_KEYS)]
@@ -682,7 +725,7 @@ async def phase_analyze(run: Run, cards: list[dict[str, Any]], clusters: list[di
 
 async def phase_synthesize(run: Run, cards: list[dict[str, Any]], analyses: dict[str, str]) -> str:
     await ms_start(run, "synthesize")
-    await register(run, "synth", "Report Synthesizer", "synthesis", ENDPOINTS["main"].model)
+    await register(run, "synth", "Report Synthesizer", "synthesis", ENDPOINTS["main"].model, endpoint_key="main")
     sections = "\n\n".join(f"## {k}\n{v}" for k, v in analyses.items())
     prompt = (f"Write the final research report on '{run.topic}'. Sections: Executive summary, Taxonomy, "
               "Comparison table, Trends, Consensus & open debates, Gaps & future directions. Keep [#id] "

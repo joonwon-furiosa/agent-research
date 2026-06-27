@@ -51,11 +51,13 @@
       <h2>Agent swarm <span class="pill" id="agent-count">0</span>
         <span class="legend"><i class="dot queued"></i>queued <i class="dot streaming"></i>streaming <i class="dot done"></i>done <i class="dot error"></i>error</span>
       </h2>
+      <div id="role-lanes" class="role-lanes"></div>
+      <div id="endpoint-load" class="endpoint-load"></div>
       <div id="swarm" class="swarm"></div>
       <div id="agent-detail" class="agent-detail">hover an agent…</div>
     </article>
 
-    <article class="panel">
+    <article class="panel fixed-streams">
       <h2>Live streams</h2>
       <div class="substream">
         <div class="sublabel">Master plan</div>
@@ -80,9 +82,15 @@
     </article>
   </section>
 
-  <section class="panel">
-    <h2>Live power <span class="hint">watts over time · y-axis 0…GPU ×8</span></h2>
-    <canvas id="power-chart" height="120"></canvas>
+  <section class="grid2 power-layout">
+    <article class="panel">
+      <h2>RNGD power &amp; agent placement <span class="hint">per-chip watts · active agents by model endpoint</span></h2>
+      <div id="rngd-grid" class="rngd-grid"></div>
+    </article>
+    <article class="panel">
+      <h2>Live power <span class="hint">watts over time · y-axis 0…GPU ×8</span></h2>
+      <canvas id="power-chart" height="160"></canvas>
+    </article>
   </section>
 
   <section class="panel">
