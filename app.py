@@ -85,6 +85,48 @@ ARXIV_API = env("ARXIV_API", "http://export.arxiv.org/api/query")
 POWER = {"furiosaWatts": int(env("FURIOSA_WATTS", "1200")),
          "gpuWatts": int(env("GPU_WATTS", "5600"))}
 
+# Deterministic decoding: greedy + fixed seed so live runs reproduce and follow
+# the same logical path as the GPU baseline.
+TEMPERATURE = float(env("TEMPERATURE", "0"))
+TOP_P = float(env("TOP_P", "1"))
+SEED = int(env("SEED", "0"))
+DB_PATH = env("DB_PATH", os.path.join(BASE_DIR, "data", "papers.json"))
+ANALYSIS_PATH = env("ANALYSIS_PATH", os.path.join(BASE_DIR, "data", "analysis.json"))
+DB_SOURCE = "none"
+
+
+def _load_analysis_spec() -> None:
+    """Override ANALYSTS / N_CLUSTERS / decoding from data/analysis.json if present."""
+    global ANALYSTS, N_CLUSTERS, TEMPERATURE, TOP_P, SEED
+    try:
+        with open(ANALYSIS_PATH, encoding="utf-8") as f:
+            spec = json.load(f)
+    except FileNotFoundError:
+        return
+    except Exception as exc:
+        print(f"[analysis] spec load error: {exc}")
+        return
+    if spec.get("analysts"):
+        ANALYSTS = spec["analysts"]
+    if spec.get("n_clusters"):
+        N_CLUSTERS = int(spec["n_clusters"])
+    dec = spec.get("decoding") or {}
+    TEMPERATURE = float(dec.get("temperature", TEMPERATURE))
+    TOP_P = float(dec.get("top_p", TOP_P))
+    SEED = int(dec.get("seed", SEED))
+
+
+def load_db() -> dict[str, Any] | None:
+    """Load the pre-built canonical corpus so every run analyzes the same papers."""
+    try:
+        with open(DB_PATH, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return None
+
+
+_load_analysis_spec()
+
 app = FastAPI(title="Research Swarm v2")
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
@@ -146,10 +188,14 @@ async def index() -> FileResponse:
 
 @app.get("/api/config")
 async def config() -> dict[str, Any]:
+    db = load_db()
     return {
         "endpoints": {k: e.__dict__ for k, e in ENDPOINTS.items()},
         "analysts": ANALYSTS, "milestones": MILESTONES, "power": POWER,
         "maxPapers": MAX_PAPERS, "mode": MODE,
+        "decoding": {"temperature": TEMPERATURE, "top_p": TOP_P, "seed": SEED},
+        "db": {"present": bool(db), "source": (db or {}).get("source"),
+               "count": (db or {}).get("count"), "topic": (db or {}).get("topic")},
     }
 
 
@@ -297,7 +343,8 @@ async def live_stream(run: Run, endpoint: ModelEndpoint, prompt: str, aid: str,
             {"role": "system", "content": "You are concise and accurate. Do not reveal chain-of-thought."},
             {"role": "user", "content": f"/no_think\n{prompt}"},
         ],
-        "temperature": 0.1, "max_tokens": max_tokens, "stream": True,
+        "temperature": TEMPERATURE, "top_p": TOP_P, "seed": SEED,
+        "max_tokens": max_tokens, "stream": True,
         "stream_options": {"include_usage": True},
     }
     text = ""
@@ -348,7 +395,15 @@ async def phase_ingest(run: Run) -> list[dict[str, Any]]:
     await register(run, "ingest", "Fetcher", "ingest", "system")
     await run.emit("agent_status", {"id": "ingest", "status": "streaming"})
     papers: list[dict[str, Any]] = []
-    if run.mode == "live":
+    # 1) Prefer the pre-built canonical DB so every run analyzes the same papers
+    #    in the same order (reproducible, same path as the GPU baseline).
+    db = load_db()
+    if db and db.get("papers"):
+        papers = db["papers"][:run.max_papers]
+        await run.emit("db_loaded", {"source": db.get("source", "db"), "count": len(papers),
+                                     "topic": db.get("topic", run.topic)})
+    # 2) No DB: live arXiv fetch
+    elif run.mode == "live":
         try:
             r = await run.client.get(ARXIV_API, params={
                 "search_query": f"all:{run.topic}", "start": 0, "max_results": run.max_papers,
@@ -357,6 +412,7 @@ async def phase_ingest(run: Run) -> list[dict[str, Any]]:
             papers = parse_arxiv_atom(r.text)
         except Exception as exc:
             await run.emit("agent_error", {"id": "ingest", "message": f"arxiv: {exc}; using mock"})
+    # 3) Fallback: deterministic synthetic corpus
     if not papers:
         papers = mock.generate_mock_papers(run.topic, run.max_papers)
     for p in papers:

@@ -30,12 +30,33 @@ Telemetry (every stage): power (furiosa-smi → Wh) + tokens in/out
 
 50 papers → **67 agents**: master 1 · ingest 1 · map 50 · analysts 8 · deep-dives 5 · grounding 1 · synthesis 1. Scales with `MAX_PAPERS` (100 → 117).
 
+## Reproducible runs (fixed DB + greedy decoding)
+
+For a fair GPU-vs-Furiosa comparison every run must analyze the **same papers in
+the same order** and decode **deterministically**:
+
+- `data/papers.json` — the canonical corpus (the "DB"), built once with `build_db.py`. `phase_ingest` always loads it, so the input is frozen.
+- `data/analysis.json` — the fixed analysis spec (8 angles, 5 clusters) and the decoding config.
+- Decoding is **greedy**: `temperature=0`, `top_p=1`, fixed `seed=0` (sent on every model call). Clustering and worker assignment are keyword/index based, so they're deterministic too. This makes Furiosa and a GPU follow the same logical path (bit-identical output additionally needs identical weights/precision/kernels).
+
+Build / refresh the DB:
+
+```bash
+python build_db.py                 # fetch ~50 real arXiv papers (needs network)
+python build_db.py --offline       # deterministic synthetic corpus (no network)
+python build_db.py --topic "kv-cache compression" --max 80
+```
+
+A frozen synthetic `data/papers.json` ships in the repo so the demo runs offline;
+run `build_db.py` on the box to replace it with real arXiv metadata.
+
 ## Quick start
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env        # edit endpoints if needed
+python build_db.py          # (optional) fetch real papers; a synthetic DB already ships
 ./run.sh                    # or: uvicorn app:app --host 0.0.0.0 --port 8080
 ```
 

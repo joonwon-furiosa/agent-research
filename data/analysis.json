@@ -1,0 +1,20 @@
+{
+  "topic": "efficient LLM inference on NPUs",
+  "n_clusters": 3,
+  "decoding": {
+    "temperature": 0,
+    "top_p": 1,
+    "seed": 0,
+    "note": "Greedy + fixed seed so live runs are reproducible and take the same logical path as the GPU baseline. Bit-identical output additionally requires the same model weights, precision, and deterministic kernels."
+  },
+  "analysts": [
+    {"key": "methodology", "name": "Methodology Analyst", "focus": "Classify approaches and core techniques."},
+    {"key": "benchmarks", "name": "Benchmark Aggregator", "focus": "Aggregate performance/efficiency numbers."},
+    {"key": "trends", "name": "Trend & Timeline Analyst", "focus": "How the field evolved by year."},
+    {"key": "consensus", "name": "Consensus vs Conflict Finder", "focus": "Where papers agree/contradict."},
+    {"key": "gaps", "name": "Gap & Open-Problem Finder", "focus": "Open problems not addressed."},
+    {"key": "reproducibility", "name": "Reproducibility Checker", "focus": "Code/data/checkpoint availability."},
+    {"key": "taxonomy", "name": "Taxonomy / Clustering", "focus": "Theme structure of the corpus."},
+    {"key": "grounding", "name": "Evidence-Grounding Critic", "focus": "Map claims to sources; flag unsupported."}
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "topic": "efficient LLM inference on NPUs",
+  "source": "synthetic",
+  "generated": "2026-06-27T16:41:55.851801Z",
+  "count": 10,
+  "papers": [
+    {
+      "id": 1,
+      "title": "FlashAttention on edge accelerators",
+      "authors": [
+        "Author M.",
+        "Author R."
+      ],
+      "year": "2024",
+      "abstract": "We study flashattention on edge accelerators. Our method reduces latency by 2.3x and memory by 60% versus a strong baseline, evaluated on common benchmarks. We analyze trade-offs in accuracy, throughput, and hardware utilization, and discuss limitations for deployment on edge accelerators.",
+      "url": "https://arxiv.org/abs/2401.61767",
+      "_speedup": 2.3,
+      "_mem": 60
+    },
+    {
+      "id": 2,
+      "title": "Continuous batching under memory constraints",
+      "authors": [
+        "Author O.",
+        "Author T."
+      ],
+      "year": "2023",
+      "abstract": "We study continuous batching under memory constraints. Our method reduces latency by 2.5x and memory by 75% versus a strong baseline, evaluated on common benchmarks. We analyze trade-offs in accuracy, throughput, and hardware utilization, and discuss limitations for deployment under memory constraints.",
+      "url": "https://arxiv.org/abs/2402.38572",
+      "_speedup": 2.5,
+      "_mem": 75
+    },
+    {
+      "id": 3,
+      "title": "Paged attention on custom silicon",
+      "authors": [
+        "Author V.",
+        "Author Q."
+      ],
+      "year": "2024",
+      "abstract": "We study paged attention on custom silicon. Our method reduces latency by 4.2x and memory by 50% versus a strong baseline, evaluated on common benchmarks. We analyze trade-offs in accuracy, throughput, and hardware utilization, and discuss limitations for deployment on custom silicon.",
+      "url": "https://arxiv.org/abs/2403.26421",
+      "_speedup": 4.2,
+      "_mem": 50
+    },
+    {
+      "id": 4,
+      "title": "Knowledge distillation on NPUs",
+      "authors": [
+        "Author G.",
+        "Author E."
+      ],
+      "year": "2023",
+      "abstract": "We study knowledge distillation on NPUs. Our method reduces latency by 3.4x and memory by 60% versus a strong baseline, evaluated on common benchmarks. We analyze trade-offs in accuracy, throughput, and hardware utilization, and discuss limitations for deployment on NPUs.",
+      "url": "https://arxiv.org/abs/2404.87850",
+      "_speedup": 3.4,
+      "_mem": 60
+    },
+    {
+      "id": 5,
+      "title": "Low-rank adaptation on custom silicon",
+      "authors": [
+        "Author Z.",
+        "Author G."
+      ],
+      "year": "2024",
+      "abstract": "We study low-rank adaptation on custom silicon. Our method reduces latency by 2.5x and memory by 75% versus a strong baseline, evaluated on common benchmarks. We analyze trade-offs in accuracy, throughput, and hardware utilization, and discuss limitations for deployment on custom silicon.",
+      "url": "https://arxiv.org/abs/2405.85264",
+      "_speedup": 2.5,
+      "_mem": 75
+    },
+    {
+      "id": 6,
+      "title": "Speculative decoding on NPUs",
+      "authors": [
+        "Author C.",
+        "Author D."
+      ],
+      "year": "2024",
+      "abstract": "We study speculative decoding on NPUs. Our method reduces latency by 3.0x and memory by 20% versus a strong baseline, evaluated on common benchmarks. We analyze trade-offs in accuracy, throughput, and hardware utilization, and discuss limitations for deployment on NPUs.",
+      "url": "https://arxiv.org/abs/2406.16113",
+      "_speedup": 3.0,
+      "_mem": 20
+    },
+    {
+      "id": 7,
+      "title": "Paged attention on custom silicon: a practical study",
+      "authors": [
+        "Author O.",
+        "Author U."
+      ],
+      "year": "2024",
+      "abstract": "We study paged attention on custom silicon. Our method reduces latency by 4.0x and memory by 30% versus a strong baseline, evaluated on common benchmarks. We analyze trade-offs in accuracy, throughput, and hardware utilization, and discuss limitations for deployment on custom silicon.",
+      "url": "https://arxiv.org/abs/2407.38001",
+      "_speedup": 4.0,
+      "_mem": 30
+    },
+    {
+      "id": 8,
+      "title": "Quantization for energy efficiency",
+      "authors": [
+        "Author Q.",
+        "Author X."
+      ],
+      "year": "2022",
+      "abstract": "We study quantization for energy efficiency. Our method reduces latency by 1.9x and memory by 60% versus a strong baseline, evaluated on common benchmarks. We analyze trade-offs in accuracy, throughput, and hardware utilization, and discuss limitations for deployment for energy efficiency.",
+      "url": "https://arxiv.org/abs/2408.86992",
+      "_speedup": 1.9,
+      "_mem": 60
+    },
+    {
+      "id": 9,
+      "title": "INT8 inference on NPUs",
+      "authors": [
+        "Author X.",
+        "Author H."
+      ],
+      "year": "2023",
+      "abstract": "We study int8 inference on NPUs. Our method reduces latency by 3.9x and memory by 50% versus a strong baseline, evaluated on common benchmarks. We analyze trade-offs in accuracy, throughput, and hardware utilization, and discuss limitations for deployment on NPUs.",
+      "url": "https://arxiv.org/abs/2409.79145",
+      "_speedup": 3.9,
+      "_mem": 50
+    },
+    {
+      "id": 10,
+      "title": "Continuous batching for high-throughput serving",
+      "authors": [
+        "Author U.",
+        "Author X."
+      ],
+      "year": "2023",
+      "abstract": "We study continuous batching for high-throughput serving. Our method reduces latency by 4.5x and memory by 75% versus a strong baseline, evaluated on common benchmarks. We analyze trade-offs in accuracy, throughput, and hardware utilization, and discuss limitations for deployment for high-throughput serving.",
+      "url": "https://arxiv.org/abs/2410.51746",
+      "_speedup": 4.5,
+      "_mem": 75
+    }
+  ]
+}

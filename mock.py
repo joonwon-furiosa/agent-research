@@ -6,6 +6,7 @@ synthetic power trace.
 """
 
 import asyncio
+import hashlib
 import json
 import random
 from typing import Any, AsyncIterator
@@ -28,7 +29,8 @@ VENUES = ["arXiv", "NeurIPS", "ICML", "MLSys", "ICLR", "ASPLOS"]
 
 
 def generate_mock_papers(topic: str, n: int = 50) -> list[dict[str, Any]]:
-    rng = random.Random(hash(topic) & 0xFFFFFFFF)
+    seed = int(hashlib.md5(topic.encode()).hexdigest()[:8], 16)
+    rng = random.Random(seed)
     papers, seen = [], set()
     idx = 1
     while len(papers) < n:
