@@ -1,0 +1,18 @@
+{
+  "key": "76534d35bf02",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "65b0d657c8c7",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Efficient LLM inference with FPGA resource limitations and scalability challenges.\",\n  \"method\": \"LoopLynx, a hybrid spatial-temporal dataflow architecture with multi-FPGA distributed design for FPGA peak performance and model parallelism.\",\n  \"datasets\": [\"GPT-2\"],\n  \"metrics\": [\"inference latency\", \"energy consumption\"],\n  \"results\": \"Comparable performance to state-of-the-art single FPGA accelerations, 2.52x speed-up in inference latency with 48.1% energy consumption compared to Nvidia A100.\",\n  \"limitations\": \"Resource limitations of a single FPGA device, potential complexity in multi-FPGA coordination.\",\n  \"hardware\": \"FPGA (single and multi-FPGA configurations), Nvidia A100\"\n}",
+  "usage": {
+    "promptTokens": 314,
+    "completionTokens": 168
+  }
+}

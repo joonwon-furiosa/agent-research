@@ -1,0 +1,18 @@
+{
+  "key": "2b54e52baa1c",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "d5ebf3f409e9",
+  "text": "{\n  \"problem\": \"Jailbreak attacks on LLMs via persona prompts\",\n  \"method\": \"Genetic algorithm-based method for crafting persona prompts\",\n  \"datasets\": \"Multiple LLMs\",\n  \"metrics\": \"Refusal rates, success rates\",\n  \"results\": {\n    \"refusal rates\": \"Reduced by 50-70%\",\n    \"success rates\": \"Increased by 10-20%\"\n  },\n  \"limitations\": \"Not specified\",\n  \"hardware\": \"Not specified\"\n}",
+  "usage": {
+    "promptTokens": 295,
+    "completionTokens": 108
+  }
+}

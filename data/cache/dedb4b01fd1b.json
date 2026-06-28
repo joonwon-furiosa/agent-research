@@ -1,0 +1,18 @@
+{
+  "key": "dedb4b01fd1b",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "37f5b2dd3f63",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Reasoning in large language models (LLMs) under strict memory and compute limits, with compatibility with LoRA fine-tuning.\",\n  \"method\": \"Critic-free reinforcement learning strategies, including S-GRPO (stochastic variant of Group Relative Policy Optimization) and T-SPMO (token-level prefix matching approach for fine-grained credit assignment).\",\n  \"datasets\": [\"SVAMP\"],\n  \"metrics\": [\"Accuracy on SVAMP benchmark\", \"Performance on multi-digit multiplication\"],\n  \"results\": \"Accuracy on SVAMP benchmark increased from 46% to over 70%; strong performance on multi-digit multiplication.\",\n  \"limitations\": \"Full-token GRPO under LoRA fails to improve over the base model, suggesting that selective token-level optimization may act as an implicit regularizer in low-parameter training regimes.\",\n  \"hardware\": \"Not specified\"\n}",
+  "usage": {
+    "promptTokens": 265,
+    "completionTokens": 186
+  }
+}

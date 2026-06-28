@@ -1,0 +1,18 @@
+{
+  "key": "0b0511dfcec5",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "b5acfd8b35b6",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"On-device LLM inference faces energy and thermal efficiency challenges, with existing systems primarily optimizing for decoding speed without considering energy and thermal constraints.\",\n  \"method\": \"EnerInfer jointly manages energy efficiency, throughput, and thermal comfort using disaggregated, model-structure-aware prediction and ranking-driven online feedback. It predicts throughput and power for unseen LLMs across NPU/DDR frequency settings and dynamically switches between energy-optimized and thermally constrained inference.\",\n  \"datasets\": \"Real-world LLMs\",\n  \"metrics\": \"Energy efficiency, throughput, thermal comfort\",\n  \"results\": \"Improves energy efficiency by up to 65% on phones, 12% on a laptop, and 24% on a development board without QoE violation.\",\n  \"limitations\": \"Commercial devices lack component-level power sensing, and shell temperature evolves with request arrivals, response lengths, and thermal history.\",\n  \"hardware\": \"NPU, DDR, phones, laptops, development boards\"\n}",
+  "usage": {
+    "promptTokens": 430,
+    "completionTokens": 214
+  }
+}

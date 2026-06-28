@@ -1,0 +1,18 @@
+{
+  "key": "719f7aff48ae",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "16fc92e54ac6",
+  "text": "{\n  \"problem\": \"Quantization sensitivity of attention operator in NPU-CPU/GPU fallback\",\n  \"method\": \"ShadowAttn: system-algorithm co-design for sparse attention module\",\n  \"datasets\": \"Not specified\",\n  \"metrics\": \"Not specified\",\n  \"results\": \"Best performance with highly limited CPU/GPU resource, on-par performance of SoTA frameworks\",\n  \"limitations\": \"Not specified\",\n  \"hardware\": \"NPU, CPU, GPU\"\n}",
+  "usage": {
+    "promptTokens": 336,
+    "completionTokens": 101
+  }
+}

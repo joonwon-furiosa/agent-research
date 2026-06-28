@@ -1,0 +1,18 @@
+{
+  "key": "daad7217e29c",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 800,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "e610b6d173f7",
+  "text": "**Deep-dive on Cluster 'Other' for 'efficient LLM inference on NPUs'**\n\nCluster 'Other' consists of 12 research papers that explore various methods for efficient inference on different types of models and hardware. While none of these papers directly focus on Large Language Model (LLM) inference on Neural Processing Units (NPUs), we can draw some insights from their findings.\n\n**Method Comparison**\n\n1. **Maximum-entropy inference** (Paper #2) and **Stochastic Collapsed Variational Inference** (Paper #4) are two methods that can be applied to LLM inference. Maximum-entropy inference is a pure quantum phenomenon that can lead to discontinuities, while Stochastic Collapsed Variational Inference is more efficient and accurate than stochastic variational inference.\n2. **Robust Variational Inference** (Paper #7) and **Truncation-free Hybrid Inference** (Paper #8) are two methods that can be used to improve the robustness and efficiency of LLM inference. Robust Variational Inference provides a small improvement over non-robust evidence lower bound, while Truncation-free Hybrid Inference combines MCMC and variational methods for more efficient updates.\n3. **Likelihood-free inference with emulator networks** (Paper #10) and **Efficient Particle Smoothing** (Paper #11) are two methods that can be applied to high-dimensional problems and dynamic survival models, respectively. These methods can be used to improve the efficiency of LLM inference on NPUs.\n\n**Results Comparison**\n\n1. **Efficient Stochastic Inference of Bitwise Deep Neural Networks** (Paper #6) achieved a 5.81% best classification error on CIFAR-10 test set using bitwise networks.\n2. **Highly Efficient 8-bit Low Precision Inference of Convolutional Neural Networks** (Paper #9) improved the throughput and latency of IntelCaffe framework by 1.38X-2.9X and 1.35X-3X, respectively.\n3. **Efficient Particle Smoothing for Bayesian Inference in Dynamic Survival Models** (Paper #11) achieved an effective sample size more than two orders of magnitude larger than MCMC sampler.\n\n**Conclusion**\n\nWhile the papers in Cluster 'Other' do not directly focus on LLM inference on NPUs, they provide valuable insights into various methods and results that can be applied to this problem. Maximum-entropy inference, Stochastic Collapsed Variational Inference, Robust Variational Inference, Truncation-free Hybrid Inference, Likelihood-free inference with emulator networks, and Efficient Particle Smoothing are some of the methods that can be used to improve the efficiency and accuracy of LLM inference on NPUs.",
+  "usage": {
+    "promptTokens": 762,
+    "completionTokens": 563
+  }
+}

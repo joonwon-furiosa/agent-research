@@ -1,0 +1,18 @@
+{
+  "key": "62e531bc524e",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "e0b5bfe5bee0",
+  "text": "{\n  \"problem\": \"Ensuring the reliability of LLM-as-a-Judge systems\",\n  \"method\": \"Improving consistency, mitigating biases, and adapting to diverse assessment scenarios\",\n  \"datasets\": \"Novel benchmark designed for evaluating LLM-as-a-Judge systems\",\n  \"metrics\": \"Reliability of LLM-as-a-Judge systems\",\n  \"results\": \"Comprehensive survey of LLM-as-a-Judge, strategies for enhancing reliability, and methodologies for evaluating reliability\",\n  \"limitations\": \"Ensuring the reliability of LLM-as-a-Judge systems remains a significant challenge\",\n  \"hardware\": \"Not applicable\"\n}",
+  "usage": {
+    "promptTokens": 381,
+    "completionTokens": 133
+  }
+}

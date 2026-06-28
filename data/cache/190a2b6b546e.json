@@ -1,0 +1,18 @@
+{
+  "key": "190a2b6b546e",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "3eedc6ec89d8",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Shared memory bank-conflict problem in state-of-the-art mixed precision matrix multiplication kernels for quantized LLM inference.\",\n  \"method\": \"QUICK introduces quantization-aware interleaving and conflict-free kernel to skip shared memory write-back after dequantization.\",\n  \"datasets\": [],\n  \"metrics\": [\"Speedup over existing kernels of AutoAWQ\", \"Throughput gain on representative LLM models\"],\n  \"results\": [\"Up to 1.91x speedup on larger batches\", \"Up to 1.94x throughput gain on various NVIDIA GPU devices\"],\n  \"limitations\": [],\n  \"hardware\": [\"NVIDIA GPU devices\"]\n}",
+  "usage": {
+    "promptTokens": 226,
+    "completionTokens": 144
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "3d2fa41659b2",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "29c2589eaf36",
+  "text": "{\n  \"problem\": \"Training large-scale sparse language models with Mixture of Experts (MoE) on Ascend NPUs\",\n  \"method\": \"Pangu Ultra MoE, a sparse LLM with 718 billion parameters, leveraging simulation to compare the trade-off of various model hyperparameters and optimizing Expert Parallelism to reduce synchronization overhead\",\n  \"datasets\": \"Not specified\",\n  \"metrics\": \"MFU (Memory-to-Floating-Point-Operations-Unit) ratio\",\n  \"results\": \"Achieved an MFU of 30.0% when training Pangu Ultra MoE on 6K Ascend NPUs, with performance comparable to that of DeepSeek R1\",\n  \"limitations\": \"Not specified\",\n  \"hardware\": \"Ascend NPUs\"\n}",
+  "usage": {
+    "promptTokens": 437,
+    "completionTokens": 162
+  }
+}

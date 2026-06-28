@@ -1,0 +1,18 @@
+{
+  "key": "5758398e34da",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "b708b5b48a7d",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Efficient LLM inference on AWS Trainium due to challenges with systolic array architecture and data layout requirements.\",\n  \"method\": \"NeuronMLP, which uses Singular Value Decomposition (SVD) compression and tiling, along with kernel fusion and caching strategies to optimize MLP layers.\",\n  \"datasets\": [\"nine datasets\"],\n  \"metrics\": [\"kernel level speedup\", \"end-to-end LLM inference speedup\", \"compression ratio\"],\n  \"results\": \"Average 1.35x speedup at the kernel level and 1.21x speedup for end-to-end LLM inference under a compression ratio of 0.05.\",\n  \"limitations\": \"Specifically optimized for MLP layers, may not generalize to other model architectures.\",\n  \"hardware\": \"AWS Trainium\"\n}",
+  "usage": {
+    "promptTokens": 400,
+    "completionTokens": 177
+  }
+}

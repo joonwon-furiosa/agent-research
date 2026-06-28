@@ -1,0 +1,18 @@
+{
+  "key": "5b47ea3d7c64",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "d27e18550922",
+  "text": "{\n  \"problem\": \"Limited compatibility of High Level Synthesis (HLS) tools with C code constructs\",\n  \"method\": \"Using Large Language Models (LLMs) to refactor C code into HLS-compatible formats\",\n  \"datasets\": [\n    \"NIST 800-22 randomness tests\",\n    \"QuickSort algorithm\",\n    \"AES-128\"\n  ],\n  \"metrics\": \"Evaluation of LLM's potential to assist hardware design refactoring\",\n  \"results\": \"Demonstrated the LLM's potential to assist hardware design refactoring regular C code into HLS synthesizable C code\",\n  \"limitations\": \"Not specified\",\n  \"hardware\": \"HLS tools, C code, LLMs\"\n}",
+  "usage": {
+    "promptTokens": 253,
+    "completionTokens": 148
+  }
+}

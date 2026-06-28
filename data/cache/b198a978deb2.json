@@ -1,0 +1,18 @@
+{
+  "key": "b198a978deb2",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "9c4290f77886",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Sampling-based GNN training in CPU-NPU heterogeneous environments faces challenges in resource utilization due to the multi-stage nature of the training process and varying resource requirements.\",\n  \"method\": \"AcOrch, a system that employs fine-grained task orchestration and a two-level pipelined execution model to overlap sampling, gathering, and training. It maps tasks to AI Cube (AIC), AI Vector (AIV) units, and CPU cores based on heterogeneous compute features.\",\n  \"datasets\": \"Not explicitly mentioned in the abstract.\",\n  \"metrics\": \"Speedup compared to state-of-the-art NPU-native graph learning system, MindSporeGL.\",\n  \"results\": \"AcOrch achieves an average speedup of 2.31x over MindSporeGL on an Ascend 910B AI processor.\",\n  \"limitations\": \"The abstract does not specify limitations.\",\n  \"hardware\": \"Ascend 910B AI processor (NPU).\"\n}",
+  "usage": {
+    "promptTokens": 432,
+    "completionTokens": 212
+  }
+}

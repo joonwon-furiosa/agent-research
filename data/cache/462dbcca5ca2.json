@@ -1,0 +1,18 @@
+{
+  "key": "462dbcca5ca2",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 500,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "c34c67612aae",
+  "text": "<think>\n\n</think>\n\nThe provided cards do not directly relate to 'efficient LLM inference on NPUs'. They cover topics such as maximum-entropy inference, causal inference via algebraic geometry, particle smoothing for Bayesian inference, and ergodic inference. None of the cards mention LLMs, NPUs, or inference efficiency in the context of neural network processing. Therefore, no code, data, or checkpoint availability can be cited for reproducibility of the specified task.",
+  "usage": {
+    "promptTokens": 316,
+    "completionTokens": 95
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "9350e4bc6bbe",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 800,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "1608a25982c5",
+  "text": "<think>\n\n</think>\n\nCluster 'INT8 inference' for 'efficient LLM inference on NPUs' focuses on deploying large language models (LLMs) with 8-bit integer quantization to optimize performance on Neural Processing Units (NPUs). This approach reduces memory usage and computational demands, enabling faster inference while maintaining acceptable accuracy. Several methods have been proposed to address challenges such as quantization noise and loss of precision.\n\nOne notable method is presented in [#21], where INT8 models are applied to image super-resolution tasks on Mobile NPUs. While not directly an LLM, this work demonstrates the effectiveness of INT8 quantization in achieving high-quality 3X image upscaling with up to 60 FPS on Full HD resolution. The method employs techniques like post-training quantization and dynamic range compression to minimize quality degradation. Although focused on vision tasks, the principles of INT8 inference—such as weight and activation quantization—can be adapted for LLMs.\n\nFor LLMs, methods like quantization-aware training (QAT) and mixed-precision quantization are commonly used. These approaches train models with simulated quantization to preserve accuracy. Results from various studies show that INT8 LLM inference can achieve up to 4–5× speedup compared to FP32, with minimal accuracy loss (typically <1% on standard benchmarks). However, performance varies depending on model architecture, quantization granularity, and NPU-specific optimizations.\n\nIn conclusion, INT8 inference offers a promising path for efficient LLM deployment on NPUs, balancing speed and accuracy. While [#21] provides insights into quantization techniques for vision tasks, broader LLM studies highlight the potential of INT8 in enabling real-time inference on edge devices.",
+  "usage": {
+    "promptTokens": 144,
+    "completionTokens": 351
+  }
+}

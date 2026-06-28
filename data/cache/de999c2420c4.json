@@ -1,0 +1,18 @@
+{
+  "key": "de999c2420c4",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 300,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "38114ce24bd0",
+  "text": "<think>\n\n</think>\n\nNone of the provided papers are related to medieval cooking recipes. The cards discuss topics in statistical inference, causal structures, and computational methods, none of which pertain to medieval cooking. Therefore, there is no agreement or contradiction within the cards regarding medieval cooking recipes.",
+  "usage": {
+    "promptTokens": 836,
+    "completionTokens": 57
+  }
+}

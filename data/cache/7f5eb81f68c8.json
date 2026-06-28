@@ -1,0 +1,18 @@
+{
+  "key": "7f5eb81f68c8",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "0d6fcb66f9c8",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Performance degradation in cross-layer key-value (KV) compression methods for efficient LLM inference.\",\n  \"method\": \"YOCO++ enhances YOCO with weighted residual connections between KVs of bottom-half layers and the bottom layer.\",\n  \"datasets\": [],\n  \"metrics\": [\"KV cache compression rate\", \"model capacity\", \"training and inference efficiency\", \"performance compared to standard Transformer\"],\n  \"results\": \"YOCO++ achieves state-of-the-art performance at a 50% KV cache compression rate, outperforming the standard Transformer while maintaining the same training and inference efficiency.\",\n  \"limitations\": [],\n  \"hardware\": []\n}",
+  "usage": {
+    "promptTokens": 287,
+    "completionTokens": 142
+  }
+}

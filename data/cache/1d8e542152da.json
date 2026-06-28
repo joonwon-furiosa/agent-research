@@ -1,0 +1,18 @@
+{
+  "key": "1d8e542152da",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "00538c822dc1",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Deploying Large Language Models (LLMs) on edge devices presents challenges due to computational constraints, memory limitations, inference speed, and energy consumption.\",\n  \"method\": \"Comprehensive analysis of 28 quantized LLMs from the Ollama library, deployed on a Raspberry Pi 4 with 4GB RAM. Evaluation across multiple quantization levels and task types using five standardized datasets and a high-resolution, hardware-based energy measurement tool.\",\n  \"datasets\": [\"CommonsenseQA\", \"BIG-Bench Hard\", \"TruthfulQA\", \"GSM8K\", \"HumanEval\"],\n  \"metrics\": [\"Energy efficiency\", \"Inference performance\", \"Output accuracy\"],\n  \"results\": \"Trade-offs between energy efficiency, inference speed, and accuracy in different quantization settings, highlighting configurations that optimize LLM deployment for resource-constrained environments.\",\n  \"limitations\": \"The study focuses on a specific set of quantized models and edge devices, which may limit generalizability to other hardware or model architectures.\",\n  \"hardware\": \"Raspberry Pi 4 with 4GB RAM\"\n}",
+  "usage": {
+    "promptTokens": 378,
+    "completionTokens": 233
+  }
+}

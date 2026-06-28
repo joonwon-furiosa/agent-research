@@ -1,0 +1,18 @@
+{
+  "key": "8cb1edd854b7",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "8b05e68ae953",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Large language models (LLMs) have high parameter counts, hindering deployment on resource-constrained hardware. Uniform low-rank compression ratios lead to performance degradation, and previous methods perform poorly during decoding.\",\n  \"method\": \"Fine-grained Low-Rank Compressor (FLRC) determines an optimal rank allocation for each layer and incorporates progressive low-rank decoding to maintain text generation quality.\",\n  \"datasets\": \"Diverse benchmarks (specific datasets not mentioned in the abstract).\",\n  \"metrics\": \"ROUGE-L for summarization tasks.\",\n  \"results\": \"Up to 17% improvement in ROUGE-L compared to state-of-the-art low-rank compression methods.\",\n  \"limitations\": \"The abstract does not specify limitations.\",\n  \"hardware\": \"Resource-constrained hardware.\"\n}",
+  "usage": {
+    "promptTokens": 267,
+    "completionTokens": 171
+  }
+}

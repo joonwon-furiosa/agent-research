@@ -1,0 +1,18 @@
+{
+  "key": "6d6e5766c5e4",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 500,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "887e73382b33",
+  "text": "Here's the evolution of the field by year:\n\n- 2013: Discontinuities in the Maximum-Entropy Inference method were discovered, indicating limitations in the inference method for non-commuting observables [#1].\n- 2015: Causal inference via algebraic geometry was explored, introducing a method to classify functional causal structures and derive necessary conditions for joint distributions [#2].\n- 2018: Efficient Particle Smoothing for Bayesian Inference in Dynamic Survival Models was developed, showcasing a particle smoothing algorithm with improved sample size compared to MCMC samplers [#3].",
+  "usage": {
+    "promptTokens": 270,
+    "completionTokens": 118
+  }
+}

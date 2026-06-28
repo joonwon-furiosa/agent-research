@@ -4,14 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Research Agent — FuriosaAI</title>
-  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="/static/styles.css?v=9" />
 </head>
 <body>
 <main class="shell">
 
   <header class="hero">
     <div class="hero-left">
-      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 4 L34 4 L34 13 L17 13 L17 19 L30 19 L30 28 L17 28 L17 36 L6 36 Z" fill="#e8482f"/></svg>
+      <img class="logo" src="/static/furiosa-logo.png?v=7" alt="FuriosaAI" />
       <div>
         <div class="title-row"><h1>Research Agent</h1><span id="mode-badge" class="live-badge">Live</span></div>
         <p class="subtitle">A research agentic system: a Qwen3 32B master plans and synthesizes while Llama 3.1 8B and Qwen3 8B workers ingest papers, extract per-paper cards, cluster, and analyze from many angles.</p>
@@ -38,33 +38,16 @@
           <label class="field-label" for="topic">Topic to research (e.g. efficient LLM inference on NPUs)</label>
           <textarea id="topic" rows="2">efficient LLM inference on NPUs</textarea>
           <div class="structure-foot">
-            <label class="papers-field">papers <input id="max-papers" type="number" value="10" min="5" max="100" /></label>
-            <div class="run-wrap">
+            <div class="foot-row">
+              <label class="papers-field">papers <input id="max-papers" type="number" value="50" min="5" max="200" /></label>
+              <button id="run" class="run-btn">Run</button>
+            </div>
+            <div class="foot-row">
               <select id="run-history" title="Saved runs"></select>
               <button id="replay-run" class="ghost-btn" disabled>Replay</button>
-              <button id="run" class="run-btn">Run</button>
             </div>
           </div>
           <div class="run-line"><span id="status" class="status">Ready</span><span id="run-id" class="run-id"></span></div>
-        </div>
-      </section>
-
-      <section class="module">
-        <h2 class="mod-title">Agentic system harness</h2>
-        <div class="harness">
-          <div class="hbox gray">Topic input</div>
-          <div class="harrow"></div>
-          <div class="hbox teal"><b>Qwen3 32B Master</b><span>plan · cluster · synthesize · quality gate</span></div>
-          <div class="harrow"></div>
-          <div class="hbox amber"><b>Ingest &rarr; Knowledge DB</b><span>arXiv 50 papers · mock fallback</span></div>
-          <div class="harrow" data-label="distribute"></div>
-          <div class="hbox blue stack"><b>Map Extractor &times;50</b><span>Llama 8B · Qwen3 8B · per-paper cards</span></div>
-          <div class="harrow"></div>
-          <div class="hbox teal">Cluster · taxonomy</div>
-          <div class="hbranch">
-            <div class="hbox purple stack"><b>Analyst bots &times;8</b><span>8 angles in parallel</span></div>
-            <div class="hbox purple stack"><b>Cluster deep-dive &times;5</b><span>top-5 themes</span></div>
-          </div>
         </div>
       </section>
 
@@ -88,13 +71,31 @@
 
       <div class="lower">
 
-        <section class="module product">
+        <section class="module result">
           <div class="mod-head">
-            <h2 class="mod-title">Agentic system's product</h2>
-            <span id="product-step" class="step-tag">idle</span>
+            <h2 class="mod-title">Research result</h2>
+            <div class="rhead-right">
+              <button id="dl-report" class="ghost-btn sm" disabled title="Download the final synthesized report (Markdown)">Download report &#8595;</button>
+              <span id="product-step" class="step-tag">idle</span>
+            </div>
           </div>
-          <div id="product-body" class="product-body">
-            <div class="product-hint">Press Run. Each step streams its agents' generation here; the final report is shown at the end.</div>
+
+          <div class="result-stats" id="result-stats">
+            <div class="stat"><div class="stat-v" id="stat-papers">0</div><div class="stat-l">Papers analyzed</div></div>
+            <div class="stat"><div class="stat-v" id="stat-themes">0</div><div class="stat-l">Themes found</div></div>
+            <div class="stat"><div class="stat-v" id="stat-findings">0</div><div class="stat-l">Analyst angles</div></div>
+            <div class="stat"><div class="stat-v gate" id="stat-gate">—</div><div class="stat-l">Quality gate</div></div>
+          </div>
+
+          <div id="result-body" class="result-body">
+            <div class="result-hint">Press <b>Run</b>. Each agent shows what it is doing on the left and its latest output on the right, updating live.</div>
+
+            <div class="rsec" id="sec-themes" hidden>
+              <div class="rsec-h">Themes <span class="rsec-n" id="themes-n"></span></div>
+              <div class="chips" id="themes"></div>
+            </div>
+
+            <div class="stream" id="stream"></div>
           </div>
         </section>
 
@@ -130,6 +131,6 @@
     </div>
   </div>
 </main>
-<script src="/static/app.js"></script>
+<script src="/static/app.js?v=9"></script>
 </body>
 </html>

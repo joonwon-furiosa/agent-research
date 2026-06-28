@@ -1,0 +1,18 @@
+{
+  "key": "a63eb7216a40",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "1ec08f00611f",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Model quantization in large language models (LLMs) faces challenges in achieving competitive memory density due to the need for larger dynamic ranges, while current hardware struggles to balance computational efficiency and accuracy.\",\n  \"method\": \"A dataflow compiler named MASE that explores mixed-precision MX formats for LLM inference, combining the benefits of integer operations and floating-point calculations.\",\n  \"datasets\": \"LLMs and datasets (specific datasets not explicitly mentioned, but inferred to include various LLM benchmarks).\",\n  \"metrics\": \"Accuracy (Δ accuracy), energy efficiency, memory density, computational cost.\",\n  \"results\": \"MASE achieves LLM inference at an average precision of 4-bits with minimal accuracy degradation, achieving an average improvement of 24% in Δ accuracy with only a 3% overhead in energy efficiency compared to 8-bit fixed-point designs.\",\n  \"limitations\": \"The work focuses on MX formats and dataflow hardware accelerators, with no explicit mention of limitations beyond the scope of the proposed method.\",\n  \"hardware\": \"Dataflow hardware accelerators for LLM inference.\"\n}",
+  "usage": {
+    "promptTokens": 437,
+    "completionTokens": 233
+  }
+}

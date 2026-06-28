@@ -1,0 +1,18 @@
+{
+  "key": "fed54caaf443",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "00edfdb7ec71",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Fine-tuning large language models (LLMs) in federated learning settings lacks adequate support from existing FL frameworks due to challenges in optimizing communication and computational resources, data preparation for different tasks, and information protection demands.\",\n  \"method\": \"FS-LLM, a comprehensive package that includes an end-to-end benchmarking pipeline, parameter-efficient fine-tuning algorithm implementations, and resource-efficient operators for federated LLM fine-tuning.\",\n  \"datasets\": \"Not explicitly mentioned in the abstract, but likely includes various NLP datasets used for benchmarking LLMs in federated settings.\",\n  \"metrics\": \"Performance evaluation metrics for federated LLM fine-tuning, including accuracy, efficiency, and resource utilization.\",\n  \"results\": \"Extensive experiments validating the effectiveness of FS-LLM and benchmarking advanced LLMs with state-of-the-art parameter-efficient fine-tuning algorithms in FL settings.\",\n  \"limitations\": \"The package may have limitations in handling highly heterogeneous data or supporting all possible FL scenarios without further customization.\",\n  \"hardware\": \"Not explicitly mentioned in the abstract, but likely requires GPUs or TPUs for efficient fine-tuning of large models.\"\n}",
+  "usage": {
+    "promptTokens": 471,
+    "completionTokens": 247
+  }
+}

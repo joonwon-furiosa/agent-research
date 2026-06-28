@@ -1,0 +1,18 @@
+{
+  "key": "82d522d9dd73",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 500,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "d3493bd558e2",
+  "text": "Open problems not addressed:\n\n1. Handling discontinuities in Maximum-Entropy Inference for efficient LLM inference on NPUs. \n2. Developing a method to classify and derive necessary conditions for joint distributions of more than two binary observed variables using causal inference via algebraic geometry.\n3. Scaling up the Efficient Particle Smoothing algorithm for Bayesian Inference in Dynamic Survival Models to accommodate large-scale LLMs and NPUs.\n4. Developing practical algorithms for Ergodic Inference to leverage its theoretical foundation for efficient LLM inference on NPUs.",
+  "usage": {
+    "promptTokens": 328,
+    "completionTokens": 110
+  }
+}

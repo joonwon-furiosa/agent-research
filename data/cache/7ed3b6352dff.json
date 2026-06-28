@@ -1,0 +1,18 @@
+{
+  "key": "7ed3b6352dff",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "7b5342f1aa63",
+  "text": "{\n  \"problem\": \"Prior contamination in LLM-assisted analysis\",\n  \"method\": \"Epistemic blinding: an inference-time protocol\",\n  \"datasets\": \"Biological datasets for drug target prioritization, S&P 500 equity screening\",\n  \"metrics\": \"Accuracy, recovery of validated targets, rankings\",\n  \"results\": {\n    \"drug target prioritization\": \"16% of top-20 predictions changed\",\n    \"S&P 500 equity screening\": \"30-40% of top-20 rankings changed\"\n  },\n  \"limitations\": \"Does not make LLM reasoning deterministic\",\n  \"hardware\": \"Not specified\"\n}",
+  "usage": {
+    "promptTokens": 465,
+    "completionTokens": 134
+  }
+}

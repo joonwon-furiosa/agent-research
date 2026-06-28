@@ -1,0 +1,18 @@
+{
+  "key": "310318aa3dff",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "bc5156a621b3",
+  "text": "{\n  \"problem\": \"Breaking permutation-based private third-party inference schemes for LLMs\",\n  \"method\": \"Reconstruction technique to recover original prompts from hidden states\",\n  \"datasets\": \"State-of-the-art LLMs\",\n  \"metrics\": \"Accuracy of reconstruction technique\",\n  \"results\": \"Nearly perfect accuracy in recovering original prompts and reversing permuted hidden states\",\n  \"limitations\": \"Insecurity of three recently proposed privacy schemes\",\n  \"hardware\": \"Not specified\"\n}",
+  "usage": {
+    "promptTokens": 372,
+    "completionTokens": 101
+  }
+}

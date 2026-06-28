@@ -1,0 +1,18 @@
+{
+  "key": "8c0914e9d708",
+  "endpoint": "main",
+  "model": "furiosa-ai/Qwen3-32B-FP8",
+  "maxTokens": 360,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "32e9cc13152c",
+  "text": "<think>\n\n</think>\n\n**Plan for Efficient LLM Inference on NPUs**\n\n1. **Corpus Ingestion (1 week):**  \n   - Assemble a curated dataset of 50–70 recent papers on NPU architecture, LLM optimization, and inference techniques.  \n   - Output: A structured database with metadata (title, authors, abstract, keywords, publication year).\n\n2. **Per-Paper Card Extraction (2 weeks):**  \n   - Extract key insights from each paper into 1–2 concise cards (e.g., optimization method, benchmark results, NPU-specific implementation).  \n   - Output: A set of 100–150 cards, each with a clear focus and technical detail.\n\n3. **Clustering into Themes (1 week):**  \n   - Group cards into 5–7 thematic clusters (e.g., quantization, sparsity, memory bandwidth, compiler tools, model parallelism).  \n   - Output: Clustered cards with a summary of each theme and its relevance to NPU-based LLM inference.\n\n4. **8 Analyst Angles + Per-Cluster Deep-Dives (3 weeks):**  \n   - Define 8 analytical angles (e.g., performance vs. accuracy trade-offs, energy efficiency, deployment constraints).  \n   - For each cluster, write a 300–500 word deep-dive analyzing the theme through these angles.  \n   - Output: 8 analytical frameworks and 5–7 deep-dive reports.\n\n5. **Grounding Checks (1 week):**  \n   - Validate all claims against primary sources and cross-check technical assertions.  \n   - Output: A revised set of deep-dive reports with citations and corrected claims.\n\n6. **",
+  "usage": {
+    "promptTokens": 102,
+    "completionTokens": 360
+  }
+}

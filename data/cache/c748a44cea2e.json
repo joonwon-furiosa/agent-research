@@ -1,0 +1,18 @@
+{
+  "key": "c748a44cea2e",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "da32fb2296eb",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Deploying large language models (LLMs) on edge devices faces challenges due to low arithmetic intensity, high memory footprint, and bandwidth demands on limited resources.\",\n  \"method\": \"Cambricon-LLM, a chiplet-based hybrid architecture combining NPU and a dedicated NAND flash chip with hardware-tiling strategy for efficient on-device inference.\",\n  \"datasets\": \"Not specified in the abstract.\",\n  \"metrics\": \"Inference speed: 3.44 token/s for 70B LLMs, 36.34 token/s for 7B LLMs; 22X to 45X faster than existing flash-offloading technologies.\",\n  \"results\": \"Enables efficient on-device inference of 70B LLMs with significant speed improvements over existing technologies, demonstrating potential for deploying powerful LLMs on edge devices.\",\n  \"limitations\": \"Not specified in the abstract.\",\n  \"hardware\": \"NPU and dedicated NAND flash chip with in-flash computing and on-die ECC techniques.\"\n}",
+  "usage": {
+    "promptTokens": 426,
+    "completionTokens": 224
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "f3b1099ecc83",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "6f39d5c9d821",
+  "text": "{\n  \"problem\": \"Noisy LLM-as-a-Judge Evaluation\",\n  \"method\": \"Efficient Inference for Noisy LLM-as-a-Judge Evaluation\",\n  \"datasets\": \"Simulations and real-data examples\",\n  \"metrics\": \"Mean parameters (e.g., average benchmark scores or pairwise win rates)\",\n  \"results\": \"Efficient influence function (EIF)-based efficient estimators\",\n  \"limitations\": \"Systematic, non-random errors in LLM judges\",\n  \"hardware\": \"Not specified\"\n}",
+  "usage": {
+    "promptTokens": 380,
+    "completionTokens": 110
+  }
+}

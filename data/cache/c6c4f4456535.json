@@ -1,0 +1,18 @@
+{
+  "key": "c6c4f4456535",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 1024,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "84ba4b670c84",
+  "text": "<think>\n\n</think>\n\nEfficient LLM inference on NPUs has seen significant advancements, with numerous studies highlighting performance improvements, memory efficiency, and energy savings. For instance, **AWQ** introduces activation-aware weight quantization, achieving excellent quantization performance for instruction-tuned models while outperforming existing work on various benchmarks [#26]. **SparQ Attention** optimizes memory bandwidth usage, enabling up to 8x savings in attention data transfers without accuracy loss [#34]. **Splitwise** employs phase splitting to increase throughput by 1.4x at 20% lower cost and 2.35x more throughput with the same cost and power budgets [#33]. **NAWQ-SR** combines hybrid-precision quantization and a neural image codec, achieving significant speedups and improved visual quality in on-device super-resolution tasks [#22]. \n\n**SqueezeNeRF** further reduces memory overhead compared to FastNeRF, achieving over 190 frames per second on high-spec GPUs and being more than 60 times more memory-efficient [#18]. **Tensor Slicing and Optimization (TSO)** enhances multicore NPU performance with up to 21.7% speed-ups over no-burst data slicing approaches [#24]. **VPU-EM** provides a scalable event-based modeling framework for evaluating NPU performance and power efficiency across diverse AI workloads [#23]. \n\n**Response Length Perception and Sequence Scheduling** improves inference throughput by 86% through LLM-empowered techniques [#25]. **SPEED** reduces latency with minimal runtime overhead, demonstrating efficiency in decoding tasks [#31]. **KCache** alleviates memory bottlenecks, improving throughput by 40% while maintaining accuracy [#44]. **EdgeShard** leverages collaborative edge computing, achieving up to 50% latency reduction and 2x throughput improvement [#45]. \n\n**NeuPIMs** combines NPUs and PIMs for heterogeneous acceleration, achieving 3.0x speed-up over GPU-only and NPU-only solutions [#41]. **QUICK** introduces quantization-aware interleaving and conflict-free kernels, offering up to 1.94x throughput gains on NVIDIA GPUs [#38]. **Any-Precision LLM** enables low-cost deployment of multiple LLMs with state-of-the-art model quality and inference throughput across varying bit-widths [#39]. \n\nThese advancements collectively underscore the progress in efficient LLM inference on NPUs, emphasizing performance, memory, and energy efficiency improvements.",
+  "usage": {
+    "promptTokens": 3537,
+    "completionTokens": 529
+  }
+}

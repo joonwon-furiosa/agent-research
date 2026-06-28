@@ -1,0 +1,18 @@
+{
+  "key": "030e280ca7ce",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "ea89a592229e",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Deploying large language models (LLMs) is challenging due to their high memory requirements and the need for high memory bandwidth.\",\n  \"method\": \"Automatic INT4 weight-only quantization flow and a special LLM runtime with highly-optimized kernels for CPU inference.\",\n  \"datasets\": [],\n  \"metrics\": [\"Inference efficiency on CPUs\"],\n  \"results\": \"Demonstrated extreme inference efficiency on CPUs for popular LLMs including Llama2, Llama, and GPT-NeoX.\",\n  \"limitations\": [],\n  \"hardware\": \"CPUs\"\n}",
+  "usage": {
+    "promptTokens": 252,
+    "completionTokens": 127
+  }
+}

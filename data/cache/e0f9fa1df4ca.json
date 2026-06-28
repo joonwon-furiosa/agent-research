@@ -1,0 +1,18 @@
+{
+  "key": "e0f9fa1df4ca",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "6db7f218c444",
+  "text": "{\n  \"problem\": \"Efficient acceleration of batched LLM inferencing\",\n  \"method\": \"Heterogeneous acceleration using NPU and PIM devices\",\n  \"datasets\": \"Not specified\",\n  \"metrics\": \"Throughput improvement\",\n  \"results\": {\n    \"GPU-only\": \"Baseline\",\n    \"NPU-only\": \"1.0x\",\n    \"Naive NPU+PIM\": \"1.6x\",\n    \"NeuPIMs\": \"3.0x\"\n  },\n  \"limitations\": \"Inherent dependencies between GEMM and GEMV in LLMs restrict parallel processing\",\n  \"hardware\": \"NPU, PIM, GPU\"\n}",
+  "usage": {
+    "promptTokens": 539,
+    "completionTokens": 147
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "438d20d2f280",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "e9fce8460426",
+  "text": "{\n  \"problem\": \"Efficient multi-LLM inference in resource-constrained environments\",\n  \"method\": \"LLM routing and hierarchical techniques\",\n  \"datasets\": \"Not specified\",\n  \"metrics\": \"Not specified\",\n  \"results\": \"Not specified\",\n  \"limitations\": \"Open challenges for future research\",\n  \"hardware\": \"Limited hardware, power, or bandwidth\"\n}",
+  "usage": {
+    "promptTokens": 398,
+    "completionTokens": 81
+  }
+}

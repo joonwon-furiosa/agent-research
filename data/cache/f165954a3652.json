@@ -1,0 +1,18 @@
+{
+  "key": "f165954a3652",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 1024,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "f43292eb778e",
+  "text": "<think>\n\n</think>\n\n## Key findings  \n- Multiple methods achieve significant improvements in LLM inference efficiency, including quantization techniques, hybrid-precision approaches, and compiler optimizations [#26] [#28] [#31].  \n- Hardware-specific optimizations, such as NPU-PIM heterogeneous acceleration and memory-efficient inference frameworks, demonstrate substantial performance gains over traditional approaches [#41] [#34].  \n- Techniques like speculative execution, phase splitting, and attention optimization contribute to reduced latency and increased throughput in LLM inference [#31] [#33] [#34].  \n\n## Evidence & numbers  \n- AWQ achieves excellent quantization performance for instruction-tuned LLMs, outperforming existing work on various benchmarks [#26].  \n- MASE achieves LLM inference at an average precision of 4-bits with minimal accuracy degradation, achieving an average inference speed of 4-bits [#28].  \n- NeuPIMs, using NPU and PIM devices, achieves 3.0x speedup over GPU-only and NPU-only baselines [#41].  \n- KCache improves throughput of popular LLMs by 40% while maintaining accuracy [#44].  \n- EdgeShard reduces latency by up to 50% and improves throughput by 2x through collaborative edge computing [#45].  \n\n## Confidence  \nHigh: Multiple independent studies and hardware-specific optimizations consistently demonstrate significant improvements in LLM inference efficiency, supported by concrete metrics and performance comparisons.  \n\n## Open questions  \n- How do different quantization techniques balance accuracy and efficiency across diverse LLM architectures and workloads?  \n- What are the long-term reliability and performance implications of hybrid-precision and low-bit quantization in NPUs?  \n- How can the integration of LLMs with hardware-specific optimizations be further standardized to ensure cross-platform compatibility and performance consistency?",
+  "usage": {
+    "promptTokens": 3604,
+    "completionTokens": 381
+  }
+}

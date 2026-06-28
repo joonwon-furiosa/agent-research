@@ -1,0 +1,18 @@
+{
+  "key": "d0d6a748f7a1",
+  "endpoint": "main",
+  "model": "furiosa-ai/Qwen3-32B-FP8",
+  "maxTokens": 240,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "f921700ee948",
+  "text": "<think>\n\n</think>\n\n**Plan: Medieval Cooking Recipes Analysis**\n\n1. **Ingest 50 Papers**: Gather and digitize 50 scholarly papers on medieval cooking recipes.  \n2. **Per-Paper Card Extraction**: Extract key elements (ingredients, methods, cultural context) into structured cards.  \n3. **Clustering**: Group cards by themes (regional styles, preservation methods, social status).  \n4. **8 Analyst Angles**: Assign angles (e.g., nutritional value, symbolism, trade influences).  \n5. **Per-Cluster Deep-Dives**: Analyze each cluster through assigned angles.  \n6. **Grounded Synthesis**: Integrate findings into a cohesive narrative on medieval culinary practices.",
+  "usage": {
+    "promptTokens": 85,
+    "completionTokens": 147
+  }
+}

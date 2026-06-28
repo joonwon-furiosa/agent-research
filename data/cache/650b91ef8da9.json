@@ -1,0 +1,18 @@
+{
+  "key": "650b91ef8da9",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 1024,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "f98694d81a9a",
+  "text": "## Key findings\n* Efficient LLM inference on CPUs has been explored, with Efficient LLM Inference on CPUs demonstrating extreme inference efficiency on popular LLMs. \n* Quantization-aware techniques, such as Any-Precision LLM and QUICK, have shown significant speedup and throughput gain on various NVIDIA GPU devices. \n* Heterogeneous acceleration using NPU and PIM devices has been explored, with NeuPIMs achieving 3.0x speedup over NPU-only acceleration. \n* Collaborative edge computing has been proposed as a method to improve LLM inference performance, with EdgeShard achieving up to 50% latency reduction and 2x throughput improvement. \n* Efficient LLM inference on Intel GPU has been achieved, with up to 7x lower token latency and 27x higher throughput compared to standard HuggingFace implementation. \n* Efficient LLM inference with Kcache has been proposed, with KCache improving throughput of popular LLMs by 40% while maintaining accuracy.\n\n## Trend & Timeline\n* Efficient LLM inference on CPUs has been explored since 2023, with Efficient LLM Inference on CPUs demonstrating extreme inference efficiency on popular LLMs.\n* Quantization-aware techniques, such as Any-Precision LLM and QUICK, have shown significant speedup and throughput gain on various NVIDIA GPU devices since 2024.\n* Heterogeneous acceleration using NPU and PIM devices has been explored since 2024, with NeuPIMs achieving 3.0x speedup over NPU-only acceleration.\n* Collaborative edge computing has been proposed as a method to improve LLM inference performance since 2024, with EdgeShard achieving up to 50% latency reduction and 2x throughput improvement.\n* Efficient LLM inference on Intel GPU has been achieved since 2023, with up to 7x lower token latency and 27x higher throughput compared to standard HuggingFace implementation.\n* Efficient LLM inference with Kcache has been proposed since 2024, with KCache improving throughput of popular LLMs by 40% while maintaining accuracy.\n\n## Evidence\n* Efficient LLM Inference on CPUs (2023) demonstrated extreme inference efficiency on popular LLMs.\n* Any-Precision LLM (2024) showed up to 1.91x speedup on larger batches and up to 1.94x throughput gain on various NVIDIA GPU devices.\n* NeuPIMs (2024) achieved 3.0x speedup over NPU-only acceleration.\n* EdgeShard (2024) achieved up to 50% latency reduction and 2x throughput improvement.\n* Efficient LLM Inference on Intel GPU (2023) achieved up to 7x lower token latency and 27x higher throughput compared to standard HuggingFace implementation.\n* KCache (2024) improved throughput of popular LLMs by 40% while maintaining accuracy.\n\n## Open questions\n* How can we further improve the efficiency of LLM inference on CPUs and GPUs?\n* What are the optimal techniques for heterogeneous acceleration using NPU and PIM devices?\n* How can we effectively utilize collaborative edge computing to improve LLM inference performance?\n* What are the key factors that affect the performance of LLM inference on Intel GPU?\n* How can we optimize the design of LLM inference systems to achieve better energy efficiency?",
+  "usage": {
+    "promptTokens": 4737,
+    "completionTokens": 689
+  }
+}

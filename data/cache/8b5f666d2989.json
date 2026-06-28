@@ -1,0 +1,18 @@
+{
+  "key": "8b5f666d2989",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 1024,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "d3c61cf85de1",
+  "text": "## Key findings\n* Efficient LLM inference on NPUs has made significant progress since 2018, with various techniques and frameworks being proposed to improve performance and efficiency.\n* Quantization and low-precision inference have been widely adopted to reduce memory usage and improve inference speed.\n* Hybrid-precision quantization and activation-aware weight quantization have been shown to be effective in achieving a balance between accuracy and efficiency.\n* Efficient inference on CPUs has also been explored, with techniques such as automatic INT4 weight-only quantization and special LLM runtimes being proposed.\n* Collaborative edge computing and heterogeneous acceleration using NPUs and PIM devices have been explored to further improve inference efficiency.\n* Energy efficiency has become a growing concern, with various techniques being proposed to optimize energy usage without compromising performance.\n* LLM inference has also been explored in various domains, including natural language processing, computer vision, and hardware test generation.\n\n[#1, #9, #16, #18, #21, #22, #24, #26, #27, #28, #29, #30, #31, #32, #33, #34, #36, #37, #38, #39, #40, #41, #42, #43, #44, #45, #46, #47, #48, #49, #50]\n\n## Evidence & numbers\n* Up to 60 FPS rate when reconstructing Full HD resolution images [#21]\n* 86% improvement in inference throughput [#25]\n* Up to 8x savings in attention data transfers without substantial drops in accuracy across evaluated models [#34]\n* Up to 7x lower token latency and 27x higher throughput compared to standard HuggingFace implementation on Intel GPU [#36]\n* Up to 1.91x speedup on larger batches and up to 1.94x throughput gain on various NVIDIA GPU devices [#38]\n* Average accuracy loss of 3% over 10 years, 23% higher performance due to elimination of aging guardband [#16]\n* 40% improvement in throughput of popular LLMs while maintaining accuracy [#44]\n* Up to 50% latency reduction and 2x throughput improvement via collaborative edge computing [#45]\n* Max geomean error of 5.82, insights into architectural choices, and guidance for AI engineers and computer architects [#46]\n* 8.3% improvement over SOTA in detoxification, 3.1% improvement over SOTA in truthfulness enhancement, and 2.5% improvement over SOTA in emotion tone control [#47]\n\n## Confidence\nHigh. The field of efficient LLM inference on NPUs has made significant progress in recent years, with various techniques and frameworks being proposed to improve performance and efficiency.\n\n## Open questions\n* How can we further improve the efficiency of LLM inference on NPUs, particularly in terms of energy efficiency?\n* How can we effectively integrate LLMs with knowledge graphs and other external knowledge sources?\n* How can we develop more robust and reliable LLM inference frameworks that can handle a wide range of applications and use cases?",
+  "usage": {
+    "promptTokens": 3444,
+    "completionTokens": 637
+  }
+}

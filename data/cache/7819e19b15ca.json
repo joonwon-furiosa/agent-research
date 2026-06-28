@@ -1,0 +1,18 @@
+{
+  "key": "7819e19b15ca",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "215dd8833301",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Transformer-based models face challenges in latency and DRAM bandwidth utilization on energy and DRAM bandwidth constrained devices like laptops and gaming consoles. Efficiently mapping dynamic attention layers to NPUs remains a challenge.\",\n  \"method\": \"Zen-Attention is a compiler framework that optimizes DRAM bandwidth utilization in the attention layer by exploring layer folding, tiling, data-movement, and tensor layouts to find an optimal solution.\",\n  \"datasets\": [],\n  \"metrics\": [\"end-to-end model latency\", \"attention latency\"],\n  \"results\": \"Zen-Attention achieves up to 4x improvement in attention block latency and up to 32% improvement in end-to-end network latency compared to baseline Unfolded approaches.\",\n  \"limitations\": \"The framework requires substantial engineering effort for efficient tiling, buffer allocation, and data movement. It may require padding and masking in attention blocks for varying input dimensions.\",\n  \"hardware\": \"AMD XDNA NPUs\"\n}",
+  "usage": {
+    "promptTokens": 370,
+    "completionTokens": 204
+  }
+}

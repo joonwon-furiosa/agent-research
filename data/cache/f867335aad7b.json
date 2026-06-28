@@ -1,0 +1,18 @@
+{
+  "key": "f867335aad7b",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "52d207e1f6ff",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"FlashAttention series is not easily transferrable to NPUs and low-resource GPUs, and is inefficient for multi-NPU/GPU inference scenarios.\",\n  \"method\": \"Proposing a novel two-level tiling strategy for runtime speedup, tiling-mask strategy for memory saving, and tiling-AllReduce strategy for reducing communication overhead for NPUs. Redesigning operands layout in shared memory and introducing a CPU-GPU cooperative strategy for Volta-based GPUs.\",\n  \"datasets\": [],\n  \"metrics\": [\"Speedup\", \"Throughput\", \"End-to-end speedup\", \"Maximal input length\"],\n  \"results\": [\n    \"10.7× speedup on Ascend NPUs compared to standard attention\",\n    \"5.16× higher throughput for Llama-7B\",\n    \"1.43× speedup on Volta GPUs compared to xformers\",\n    \"1.46× end-to-end speedup for Pangu-38B using FasterTransformer\",\n    \"Maximal input length of 256K on 8 V100 GPUs\"\n  ],\n  \"limitations\": \"FastAttention is specifically adapted for Ascend NPUs and Volta-based GPUs, and may not be directly applicable to other architectures without further modifications.\",\n  \"hardware\": [\"Ascend NPUs\", \"Volta-based GPUs\", \"V100 GPUs\"]\n}",
+  "usage": {
+    "promptTokens": 474,
+    "completionTokens": 297
+  }
+}

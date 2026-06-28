@@ -1,0 +1,18 @@
+{
+  "key": "2996f22a228b",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "9f9910aaf4df",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"NeRF inference is slow and requires large cache sizes, limiting real-world applicability.\",\n  \"method\": \"SqueezeNeRF, a factorized approach that further reduces memory overhead compared to FastNeRF.\",\n  \"datasets\": [\"Not explicitly mentioned in the abstract.\"],\n  \"metrics\": [\"Inference speed (frames per second)\", \"Memory efficiency (compared to FastNeRF)\"],\n  \"results\": \"SqueezeNeRF achieves over 190 frames per second on a high spec GPU and is more than 60 times more memory-efficient than FastNeRF's sparse cache.\",\n  \"limitations\": \"The abstract does not specify limitations.\",\n  \"hardware\": \"High spec GPU\"\n}",
+  "usage": {
+    "promptTokens": 325,
+    "completionTokens": 155
+  }
+}

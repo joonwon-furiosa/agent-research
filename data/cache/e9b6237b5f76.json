@@ -1,0 +1,18 @@
+{
+  "key": "e9b6237b5f76",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "889ea69f34ce",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Efficient Large Language Model (LLM) inference presents challenges in understanding bottlenecks, memory usage, and hardware compatibility.\",\n  \"method\": \"A framework based on the roofline model for systematic analysis of LLM inference techniques.\",\n  \"datasets\": [],\n  \"metrics\": [\"Memory usage\", \"Computation requirements\", \"Hardware compatibility\"],\n  \"results\": \"Identified bottlenecks in deploying LLMs, provided insights into memory-bound issues, and offered guidance on selecting appropriate hardware.\",\n  \"limitations\": \"The survey does not provide specific experimental results or comparisons between different methods.\",\n  \"hardware\": \"Various hardware devices for deploying LLMs.\"\n}",
+  "usage": {
+    "promptTokens": 394,
+    "completionTokens": 145
+  }
+}

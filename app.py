@@ -83,13 +83,13 @@ ANALYSTS = [
     {"key": "taxonomy", "name": "Taxonomy / Clustering", "focus": "Theme structure of the corpus."},
     {"key": "grounding", "name": "Evidence-Grounding Critic", "focus": "Map claims to sources; flag unsupported."},
 ]
-MILESTONES = ["plan", "ingest", "map", "analyze", "synthesize"]
+MILESTONES = ["plan", "map", "analyze", "synthesize"]
 
 MODE = env("RESEARCH_MODE", "auto")  # auto | live | mock
 MAX_PAPERS = int(env("MAX_PAPERS", "50"))
 N_CLUSTERS = int(env("N_CLUSTERS", "5"))
 MAP_CONCURRENCY = int(env("MAP_CONCURRENCY", "24"))
-MAX_TOKENS = int(env("MAX_TOKENS", "900"))
+MAX_TOKENS = int(env("MAX_TOKENS", "1600"))
 REQUEST_TIMEOUT = float(env("REQUEST_TIMEOUT", "180"))
 ARXIV_API = env("ARXIV_API", "https://export.arxiv.org/api/query")
 POWER = {"furiosaWatts": int(env("FURIOSA_WATTS", "1200")),
@@ -108,6 +108,7 @@ REPORTS_DIR = env("REPORTS_DIR", os.path.join(BASE_DIR, "data", "reports"))
 CACHE_DIR = env("CACHE_DIR", os.path.join(BASE_DIR, "data", "cache"))
 DETERMINISTIC_CACHE = env("DETERMINISTIC_CACHE", "1").lower() not in ("0", "false", "no", "off")
 CACHE_STREAM_CHARS = int(env("CACHE_STREAM_CHARS", "24"))
+CACHE_STREAM_DELAY = float(env("CACHE_STREAM_DELAY", "0.02"))
 DB_SOURCE = "none"
 
 
@@ -451,6 +452,17 @@ async def run_detail(run_id: str) -> dict[str, Any]:
     return {"run": manifest, "events": events}
 
 
+@app.get("/api/runs/{run_id}/report")
+async def run_report(run_id: str) -> FileResponse:
+    if not re.fullmatch(r"[0-9TZa-f-]+", run_id):
+        raise HTTPException(status_code=400, detail="invalid run id")
+    report_path = os.path.join(REPORTS_DIR, f"{run_id}.md")
+    if not os.path.exists(report_path):
+        raise HTTPException(status_code=404, detail="report not found")
+    return FileResponse(report_path, media_type="text/markdown",
+                        filename=f"research-report-{run_id}.md")
+
+
 @app.post("/api/research")
 async def research(request: Request) -> StreamingResponse:
     body = await request.json()
@@ -490,7 +502,8 @@ async def _run_all(run: Run) -> None:
     async with httpx.AsyncClient(timeout=REQUEST_TIMEOUT, limits=limits, trust_env=False) as client:
         run.client = client
         run.mode = await resolve_mode(client)
-        planned = 1 + 1 + run.max_papers + 1 + len(ANALYSTS) + N_CLUSTERS + 1 + 1
+        # plan + map workers + taxonomy + (analysts ×2 revision) + deep-dives + grounding + synth
+        planned = 1 + run.max_papers + 1 + len(ANALYSTS) * 2 + N_CLUSTERS + 1 + 1
         await run.emit("run_start", {
             "runId": run.run_id, "topic": run.topic, "mode": run.mode,
             "endpoints": {k: e.__dict__ for k, e in ENDPOINTS.items()},
@@ -504,9 +517,7 @@ async def _run_all(run: Run) -> None:
             papers = await phase_ingest(run)
             run.cards = await phase_map(run, papers)
             write_json(run.cards_path, {"runId": run.run_id, "cards": run.cards})
-            run.clusters = make_clusters(run.cards, N_CLUSTERS)
-            await run.emit("cluster_done", {"clusters": run.clusters})
-            run.analyses = await phase_analyze(run, run.cards, run.clusters)
+            run.analyses = await phase_analyze(run, run.cards)
             run.report = await phase_synthesize(run, run.cards, run.analyses)
             run.gate = quality_gate(run.cards, run.report, run.clusters)
             await run.emit("gate_result", run.gate)
@@ -516,9 +527,10 @@ async def _run_all(run: Run) -> None:
             run.finished = True
             sampler.cancel()
             if run.report:
+                clean = re.sub(r"<think>.*?</think>", "", run.report, flags=re.DOTALL | re.IGNORECASE).strip()
                 os.makedirs(os.path.dirname(run.report_path), exist_ok=True)
                 with open(run.report_path, "w", encoding="utf-8") as f:
-                    f.write(run.report)
+                    f.write(clean + "\n")
             await run.emit("run_complete", {
                 "runId": run.run_id, "elapsedSeconds": round(time.time() - run.t0, 2),
                 "paperCount": len(run.cards) or run.max_papers, "agentCount": run.agent_count,
@@ -626,7 +638,7 @@ async def cached_stream(run: Run, cached: dict[str, Any], aid: str,
         await run.emit("agent_delta", {"id": aid, "delta": delta})
         if report:
             await run.emit("report_delta", {"delta": delta})
-        await asyncio.sleep(0)
+        await asyncio.sleep(CACHE_STREAM_DELAY if CACHE_STREAM_DELAY > 0 else 0)
     usage = cached.get("usage") or {}
     return text, {
         "promptTokens": int(usage.get("promptTokens", 0)),
@@ -682,45 +694,35 @@ async def live_stream(run: Run, endpoint: ModelEndpoint, prompt: str, aid: str,
 async def phase_plan(run: Run) -> None:
     await ms_start(run, "plan")
     await register(run, "master", "Chief Orchestrator", "master", ENDPOINTS["main"].model, endpoint_key="main")
-    prompt = (f"You are the master orchestrator. Topic: {run.topic}. Write a <100-word plan covering "
-              "ingest 50 papers, per-paper card extraction, clustering, 8 analyst angles + per-cluster "
-              "deep-dives, and grounded synthesis.")
-    await stream_agent(run, "main", prompt, "master", "plan", run.topic, max_tokens=240)
+    prompt = (f"You are the master orchestrator. Topic: {run.topic}. Write a 180-250 word plan covering "
+              "corpus ingestion, per-paper card extraction, clustering into themes, 8 analyst angles + "
+              "per-cluster deep-dives, grounding checks, and the final grounded synthesis. Be specific "
+              "about what each stage should produce.")
+    await stream_agent(run, "main", prompt, "master", "plan", run.topic, max_tokens=int(env("PLAN_TOKENS", "360")))
     await ms_done(run, "plan")
 
 
 async def phase_ingest(run: Run) -> list[dict[str, Any]]:
-    await ms_start(run, "ingest")
-    await register(run, "ingest", "Fetcher", "ingest", "system")
-    await run.emit("agent_status", {"id": "ingest", "status": "streaming"})
+    # Not a milestone: loading the cached corpus uses no inference/tokens. It just
+    # reads the canonical DB (data/papers.json) so every run analyzes the same papers
+    # in the same order, regardless of the topic prompt. We never fetch from arXiv/MCP.
     papers: list[dict[str, Any]] = []
-    # 1) Prefer the pre-built canonical DB so every run analyzes the same papers
-    #    in the same order (reproducible, same path as the GPU baseline).
     db = load_db()
     if db and db.get("papers"):
         papers = db["papers"][:run.max_papers]
         await run.emit("db_loaded", {"source": db.get("source", "db"), "count": len(papers),
-                                     "topic": db.get("topic", run.topic)})
-    # 2) No DB: live arXiv fetch
-    elif run.mode == "live":
-        try:
-            r = await run.client.get(ARXIV_API, params={
-                "search_query": f"all:{run.topic}", "start": 0, "max_results": run.max_papers,
-                "sortBy": "relevance", "sortOrder": "descending"})
-            r.raise_for_status()
-            papers = parse_arxiv_atom(r.text)
-        except Exception as exc:
-            await run.emit("agent_error", {"id": "ingest", "message": f"arxiv: {exc}; using mock"})
-    # 3) Fallback: deterministic synthetic corpus
+                                     "topic": db.get("topic", run.topic), "cached": True})
+    # Fallback (DB file missing only): deterministic synthetic corpus — still no network.
     if not papers:
+        await run.emit("agent_error", {"id": "ingest",
+                                       "message": "no papers.json cache found; run build_db.py. "
+                                                  "Using deterministic offline corpus."})
         papers = mock.generate_mock_papers(run.topic, run.max_papers)
         for p in papers:
             p.setdefault("text", build_paper_text(p.get("title", ""), p.get("authors", []), p.get("abstract", "")))
             p.setdefault("text_source", "synthetic_abstract")
     for p in papers:
         await run.emit("paper_found", {k: p.get(k) for k in ("id", "title", "year", "url", "text_source")})
-    await run.emit("agent_status", {"id": "ingest", "status": "done"})
-    await ms_done(run, "ingest")
     return papers
 
 
@@ -740,7 +742,7 @@ async def phase_map(run: Run, papers: list[dict[str, Any]]) -> list[dict[str, An
         prompt = ("Extract a structured card. Return JSON only with keys problem, method, datasets, "
                   f"metrics, results, limitations, hardware.\nDocument:\n{source_text}")
         async with sem:
-            text = await stream_agent(run, wkey, prompt, aid, "card", p, max_tokens=400)
+            text = await stream_agent(run, wkey, prompt, aid, "card", p, max_tokens=int(env("MAP_TOKENS", "512")))
         parsed = parse_json_object(text)
         card = {"paperId": p["id"], "title": p["title"], "year": p.get("year", ""),
                 "url": p.get("url", ""), "modelKey": wkey,
@@ -755,9 +757,59 @@ async def phase_map(run: Run, papers: list[dict[str, Any]]) -> list[dict[str, An
     return [c for c in cards if c is not None]
 
 
-async def phase_analyze(run: Run, cards: list[dict[str, Any]], clusters: list[dict[str, Any]]) -> dict[str, str]:
+async def build_taxonomy(run: Run, cards: list[dict[str, Any]], n: int) -> list[dict[str, Any]]:
+    """Master proposes N meaningful themes from the cards; papers are then assigned
+    deterministically by keyword/label overlap (no LLM call per paper, fully reproducible)."""
+    await register(run, "taxonomy", "Taxonomy Architect", "master", ENDPOINTS["main"].model, endpoint_key="main")
+    listing = "\n".join(
+        f"[#{c['paperId']}] {c['title']} | {preview(c.get('method',''), 80)}" for c in cards)
+    prompt = (f"You are the taxonomy architect for a survey on '{run.topic}'. From the papers below, define "
+              f"exactly {n} distinct, non-overlapping themes that best organize this corpus. "
+              f'Return JSON only: a list of {n} objects, each {{"label": "<=4 words", '
+              f'"keywords": ["5-8 lowercase identifying terms"]}}. No prose.\nPapers:\n{listing}')
+    text = await stream_agent(run, "main", prompt, "taxonomy", "plan", "", max_tokens=int(env("TAXONOMY_TOKENS", "512")))
+
+    raw = parse_json_array(text)
+    themes: list[dict[str, Any]] = []
+    for t in raw[:n]:
+        if not isinstance(t, dict):
+            continue
+        label = str(t.get("label", "")).strip()
+        kws = [str(k).lower().strip() for k in (t.get("keywords") or []) if str(k).strip()]
+        if label:
+            themes.append({"label": label[:48], "keywords": kws})
+    if not themes:
+        return make_clusters(cards, n)  # robust fallback
+
+    assigned: dict[int, list[int]] = {i: [] for i in range(len(themes))}
+    for c in cards:
+        hay = " ".join(str(c.get(f, "")) for f in ("title", "method", "problem", "results")).lower()
+        best_i, best_score = 0, -1
+        for i, t in enumerate(themes):
+            score = sum(hay.count(kw) for kw in t["keywords"]) if t["keywords"] else 0
+            score += sum(1 for w in t["label"].lower().split() if len(w) > 3 and w in hay)
+            if score > best_score:
+                best_i, best_score = i, score
+        assigned[best_i].append(c["paperId"])
+
+    clusters = [{"id": i + 1, "label": t["label"], "keywords": t["keywords"], "paperIds": assigned[i]}
+                for i, t in enumerate(themes)]
+    nonempty = [c for c in clusters if c["paperIds"]]
+    clusters = nonempty or clusters
+    for i, c in enumerate(clusters):
+        c["id"] = i + 1
+    return clusters
+
+
+async def phase_analyze(run: Run, cards: list[dict[str, Any]]) -> dict[str, str]:
     await ms_start(run, "analyze")
     blob = compact_cards(cards)
+
+    # 1) Taxonomy: master proposes themes, papers assigned deterministically.
+    run.clusters = await build_taxonomy(run, cards, N_CLUSTERS)
+    clusters = run.clusters
+    await run.emit("cluster_done", {"clusters": clusters})
+
     for i, a in enumerate(ANALYSTS):
         wkey = WORKER_KEYS[i % len(WORKER_KEYS)]
         await register(run, f"an-{a['key']}", a["name"], "analyst", ENDPOINTS[wkey].model, endpoint_key=wkey)
@@ -766,32 +818,66 @@ async def phase_analyze(run: Run, cards: list[dict[str, Any]], clusters: list[di
         await register(run, f"dd-{c['id']}", f"Deep-dive: {c['label']}", "deepdive", ENDPOINTS[wkey].model, endpoint_key=wkey)
     await register(run, "grounding", "Grounding Critic", "grounding", ENDPOINTS["sub2"].model, endpoint_key="sub2")
 
-    async def analyst(i: int, a: dict[str, str]) -> tuple[str, str, str]:
+    analyst_tokens = int(env("ANALYST_TOKENS", "1024"))
+
+    # 2) Analysts v1: structured, evidence-cited.
+    async def analyst_v1(i: int, a: dict[str, str]) -> tuple[str, str, str]:
         wkey = WORKER_KEYS[i % len(WORKER_KEYS)]
-        prompt = (f"You are the {a['name']} for '{run.topic}'. Task: {a['focus']} Use only the cards. "
-                  f"Cite ids like [#id]. <160 words.\nCards:\n{blob}")
-        text = await stream_agent(run, wkey, prompt, f"an-{a['key']}", "analyst", a["name"], max_tokens=500)
+        prompt = (f"You are the {a['name']} for '{run.topic}'. Task: {a['focus']}\n"
+                  "Use ONLY the cards; cite EVERY claim with a [#id] that exists in the cards. "
+                  "Write Markdown with EXACTLY these sections:\n"
+                  "## Key findings (3-6 bullets, each ending with [#id])\n"
+                  "## Evidence & numbers (concrete metrics/results from the cards, each with [#id])\n"
+                  "## Confidence (high/medium/low + one-line reason)\n"
+                  "## Open questions (1-3 bullets)\n"
+                  f"350-450 words.\nCards:\n{blob}")
+        text = await stream_agent(run, wkey, prompt, f"an-{a['key']}", "analyst", a["name"], max_tokens=analyst_tokens)
         return a["key"], a["name"], text
 
     async def deepdive(i: int, c: dict[str, Any]) -> tuple[str, str, str]:
         wkey = WORKER_KEYS[i % len(WORKER_KEYS)]
         sub = compact_cards([card for card in cards if card["paperId"] in c["paperIds"]])
-        prompt = (f"Deep-dive on cluster '{c['label']}' for '{run.topic}'. Compare methods and results. "
-                  f"Cite [#id]. <150 words.\nCards:\n{sub}")
-        text = await stream_agent(run, wkey, prompt, f"dd-{c['id']}", "analyst", c["label"], max_tokens=400)
+        prompt = (f"Deep-dive on the theme '{c['label']}' for '{run.topic}'. Compare the papers' methods and "
+                  "results in detail, note the strongest result and the main disagreement. Cite [#id] for every "
+                  f"claim. 280-360 words.\nCards:\n{sub}")
+        text = await stream_agent(run, wkey, prompt, f"dd-{c['id']}", "analyst", c["label"], max_tokens=int(env("DEEPDIVE_TOKENS", "800")))
         return f"cluster:{c['id']}", f"Deep-dive: {c['label']}", text
 
-    tasks = [analyst(i, a) for i, a in enumerate(ANALYSTS)]
-    tasks += [deepdive(i, c) for i, c in enumerate(clusters)]
-    results = await asyncio.gather(*tasks)
+    analyst_results = await asyncio.gather(*[analyst_v1(i, a) for i, a in enumerate(ANALYSTS)])
+    deepdive_results = await asyncio.gather(*[deepdive(i, c) for i, c in enumerate(clusters)])
+    v1 = {key: text for key, _name, text in analyst_results}
+
+    # 3) Grounding critic reviews v1 and flags unsupported claims.
+    notes = "\n\n".join(f"### {name}\n{text}" for key, name, text in analyst_results)
+    gprompt = ("You are the grounding critic. For each analyst note below, point out claims that are NOT backed by "
+               "a valid [#id] citation, that overstate the cards, or that conflict with other analysts. Reference "
+               f"the analyst and the [#id]. Be specific. 250-400 words.\n\n{notes[:6000]}")
+    critique = await stream_agent(run, "sub2", gprompt, "grounding", "analyst", "grounding",
+                                  max_tokens=int(env("GROUNDING_TOKENS", "512")))
+
+    # 4) Revision pass: each analyst rewrites to fix flagged claims (same row re-streams).
+    name_by_key = {key: name for key, name, _t in analyst_results}
+
+    async def analyst_v2(i: int, a: dict[str, str]) -> tuple[str, str, str]:
+        wkey = WORKER_KEYS[i % len(WORKER_KEYS)]
+        prompt = (f"You are the {a['name']}. A grounding critic reviewed the analyses. Revise YOUR analysis: drop or "
+                  "fix unsupported/overstated claims, keep only statements with a valid [#id] that exists in the "
+                  "cards, and sharpen the Evidence section with concrete numbers. Keep the same four sections.\n\n"
+                  f"Critic notes:\n{preview(critique, 1800)}\n\nYour previous analysis:\n{v1[a['key']]}\n\nCards:\n{blob}")
+        text = await stream_agent(run, wkey, prompt, f"an-{a['key']}", "analyst", a["name"], max_tokens=analyst_tokens)
+        return a["key"], a["name"], text
+
+    revised = await asyncio.gather(*[analyst_v2(i, a) for i, a in enumerate(ANALYSTS)])
+
     analyses: dict[str, str] = {}
-    for key, name, text in results:
+    for key, name, text in revised:
         analyses[key] = text
         await run.emit("analyst_done", {"analyst": key, "name": name, "text": text})
+    for key, name, text in deepdive_results:
+        analyses[key] = text
+        await run.emit("analyst_done", {"analyst": key, "name": name, "text": text})
+    analyses["grounding"] = critique
 
-    gprompt = ("You are the grounding critic. Given the analyst notes, list which claims are well-grounded "
-               f"in cited papers and which are not. <120 words.\n{chr(10).join(analyses.values())[:4000]}")
-    await stream_agent(run, "sub2", gprompt, "grounding", "analyst", "grounding", max_tokens=300)
     await ms_done(run, "analyze")
     return analyses
 
@@ -801,8 +887,10 @@ async def phase_synthesize(run: Run, cards: list[dict[str, Any]], analyses: dict
     await register(run, "synth", "Report Synthesizer", "synthesis", ENDPOINTS["main"].model, endpoint_key="main")
     sections = "\n\n".join(f"## {k}\n{v}" for k, v in analyses.items())
     prompt = (f"Write the final research report on '{run.topic}'. Sections: Executive summary, Taxonomy, "
-              "Comparison table, Trends, Consensus & open debates, Gaps & future directions. Keep [#id] "
-              f"citations. Markdown.\n\nAnalyst sections:\n{sections[:6000]}")
+              "Comparison table, Trends, Consensus & open debates, Gaps & future directions. "
+              "Ground every claim with [#id] citations drawn from the analyst sections, and reference at "
+              "least 15 distinct papers across the report. Markdown.\n\nAnalyst sections:\n"
+              f"{sections[:9000]}")
     report = await stream_agent(run, "main", prompt, "synth", "report", "", max_tokens=MAX_TOKENS, report=True)
     await run.emit("synthesis_complete", {"agent": "synth"})
     await ms_done(run, "synthesize")
@@ -830,14 +918,24 @@ def quality_gate(cards: list[dict[str, Any]], report: str, clusters: list[dict[s
         return {"pass": False, "coverage": 0.0, "groundedRate": 0.0, "clusterCoverage": 0.0, "reason": "no cards"}
     filled = sum(1 for c in cards if all(str(c.get(f, "")).strip() for f in ("problem", "method", "results")))
     coverage = round(filled / len(cards), 3)
+    valid_ids = {int(c["paperId"]) for c in cards}
     cited = set(int(x) for x in re.findall(r"#(\d+)", report))
-    grounded = round(len(cited) / len(cards), 3)
+    valid_cited = cited & valid_ids
+    invalid_citations = len(cited - valid_ids)  # hallucinated references to non-existent papers
+    grounded = round(len(valid_cited) / len(cards), 3)
     clustered = sum(len(c["paperIds"]) for c in clusters)
     cluster_cov = round(clustered / len(cards), 3)
-    passed = coverage >= 0.7 and grounded >= 0.2
+    themes_nonempty = sum(1 for c in clusters if c["paperIds"])
+    passed = coverage >= 0.7 and grounded >= 0.2 and invalid_citations == 0 and themes_nonempty >= 2
+    reasons = []
+    if coverage < 0.7: reasons.append("low card coverage")
+    if grounded < 0.2: reasons.append("weak grounding")
+    if invalid_citations: reasons.append(f"{invalid_citations} invalid citation(s)")
+    if themes_nonempty < 2: reasons.append("themes collapsed")
     return {"pass": passed, "coverage": coverage, "groundedRate": grounded,
-            "clusterCoverage": cluster_cov, "citedPapers": len(cited),
-            "reason": "ok" if passed else "below threshold → expand / re-analyze weak clusters"}
+            "clusterCoverage": cluster_cov, "citedPapers": len(valid_cited),
+            "invalidCitations": invalid_citations, "themes": themes_nonempty,
+            "reason": "ok" if passed else " · ".join(reasons) + " → re-analyze weak themes"}
 
 
 # --------------------------------------------------------------------------- #
@@ -895,6 +993,26 @@ def parse_json_object(text: str) -> dict[str, Any]:
             except json.JSONDecodeError:
                 pass
     return {}
+
+
+def parse_json_array(text: str) -> list[Any]:
+    cleaned = clean_model_text(text)
+    try:
+        v = json.loads(cleaned)
+        if isinstance(v, list):
+            return v
+        if isinstance(v, dict):
+            for val in v.values():
+                if isinstance(val, list):
+                    return val
+    except json.JSONDecodeError:
+        m = re.search(r"\[.*\]", cleaned, re.DOTALL)
+        if m:
+            try:
+                return json.loads(m.group(0))
+            except json.JSONDecodeError:
+                pass
+    return []
 
 
 # --------------------------------------------------------------------------- #

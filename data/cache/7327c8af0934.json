@@ -1,0 +1,18 @@
+{
+  "key": "7327c8af0934",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 500,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "b2c6f2a48870",
+  "text": "<think>\n\n</think>\n\nThe provided cards do not relate to 'efficient LLM inference on NPUs'. Card [#1] discusses discontinuities in Maximum-Entropy Inference, while Card [#2] covers causal inference using algebraic geometry. Neither card addresses LLM inference, NPUs, or reproducibility of code/data/checkpoints. Thus, no relevant information is available for the task.",
+  "usage": {
+    "promptTokens": 199,
+    "completionTokens": 80
+  }
+}

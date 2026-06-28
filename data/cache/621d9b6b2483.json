@@ -1,0 +1,18 @@
+{
+  "key": "621d9b6b2483",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 800,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "62a72919ac21",
+  "text": "<think>\n\n</think>\n\nThe theme of **NPU architecture design for efficient LLM inference** has seen significant advancements, with several papers proposing novel methods to enhance performance, memory efficiency, and energy savings. Among the most impactful contributions is **NeuPIMs** [41], which achieves a **3.0x speedup** over NPU-only systems by leveraging heterogeneous acceleration with PIM devices. This result stands out as the strongest in terms of performance gain. However, there is a notable disagreement regarding the **memory efficiency** of different approaches. For instance, **SqueezeNeRF** [18] achieves **60x memory efficiency** over FastNeRF, while **NAWQ-SR** [22] improves visual quality through hybrid-precision quantization. These methods highlight the trade-off between memory usage and inference speed.\n\nAnother key area of focus is **on-device inference**, where **llm.npu** [53] demonstrates **32.8x end-to-end speedup** and **30.7x energy savings**, showcasing the potential of NPUs in edge computing. **P3-LLM** [150] further advances this by introducing a **hybrid-precision NPU-PIM accelerator**, achieving higher accuracy than existing quantization methods. Meanwhile, **TPI-LLM** [64] and **FlexNPU** [191] emphasize **compute and memory efficiency**, with TPI-LLM reducing **token latency by over 80%** and FlexNPU offering **no measurable inference overhead**.\n\nDespite these advancements, challenges remain in **heterogeneous workload management** and **memory-bound bottlenecks**. **A-IO** [176] and **CaMDN** [104] address these issues, with CaMDN achieving **2.56x model speedup** through memory optimization. The **strongest result** in terms of performance and efficiency is **NeuPIMs** [41], while the **main disagreement** lies in the optimal balance between memory efficiency and computational speed, with no single approach dominating all aspects.",
+  "usage": {
+    "promptTokens": 5657,
+    "completionTokens": 444
+  }
+}

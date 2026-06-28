@@ -1,0 +1,18 @@
+{
+  "key": "4192aa367b1b",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "4fcd115ee2c5",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Prior studies overlook tool execution costs in LLM-based tool planning, leading to expensive and inefficient plans.\",\n  \"method\": \"Proposes CATP-LLM framework with a cost-aware offline reinforcement learning algorithm and a tool planning language for multi-branch non-sequential plans.\",\n  \"datasets\": \"OpenCATP: 11,100 evaluation samples from diverse tasks.\",\n  \"metrics\": \"Plan quality improvement (1.5%-93.9%) compared to GPT-4 and Llama2-7B.\",\n  \"results\": \"CATP-LLM outperforms GPT-4 even with Llama2-7B as backbone, showing significant improvements in plan quality.\",\n  \"limitations\": \"Lack of public cost-related datasets prior to OpenCATP's release.\",\n  \"hardware\": \"Not specified in the document.\"\n}",
+  "usage": {
+    "promptTokens": 430,
+    "completionTokens": 187
+  }
+}

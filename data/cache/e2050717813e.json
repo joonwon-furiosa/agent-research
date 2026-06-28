@@ -1,0 +1,18 @@
+{
+  "key": "e2050717813e",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 1024,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "ce63a1b5f4a6",
+  "text": "**2010: Introduction of Secure Key Agreement Schemes**\n\nThe field of efficient inference on NPUs began with the introduction of the Efficient Password-Typed Key Agreement Scheme in 2010 [#1]. This method, Enhanced Verifier Typed Key Agreement Scheme, provided resistance against password guessing attacks and stolen verifier attacks.\n\n**2013: Discovery of Discontinuities in Maximum-Entropy Inference**\n\nIn 2013, researchers discovered discontinuities in the maximum-entropy inference method, a pure quantum phenomenon [#2]. This finding laid the groundwork for further research in the field.\n\n**2015: Advancements in Causal Inference and Variational Inference**\n\nIn 2015, two significant advancements were made. The first was the introduction of causal inference via algebraic geometry, which used computational algebraic geometry and Groebner bases to constrain joint distributions and develop an inductive scheme for classification [#3]. The second was the development of stochastic collapsed variational inference for sequential data, which proved more efficient and accurate than stochastic variational inference [#4].\n\n**2016: Inference Networks and Stochastic Inference**\n\nIn 2016, researchers introduced inference networks for sequential Monte Carlo in graphical models, which enabled the learning of high-quality proposal distributions for accelerating sequential Monte Carlo [#5]. Additionally, efficient stochastic inference of bitwise deep neural networks was achieved using ensemble decisions based on multiple stochastically sampled network models, resulting in a 5.81% best classification error on CIFAR-10 test set [#6]. Robust variational inference was also introduced, which provided a small improvement over non-robust evidence lower bound on original datasets and an advantage over evidence lower bound on synthetic datasets [#7].\n\n**2017: Truncation-Free Hybrid Inference**\n\nIn 2017, researchers developed truncation-free hybrid inference for DPMM, which combined MCMC and variational methods for more efficient updates and increased model flexibility [#8].\n\n**2018: Advancements in Low-Precision Inference and Likelihood-Free Inference**\n\nIn 2018, significant advancements were made in low-precision inference and likelihood-free inference. Highly efficient 8-bit low-precision inference of convolutional neural networks was achieved using the IntelCaffe framework, resulting in improved throughput and latency [#9]. Likelihood-free inference with emulator networks was also introduced, which enabled accurate and efficient inference on high-dimensional problems challenging for conventional ABC approaches [#10]. Additionally, efficient particle smoothing for Bayesian inference in dynamic survival models was developed, which resulted in an effective sample size more than two orders of magnitude larger than MCMC samplers [#11]. Finally, the theory and algorithm of ergodic inference were established, providing a new theoretical inference framework based on the fundamental property of ergodic transformations [#12].",
+  "usage": {
+    "promptTokens": 776,
+    "completionTokens": 560
+  }
+}

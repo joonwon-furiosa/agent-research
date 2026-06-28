@@ -1,0 +1,18 @@
+{
+  "key": "2f407851ec21",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 500,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "74d28e3f09d4",
+  "text": "**Theme Structure: Efficient LLM Inference on NPUs**\n\n1. **Inference Methods**\n   - **Maximum-Entropy Inference** [#1]\n   - **Ergodic Inference** [#4]\n   - **Particle Smoothing** [#3]\n   - **Causal Inference via Algebraic Geometry** [#2]\n\n2. **Computational Methods**\n   - **Groebner Bases** [#2]\n   - **Particle Filters** [#3]\n\n3. **Results and Applications**\n   - **Discontinuities in Inference** [#1]\n   - **Inductive Scheme for Causal Structures** [#2]\n   - **Effective Sample Size** [#3]\n   - **Theoretical Foundation of Ergodic Inference** [#4]",
+  "usage": {
+    "promptTokens": 328,
+    "completionTokens": 158
+  }
+}

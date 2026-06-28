@@ -1,0 +1,18 @@
+{
+  "key": "f89a067a5905",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "430364c15c4f",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"LLM Ensemble involves using multiple large language models to handle user queries during downstream inference, leveraging their individual strengths.\",\n  \"method\": \"Taxonomy-based classification of methods into 'ensemble-before-inference', 'ensemble-during-inference', and 'ensemble-after-inference'.\",\n  \"datasets\": \"Not explicitly mentioned in the abstract, but related benchmarks and applications are discussed.\",\n  \"metrics\": \"Not explicitly mentioned in the abstract, but performance evaluation is implied through benchmarking and application reviews.\",\n  \"results\": \"A systematic review of recent developments in LLM Ensemble, including a curated list of papers available at the provided GitHub link.\",\n  \"limitations\": \"The abstract does not specify limitations, but potential limitations may include computational complexity and resource requirements.\",\n  \"hardware\": \"Not explicitly mentioned in the abstract.\"\n}",
+  "usage": {
+    "promptTokens": 296,
+    "completionTokens": 175
+  }
+}

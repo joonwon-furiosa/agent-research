@@ -1,0 +1,18 @@
+{
+  "key": "9e3a5f4c507d",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "dc0702d93331",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Large language models (LLMs) have large sizes and limited hardware resources, making deployment on edge devices challenging.\",\n  \"method\": \"Activation-aware Weight Quantization (AWQ), a hardware-friendly approach for LLM low-bit weight-only quantization.\",\n  \"datasets\": [\"language modeling\", \"coding\", \"math\", \"instruction-tuned LMs\", \"multi-modal LMs\"],\n  \"metrics\": [\"quantization error\", \"speedup\", \"model size reduction\", \"generalization performance\"],\n  \"results\": \"AWQ outperforms existing work on various benchmarks. It achieves excellent quantization performance for instruction-tuned LMs and multi-modal LMs. TinyChat offers more than 3x speedup over Huggingface FP16 implementation on desktop and mobile GPUs. It enables deployment of 70B Llama-2 model on mobile GPUs.\",\n  \"limitations\": \"AWQ does not rely on backpropagation or reconstruction, which may limit its adaptability in certain scenarios. It requires offline activation statistics collection.\",\n  \"hardware\": \"Mobile GPUs, desktop GPUs\"\n}",
+  "usage": {
+    "promptTokens": 465,
+    "completionTokens": 232
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "b4c95e2a2922",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "de359397b6e2",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Mixture-of-Experts (MoE) LLMs are challenging for Apple Silicon NPUs due to dynamic tensor shapes, irregular operators, and high dispatch/synchronization overhead during prefill.\",\n  \"method\": \"NPUMoE, a runtime inference engine that offloads dense, static computation to NPU while preserving CPU/GPU fallback paths. It uses offline calibration to estimate expert capacity and popularity, implementing static tiers, grouped expert execution, and load-aware expert compute graph residency.\",\n  \"datasets\": \"Three representative MoE LLMs and four long-context workloads.\",\n  \"metrics\": \"Latency, energy efficiency, CPU-cycle usage.\",\n  \"results\": \"NPUMoE reduces latency by 1.32x-5.55x, improves energy efficiency by 1.81x-7.37x, and reduces CPU-cycle usage by 1.78x-5.54x compared to baselines.\",\n  \"limitations\": \"NPUMoE relies on offline calibration and may not handle all dynamic operations efficiently.\",\n  \"hardware\": \"Apple M-series devices with Apple Neural Engine (ANE) NPUs.\"\n}",
+  "usage": {
+    "promptTokens": 439,
+    "completionTokens": 249
+  }
+}

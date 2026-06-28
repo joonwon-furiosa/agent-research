@@ -1,0 +1,18 @@
+{
+  "key": "792df41485d6",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "6b2363d542c5",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Efficient deployment of large language models (LLMs) for diverse inference use cases requires optimized hardware platforms with adequate computing, memory, and network resources.\",\n  \"method\": \"GenZ, an analytical tool that estimates LLM inference performance metrics based on model architectures, serving optimizations, and AI platform design parameters.\",\n  \"datasets\": \"Real hardware platforms running various different LLM models.\",\n  \"metrics\": \"Compute, memory capacity, memory bandwidth, network latency, and network bandwidth requirements.\",\n  \"results\": \"Max geomean error of 5.82, insights into architectural choices, and guidance for AI engineers and computer architects.\",\n  \"limitations\": \"The tool's accuracy depends on the validity of assumptions made during the modeling process and the availability of real-world data for validation.\",\n  \"hardware\": \"Various real hardware platforms used for validation.\"\n}",
+  "usage": {
+    "promptTokens": 484,
+    "completionTokens": 184
+  }
+}

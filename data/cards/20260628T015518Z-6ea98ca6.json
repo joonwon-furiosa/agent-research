@@ -1,0 +1,33 @@
+{
+  "runId": "20260628T015518Z-6ea98ca6",
+  "cards": [
+    {
+      "paperId": 1,
+      "title": "Discontinuities in the Maximum-Entropy Inference",
+      "year": "2013",
+      "url": "http://arxiv.org/abs/1308.6126v1",
+      "modelKey": "sub1",
+      "problem": "Discontinuities in the Maximum-Entropy Inference of a finite-level quantum system",
+      "method": "Maximum-Entropy Inference",
+      "datasets": "Quantum system with linear constraints and expected values of fixed observables",
+      "metrics": "Characterization of discontinuities in terms of the openness of the linear map",
+      "results": "Existence of discontinuities in the inference method for non-commuting observables",
+      "limitations": "Inference method is continuous for mutually commuting observables",
+      "hardware": "Quantum system with finite levels"
+    },
+    {
+      "paperId": 2,
+      "title": "Causal inference via algebraic geometry: feasibility tests for functional causal structures with two binary observed variables",
+      "year": "2015",
+      "url": "http://arxiv.org/abs/1506.03880v2",
+      "modelKey": "sub2",
+      "problem": "Inferring causal relations from uncontrolled statistical data with two binary observed variables using algebraic geometry tools.",
+      "method": "Computational algebraic geometry, specifically Groebner bases, to classify functional causal structures and derive constraints on joint distributions.",
+      "datasets": "Uncontrolled statistical data with two binary observed variables.",
+      "metrics": "Identifiability of causal parameters, constraints on joint distributions for observational equivalence classes.",
+      "results": "Inductive scheme for classifying causal structures, procedures for deriving necessary and sufficient conditions for joint distributions, and methods for determining identifiable causal parameters.",
+      "limitations": "Focus on two binary observed variables; potential complexity in extending to more variables or non-binary cases.",
+      "hardware": "Not specified in the document."
+    }
+  ]
+}

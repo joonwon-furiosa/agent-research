@@ -1,0 +1,18 @@
+{
+  "key": "bd2ed5042329",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "9dab260f507c",
+  "text": "{\n  \"problem\": \"Efficient Mixture-of-Experts Inference in memory-constrained environments\",\n  \"method\": \"ExpertFlow: a lightweight MoE inference system with predictive expert caching and token scheduling\",\n  \"datasets\": \"Not specified\",\n  \"metrics\": \"GPU memory usage, inference throughput\",\n  \"results\": \"Up to 93.72% reduction in GPU memory usage, up to 10x improvement in inference throughput\",\n  \"limitations\": \"Not specified\",\n  \"hardware\": \"Single-GPU device\"\n}",
+  "usage": {
+    "promptTokens": 380,
+    "completionTokens": 111
+  }
+}

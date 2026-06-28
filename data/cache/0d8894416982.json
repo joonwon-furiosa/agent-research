@@ -1,0 +1,18 @@
+{
+  "key": "0d8894416982",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "7f3821f8e749",
+  "text": "{\n  \"problem\": \"Integrating LLMs and Knowledge Graphs for natural language processing tasks\",\n  \"method\": \"Observation-Driven Agent (ODA) framework with global observation, recursive observation mechanism, and cyclical paradigm of observation, action, and reflection\",\n  \"datasets\": \"Multiple datasets (not specified by name)\",\n  \"metrics\": \"Accuracy\",\n  \"results\": {\n    \"accuracy_improvement_1\": 12.87,\n    \"accuracy_improvement_2\": 8.9\n  },\n  \"limitations\": \"Not specified\",\n  \"hardware\": \"Not specified\"\n}",
+  "usage": {
+    "promptTokens": 313,
+    "completionTokens": 130
+  }
+}

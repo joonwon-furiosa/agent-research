@@ -1,0 +1,18 @@
+{
+  "key": "51f7aa1e1c58",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "3e9d55ccf0b5",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"LLMs struggle with tasks requiring detailed planning and decision-making in complex action spaces, despite their strong generalization and zero-shot capabilities.\",\n  \"method\": \"STRATEGIST integrates LLMs to search and update high-level strategies (as text), which are then refined and executed by low-level Monte Carlo Tree Search (MCTS). It uses population-based self-play simulations to optimize strategies without training data.\",\n  \"datasets\": [\"Game of Pure Strategy (GOPS)\", \"The Resistance: Avalon\"],\n  \"metrics\": [\"Performance against traditional RL methods\", \"Performance against other LLM-based skill acquisition techniques\", \"Performance against human players\"],\n  \"results\": \"Agents equipped with STRATEGIST outperform those trained with traditional RL methods, other LLM-based skill acquisition techniques, and pre-existing LLM agents across both game environments, achieving comparable performance against human players.\",\n  \"limitations\": \"STRATEGIST requires complex integration of LLMs and MCTS, and may not generalize easily to all types of decision-making tasks.\",\n  \"hardware\": \"Not specified in the document.\"\n}",
+  "usage": {
+    "promptTokens": 328,
+    "completionTokens": 229
+  }
+}

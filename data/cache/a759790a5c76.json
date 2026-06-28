@@ -1,0 +1,18 @@
+{
+  "key": "a759790a5c76",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "d6ceeb26cb30",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Deriving time-averaged active inference from control principles\",\n  \"method\": \"Optimal control principles to formulate infinite-horizon, average-surprise active inference\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": \"Unified objective functional for sensorimotor control with varying reference states\",\n  \"limitations\": [],\n  \"hardware\": []\n}",
+  "usage": {
+    "promptTokens": 237,
+    "completionTokens": 84
+  }
+}

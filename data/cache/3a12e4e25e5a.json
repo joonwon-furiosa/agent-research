@@ -1,0 +1,18 @@
+{
+  "key": "3a12e4e25e5a",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "d05400a6fdfa",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Existing safety assurance methods for LLMs are vulnerable to jailbreak attacks, and inference scaling has not been explored in the context of safety assurance.\",\n  \"method\": \"SAFFRON, a novel inference scaling paradigm for safety assurance, including a multifurcation reward model (MRM), partial supervision training objective, conservative exploration constraint, and Trie-based key-value caching strategy.\",\n  \"datasets\": [\"Safety4M\"],\n  \"metrics\": [\"Safety effectiveness\", \"Robustness against jailbreak attacks\"],\n  \"results\": \"SAFFRON outperforms conventional inference scaling techniques in safety contexts, achieving results comparable to or better than Best-of-N Sampling. The method is validated through extensive experiments.\",\n  \"limitations\": \"The method relies on a reward model, which may introduce biases. The computational overhead of the reward model may still be significant in some scenarios.\",\n  \"hardware\": \"Not specified in the document.\"\n}",
+  "usage": {
+    "promptTokens": 451,
+    "completionTokens": 196
+  }
+}

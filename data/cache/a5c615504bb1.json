@@ -1,0 +1,18 @@
+{
+  "key": "a5c615504bb1",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "715207c26fad",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"LLMs deployed on mobile devices face challenges due to high computational, memory, and energy demands. Current DVFS governors for CPU, GPU, and memory operate independently, leading to inefficiencies in LLM inference.\",\n  \"method\": \"FUSE - a unified energy-aware governor designed to optimize energy efficiency of LLM inference on mobile devices by coordinating CPU, GPU, and memory frequencies.\",\n  \"datasets\": [\"ShareGPT\"],\n  \"metrics\": [\"time-to-first-token\", \"time-per-output-token\", \"energy-per-token\"],\n  \"results\": \"FUSE reduces time-to-first-token by 7.0%-16.9% and time-per-output-token by 25.4%-36.8% on average with the same energy-per-token for various mobile LLM models.\",\n  \"limitations\": \"The study focuses on specific LLM models and mobile devices, and the effectiveness of FUSE may vary across different hardware configurations and workloads.\",\n  \"hardware\": \"Mobile devices with CPU, GPU, and memory components\"\n}",
+  "usage": {
+    "promptTokens": 429,
+    "completionTokens": 223
+  }
+}

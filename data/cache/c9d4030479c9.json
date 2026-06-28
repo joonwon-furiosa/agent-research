@@ -1,0 +1,18 @@
+{
+  "key": "c9d4030479c9",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "574be1ffae86",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Training large-scale fully binarized LLMs from scratch to match the performance of full-precision counterparts.\",\n  \"method\": \"Autoregressive Distillation (AD) loss with equivalent model dimensions and training data volume as regular LLM pretraining.\",\n  \"datasets\": \"Not explicitly mentioned, but implies standard LLM pretraining datasets.\",\n  \"metrics\": \"Perplexity and task-specific effectiveness.\",\n  \"results\": \"Competitive results in perplexity and task-specific effectiveness compared to full-precision LLMs.\",\n  \"limitations\": \"Pretrained weight is not necessary for training binarized LLMs from scratch, but the method may require specialized hardware for optimal performance.\",\n  \"hardware\": \"Future specialized hardware tailored for fully 1-bit LLMs.\"\n}",
+  "usage": {
+    "promptTokens": 351,
+    "completionTokens": 169
+  }
+}

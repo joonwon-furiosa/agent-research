@@ -1,0 +1,18 @@
+{
+  "key": "4bce95c4b60b",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "b55180b8e41a",
+  "text": "{\n  \"problem\": \"Efficient LLM inference pipeline\",\n  \"method\": \"LLM-empowered response length perception and sequence scheduling\",\n  \"datasets\": \"Real-world instruction datasets\",\n  \"metrics\": \"Inference throughput\",\n  \"results\": \"86% improvement in inference throughput\",\n  \"limitations\": \"Not specified\",\n  \"hardware\": \"Not specified\"\n}",
+  "usage": {
+    "promptTokens": 310,
+    "completionTokens": 79
+  }
+}

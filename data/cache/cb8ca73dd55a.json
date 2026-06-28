@@ -1,0 +1,18 @@
+{
+  "key": "cb8ca73dd55a",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "e5f39d10bd20",
+  "text": "{\n  \"problem\": \"Efficient management of significant query loads in Large Language Model (LLM) inference serving\",\n  \"method\": \"UELLM (Unified and Efficient approach for LLM Inference Serving)\",\n  \"datasets\": \"Not specified\",\n  \"metrics\": \"Inference latency, GPU utilization, throughput, SLO violation rates\",\n  \"results\": {\n    \"inference latency\": \"72.3% to 90.3% reduction\",\n    \"GPU utilization\": \"1.2X to 4.1X enhancement\",\n    \"throughput\": \"1.92X to 4.98X increase\"\n  },\n  \"limitations\": \"Not specified\",\n  \"hardware\": \"GPUs\"\n}",
+  "usage": {
+    "promptTokens": 418,
+    "completionTokens": 151
+  }
+}

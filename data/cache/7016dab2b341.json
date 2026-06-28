@@ -1,0 +1,18 @@
+{
+  "key": "7016dab2b341",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "50a77fce0547",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"High-concurrency deployment of large language models (LLMs) in financial applications is bottlenecked by KV cache memory overhead, which increases infrastructure costs and limits scalability.\",\n  \"method\": \"YouZhi-LLM employs a layer-adaptive GQA-to-MLA transition framework that dynamically assigns per-layer FreqFold sizes to maximize KV-cache compression while minimizing perplexity degradation. It integrates generalized knowledge distillation with financial-specific supervised fine-tuning using the Huawei Ascend ecosystem.\",\n  \"datasets\": \"Financial-specific datasets (not explicitly named in the abstract).\",\n  \"metrics\": \"Average financial benchmark score, maximum concurrency, accuracy gain, perplexity degradation.\",\n  \"results\": \"YouZhi-7B shows a 12.3% improvement in average financial benchmark score and a 2.69× increase in maximum concurrency. YouZhi-14B achieves a 7.0% accuracy gain and a 2.43× concurrency boost. Perplexity degradation is reduced by up to 35% compared to uniform baselines.\",\n  \"limitations\": \"The document does not explicitly mention limitations.\",\n  \"hardware\": \"Huawei Ascend NPUs, vLLM-Ascend\"\n}",
+  "usage": {
+    "promptTokens": 408,
+    "completionTokens": 261
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "aa1f4e7550e2",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 800,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "216e582d4254",
+  "text": "<think>\n\n</think>\n\nCluster 'Quantization' for efficient LLM inference on NPUs involves several methods aimed at reducing computational and memory overhead while maintaining model performance. **Reliability-Aware Quantization** [#16] addresses aging effects in NPUs by eliminating guardbands, achieving a 3% average accuracy loss over 10 years and 23% higher performance. **NAWQ-SR** [#22] employs hybrid-precision quantization and a runtime neural image codec, improving visual quality and speed in on-device super-resolution tasks. **AWQ** [#26] introduces activation-aware weight quantization, offering hardware-friendly low-bit weight-only quantization and outperforming existing methods on various benchmarks. **QUICK** [#38] focuses on GPU inference, achieving up to 1.91x speedup and 1.94x throughput gain through quantization-aware interleaving and conflict-free kernels. **Any-Precision LLM** [#39] enables low-cost deployment of multiple LLMs with varying bit-widths using post-training quantization, achieving state-of-the-art model quality and throughput. While these methods target different hardware (NPU, GPU, CPU), they collectively highlight the importance of precision-aware quantization in optimizing LLM inference efficiency and performance. Each approach balances accuracy, speed, and resource utilization, reflecting the evolving landscape of efficient LLM deployment.",
+  "usage": {
+    "promptTokens": 556,
+    "completionTokens": 286
+  }
+}

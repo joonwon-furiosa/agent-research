@@ -1,0 +1,18 @@
+{
+  "key": "bd2ff746bb7b",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "6bbe3788691c",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Efficient edge inference for ternary large language models (LLMs) remains underexplored despite the emergence of 1-bit LLMs like BitNet b1.58.\",\n  \"method\": \"Bitnet.cpp, an inference system optimized for BitNet b1.58 and ternary LLMs, incorporates a novel mixed-precision matrix multiplication (mpGEMM) library with two core solutions: Ternary Lookup Table (TL) and Int2 with a Scale (I2_S).\",\n  \"datasets\": \"Not explicitly mentioned in the abstract.\",\n  \"metrics\": \"Speed improvements over full-precision and low-bit baselines (6.25x and 2.32x respectively).\",\n  \"results\": \"Bitnet.cpp achieves significant speedups, setting new benchmarks in the field of efficient edge inference for ternary LLMs.\",\n  \"limitations\": \"The document does not specify limitations.\",\n  \"hardware\": \"Not explicitly mentioned in the abstract.\"\n}",
+  "usage": {
+    "promptTokens": 410,
+    "completionTokens": 215
+  }
+}

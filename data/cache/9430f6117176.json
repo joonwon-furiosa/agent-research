@@ -1,0 +1,18 @@
+{
+  "key": "9430f6117176",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "9202ce7c1e16",
+  "text": "{\n  \"problem\": \"Quantized Image Super-Resolution on Mobile NPUs\",\n  \"method\": \"INT8 models for high-quality 3X image upscaling\",\n  \"datasets\": \"DIV2K\",\n  \"metrics\": \"Runtime performance on Synaptics VS680 Smart Home board\",\n  \"results\": \"Up to 60 FPS rate when reconstructing Full HD resolution images\",\n  \"limitations\": \"Computational and memory constraints on low-power mobile NPUs\",\n  \"hardware\": \"Synaptics VS680 Smart Home board with edge NPU\"\n}",
+  "usage": {
+    "promptTokens": 343,
+    "completionTokens": 117
+  }
+}

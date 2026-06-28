@@ -1,0 +1,18 @@
+{
+  "key": "c58f44bbf05a",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "7a1f80363b21",
+  "text": "{\n  \"problem\": \"Amortizing inference in directed graphical models\",\n  \"method\": \"Learning heuristic approximations to stochastic inverses for use as proposal distributions in sequential Monte Carlo methods\",\n  \"datasets\": \"Not specified\",\n  \"metrics\": \"Not specified\",\n  \"results\": \"High-quality proposal distributions for accelerating sequential Monte Carlo\",\n  \"limitations\": \"Not specified\",\n  \"hardware\": \"Not specified\"\n}",
+  "usage": {
+    "promptTokens": 241,
+    "completionTokens": 88
+  }
+}

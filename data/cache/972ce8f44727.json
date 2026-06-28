@@ -1,0 +1,18 @@
+{
+  "key": "972ce8f44727",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "12dd2df49c5c",
+  "text": "{\n  \"problem\": \"Low-precision training techniques for large language models\",\n  \"method\": \"Comparative study of HiFloat4 and MXFP4 formats on Huawei Ascend NPUs\",\n  \"datasets\": \"Large-scale training settings on Ascend NPU clusters\",\n  \"metrics\": \"Compute throughput, memory efficiency, numerical degradation\",\n  \"results\": \"Up to 4x improvements in compute throughput and memory efficiency, relative error within 1% of full-precision baselines\",\n  \"limitations\": \"Not specified\",\n  \"hardware\": \"Huawei Ascend NPUs, Ascend NPU clusters\"\n}",
+  "usage": {
+    "promptTokens": 417,
+    "completionTokens": 129
+  }
+}

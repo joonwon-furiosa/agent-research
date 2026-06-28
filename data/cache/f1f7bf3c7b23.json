@@ -1,0 +1,18 @@
+{
+  "key": "f1f7bf3c7b23",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 800,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "36965c0173bb",
+  "text": "**Energy & Performance Optimization for Efficient LLM Inference on NPUs**\n\nThe theme of energy and performance optimization for efficient LLM inference on NPUs has garnered significant attention in recent years. Various papers have proposed innovative methods to improve the efficiency of LLM inference on NPUs, resulting in substantial improvements in throughput, latency, and energy consumption.\n\n**Strongest Result:**\n\nThe strongest result is achieved by **DynamoLLM** (2024) [ #55 ], which proposes an energy-management framework for LLM inference environments. The framework achieves 53% energy conservation, 38% reduction in operational carbon emissions, and 61% cost reduction.\n\n**Main Disagreement:**\n\nThe main disagreement lies in the choice of optimization techniques. Some papers, such as **Splitwise** (2023) [ #33 ], propose phase splitting of LLM inference requests, while others, like **Anda** (2024) [ #75 ], suggest adaptive data formats with group-shared exponent bits and dynamic mantissa bit allocation. The choice of optimization technique depends on the specific use case and hardware platform.\n\n**Comparison of Papers:**\n\n* **IntelCaffe** (2018) [ #9 ] proposes an 8-bit low precision inference framework with model optimization techniques, achieving 1.38X-2.9X improvement in throughput and 1.35X-3X improvement in latency.\n* **FBI-LLM** (2024) [ #54 ] proposes autoregressive distillation for fully binarized LLMs, achieving competitive results in perplexity and task-specific effectiveness compared to full-precision LLMs.\n* **ELIS** (2025) [ #105 ] proposes an efficient LLM iterative scheduling system with response length predictor, achieving up to 19.6% reduction in average job completion time.\n* **EdgeInfinite-Instruct** (2025) [ #124 ] proposes a segmented supervised fine-tuning strategy tailored to long-sequence tasks, improving domain-specific performance while maintaining efficiency on NPU-accelerated edge devices.\n\n**Conclusion:**\n\nThe theme of energy and performance optimization for efficient LLM inference on NPUs has seen significant advancements in recent years. The strongest result is achieved by **DynamoLLM**, which proposes an energy-management framework for LLM inference environments. The main disagreement lies in the choice of optimization techniques, and the choice of technique depends on the specific use case and hardware platform.",
+  "usage": {
+    "promptTokens": 2905,
+    "completionTokens": 501
+  }
+}

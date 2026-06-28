@@ -1,0 +1,18 @@
+{
+  "key": "6dcf07066ff2",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "fc990e43e634",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"LLM inference on NPUs is slower than CPU counterparts due to poor performance on non-GEMM computations like dequantization.\",\n  \"method\": \"Propose table lookup to subsume unsupported hardware operations, using fused two-level table-based dequantization and concurrency-hierarchy-guided tiling for unified table layout and tiling.\",\n  \"datasets\": [],\n  \"metrics\": \"1.4x speedup for prefill, 3.1x speedup for decoding, 84% energy savings compared to baseline NPU methods.\",\n  \"results\": \"Achieved significant speedup and energy savings in LLM inference on NPUs through the proposed table lookup method.\",\n  \"limitations\": \"Current works either disaggregate prefill on NPUs and decoding on CPUs or put both on NPUs with accuracy loss.\",\n  \"hardware\": \"NPUs (Neural Processing Units)\"\n}",
+  "usage": {
+    "promptTokens": 398,
+    "completionTokens": 191
+  }
+}

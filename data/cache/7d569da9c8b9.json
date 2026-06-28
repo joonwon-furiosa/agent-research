@@ -1,0 +1,18 @@
+{
+  "key": "7d569da9c8b9",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "c314f25a2470",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"LLM inference on edge NPUs is constrained by limited on-chip memory capacity and high energy consumption from periodic refresh of high-density eDRAM.\",\n  \"method\": \"SHIELD, a lifecycle-aware segmented eDRAM architecture that isolates sign and exponent fields from mantissa, disables refresh for transient QO mantissas, and applies relaxed refresh to persistent KV mantissas.\",\n  \"datasets\": [\"WikiText-2\", \"PIQA\", \"ARC-Easy\"],\n  \"metrics\": [\"eDRAM refresh energy\", \"accuracy\"],\n  \"results\": \"SHIELD reduces eDRAM refresh energy by 35% relative to a standard-refresh baseline while preserving accuracy on WikiText-2, PIQA, and ARC-Easy.\",\n  \"limitations\": \"Transient and error-resilient QO activations are largely overlooked in prior work.\",\n  \"hardware\": \"Edge Neural Processing Units (NPUs)\"\n}",
+  "usage": {
+    "promptTokens": 307,
+    "completionTokens": 194
+  }
+}

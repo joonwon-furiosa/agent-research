@@ -1,0 +1,18 @@
+{
+  "key": "25c640b3fc4a",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "531951b109eb",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"High energy consumption in LLM inference serving due to compute and memory requirements, limiting data center expansion.\",\n  \"method\": \"Exploring energy efficiency trade-offs under performance SLOs by analyzing knobs affecting latency, throughput, and energy usage.\",\n  \"datasets\": [],\n  \"metrics\": [\"latency\", \"throughput\", \"energy\"],\n  \"results\": \"Insights into optimizing energy usage without compromising performance for sustainable and cost-effective LLM deployment.\",\n  \"limitations\": \"Dependence on inputs, model, and service-level agreements for effective energy efficiency strategies.\",\n  \"hardware\": [\"GPUs\"]\n}",
+  "usage": {
+    "promptTokens": 307,
+    "completionTokens": 134
+  }
+}

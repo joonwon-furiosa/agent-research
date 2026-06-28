@@ -1,0 +1,18 @@
+{
+  "key": "de735cf64a7c",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 300,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "aaed488402db",
+  "text": "<think>\n\n</think>\n\nThe provided cards do not support claims about efficient LLM inference on NPUs. Card [#1] discusses discontinuities in Maximum-Entropy Inference, unrelated to LLMs or NPUs. Card [#2] covers causal inference using algebraic geometry, also not relevant to LLM inference efficiency on NPUs. No evidence is provided for or against efficient LLM inference on NPUs.",
+  "usage": {
+    "promptTokens": 915,
+    "completionTokens": 84
+  }
+}

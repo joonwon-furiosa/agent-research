@@ -1,0 +1,18 @@
+{
+  "key": "29f816cbf7cb",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "3ac89138d131",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Limited guidelines for using LLM annotations without compromising the validity of downstream conclusions in computational social science (CSS).\",\n  \"method\": \"Confidence-Driven Inference: combines LLM annotations and confidence indicators to strategically select human annotations for accurate statistical estimates and valid confidence intervals.\",\n  \"datasets\": \"Text politeness, stance, and bias in computational social science settings.\",\n  \"metrics\": \"Reduction in the number of human annotations needed for statistical estimation tasks.\",\n  \"results\": \"Reduced the needed number of human annotations by over 25% in each of the three CSS settings.\",\n  \"limitations\": \"The method is demonstrated in CSS settings, and its applicability to other NLP problems may require further validation.\",\n  \"hardware\": \"Not specified in the document.\"\n}",
+  "usage": {
+    "promptTokens": 350,
+    "completionTokens": 170
+  }
+}

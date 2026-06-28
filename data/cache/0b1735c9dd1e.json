@@ -1,0 +1,18 @@
+{
+  "key": "0b1735c9dd1e",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "7b771452deeb",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Existing architectural NPU simulators lack support for high-speed simulation, multi-core modeling, multi-tenant scenarios, detailed DRAM/NoC modeling, and/or different deep learning frameworks.\",\n  \"method\": \"ONNXim is a fast cycle-level simulator for multi-core NPUs. It uses ONNX graph format for DNN models, forgoes detailed computation modeling while preserving simulation accuracy, and models DRAM and NoC in cycle-level to handle contention among multiple cores.\",\n  \"datasets\": [],\n  \"metrics\": \"Speedup over existing simulators (e.g., up to 384x over Accel-sim).\",\n  \"results\": \"ONNXim enables various case studies, such as multi-tenant NPUs, that were previously impractical due to slow speed and/or lack of functionalities.\",\n  \"limitations\": \"No specific limitations are mentioned in the abstract.\",\n  \"hardware\": \"Not specified in the abstract.\"\n}",
+  "usage": {
+    "promptTokens": 407,
+    "completionTokens": 203
+  }
+}

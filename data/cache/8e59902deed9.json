@@ -1,0 +1,18 @@
+{
+  "key": "8e59902deed9",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "097a340c5c30",
+  "text": "{\n  \"problem\": \"Efficient LLM inference on heterogeneous platforms\",\n  \"method\": \"LLM-CoOpt: A Co-Design and Optimization Framework\",\n  \"datasets\": \"LLaMa-13BGPTQ model\",\n  \"metrics\": \"inference throughput, latency, model accuracy\",\n  \"results\": {\n    \"inference throughput\": \"up to 13.43%\",\n    \"latency\": \"up to 16.79%\",\n    \"model accuracy\": \"maintained\"\n  },\n  \"limitations\": \"not specified\",\n  \"hardware\": \"heterogeneous platforms\"\n}",
+  "usage": {
+    "promptTokens": 404,
+    "completionTokens": 125
+  }
+}

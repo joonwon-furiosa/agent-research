@@ -1,0 +1,18 @@
+{
+  "key": "01f3e49722b1",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "f91a669039a7",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Bayesian inference in simulation-based stochastic models with intractable likelihoods\",\n  \"method\": \"Likelihood-free inference using probabilistic neural emulator networks to learn synthetic likelihoods\",\n  \"datasets\": [\"synthetic examples\", \"biophysical neuron model\"],\n  \"metrics\": [\"accuracy\", \"efficiency\", \"performance on high-dimensional problems\"],\n  \"results\": \"Accurate and efficient inference on high-dimensional problems challenging for conventional ABC approaches\",\n  \"limitations\": \"Dependence on emulator network quality and adaptive simulation selection\",\n  \"hardware\": \"Not specified\"\n}",
+  "usage": {
+    "promptTokens": 262,
+    "completionTokens": 126
+  }
+}

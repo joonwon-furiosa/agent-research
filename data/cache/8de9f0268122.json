@@ -1,0 +1,18 @@
+{
+  "key": "8de9f0268122",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "8016144439c8",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Edge devices face strict constraints on processing power, memory, and energy consumption, making them unsuitable for large language models (LLMs). Selecting the optimal hardware platform for Small Language Models (SLMs) inference is challenging due to resource limitations.\",\n  \"method\": \"Inference performance and energy efficiency of commercial CPUs (Intel, ARM), GPUs (NVIDIA), and NPUs (RaiderChip) were evaluated using a common execution framework and a suite of state-of-the-art SLMs. Bandwidth normalization was used for fair cross-architecture comparisons.\",\n  \"datasets\": \"State-of-the-art Small Language Models (SLMs) were used as the benchmark.\",\n  \"metrics\": \"Maximum achievable performance, processing efficiency, energy efficiency, and combined performance-power metrics (such as EDP).\",\n  \"results\": \"Specialized backends outperform general-purpose CPUs. NPUs achieve the highest performance by a wide margin. Low-power ARM processors deliver competitive results when energy usage is considered, but NPUs remain dominant when combining performance and power.\",\n  \"limitations\": \"The study focuses on commercial solutions and does not account for all possible edge deployment scenarios or model-specific optimizations.\",\n  \"hardware\": \"CPUs (Intel, ARM), GPUs (NVIDIA), and NPUs (RaiderChip)\"\n}",
+  "usage": {
+    "promptTokens": 415,
+    "completionTokens": 274
+  }
+}

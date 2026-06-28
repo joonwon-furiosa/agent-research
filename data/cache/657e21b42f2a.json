@@ -1,0 +1,18 @@
+{
+  "key": "657e21b42f2a",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "da917edb19a0",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Existing MX multiply-accumulate (MAC) designs face a critical trade-off between integer accumulation requiring expensive conversions from narrow floating-point products and FP32 accumulation suffering from quantization losses and costly normalization.\",\n  \"method\": \"Proposing a hybrid precision-scalable reduction tree for MX MACs that combines the benefits of both integer and FP32 accumulation, enabling efficient mixed-precision accumulation with controlled accuracy relaxation. Integrating an 8x8 array of these MACs into the SNAX NPU integration platform.\",\n  \"datasets\": [],\n  \"metrics\": \"Energy efficiency (GOPS/W) and throughput (GOPS) for MXINT8, MXFP8/6, and MXFP4.\",\n  \"results\": \"Energy efficiency of 657, 1438-1675, and 4065 GOPS/W for MXINT8, MXFP8/6, and MXFP4, respectively, with throughput of 64, 256, and 512 GOPS.\",\n  \"limitations\": \"The document does not explicitly mention limitations, but the trade-off between integer and FP32 accumulation suggests potential limitations in precision and efficiency trade-offs.\",\n  \"hardware\": \"SNAX NPU integration platform with an 8x8 array of MX MACs.\"\n}",
+  "usage": {
+    "promptTokens": 378,
+    "completionTokens": 280
+  }
+}

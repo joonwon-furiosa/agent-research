@@ -1,0 +1,18 @@
+{
+  "key": "16acf5a1c31f",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "22e93ea3d620",
+  "text": "{\n  \"problem\": \"High inference latency in Generative Large Language Models (LLMs) based on the Transformer architecture\",\n  \"method\": \"Speculative Pipelined Execution (SPEED) for efficient decoding\",\n  \"datasets\": \"Not specified\",\n  \"metrics\": \"Latency reduction relative to model accuracy\",\n  \"results\": \"Demonstrated efficiency in terms of latency reduction with minimal runtime overhead\",\n  \"limitations\": \"Not specified\",\n  \"hardware\": \"Not specified\"\n}",
+  "usage": {
+    "promptTokens": 337,
+    "completionTokens": 102
+  }
+}

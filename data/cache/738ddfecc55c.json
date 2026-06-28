@@ -1,0 +1,18 @@
+{
+  "key": "738ddfecc55c",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "3c69c23652f7",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Handling concurrent customer queries efficiently due to high throughput demands of large language models (LLMs).\",\n  \"method\": \"RevMUX, a parameter-efficient data multiplexing framework with a reversible design in the multiplexer for efficient batch inference.\",\n  \"datasets\": [\"Four datasets\"],\n  \"metrics\": [\"Inference efficiency\", \"Classification performance\"],\n  \"results\": \"Enhanced LLM inference efficiency while retaining satisfactory classification performance.\",\n  \"limitations\": \"Conventional methods suffer from performance degradation despite training the entire backbone.\",\n  \"hardware\": \"Not specified\"\n}",
+  "usage": {
+    "promptTokens": 275,
+    "completionTokens": 124
+  }
+}

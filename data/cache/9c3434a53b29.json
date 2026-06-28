@@ -1,0 +1,18 @@
+{
+  "key": "9c3434a53b29",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 800,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "7f66a7666751",
+  "text": "Efficient Inference Algorithms for NPU-based Large Language Model (LLM) Inference:\n\nThe theme of efficient inference algorithms for NPU-based LLM inference has garnered significant attention in recent years. This deep dive will compare the methods and results of various papers, highlighting the strongest result and main disagreement.\n\n**Strongest Result:**\nThe strongest result is achieved by **[#67] Progressive Mixed-Precision Decoding for Efficient LLM Inference (2024)**, which demonstrates a 1.4-12.2x speedup on Nvidia GPUs and 3.8-8.0x throughput gain on LLM-optimized NPU, with up to 1.54x overall improvement.\n\n**Main Disagreement:**\nThe main disagreement lies between **[#67] Progressive Mixed-Precision Decoding for Efficient LLM Inference (2024)** and **[#74] Enabling Efficient Serverless Inference Serving for LLM (Large Language Model) in the Cloud (2024)**. While **[#67]** focuses on improving inference speed and throughput, **[#74]** emphasizes the importance of scalability and performance in serverless environments. The disagreement revolves around the trade-off between speed and scalability.\n\n**Other Notable Papers:**\n\n* **[#34] SparQ Attention: Bandwidth-Efficient LLM Inference (2023)** achieves up to 8x savings in attention data transfers without substantial drops in accuracy.\n* **[#47] Self-Control of LLM Behaviors by Compressing Suffix Gradient into Prefix Controller (2024)** demonstrates 8.3% improvement in detoxification and 3.1% improvement in truthfulness enhancement.\n* **[#67] Progressive Mixed-Precision Decoding for Efficient LLM Inference (2024)** achieves significant speedup and throughput gain.\n* **[#74] Enabling Efficient Serverless Inference Serving for LLM (Large Language Model) in the Cloud (2024)** emphasizes scalability and performance in serverless environments.\n\n**Conclusion:**\nEfficient inference algorithms for NPU-based LLM inference have made significant progress in recent years. The strongest result is achieved by **[#67] Progressive Mixed-Precision Decoding for Efficient LLM Inference (2024)**, which demonstrates impressive speedup and throughput gain. The main disagreement lies between **[#67]** and **[#74]**, highlighting the trade-off between speed and scalability. Other notable papers have made significant contributions to the field, emphasizing the importance of bandwidth efficiency, self-control, and scalability.",
+  "usage": {
+    "promptTokens": 4356,
+    "completionTokens": 512
+  }
+}

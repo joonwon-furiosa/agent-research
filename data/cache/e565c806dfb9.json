@@ -1,0 +1,18 @@
+{
+  "key": "e565c806dfb9",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "20e2005f0b91",
+  "text": "{\n  \"problem\": \"Efficient inference in large language models (LLMs) with long contexts\",\n  \"method\": \"Attention Mapping between Different-scale LLMs (IAM)\",\n  \"datasets\": \"Not specified\",\n  \"metrics\": \"Prefill acceleration, KV cache usage reduction\",\n  \"results\": \"15% prefill acceleration, 22.1% KV cache usage reduction\",\n  \"limitations\": \"Not specified\",\n  \"hardware\": \"Not specified\"\n}",
+  "usage": {
+    "promptTokens": 313,
+    "completionTokens": 98
+  }
+}

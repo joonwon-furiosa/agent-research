@@ -1,0 +1,18 @@
+{
+  "key": "7250e428a320",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 500,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "805d037a5b7c",
+  "text": "<think>\n\n</think>\n\nThe aggregated performance/efficiency of the methods across the cards reveals significant variations. Card [#3] demonstrates the highest efficiency, with an effective sample size more than two orders of magnitude larger than MCMC for the same computing time. Card [#1] highlights theoretical discontinuities in Maximum-Entropy Inference, indicating potential limitations in practical applications. Card [#4] establishes a strong theoretical foundation for Ergodic Inference, supporting future algorithmic development. Card [#2] introduces an inductive scheme for causal structures using algebraic geometry, enhancing classification feasibility. Card [#5] provides a consistent estimator under MAR labeling, though with non-standard rates. Overall, efficiency varies from theoretical insights to computationally superior methods.",
+  "usage": {
+    "promptTokens": 390,
+    "completionTokens": 148
+  }
+}

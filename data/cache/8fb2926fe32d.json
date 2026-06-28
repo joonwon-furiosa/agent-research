@@ -1,0 +1,18 @@
+{
+  "key": "8fb2926fe32d",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "4e7482412524",
+  "text": "{\n  \"problem\": \"Large Language Models (LLMs) generating irrelevant or inconsistent content due to entity ambiguity and lack of awareness of character's cognitive boundaries.\",\n  \"method\": \"RoleRAG: a retrieval-based framework integrating entity disambiguation and boundary-aware retriever for extracting contextually appropriate information from a structured knowledge graph.\",\n  \"datasets\": \"role-playing benchmarks\",\n  \"metrics\": \"calibrated retrieval, alignment with character knowledge, reduction of hallucinated responses\",\n  \"results\": \"RoleRAG helps both general-purpose and role-specific LLMs better align with character knowledge and reduce hallucinated responses.\",\n  \"limitations\": \"not specified\",\n  \"hardware\": \"not specified\"\n}",
+  "usage": {
+    "promptTokens": 269,
+    "completionTokens": 144
+  }
+}

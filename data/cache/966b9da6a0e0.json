@@ -1,0 +1,18 @@
+{
+  "key": "966b9da6a0e0",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "91d2a242ac87",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Privacy concerns in third-party LLM inference due to data exposure and inefficiency of existing secure protocols like SMPC.\",\n  \"method\": \"Cascade, a multi-party inference protocol using token sharding in the sequence dimension to maintain privacy while improving performance and scalability.\",\n  \"datasets\": [],\n  \"metrics\": [\"Performance\", \"Scalability\", \"Resistance to attacks\"],\n  \"results\": \"Cascade is orders of magnitude faster than existing schemes and resistant to generalization and learning-based attacks.\",\n  \"limitations\": \"Trades cryptographic privacy guarantees for performance, may have reduced privacy guarantees compared to SMPC.\",\n  \"hardware\": []\n}",
+  "usage": {
+    "promptTokens": 321,
+    "completionTokens": 138
+  }
+}

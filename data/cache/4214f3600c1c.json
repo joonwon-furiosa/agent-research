@@ -1,0 +1,18 @@
+{
+  "key": "4214f3600c1c",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 500,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "61780852c988",
+  "text": "**Theme Structure of the Corpus:**\n\nThe corpus appears to be unrelated to medieval cooking recipes. However, based on the card titles, it can be categorized into the following themes:\n\n1. **Machine Learning and Inference Methods**:\n\t* [#1] Discontinuities in the Maximum-Entropy Inference\n\t* [#2] Causal inference via algebraic geometry\n\t* [#3] Efficient Particle Smoothing for Bayesian Inference\n\t* [#4] The Theory and Algorithm of Ergodic Inference\n\t* [#5] Double Robust Semi-Supervised Inference\n2. **Mathematical and Computational Methods**:\n\t* Algebraic geometry ( [#2] )\n\t* Maximum-Entropy Inference ( [#1] )\n\t* Ergodic Inference ( [#4] )\n\t* Particle smoothing ( [#3] )\n3. **Statistical Inference and Modeling**:\n\t* Bayesian Inference ( [#3] )\n\t* Causal structures ( [#2] )\n\t* Dynamic survival models ( [#3] )\n\t* Semi-supervised inference ( [#5] )",
+  "usage": {
+    "promptTokens": 401,
+    "completionTokens": 227
+  }
+}

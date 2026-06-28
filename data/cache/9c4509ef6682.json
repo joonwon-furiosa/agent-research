@@ -1,0 +1,18 @@
+{
+  "key": "9c4509ef6682",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "74a37effbec1",
+  "text": "{\n  \"problem\": \"Improving the design and operation of Large Language Model (LLM) ecosystems\",\n  \"method\": \"Discrete-event and cache-aware simulation using Kavier, a simulation instrument\",\n  \"datasets\": \"Real-world traces\",\n  \"metrics\": \"Accuracy, performance, sustainability, and efficiency\",\n  \"results\": \"Kavier enables accurate predictions of LLM ecosystems under inference\",\n  \"limitations\": \"None mentioned in the abstract\",\n  \"hardware\": \"Not specified\"\n}",
+  "usage": {
+    "promptTokens": 474,
+    "completionTokens": 103
+  }
+}

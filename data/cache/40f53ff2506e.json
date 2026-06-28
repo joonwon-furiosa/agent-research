@@ -1,0 +1,18 @@
+{
+  "key": "40f53ff2506e",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "6a147a89adf8",
+  "text": "{\n  \"problem\": \"Private large language model (LLM) inference based on secure multi-party computation (MPC) suffers from significant latency overhead.\",\n  \"method\": \"MPCache: an MPC-friendly KV cache eviction framework combining look-once static eviction and query-aware dynamic selection algorithms.\",\n  \"datasets\": \"Not specified\",\n  \"metrics\": \"Decoding latency and communication reduction\",\n  \"results\": \"1.8 ~ 2.01x and 3.39 ~ 8.37x decoding latency and communication reduction, respectively.\",\n  \"limitations\": \"Not specified\",\n  \"hardware\": \"Not specified\"\n}",
+  "usage": {
+    "promptTokens": 368,
+    "completionTokens": 131
+  }
+}

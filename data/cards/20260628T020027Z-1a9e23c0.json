@@ -1,0 +1,199 @@
+{
+  "runId": "20260628T020027Z-1a9e23c0",
+  "cards": [
+    {
+      "paperId": 1,
+      "title": "Efficient Password-Typed Key Agreement Scheme",
+      "year": "2010",
+      "url": "http://arxiv.org/abs/1002.1163v1",
+      "modelKey": "sub1",
+      "problem": "Password-Typed Key Agreement Scheme Security",
+      "method": "Enhanced Verifier Typed Key Agreement Scheme",
+      "datasets": "Lee, Kim and Yoo scheme",
+      "metrics": "Security, Efficiency",
+      "results": "Resists against password guessing attack and stolen verifier attack",
+      "limitations": "Not secure against certain attacks",
+      "hardware": "Not specified"
+    },
+    {
+      "paperId": 2,
+      "title": "Discontinuities in the Maximum-Entropy Inference",
+      "year": "2013",
+      "url": "http://arxiv.org/abs/1308.6126v1",
+      "modelKey": "sub2",
+      "problem": "Discontinuities in the maximum-entropy inference of the state of a finite-level quantum system under linear constraints.",
+      "method": "Maximum-entropy inference under linear constraints specified by expected values of fixed observables.",
+      "datasets": [],
+      "metrics": [],
+      "results": "Existence of discontinuities in the maximum-entropy inference method, which is a pure quantum phenomenon. Discontinuities are characterized by the openness of the restricted linear map assigning expected values to states.",
+      "limitations": "The discontinuities are specific to non-commuting observables and highlight the non-universality of the maximum-entropy inference method in certain quantum scenarios.",
+      "hardware": []
+    },
+    {
+      "paperId": 3,
+      "title": "Causal inference via algebraic geometry: feasibility tests for functional causal structures with two binary observed variables",
+      "year": "2015",
+      "url": "http://arxiv.org/abs/1506.03880v2",
+      "modelKey": "sub1",
+      "problem": "Causal inference via algebraic geometry for binary observed variables",
+      "method": "Computational algebraic geometry, Groebner bases",
+      "datasets": "Uncontrolled statistical data with binary observed variables",
+      "metrics": "Observational equivalence classes, identifiable causal parameters",
+      "results": "Constraints on joint distribution, inductive scheme for classification",
+      "limitations": "Restrictions on number and cardinality of latent variables, functional dependences",
+      "hardware": "Computational resources for Groebner basis computation"
+    },
+    {
+      "paperId": 4,
+      "title": "Stochastic Collapsed Variational Inference for Sequential Data",
+      "year": "2015",
+      "url": "http://arxiv.org/abs/1512.01666v1",
+      "modelKey": "sub2",
+      "problem": "Efficient and accurate inference for sequential data in collapsed models",
+      "method": "Stochastic Collapsed Variational Inference",
+      "datasets": [
+        "discrete datasets"
+      ],
+      "metrics": [
+        "efficiency",
+        "accuracy"
+      ],
+      "results": "More efficient and accurate than stochastic variational inference",
+      "limitations": [],
+      "hardware": []
+    },
+    {
+      "paperId": 5,
+      "title": "Inference Networks for Sequential Monte Carlo in Graphical Models",
+      "year": "2016",
+      "url": "http://arxiv.org/abs/1602.06701v2",
+      "modelKey": "sub1",
+      "problem": "Amortizing inference in directed graphical models",
+      "method": "Learning heuristic approximations to stochastic inverses for use as proposal distributions in sequential Monte Carlo methods",
+      "datasets": "Not specified",
+      "metrics": "Not specified",
+      "results": "High-quality proposal distributions for accelerating sequential Monte Carlo",
+      "limitations": "Not specified",
+      "hardware": "Not specified"
+    },
+    {
+      "paperId": 6,
+      "title": "Efficient Stochastic Inference of Bitwise Deep Neural Networks",
+      "year": "2016",
+      "url": "http://arxiv.org/abs/1611.06539v1",
+      "modelKey": "sub2",
+      "problem": "Improving classification accuracy of bitwise deep neural networks during inference.",
+      "method": "Ensemble decisions based on multiple stochastically sampled network models.",
+      "datasets": [
+        "CIFAR-10",
+        "GTSRB"
+      ],
+      "metrics": [
+        "Classification error"
+      ],
+      "results": "5.81% best classification error on CIFAR-10 test set using bitwise networks.",
+      "limitations": "Not explicitly mentioned in the abstract.",
+      "hardware": "Hardware efficient stochastic rounding procedure for embedded systems."
+    },
+    {
+      "paperId": 7,
+      "title": "Robust Variational Inference",
+      "year": "2016",
+      "url": "http://arxiv.org/abs/1611.09226v1",
+      "modelKey": "sub1",
+      "problem": "Variational inference with noisy training data",
+      "method": "Robust Variational Inference",
+      "datasets": "MNIST, OMNIGLOT, synthetic datasets with noise",
+      "metrics": "Evidence lower bound, robust evidence lower bound",
+      "results": "Small improvement over non-robust evidence lower bound on original datasets, advantage over evidence lower bound on synthetic datasets",
+      "limitations": "Applicability when majority of training set samples are random noise objects",
+      "hardware": "Not specified"
+    },
+    {
+      "paperId": 8,
+      "title": "Truncation-free Hybrid Inference for DPMM",
+      "year": "2017",
+      "url": "http://arxiv.org/abs/1701.03743v1",
+      "modelKey": "sub2",
+      "problem": "Computational variational inference for DPMM reintroduces the need to choose the number of components via truncation, limiting model complexity.",
+      "method": "Truncation-free hybrid inference combining MCMC and variational methods for more efficient updates and increased model complexity as needed.",
+      "datasets": [],
+      "metrics": [],
+      "results": "Method performs favorably compared to existing schemas in single- and mixed-membership models.",
+      "limitations": [],
+      "hardware": []
+    },
+    {
+      "paperId": 9,
+      "title": "Highly Efficient 8-bit Low Precision Inference of Convolutional Neural Networks with IntelCaffe",
+      "year": "2018",
+      "url": "http://arxiv.org/abs/1805.08691v1",
+      "modelKey": "sub1",
+      "problem": "High throughput and low latency inference of deep neural networks",
+      "method": "IntelCaffe framework with 8-bit low precision inference and model optimization techniques",
+      "datasets": "ResNet-50, Inception-v3, SSD",
+      "metrics": "inference throughput, latency, accuracy",
+      "results": {
+        "IntelCaffe FP32 baseline": {
+          "throughput": "improved by 1.38X-2.9X",
+          "latency": "improved by 1.35X-3X"
+        },
+        "BVLC Caffe": {
+          "throughput": "improved by 56X-75X",
+          "latency": "improved by 26X-37X"
+        }
+      },
+      "limitations": "negligible accuracy loss",
+      "hardware": "Intel Xeon Scalable Processors, Amazon AWS Cloud"
+    },
+    {
+      "paperId": 10,
+      "title": "Likelihood-free inference with emulator networks",
+      "year": "2018",
+      "url": "http://arxiv.org/abs/1805.09294v2",
+      "modelKey": "sub2",
+      "problem": "Bayesian inference in simulation-based stochastic models with intractable likelihoods",
+      "method": "Likelihood-free inference using probabilistic neural emulator networks to learn synthetic likelihoods",
+      "datasets": [
+        "synthetic examples",
+        "biophysical neuron model"
+      ],
+      "metrics": [
+        "accuracy",
+        "efficiency",
+        "performance on high-dimensional problems"
+      ],
+      "results": "Accurate and efficient inference on high-dimensional problems challenging for conventional ABC approaches",
+      "limitations": "Dependence on emulator network quality and adaptive simulation selection",
+      "hardware": "Not specified"
+    },
+    {
+      "paperId": 11,
+      "title": "Efficient Particle Smoothing for Bayesian Inference in Dynamic Survival Models",
+      "year": "2018",
+      "url": "http://arxiv.org/abs/1806.07048v3",
+      "modelKey": "sub1",
+      "problem": "Bayesian inference in dynamic survival models",
+      "method": "Particle Smoothing (PS) algorithm with three particle filters",
+      "datasets": "Simulated and real data",
+      "metrics": "Effective sample size",
+      "results": "Effective sample size more than two orders of magnitude larger than MCMC sampler",
+      "limitations": "Not specified",
+      "hardware": "Not specified"
+    },
+    {
+      "paperId": 12,
+      "title": "The Theory and Algorithm of Ergodic Inference",
+      "year": "2018",
+      "url": "http://arxiv.org/abs/1811.07192v1",
+      "modelKey": "sub2",
+      "problem": "Improving computational scalability and statistical efficiency of existing variational inference (VI) and Markov chain Monte Carlo (MCMC) methods.",
+      "method": "Ergodic Inference, a new theoretical inference framework based on the fundamental property of ergodic transformations.",
+      "datasets": [],
+      "metrics": [],
+      "results": "Established the theoretical foundation of ergodic inference for future practical algorithm development.",
+      "limitations": "No specific limitations mentioned in the abstract.",
+      "hardware": []
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "key": "0aa894d11dec",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "a1defe8b8828",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Optimizing GEMM algorithms for AMD's Ryzen AI XDNA and XDNA2 NPUs to improve deep learning workload performance.\",\n  \"method\": \"A systematic methodology to optimize GEMM workloads across the two NPU generations, exploiting unique architectural features and addressing system-level performance bottlenecks.\",\n  \"datasets\": [],\n  \"metrics\": \"Throughput in TOPS for int8 and bf16 precision.\",\n  \"results\": \"State-of-the-art throughput of up to 6.76 TOPS (XDNA) and 38.05 TOPS (XDNA2) for int8 precision; 3.14 TOPS (XDNA) and 14.71 TOPS (XDNA2) for bf16 precision.\",\n  \"limitations\": [],\n  \"hardware\": \"AMD Ryzen AI XDNA and XDNA2 NPUs.\"\n}",
+  "usage": {
+    "promptTokens": 356,
+    "completionTokens": 194
+  }
+}

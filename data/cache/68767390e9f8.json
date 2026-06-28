@@ -1,0 +1,18 @@
+{
+  "key": "68767390e9f8",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 400,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "d42d0b85b132",
+  "text": "For efficient LLM inference on NPUs, we'll focus on the 'Other' cluster. \n\n- **Maximum-Entropy Inference** (2013) [#1] is not directly applicable to LLM inference on NPUs, as it deals with discontinuities in inference methods for non-commuting observables.\n- **Causal inference via algebraic geometry** (2015) [#2] is also not directly relevant, as it focuses on classifying functional causal structures using computational algebraic geometry.\n- **Efficient Particle Smoothing** (2018) [#3] is more relevant, as it presents a particle smoothing algorithm that can be applied to Bayesian inference in dynamic survival models, potentially applicable to LLM inference on NPUs.",
+  "usage": {
+    "promptTokens": 260,
+    "completionTokens": 151
+  }
+}

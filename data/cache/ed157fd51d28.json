@@ -1,0 +1,18 @@
+{
+  "key": "ed157fd51d28",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "173f9a0df1b2",
+  "text": "{\n  \"problem\": \"Dynamic routing of Large Language Models (LLMs) for better overall performance\",\n  \"method\": \"Model Selection with Aptitude Test (Model-SAT) framework\",\n  \"datasets\": \"50 tasks, each with 20 shots\",\n  \"metrics\": \"Model routing performance, model capability representation\",\n  \"results\": \"State-of-the-art model routing without candidate inference, real-world new model-released scenarios\",\n  \"limitations\": \"Not specified\",\n  \"hardware\": \"Not specified\"\n}",
+  "usage": {
+    "promptTokens": 376,
+    "completionTokens": 107
+  }
+}

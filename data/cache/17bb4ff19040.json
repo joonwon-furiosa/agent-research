@@ -1,0 +1,18 @@
+{
+  "key": "17bb4ff19040",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "37195e965400",
+  "text": "{\n  \"problem\": \"Variational inference with noisy training data\",\n  \"method\": \"Robust Variational Inference\",\n  \"datasets\": \"MNIST, OMNIGLOT, synthetic datasets with noise\",\n  \"metrics\": \"Evidence lower bound, robust evidence lower bound\",\n  \"results\": \"Small improvement over non-robust evidence lower bound on original datasets, advantage over evidence lower bound on synthetic datasets\",\n  \"limitations\": \"Applicability when majority of training set samples are random noise objects\",\n  \"hardware\": \"Not specified\"\n}",
+  "usage": {
+    "promptTokens": 250,
+    "completionTokens": 115
+  }
+}

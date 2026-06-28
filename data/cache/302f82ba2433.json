@@ -1,0 +1,18 @@
+{
+  "key": "302f82ba2433",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "21e4da83a467",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Improving classification accuracy of bitwise deep neural networks during inference.\",\n  \"method\": \"Ensemble decisions based on multiple stochastically sampled network models.\",\n  \"datasets\": [\"CIFAR-10\", \"GTSRB\"],\n  \"metrics\": [\"Classification error\"],\n  \"results\": \"5.81% best classification error on CIFAR-10 test set using bitwise networks.\",\n  \"limitations\": \"Not explicitly mentioned in the abstract.\",\n  \"hardware\": \"Hardware efficient stochastic rounding procedure for embedded systems.\"\n}",
+  "usage": {
+    "promptTokens": 238,
+    "completionTokens": 118
+  }
+}

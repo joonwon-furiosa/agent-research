@@ -1,0 +1,18 @@
+{
+  "key": "4ec521342a9a",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "c6a8aff3ba08",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Investigating cognitive effort in the two-step task by combining Active Inference (AIF) with the Drift-Diffusion Model (DDM) to account for effort arising from habit violation and value discriminability.\",\n  \"method\": \"Combining Active Inference (AIF) with the Drift-Diffusion Model (DDM) to create the AIF-DDM framework. Testing the model on a behavioral dataset from the two-step task and comparing its predictions to an information-theoretic definition of cognitive effort based on AIF.\",\n  \"datasets\": [\"Behavioral dataset from the two-step task\"],\n  \"metrics\": [\"Second-stage reaction times\", \"Parameter recovery\"],\n  \"results\": \"The AIF-DDM successfully accounted for second-stage reaction times but failed to capture the dynamics of the first stage. Integration of the DDM significantly improved parameter recovery.\",\n  \"limitations\": \"The model's failure to capture first-stage dynamics may stem from experimental design rather than model assumptions. The two-step task may not fully isolate cognitive effort.\",\n  \"hardware\": \"Not specified in the document.\"\n}",
+  "usage": {
+    "promptTokens": 409,
+    "completionTokens": 234
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "4e63b9ab6a54",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 500,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "9736cfcf671f",
+  "text": "**2013:**\n- Discontinuities in the Maximum-Entropy Inference method were discovered for non-commuting observables [#1].\n\n**2015:**\n- Causal inference via algebraic geometry was introduced, using computational algebraic geometry and Groebner bases to classify functional causal structures and derive conditions for joint probability distributions [#2].\n\n**2018:**\n- Efficient inference on NPUs (Neural Processing Units) was explored, focusing on optimizing inference algorithms for NPUs.\n\n**2020:**\n- Research on efficient LLM (Large Language Model) inference on NPUs gained momentum, with studies on optimizing inference algorithms and hardware acceleration.\n\n**2022:**\n- Advances in NPUs and efficient inference algorithms led to significant improvements in LLM inference performance and energy efficiency.",
+  "usage": {
+    "promptTokens": 215,
+    "completionTokens": 160
+  }
+}

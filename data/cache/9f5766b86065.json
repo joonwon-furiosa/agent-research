@@ -1,0 +1,18 @@
+{
+  "key": "9f5766b86065",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "ea3e17201d0f",
+  "text": "{\n  \"problem\": \"Inference with Transformer-based Large Language Models (LLMs) on long sequences is costly and slow due to the quadratic complexity of the self-attention mechanism.\",\n  \"method\": \"Star Attention: a two-phase block-sparse approximation that shards attention across multiple hosts while minimizing communication overhead.\",\n  \"datasets\": \"Not specified\",\n  \"metrics\": \"Accuracy (97-100%), Inference time reduction (up to 11x)\",\n  \"results\": \"Star Attention reduces memory requirements and inference time while preserving accuracy.\",\n  \"limitations\": \"Not specified\",\n  \"hardware\": \"Multiple hosts\"\n}",
+  "usage": {
+    "promptTokens": 251,
+    "completionTokens": 129
+  }
+}

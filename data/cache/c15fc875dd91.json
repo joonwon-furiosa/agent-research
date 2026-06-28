@@ -1,0 +1,18 @@
+{
+  "key": "c15fc875dd91",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "555b6b2efc99",
+  "text": "{\n  \"problem\": \"High consumption of computational, memory, energy, and financial resources in Large Language Models (LLMs)\",\n  \"method\": \"Systematic survey of techniques to enhance resource efficiency of LLMs, categorized by optimization focus and resource types\",\n  \"datasets\": \"Standardized set of evaluation metrics and datasets for consistent and fair comparisons\",\n  \"metrics\": \"Evaluation metrics for resource efficiency, including computational, memory, energy, financial, and network resources\",\n  \"results\": \"Comprehensive overview of current state-of-the-art (sota) and identification of open research avenues\",\n  \"limitations\": \"None mentioned in the abstract\",\n  \"hardware\": \"Not explicitly mentioned, but implies resource-efficient design for LLMs\"\n}",
+  "usage": {
+    "promptTokens": 367,
+    "completionTokens": 153
+  }
+}

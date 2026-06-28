@@ -1,0 +1,18 @@
+{
+  "key": "a059c709df76",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "8f4269ce8d24",
+  "text": "{\n  \"problem\": \"Efficient scheduling of agentic LLM workloads on heterogeneous SoC\",\n  \"method\": \"Agent.xpu: a heterogeneous execution graph (HEG) capturing NPU/iGPU affinity and elastic operator binding, flow-aware NPU-iGPU coordination with stage elasticity, and fine-grained preemption with slack-aware piggybacking\",\n  \"datasets\": \"Realistic personal-agent workloads\",\n  \"metrics\": \"Proactive throughput, reactive latency, energy consumption, graphics interference\",\n  \"results\": {\n    \"proactive throughput\": \"1.2-4.9x\",\n    \"reactive latency\": \"at least 91% reduction\",\n    \"energy consumption\": \"minimized\",\n    \"graphics interference\": \"minimized\"\n  },\n  \"limitations\": \"None mentioned\",\n  \"hardware\": \"Commodity SoCs with CPUs, iGPUs, and NPUs\"\n}",
+  "usage": {
+    "promptTokens": 456,
+    "completionTokens": 189
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "e99d4e3104b1",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "ca1c93a18e78",
+  "text": "{\n  \"problem\": \"Efficient inference serving systems for Large Language Models\",\n  \"method\": \"Comparative analysis of vLLM and HuggingFace TGI using LLaMA-2 models\",\n  \"datasets\": \"LLaMA-2 models ranging from 7B to 70B parameters\",\n  \"metrics\": \"Throughput performance, end-to-end latency, GPU memory utilization, scalability\",\n  \"results\": {\n    \"vLLM\": \"Up to 24x higher throughput than TGI under high-concurrency workloads\",\n    \"TGI\": \"Lower tail latencies for interactive single-user scenarios\"\n  },\n  \"limitations\": \"Dependent on workload characteristics\",\n  \"hardware\": \"GPU\"\n}",
+  "usage": {
+    "promptTokens": 331,
+    "completionTokens": 151
+  }
+}

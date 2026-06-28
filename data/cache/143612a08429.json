@@ -1,0 +1,18 @@
+{
+  "key": "143612a08429",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 800,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "19493ba28c9a",
+  "text": "**Efficient LLM Inference on NPUs: A Deep Dive into Cluster 'Attention'**\n\nCluster 'Attention' is a crucial component in Large Language Models (LLMs) that enables them to focus on specific parts of the input sequence. To achieve efficient LLM inference on NPUs (Neural Processing Units), researchers have proposed various methods to optimize attention mechanisms. This section compares two notable methods: SparQ Attention and the efficient LLM inference solution on Intel GPU.\n\n**SparQ Attention**\n\nSparQ Attention is a technique that increases inference throughput by utilizing memory bandwidth more efficiently within attention mechanisms [34]. It achieves this by reducing the number of attention data transfers, resulting in up to 8x savings without substantial drops in accuracy across evaluated models. SparQ Attention works by:\n\n1.  Reducing the number of attention weights transferred between the memory and the processing unit.\n2.  Utilizing a more efficient attention data transfer scheme.\n\n**Efficient LLM Inference Solution on Intel GPU**\n\nThis solution simplifies the LLM decoder layer by fusing data movement and element-wise operations, and implements a segment KV cache policy for efficient attention data access [36]. The results show:\n\n1.  Up to 7x lower token latency compared to the standard HuggingFace implementation on Intel GPU.\n2.  27x higher throughput compared to the standard HuggingFace implementation on Intel GPU.\n\n**Comparison and Conclusion**\n\nWhile both methods aim to optimize attention mechanisms for efficient LLM inference, they differ in their approaches. SparQ Attention focuses on reducing attention data transfers, whereas the efficient LLM inference solution on Intel GPU simplifies the decoder layer and implements a segment KV cache policy. The results show that both methods can achieve significant improvements in inference efficiency, with SparQ Attention offering up to 8x savings in attention data transfers and the efficient LLM inference solution on Intel GPU achieving up to 7x lower token latency and 27x higher throughput.",
+  "usage": {
+    "promptTokens": 225,
+    "completionTokens": 398
+  }
+}

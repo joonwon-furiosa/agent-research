@@ -1,0 +1,796 @@
+{"data":{"analysis":{"analystCount":8,"cacheDir":"data/cache","clusterCount":5,"decoding":{"seed":0,"temperature":0.0,"top_p":1.0},"deterministicCache":true,"fingerprint":"8643e67f0716","path":"data/analysis.json"},"artifacts":{"cards":"data/cards/20260628T015425Z-432ec693.json","events":"data/runs/20260628T015425Z-432ec693.jsonl","manifest":"data/runs/20260628T015425Z-432ec693.manifest.json","report":"data/reports/20260628T015425Z-432ec693.md"},"db":{"count":50,"fingerprint":"218b65c390e3","path":"data/papers.json","present":true,"source":"arxiv","textCount":50,"topic":"efficient LLM inference on NPUs"},"endpoints":{"main":{"base_url":"http://127.0.0.1:8000/v1","devices":["npu0","npu1","npu2","npu3"],"key":"main","label":"Qwen3 32B Master","model":"furiosa-ai/Qwen3-32B-FP8","role":"master"},"sub1":{"base_url":"http://127.0.0.1:8001/v1","devices":["npu4","npu5"],"key":"sub1","label":"Llama 3.1 8B Worker","model":"furiosa-ai/Llama-3.1-8B-Instruct","role":"worker"},"sub2":{"base_url":"http://127.0.0.1:8002/v1","devices":["npu6","npu7"],"key":"sub2","label":"Qwen3 8B Worker","model":"Qwen/Qwen3-8B-FP8","role":"worker"}},"milestones":["plan","map","analyze","synthesize"],"mode":"live","plannedAgents":21,"power":{"furiosaWatts":1200,"gpuWatts":5600},"runId":"20260628T015425Z-432ec693","topic":"efficient LLM inference on NPUs"},"event":"run_start","seq":1}
+{"data":{"key":"plan"},"event":"milestone_start","seq":2}
+{"data":{"devices":["npu0","npu1","npu2","npu3"],"endpointKey":"main","endpointLabel":"Qwen3 32B Master","group":"master","id":"master","model":"furiosa-ai/Qwen3-32B-FP8","paperId":null,"role":"Chief Orchestrator"},"event":"agent_register","seq":3}
+{"data":{"id":"master","status":"queued"},"event":"agent_status","seq":4}
+{"data":{"id":"master","status":"streaming"},"event":"agent_status","seq":5}
+{"data":{"endpoint":"main","id":"master","key":"9c8e197d6093"},"event":"cache_hit","seq":6}
+{"data":{"delta":"<think>\n\n</think>\n\n1. In","id":"master"},"event":"agent_delta","seq":7}
+{"data":{"delta":"gest 50 LLM inference on","id":"master"},"event":"agent_delta","seq":8}
+{"data":{"delta":" NPU papers via automate","id":"master"},"event":"agent_delta","seq":9}
+{"data":{"delta":"d NLP parsing.  \n2. Extr","id":"master"},"event":"agent_delta","seq":10}
+{"data":{"delta":"act key insights into st","id":"master"},"event":"agent_delta","seq":11}
+{"data":{"delta":"ructured cards (method, ","id":"master"},"event":"agent_delta","seq":12}
+{"data":{"delta":"dataset, metrics, NPU sp","id":"master"},"event":"agent_delta","seq":13}
+{"data":{"delta":"ecifics).  \n3. Cluster c","id":"master"},"event":"agent_delta","seq":14}
+{"data":{"delta":"ards by themes (e.g., qu","id":"master"},"event":"agent_delta","seq":15}
+{"data":{"delta":"antization, memory, sche","id":"master"},"event":"agent_delta","seq":16}
+{"data":{"delta":"duling).  \n4. Assign 8 a","id":"master"},"event":"agent_delta","seq":17}
+{"data":{"delta":"nalyst angles (e.g., ene","id":"master"},"event":"agent_delta","seq":18}
+{"data":{"delta":"rgy efficiency, latency,","id":"master"},"event":"agent_delta","seq":19}
+{"data":{"delta":" accuracy trade-offs).  ","id":"master"},"event":"agent_delta","seq":20}
+{"data":{"delta":"\n5. Conduct deep dives p","id":"master"},"event":"agent_delta","seq":21}
+{"data":{"delta":"er cluster with angle-sp","id":"master"},"event":"agent_delta","seq":22}
+{"data":{"delta":"ecific analysis.  \n6. Sy","id":"master"},"event":"agent_delta","seq":23}
+{"data":{"delta":"nthesize findings into a","id":"master"},"event":"agent_delta","seq":24}
+{"data":{"delta":" grounded, actionable su","id":"master"},"event":"agent_delta","seq":25}
+{"data":{"delta":"mmary for efficient LLM-","id":"master"},"event":"agent_delta","seq":26}
+{"data":{"delta":"NPU deployment.","id":"master"},"event":"agent_delta","seq":27}
+{"data":{"completionTokens":117,"id":"master","promptTokens":85},"event":"token_usage","seq":28}
+{"data":{"id":"master","status":"done"},"event":"agent_status","seq":29}
+{"data":{"cumTokensIn":85,"cumTokensOut":117,"deltaEnergyWh":0.0,"deltaTokensIn":85,"deltaTokensOut":117,"deltaTokensTotal":202,"elapsedSeconds":1.34,"energyWh":0.0,"key":"plan","stepSeconds":1.27},"event":"milestone_done","seq":30}
+{"data":{"cached":true,"count":3,"source":"arxiv","topic":"efficient LLM inference on NPUs"},"event":"db_loaded","seq":31}
+{"data":{"id":1,"text_source":"arxiv_abstract","title":"Discontinuities in the Maximum-Entropy Inference","url":"http://arxiv.org/abs/1308.6126v1","year":"2013"},"event":"paper_found","seq":32}
+{"data":{"id":2,"text_source":"arxiv_abstract","title":"Causal inference via algebraic geometry: feasibility tests for functional causal structures with two binary observed variables","url":"http://arxiv.org/abs/1506.03880v2","year":"2015"},"event":"paper_found","seq":33}
+{"data":{"id":3,"text_source":"arxiv_abstract","title":"Efficient Particle Smoothing for Bayesian Inference in Dynamic Survival Models","url":"http://arxiv.org/abs/1806.07048v3","year":"2018"},"event":"paper_found","seq":34}
+{"data":{"key":"map"},"event":"milestone_start","seq":35}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"map","id":"map-1","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":1,"role":"Extractor"},"event":"agent_register","seq":36}
+{"data":{"id":"map-1","status":"queued"},"event":"agent_status","seq":37}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"map","id":"map-2","model":"Qwen/Qwen3-8B-FP8","paperId":2,"role":"Extractor"},"event":"agent_register","seq":38}
+{"data":{"id":"map-2","status":"queued"},"event":"agent_status","seq":39}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"map","id":"map-3","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":3,"role":"Extractor"},"event":"agent_register","seq":40}
+{"data":{"id":"map-3","status":"queued"},"event":"agent_status","seq":41}
+{"data":{"id":"map-1","status":"streaming"},"event":"agent_status","seq":42}
+{"data":{"endpoint":"sub1","id":"map-1","key":"342da98874a4"},"event":"cache_hit","seq":43}
+{"data":{"delta":"{\n  \"problem\": \"Disconti","id":"map-1"},"event":"agent_delta","seq":44}
+{"data":{"id":"map-2","status":"streaming"},"event":"agent_status","seq":45}
+{"data":{"endpoint":"sub2","id":"map-2","key":"5370e6132f77"},"event":"cache_hit","seq":46}
+{"data":{"delta":"<think>\n\n</think>\n\n{\n  \"","id":"map-2"},"event":"agent_delta","seq":47}
+{"data":{"id":"map-3","status":"streaming"},"event":"agent_status","seq":48}
+{"data":{"endpoint":"sub1","id":"map-3","key":"e883af711670"},"event":"cache_hit","seq":49}
+{"data":{"delta":"{\n  \"problem\": \"Efficien","id":"map-3"},"event":"agent_delta","seq":50}
+{"data":{"delta":"nuities in the Maximum-E","id":"map-1"},"event":"agent_delta","seq":51}
+{"data":{"delta":"problem\": \"Inferring cau","id":"map-2"},"event":"agent_delta","seq":52}
+{"data":{"delta":"t Bayesian inference for","id":"map-3"},"event":"agent_delta","seq":53}
+{"data":{"delta":"ntropy Inference of a fi","id":"map-1"},"event":"agent_delta","seq":54}
+{"data":{"delta":"sal relations from uncon","id":"map-2"},"event":"agent_delta","seq":55}
+{"data":{"delta":" piecewise exponential h","id":"map-3"},"event":"agent_delta","seq":56}
+{"data":{"cumWh":0.0861,"devices":[{"arch":"rngd","avgCoreUtilization":null,"device":"npu0","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":35.68},{"arch":"rngd","avgCoreUtilization":null,"device":"npu1","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":33.87},{"arch":"rngd","avgCoreUtilization":null,"device":"npu2","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":33.5},{"arch":"rngd","avgCoreUtilization":null,"device":"npu3","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":40.0,"tempC":35.34},{"arch":"rngd","avgCoreUtilization":null,"device":"npu4","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":39.0,"tempC":33.97},{"arch":"rngd","avgCoreUtilization":null,"device":"npu5","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":39.0,"tempC":31.76},{"arch":"rngd","avgCoreUtilization":null,"device":"npu6","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":40.0,"tempC":28.51},{"arch":"rngd","avgCoreUtilization":null,"device":"npu7","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":32.04}],"ts":1782611666.9337554,"watts":310.0},"event":"power_sample","seq":57}
+{"data":{"delta":"nite-level quantum syste","id":"map-1"},"event":"agent_delta","seq":58}
+{"data":{"delta":"trolled statistical data","id":"map-2"},"event":"agent_delta","seq":59}
+{"data":{"delta":"azard (PEH) models\",\n  \"","id":"map-3"},"event":"agent_delta","seq":60}
+{"data":{"delta":"m\",\n  \"method\": \"Maximum","id":"map-1"},"event":"agent_delta","seq":61}
+{"data":{"delta":" with two binary observe","id":"map-2"},"event":"agent_delta","seq":62}
+{"data":{"delta":"method\": \"Particle smoot","id":"map-3"},"event":"agent_delta","seq":63}
+{"data":{"delta":"-Entropy Inference\",\n  \"","id":"map-1"},"event":"agent_delta","seq":64}
+{"data":{"delta":"d variables using algebr","id":"map-2"},"event":"agent_delta","seq":65}
+{"data":{"delta":"hing (PS) algorithm with","id":"map-3"},"event":"agent_delta","seq":66}
+{"data":{"delta":"datasets\": \"Quantum syst","id":"map-1"},"event":"agent_delta","seq":67}
+{"data":{"delta":"aic geometry tools.\",\n  ","id":"map-2"},"event":"agent_delta","seq":68}
+{"data":{"delta":" three particle filters\"","id":"map-3"},"event":"agent_delta","seq":69}
+{"data":{"delta":"em with linear constrain","id":"map-1"},"event":"agent_delta","seq":70}
+{"data":{"delta":"\"method\": \"Computational","id":"map-2"},"event":"agent_delta","seq":71}
+{"data":{"delta":",\n  \"datasets\": \"Simulat","id":"map-3"},"event":"agent_delta","seq":72}
+{"data":{"delta":"ts and expected values o","id":"map-1"},"event":"agent_delta","seq":73}
+{"data":{"delta":" algebraic geometry, spe","id":"map-2"},"event":"agent_delta","seq":74}
+{"data":{"delta":"ed and real data\",\n  \"me","id":"map-3"},"event":"agent_delta","seq":75}
+{"data":{"delta":"f fixed observables\",\n  ","id":"map-1"},"event":"agent_delta","seq":76}
+{"data":{"delta":"cifically Groebner bases","id":"map-2"},"event":"agent_delta","seq":77}
+{"data":{"delta":"trics\": \"Effective sampl","id":"map-3"},"event":"agent_delta","seq":78}
+{"data":{"delta":"\"metrics\": \"Characteriza","id":"map-1"},"event":"agent_delta","seq":79}
+{"data":{"delta":", to classify functional","id":"map-2"},"event":"agent_delta","seq":80}
+{"data":{"delta":"e size\",\n  \"results\": \"E","id":"map-3"},"event":"agent_delta","seq":81}
+{"data":{"delta":"tion of discontinuities ","id":"map-1"},"event":"agent_delta","seq":82}
+{"data":{"delta":" causal structures and d","id":"map-2"},"event":"agent_delta","seq":83}
+{"data":{"delta":"ffective sample size mor","id":"map-3"},"event":"agent_delta","seq":84}
+{"data":{"delta":"in terms of the openness","id":"map-1"},"event":"agent_delta","seq":85}
+{"data":{"delta":"erive constraints on joi","id":"map-2"},"event":"agent_delta","seq":86}
+{"data":{"delta":"e than two orders of mag","id":"map-3"},"event":"agent_delta","seq":87}
+{"data":{"delta":" of the linear map\",\n  \"","id":"map-1"},"event":"agent_delta","seq":88}
+{"data":{"delta":"nt distributions.\",\n  \"d","id":"map-2"},"event":"agent_delta","seq":89}
+{"data":{"delta":"nitude larger than MCMC ","id":"map-3"},"event":"agent_delta","seq":90}
+{"data":{"delta":"results\": \"Existence of ","id":"map-1"},"event":"agent_delta","seq":91}
+{"data":{"delta":"atasets\": \"Uncontrolled ","id":"map-2"},"event":"agent_delta","seq":92}
+{"data":{"delta":"sampler for the same com","id":"map-3"},"event":"agent_delta","seq":93}
+{"data":{"delta":"discontinuities in the i","id":"map-1"},"event":"agent_delta","seq":94}
+{"data":{"delta":"statistical data with tw","id":"map-2"},"event":"agent_delta","seq":95}
+{"data":{"delta":"puting time\",\n  \"limitat","id":"map-3"},"event":"agent_delta","seq":96}
+{"data":{"delta":"nference method for non-","id":"map-1"},"event":"agent_delta","seq":97}
+{"data":{"delta":"o binary observed variab","id":"map-2"},"event":"agent_delta","seq":98}
+{"data":{"delta":"ions\": \"Not specified\",\n","id":"map-3"},"event":"agent_delta","seq":99}
+{"data":{"delta":"commuting observables\",\n","id":"map-1"},"event":"agent_delta","seq":100}
+{"data":{"delta":"les.\",\n  \"metrics\": \"Ide","id":"map-2"},"event":"agent_delta","seq":101}
+{"data":{"delta":"  \"hardware\": \"Not speci","id":"map-3"},"event":"agent_delta","seq":102}
+{"data":{"delta":"  \"limitations\": \"Infere","id":"map-1"},"event":"agent_delta","seq":103}
+{"data":{"delta":"ntifiability of causal p","id":"map-2"},"event":"agent_delta","seq":104}
+{"data":{"delta":"fied\"\n}","id":"map-3"},"event":"agent_delta","seq":105}
+{"data":{"delta":"nce method is continuous","id":"map-1"},"event":"agent_delta","seq":106}
+{"data":{"delta":"arameters, constraints o","id":"map-2"},"event":"agent_delta","seq":107}
+{"data":{"completionTokens":101,"id":"map-3","promptTokens":257},"event":"token_usage","seq":108}
+{"data":{"id":"map-3","status":"done"},"event":"agent_status","seq":109}
+{"data":{"agentId":"map-3","card":{"datasets":"Simulated and real data","hardware":"Not specified","limitations":"Not specified","method":"Particle smoothing (PS) algorithm with three particle filters","metrics":"Effective sample size","modelKey":"sub1","paperId":3,"problem":"Efficient Bayesian inference for piecewise exponential hazard (PEH) models","results":"Effective sample size more than two orders of magnitude larger than MCMC sampler for the same computing time","title":"Efficient Particle Smoothing for Bayesian Inference in Dynamic Survival Models","url":"http://arxiv.org/abs/1806.07048v3","year":"2018"}},"event":"card_done","seq":110}
+{"data":{"completed":1,"total":3},"event":"map_progress","seq":111}
+{"data":{"delta":" for mutually commuting ","id":"map-1"},"event":"agent_delta","seq":112}
+{"data":{"delta":"n joint distributions fo","id":"map-2"},"event":"agent_delta","seq":113}
+{"data":{"delta":"observables\",\n  \"hardwar","id":"map-1"},"event":"agent_delta","seq":114}
+{"data":{"delta":"r observational equivale","id":"map-2"},"event":"agent_delta","seq":115}
+{"data":{"delta":"e\": \"Quantum system with","id":"map-1"},"event":"agent_delta","seq":116}
+{"data":{"delta":"nce classes.\",\n  \"result","id":"map-2"},"event":"agent_delta","seq":117}
+{"data":{"delta":" finite levels\"\n}","id":"map-1"},"event":"agent_delta","seq":118}
+{"data":{"delta":"s\": \"Inductive scheme fo","id":"map-2"},"event":"agent_delta","seq":119}
+{"data":{"completionTokens":127,"id":"map-1","promptTokens":240},"event":"token_usage","seq":120}
+{"data":{"id":"map-1","status":"done"},"event":"agent_status","seq":121}
+{"data":{"agentId":"map-1","card":{"datasets":"Quantum system with linear constraints and expected values of fixed observables","hardware":"Quantum system with finite levels","limitations":"Inference method is continuous for mutually commuting observables","method":"Maximum-Entropy Inference","metrics":"Characterization of discontinuities in terms of the openness of the linear map","modelKey":"sub1","paperId":1,"problem":"Discontinuities in the Maximum-Entropy Inference of a finite-level quantum system","results":"Existence of discontinuities in the inference method for non-commuting observables","title":"Discontinuities in the Maximum-Entropy Inference","url":"http://arxiv.org/abs/1308.6126v1","year":"2013"}},"event":"card_done","seq":122}
+{"data":{"completed":2,"total":3},"event":"map_progress","seq":123}
+{"data":{"delta":"r classifying causal str","id":"map-2"},"event":"agent_delta","seq":124}
+{"data":{"delta":"uctures, procedures for ","id":"map-2"},"event":"agent_delta","seq":125}
+{"data":{"delta":"deriving necessary and s","id":"map-2"},"event":"agent_delta","seq":126}
+{"data":{"cumWh":0.2102,"devices":[{"arch":"rngd","avgCoreUtilization":null,"device":"npu0","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":35.68},{"arch":"rngd","avgCoreUtilization":null,"device":"npu1","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":33.87},{"arch":"rngd","avgCoreUtilization":null,"device":"npu2","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":33.32},{"arch":"rngd","avgCoreUtilization":null,"device":"npu3","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":40.0,"tempC":35.15},{"arch":"rngd","avgCoreUtilization":null,"device":"npu4","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":39.0,"tempC":33.97},{"arch":"rngd","avgCoreUtilization":null,"device":"npu5","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":39.0,"tempC":31.76},{"arch":"rngd","avgCoreUtilization":null,"device":"npu6","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":40.0,"tempC":28.51},{"arch":"rngd","avgCoreUtilization":null,"device":"npu7","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":32.23}],"ts":1782611668.3753486,"watts":310.0},"event":"power_sample","seq":127}
+{"data":{"delta":"ufficient conditions for","id":"map-2"},"event":"agent_delta","seq":128}
+{"data":{"delta":" joint distributions, an","id":"map-2"},"event":"agent_delta","seq":129}
+{"data":{"delta":"d methods for determinin","id":"map-2"},"event":"agent_delta","seq":130}
+{"data":{"delta":"g identifiable causal pa","id":"map-2"},"event":"agent_delta","seq":131}
+{"data":{"delta":"rameters.\",\n  \"limitatio","id":"map-2"},"event":"agent_delta","seq":132}
+{"data":{"delta":"ns\": \"Focus on two binar","id":"map-2"},"event":"agent_delta","seq":133}
+{"data":{"delta":"y observed variables; po","id":"map-2"},"event":"agent_delta","seq":134}
+{"data":{"delta":"tential complexity in ex","id":"map-2"},"event":"agent_delta","seq":135}
+{"data":{"delta":"tending to more variable","id":"map-2"},"event":"agent_delta","seq":136}
+{"data":{"delta":"s or non-binary cases.\",","id":"map-2"},"event":"agent_delta","seq":137}
+{"data":{"delta":"\n  \"hardware\": \"Not spec","id":"map-2"},"event":"agent_delta","seq":138}
+{"data":{"delta":"ified in the document.\"\n","id":"map-2"},"event":"agent_delta","seq":139}
+{"data":{"delta":"}","id":"map-2"},"event":"agent_delta","seq":140}
+{"data":{"completionTokens":165,"id":"map-2","promptTokens":292},"event":"token_usage","seq":141}
+{"data":{"id":"map-2","status":"done"},"event":"agent_status","seq":142}
+{"data":{"agentId":"map-2","card":{"datasets":"Uncontrolled statistical data with two binary observed variables.","hardware":"Not specified in the document.","limitations":"Focus on two binary observed variables; potential complexity in extending to more variables or non-binary cases.","method":"Computational algebraic geometry, specifically Groebner bases, to classify functional causal structures and derive constraints on joint distributions.","metrics":"Identifiability of causal parameters, constraints on joint distributions for observational equivalence classes.","modelKey":"sub2","paperId":2,"problem":"Inferring causal relations from uncontrolled statistical data with two binary observed variables using algebraic geometry tools.","results":"Inductive scheme for classifying causal structures, procedures for deriving necessary and sufficient conditions for joint distributions, and methods for determining identifiable causal parameters.","title":"Causal inference via algebraic geometry: feasibility tests for functional causal structures with two binary observed variables","url":"http://arxiv.org/abs/1506.03880v2","year":"2015"}},"event":"card_done","seq":143}
+{"data":{"completed":3,"total":3},"event":"map_progress","seq":144}
+{"data":{"cumTokensIn":874,"cumTokensOut":510,"deltaEnergyWh":0.2102,"deltaTokensIn":789,"deltaTokensOut":393,"deltaTokensTotal":1182,"elapsedSeconds":3.77,"energyWh":0.2102,"key":"map","stepSeconds":2.43},"event":"milestone_done","seq":145}
+{"data":{"clusters":[{"id":1,"label":"Other","paperIds":[1,2,3]}]},"event":"cluster_done","seq":146}
+{"data":{"key":"analyze"},"event":"milestone_start","seq":147}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"analyst","id":"an-methodology","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":null,"role":"Methodology Analyst"},"event":"agent_register","seq":148}
+{"data":{"id":"an-methodology","status":"queued"},"event":"agent_status","seq":149}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"analyst","id":"an-benchmarks","model":"Qwen/Qwen3-8B-FP8","paperId":null,"role":"Benchmark Aggregator"},"event":"agent_register","seq":150}
+{"data":{"id":"an-benchmarks","status":"queued"},"event":"agent_status","seq":151}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"analyst","id":"an-trends","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":null,"role":"Trend & Timeline Analyst"},"event":"agent_register","seq":152}
+{"data":{"id":"an-trends","status":"queued"},"event":"agent_status","seq":153}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"analyst","id":"an-consensus","model":"Qwen/Qwen3-8B-FP8","paperId":null,"role":"Consensus vs Conflict Finder"},"event":"agent_register","seq":154}
+{"data":{"id":"an-consensus","status":"queued"},"event":"agent_status","seq":155}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"analyst","id":"an-gaps","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":null,"role":"Gap & Open-Problem Finder"},"event":"agent_register","seq":156}
+{"data":{"id":"an-gaps","status":"queued"},"event":"agent_status","seq":157}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"analyst","id":"an-reproducibility","model":"Qwen/Qwen3-8B-FP8","paperId":null,"role":"Reproducibility Checker"},"event":"agent_register","seq":158}
+{"data":{"id":"an-reproducibility","status":"queued"},"event":"agent_status","seq":159}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"analyst","id":"an-taxonomy","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":null,"role":"Taxonomy / Clustering"},"event":"agent_register","seq":160}
+{"data":{"id":"an-taxonomy","status":"queued"},"event":"agent_status","seq":161}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"analyst","id":"an-grounding","model":"Qwen/Qwen3-8B-FP8","paperId":null,"role":"Evidence-Grounding Critic"},"event":"agent_register","seq":162}
+{"data":{"id":"an-grounding","status":"queued"},"event":"agent_status","seq":163}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"deepdive","id":"dd-1","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":null,"role":"Deep-dive: Other"},"event":"agent_register","seq":164}
+{"data":{"id":"dd-1","status":"queued"},"event":"agent_status","seq":165}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"grounding","id":"grounding","model":"Qwen/Qwen3-8B-FP8","paperId":null,"role":"Grounding Critic"},"event":"agent_register","seq":166}
+{"data":{"id":"grounding","status":"queued"},"event":"agent_status","seq":167}
+{"data":{"id":"an-methodology","status":"streaming"},"event":"agent_status","seq":168}
+{"data":{"endpoint":"sub1","id":"an-methodology","key":"6afe2e6f0cec"},"event":"cache_hit","seq":169}
+{"data":{"delta":"Based on the provided ca","id":"an-methodology"},"event":"agent_delta","seq":170}
+{"data":{"id":"an-benchmarks","status":"streaming"},"event":"agent_status","seq":171}
+{"data":{"endpoint":"sub2","id":"an-benchmarks","key":"065879506aa1"},"event":"cache_hit","seq":172}
+{"data":{"delta":"<think>\n\n</think>\n\nThe p","id":"an-benchmarks"},"event":"agent_delta","seq":173}
+{"data":{"id":"an-trends","status":"streaming"},"event":"agent_status","seq":174}
+{"data":{"endpoint":"sub1","id":"an-trends","key":"6d6e5766c5e4"},"event":"cache_hit","seq":175}
+{"data":{"delta":"Here's the evolution of ","id":"an-trends"},"event":"agent_delta","seq":176}
+{"data":{"id":"an-consensus","status":"streaming"},"event":"agent_status","seq":177}
+{"data":{"endpoint":"sub2","id":"an-consensus","key":"74616bc243d1"},"event":"cache_hit","seq":178}
+{"data":{"delta":"<think>\n\n</think>\n\nThe p","id":"an-consensus"},"event":"agent_delta","seq":179}
+{"data":{"id":"an-gaps","status":"streaming"},"event":"agent_status","seq":180}
+{"data":{"endpoint":"sub1","id":"an-gaps","key":"cd9c50f2f7a9"},"event":"cache_hit","seq":181}
+{"data":{"delta":"Open problems not addres","id":"an-gaps"},"event":"agent_delta","seq":182}
+{"data":{"id":"an-reproducibility","status":"streaming"},"event":"agent_status","seq":183}
+{"data":{"endpoint":"sub2","id":"an-reproducibility","key":"c4f50cdde6f9"},"event":"cache_hit","seq":184}
+{"data":{"delta":"<think>\n\n</think>\n\nThe p","id":"an-reproducibility"},"event":"agent_delta","seq":185}
+{"data":{"id":"an-taxonomy","status":"streaming"},"event":"agent_status","seq":186}
+{"data":{"endpoint":"sub1","id":"an-taxonomy","key":"f0a848158c18"},"event":"cache_hit","seq":187}
+{"data":{"delta":"**Theme Structure: Effic","id":"an-taxonomy"},"event":"agent_delta","seq":188}
+{"data":{"id":"an-grounding","status":"streaming"},"event":"agent_status","seq":189}
+{"data":{"endpoint":"sub2","id":"an-grounding","key":"d74b024ab88a"},"event":"cache_hit","seq":190}
+{"data":{"delta":"<think>\n\n</think>\n\nThe c","id":"an-grounding"},"event":"agent_delta","seq":191}
+{"data":{"id":"dd-1","status":"streaming"},"event":"agent_status","seq":192}
+{"data":{"endpoint":"sub1","id":"dd-1","key":"68767390e9f8"},"event":"cache_hit","seq":193}
+{"data":{"delta":"For efficient LLM infere","id":"dd-1"},"event":"agent_delta","seq":194}
+{"data":{"delta":"rds, I classify the appr","id":"an-methodology"},"event":"agent_delta","seq":195}
+{"data":{"delta":"rovided cards focus on i","id":"an-benchmarks"},"event":"agent_delta","seq":196}
+{"data":{"delta":"the field by year:\n\n- 20","id":"an-trends"},"event":"agent_delta","seq":197}
+{"data":{"delta":"apers agree that efficie","id":"an-consensus"},"event":"agent_delta","seq":198}
+{"data":{"delta":"sed:\n\n1. Handling discon","id":"an-gaps"},"event":"agent_delta","seq":199}
+{"data":{"delta":"rovided cards do not dir","id":"an-reproducibility"},"event":"agent_delta","seq":200}
+{"data":{"delta":"ient LLM Inference on NP","id":"an-taxonomy"},"event":"agent_delta","seq":201}
+{"data":{"delta":"laim that \"efficient LLM","id":"an-grounding"},"event":"agent_delta","seq":202}
+{"data":{"delta":"nce on NPUs, we'll focus","id":"dd-1"},"event":"agent_delta","seq":203}
+{"data":{"delta":"oaches and core techniqu","id":"an-methodology"},"event":"agent_delta","seq":204}
+{"data":{"delta":"nference methods rather ","id":"an-benchmarks"},"event":"agent_delta","seq":205}
+{"data":{"delta":"13: Discontinuities in t","id":"an-trends"},"event":"agent_delta","seq":206}
+{"data":{"delta":"nt inference methods are","id":"an-consensus"},"event":"agent_delta","seq":207}
+{"data":{"delta":"tinuities in Maximum-Ent","id":"an-gaps"},"event":"agent_delta","seq":208}
+{"data":{"delta":"ectly relate to 'efficie","id":"an-reproducibility"},"event":"agent_delta","seq":209}
+{"data":{"delta":"Us**\n\n1. **Inference Met","id":"an-taxonomy"},"event":"agent_delta","seq":210}
+{"data":{"delta":" inference on NPUs\" is s","id":"an-grounding"},"event":"agent_delta","seq":211}
+{"data":{"delta":" on the 'Other' cluster.","id":"dd-1"},"event":"agent_delta","seq":212}
+{"data":{"delta":"es as follows:\n\n**Approa","id":"an-methodology"},"event":"agent_delta","seq":213}
+{"data":{"delta":"than LLM efficiency on N","id":"an-benchmarks"},"event":"agent_delta","seq":214}
+{"data":{"delta":"he Maximum-Entropy Infer","id":"an-trends"},"event":"agent_delta","seq":215}
+{"data":{"delta":" crucial for computation","id":"an-consensus"},"event":"agent_delta","seq":216}
+{"data":{"delta":"ropy Inference for effic","id":"an-gaps"},"event":"agent_delta","seq":217}
+{"data":{"delta":"nt LLM inference on NPUs","id":"an-reproducibility"},"event":"agent_delta","seq":218}
+{"data":{"delta":"hods**\n\t* [#1] Maximum-E","id":"an-taxonomy"},"event":"agent_delta","seq":219}
+{"data":{"delta":"upported by none of the ","id":"an-grounding"},"event":"agent_delta","seq":220}
+{"data":{"delta":" \n\n- **Maximum-Entropy I","id":"dd-1"},"event":"agent_delta","seq":221}
+{"data":{"delta":"ches:**\n\n1. **Maximum-En","id":"an-methodology"},"event":"agent_delta","seq":222}
+{"data":{"delta":"PUs. No relevant perform","id":"an-benchmarks"},"event":"agent_delta","seq":223}
+{"data":{"delta":"ence method were discove","id":"an-trends"},"event":"agent_delta","seq":224}
+{"data":{"delta":"al performance. [#1] and","id":"an-consensus"},"event":"agent_delta","seq":225}
+{"data":{"delta":"ient LLM inference on NP","id":"an-gaps"},"event":"agent_delta","seq":226}
+{"data":{"delta":"'. Card #1 discusses dis","id":"an-reproducibility"},"event":"agent_delta","seq":227}
+{"data":{"delta":"ntropy Inference\n\t* [#2]","id":"an-taxonomy"},"event":"agent_delta","seq":228}
+{"data":{"delta":"provided cards. Card [#1","id":"an-grounding"},"event":"agent_delta","seq":229}
+{"data":{"delta":"nference** (2013) [#1] i","id":"dd-1"},"event":"agent_delta","seq":230}
+{"data":{"delta":"tropy Inference** [#1]\n2","id":"an-methodology"},"event":"agent_delta","seq":231}
+{"data":{"delta":"ance/efficiency data for","id":"an-benchmarks"},"event":"agent_delta","seq":232}
+{"data":{"delta":"red, indicating limitati","id":"an-trends"},"event":"agent_delta","seq":233}
+{"data":{"delta":" [#3] both highlight cha","id":"an-consensus"},"event":"agent_delta","seq":234}
+{"data":{"delta":"Us. \n   This is due to t","id":"an-gaps"},"event":"agent_delta","seq":235}
+{"data":{"delta":"continuities in Maximum-","id":"an-reproducibility"},"event":"agent_delta","seq":236}
+{"data":{"delta":" Computational Algebraic","id":"an-taxonomy"},"event":"agent_delta","seq":237}
+{"data":{"delta":"] discusses discontinuit","id":"an-grounding"},"event":"agent_delta","seq":238}
+{"data":{"delta":"s not directly applicabl","id":"dd-1"},"event":"agent_delta","seq":239}
+{"data":{"delta":". **Computational Algebr","id":"an-methodology"},"event":"agent_delta","seq":240}
+{"data":{"delta":" efficient LLM inference","id":"an-benchmarks"},"event":"agent_delta","seq":241}
+{"data":{"delta":"ons in the inference met","id":"an-trends"},"event":"agent_delta","seq":242}
+{"data":{"delta":"llenges in inference met","id":"an-consensus"},"event":"agent_delta","seq":243}
+{"data":{"delta":"he existence of disconti","id":"an-gaps"},"event":"agent_delta","seq":244}
+{"data":{"delta":"Entropy Inference, which","id":"an-reproducibility"},"event":"agent_delta","seq":245}
+{"data":{"delta":" Geometry\n\t* [#3] Partic","id":"an-taxonomy"},"event":"agent_delta","seq":246}
+{"data":{"delta":"ies in Maximum-Entropy I","id":"an-grounding"},"event":"agent_delta","seq":247}
+{"data":{"delta":"e to LLM inference on NP","id":"dd-1"},"event":"agent_delta","seq":248}
+{"data":{"delta":"aic Geometry** [#2]\n3. *","id":"an-methodology"},"event":"agent_delta","seq":249}
+{"data":{"delta":" on NPUs is available.","id":"an-benchmarks"},"event":"agent_delta","seq":250}
+{"data":{"delta":"hod for non-commuting ob","id":"an-trends"},"event":"agent_delta","seq":251}
+{"data":{"delta":"hods—[#1] discusses disc","id":"an-consensus"},"event":"agent_delta","seq":252}
+{"data":{"delta":"nuities in the inference","id":"an-gaps"},"event":"agent_delta","seq":253}
+{"data":{"delta":" is unrelated to LLMs or","id":"an-reproducibility"},"event":"agent_delta","seq":254}
+{"data":{"delta":"le Smoothing (PS) algori","id":"an-taxonomy"},"event":"agent_delta","seq":255}
+{"data":{"delta":"nference, unrelated to L","id":"an-grounding"},"event":"agent_delta","seq":256}
+{"data":{"delta":"Us, as it deals with dis","id":"dd-1"},"event":"agent_delta","seq":257}
+{"data":{"delta":"*Particle Smoothing (PS)","id":"an-methodology"},"event":"agent_delta","seq":258}
+{"data":{"completionTokens":39,"id":"an-benchmarks","promptTokens":255},"event":"token_usage","seq":259}
+{"data":{"id":"an-benchmarks","status":"done"},"event":"agent_status","seq":260}
+{"data":{"delta":"servables [#1].\n- 2015: ","id":"an-trends"},"event":"agent_delta","seq":261}
+{"data":{"delta":"ontinuities in maximum-e","id":"an-consensus"},"event":"agent_delta","seq":262}
+{"data":{"delta":" method for non-commutin","id":"an-gaps"},"event":"agent_delta","seq":263}
+{"data":{"delta":" NPUs. Card #2 covers ca","id":"an-reproducibility"},"event":"agent_delta","seq":264}
+{"data":{"delta":"thm\n2. **Non-Commuting O","id":"an-taxonomy"},"event":"agent_delta","seq":265}
+{"data":{"delta":"LMs or NPUs. Card [#2] c","id":"an-grounding"},"event":"agent_delta","seq":266}
+{"data":{"delta":"continuities in inferenc","id":"dd-1"},"event":"agent_delta","seq":267}
+{"data":{"delta":" algorithm** [#3]\n\n**Cor","id":"an-methodology"},"event":"agent_delta","seq":268}
+{"data":{"delta":"Causal inference via alg","id":"an-trends"},"event":"agent_delta","seq":269}
+{"data":{"delta":"ntropy inference, while ","id":"an-consensus"},"event":"agent_delta","seq":270}
+{"data":{"delta":"g observables [#1].\n\n2. ","id":"an-gaps"},"event":"agent_delta","seq":271}
+{"data":{"delta":"usal inference using alg","id":"an-reproducibility"},"event":"agent_delta","seq":272}
+{"data":{"delta":"bservables**\n\t* [#1] Exi","id":"an-taxonomy"},"event":"agent_delta","seq":273}
+{"data":{"delta":"overs causal inference u","id":"an-grounding"},"event":"agent_delta","seq":274}
+{"data":{"delta":"e methods for non-commut","id":"dd-1"},"event":"agent_delta","seq":275}
+{"data":{"delta":"e Techniques:**\n\n1. **Gr","id":"an-methodology"},"event":"agent_delta","seq":276}
+{"data":{"delta":"ebraic geometry was expl","id":"an-trends"},"event":"agent_delta","seq":277}
+{"data":{"delta":"[#3] compares particle s","id":"an-consensus"},"event":"agent_delta","seq":278}
+{"data":{"delta":"Developing a scalable an","id":"an-gaps"},"event":"agent_delta","seq":279}
+{"data":{"delta":"ebraic geometry, which i","id":"an-reproducibility"},"event":"agent_delta","seq":280}
+{"data":{"delta":"stence of discontinuitie","id":"an-taxonomy"},"event":"agent_delta","seq":281}
+{"data":{"delta":"sing algebraic geometry,","id":"an-grounding"},"event":"agent_delta","seq":282}
+{"data":{"delta":"ing observables.\n- **Cau","id":"dd-1"},"event":"agent_delta","seq":283}
+{"data":{"cumWh":0.3337,"devices":[{"arch":"rngd","avgCoreUtilization":null,"device":"npu0","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":35.68},{"arch":"rngd","avgCoreUtilization":null,"device":"npu1","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":34.05},{"arch":"rngd","avgCoreUtilization":null,"device":"npu2","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":33.5},{"arch":"rngd","avgCoreUtilization":null,"device":"npu3","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":40.0,"tempC":35.15},{"arch":"rngd","avgCoreUtilization":null,"device":"npu4","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":39.0,"tempC":33.97},{"arch":"rngd","avgCoreUtilization":null,"device":"npu5","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":39.0,"tempC":31.57},{"arch":"rngd","avgCoreUtilization":null,"device":"npu6","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":40.0,"tempC":28.51},{"arch":"rngd","avgCoreUtilization":null,"device":"npu7","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":32.04}],"ts":1782611669.8095858,"watts":310.0},"event":"power_sample","seq":284}
+{"data":{"delta":"oebner bases** [#2]\n2. *","id":"an-methodology"},"event":"agent_delta","seq":285}
+{"data":{"delta":"ored, introducing a meth","id":"an-trends"},"event":"agent_delta","seq":286}
+{"data":{"delta":"moothing to MCMC, showin","id":"an-consensus"},"event":"agent_delta","seq":287}
+{"data":{"delta":"d efficient method for c","id":"an-gaps"},"event":"agent_delta","seq":288}
+{"data":{"delta":"s not relevant to LLM in","id":"an-reproducibility"},"event":"agent_delta","seq":289}
+{"data":{"delta":"s in inference method\n3.","id":"an-taxonomy"},"event":"agent_delta","seq":290}
+{"data":{"delta":" also not relevant. Card","id":"an-grounding"},"event":"agent_delta","seq":291}
+{"data":{"delta":"sal inference via algebr","id":"dd-1"},"event":"agent_delta","seq":292}
+{"data":{"delta":"*Particle filters** [#3]","id":"an-methodology"},"event":"agent_delta","seq":293}
+{"data":{"delta":"od to classify functiona","id":"an-trends"},"event":"agent_delta","seq":294}
+{"data":{"delta":"g significant efficiency","id":"an-consensus"},"event":"agent_delta","seq":295}
+{"data":{"delta":"ausal inference on large","id":"an-gaps"},"event":"agent_delta","seq":296}
+{"data":{"delta":"ference efficiency. Card","id":"an-reproducibility"},"event":"agent_delta","seq":297}
+{"data":{"delta":" **Causal Structures**\n\t","id":"an-taxonomy"},"event":"agent_delta","seq":298}
+{"data":{"delta":" [#3] addresses Bayesian","id":"an-grounding"},"event":"agent_delta","seq":299}
+{"data":{"delta":"aic geometry** (2015) [#","id":"dd-1"},"event":"agent_delta","seq":300}
+{"data":{"delta":"\n3. **Maximum-Entropy In","id":"an-methodology"},"event":"agent_delta","seq":301}
+{"data":{"delta":"l causal structures and ","id":"an-trends"},"event":"agent_delta","seq":302}
+{"data":{"delta":" gains. [#2] introduces ","id":"an-consensus"},"event":"agent_delta","seq":303}
+{"data":{"delta":"-scale LLMs using NPUs. ","id":"an-gaps"},"event":"agent_delta","seq":304}
+{"data":{"delta":" #3 describes particle s","id":"an-reproducibility"},"event":"agent_delta","seq":305}
+{"data":{"delta":"* [#2] Inductive scheme ","id":"an-taxonomy"},"event":"agent_delta","seq":306}
+{"data":{"delta":" inference in survival m","id":"an-grounding"},"event":"agent_delta","seq":307}
+{"data":{"delta":"2] is also not directly ","id":"dd-1"},"event":"agent_delta","seq":308}
+{"data":{"delta":"ference for non-commutin","id":"an-methodology"},"event":"agent_delta","seq":309}
+{"data":{"delta":"derive necessary conditi","id":"an-trends"},"event":"agent_delta","seq":310}
+{"data":{"delta":"a different approach usi","id":"an-consensus"},"event":"agent_delta","seq":311}
+{"data":{"delta":"\n   Current methods, suc","id":"an-gaps"},"event":"agent_delta","seq":312}
+{"data":{"delta":"moothing for Bayesian in","id":"an-reproducibility"},"event":"agent_delta","seq":313}
+{"data":{"delta":"for classifying causal s","id":"an-taxonomy"},"event":"agent_delta","seq":314}
+{"data":{"delta":"odels with particle smoo","id":"an-grounding"},"event":"agent_delta","seq":315}
+{"data":{"delta":"relevant, as it focuses ","id":"dd-1"},"event":"agent_delta","seq":316}
+{"data":{"delta":"g observables** [#1]\n\nTh","id":"an-methodology"},"event":"agent_delta","seq":317}
+{"data":{"delta":"ons for joint distributi","id":"an-trends"},"event":"agent_delta","seq":318}
+{"data":{"delta":"ng algebraic geometry fo","id":"an-consensus"},"event":"agent_delta","seq":319}
+{"data":{"delta":"h as computational algeb","id":"an-gaps"},"event":"agent_delta","seq":320}
+{"data":{"delta":"ference in dynamic survi","id":"an-reproducibility"},"event":"agent_delta","seq":321}
+{"data":{"delta":"tructures\n4. **Efficient","id":"an-taxonomy"},"event":"agent_delta","seq":322}
+{"data":{"delta":"thing, again not related","id":"an-grounding"},"event":"agent_delta","seq":323}
+{"data":{"delta":"on classifying functiona","id":"dd-1"},"event":"agent_delta","seq":324}
+{"data":{"delta":"ese approaches and techn","id":"an-methodology"},"event":"agent_delta","seq":325}
+{"data":{"delta":"ons [#2].\n- 2018: Effici","id":"an-trends"},"event":"agent_delta","seq":326}
+{"data":{"delta":"r causal inference, whic","id":"an-consensus"},"event":"agent_delta","seq":327}
+{"data":{"delta":"raic geometry, may not b","id":"an-gaps"},"event":"agent_delta","seq":328}
+{"data":{"delta":"val models, also unrelat","id":"an-reproducibility"},"event":"agent_delta","seq":329}
+{"data":{"delta":" Inference**\n\t* [#3] Eff","id":"an-taxonomy"},"event":"agent_delta","seq":330}
+{"data":{"delta":" to LLMs or NPUs. Thus, ","id":"an-grounding"},"event":"agent_delta","seq":331}
+{"data":{"delta":"l causal structures usin","id":"dd-1"},"event":"agent_delta","seq":332}
+{"data":{"delta":"iques are relevant to ef","id":"an-methodology"},"event":"agent_delta","seq":333}
+{"data":{"delta":"ent Particle Smoothing f","id":"an-trends"},"event":"agent_delta","seq":334}
+{"data":{"delta":"h does not directly addr","id":"an-consensus"},"event":"agent_delta","seq":335}
+{"data":{"delta":"e feasible for complex c","id":"an-gaps"},"event":"agent_delta","seq":336}
+{"data":{"delta":"ed to LLMs or NPUs. None","id":"an-reproducibility"},"event":"agent_delta","seq":337}
+{"data":{"delta":"ective sample size more ","id":"an-taxonomy"},"event":"agent_delta","seq":338}
+{"data":{"delta":"no source supports the c","id":"an-grounding"},"event":"agent_delta","seq":339}
+{"data":{"delta":"g computational algebrai","id":"dd-1"},"event":"agent_delta","seq":340}
+{"data":{"delta":"ficient LLM inference on","id":"an-methodology"},"event":"agent_delta","seq":341}
+{"data":{"delta":"or Bayesian Inference in","id":"an-trends"},"event":"agent_delta","seq":342}
+{"data":{"delta":"ess efficiency but provi","id":"an-consensus"},"event":"agent_delta","seq":343}
+{"data":{"delta":"ausal structures [#2].\n\n","id":"an-gaps"},"event":"agent_delta","seq":344}
+{"data":{"delta":" of the cards provide co","id":"an-reproducibility"},"event":"agent_delta","seq":345}
+{"data":{"delta":"than two orders of magni","id":"an-taxonomy"},"event":"agent_delta","seq":346}
+{"data":{"delta":"laim.","id":"an-grounding"},"event":"agent_delta","seq":347}
+{"data":{"delta":"c geometry.\n- **Efficien","id":"dd-1"},"event":"agent_delta","seq":348}
+{"data":{"delta":" NPUs, particularly in t","id":"an-methodology"},"event":"agent_delta","seq":349}
+{"data":{"delta":" Dynamic Survival Models","id":"an-trends"},"event":"agent_delta","seq":350}
+{"data":{"delta":"des a structured framewo","id":"an-consensus"},"event":"agent_delta","seq":351}
+{"data":{"delta":"3. Improving the efficie","id":"an-gaps"},"event":"agent_delta","seq":352}
+{"data":{"delta":"de, data, or checkpoint ","id":"an-reproducibility"},"event":"agent_delta","seq":353}
+{"data":{"delta":"tude larger than MCMC sa","id":"an-taxonomy"},"event":"agent_delta","seq":354}
+{"data":{"completionTokens":99,"id":"an-grounding","promptTokens":259},"event":"token_usage","seq":355}
+{"data":{"id":"an-grounding","status":"done"},"event":"agent_status","seq":356}
+{"data":{"delta":"t Particle Smoothing** (","id":"dd-1"},"event":"agent_delta","seq":357}
+{"data":{"delta":"he context of Bayesian i","id":"an-methodology"},"event":"agent_delta","seq":358}
+{"data":{"delta":" was developed, showcasi","id":"an-trends"},"event":"agent_delta","seq":359}
+{"data":{"delta":"rk for causal structure ","id":"an-consensus"},"event":"agent_delta","seq":360}
+{"data":{"delta":"ncy of particle smoothin","id":"an-gaps"},"event":"agent_delta","seq":361}
+{"data":{"delta":"availability for efficie","id":"an-reproducibility"},"event":"agent_delta","seq":362}
+{"data":{"delta":"mpler","id":"an-taxonomy"},"event":"agent_delta","seq":363}
+{"data":{"delta":"2018) [#3] is more relev","id":"dd-1"},"event":"agent_delta","seq":364}
+{"data":{"delta":"nference and causal stru","id":"an-methodology"},"event":"agent_delta","seq":365}
+{"data":{"delta":"ng a particle smoothing ","id":"an-trends"},"event":"agent_delta","seq":366}
+{"data":{"delta":"classification. No direc","id":"an-consensus"},"event":"agent_delta","seq":367}
+{"data":{"delta":"g algorithms for Bayesia","id":"an-gaps"},"event":"agent_delta","seq":368}
+{"data":{"delta":"nt LLM inference on NPUs","id":"an-reproducibility"},"event":"agent_delta","seq":369}
+{"data":{"completionTokens":130,"id":"an-taxonomy","promptTokens":270},"event":"token_usage","seq":370}
+{"data":{"id":"an-taxonomy","status":"done"},"event":"agent_status","seq":371}
+{"data":{"delta":"ant, as it presents a pa","id":"dd-1"},"event":"agent_delta","seq":372}
+{"data":{"delta":"cture classification.","id":"an-methodology"},"event":"agent_delta","seq":373}
+{"data":{"delta":"algorithm with improved ","id":"an-trends"},"event":"agent_delta","seq":374}
+{"data":{"delta":"t contradiction is found","id":"an-consensus"},"event":"agent_delta","seq":375}
+{"data":{"delta":"n inference in dynamic s","id":"an-gaps"},"event":"agent_delta","seq":376}
+{"data":{"delta":". Thus, reproducibility ","id":"an-reproducibility"},"event":"agent_delta","seq":377}
+{"data":{"delta":"rticle smoothing algorit","id":"dd-1"},"event":"agent_delta","seq":378}
+{"data":{"completionTokens":130,"id":"an-methodology","promptTokens":269},"event":"token_usage","seq":379}
+{"data":{"id":"an-methodology","status":"done"},"event":"agent_status","seq":380}
+{"data":{"delta":"sample size compared to ","id":"an-trends"},"event":"agent_delta","seq":381}
+{"data":{"delta":"; each paper addresses i","id":"an-consensus"},"event":"agent_delta","seq":382}
+{"data":{"delta":"urvival models on NPUs. ","id":"an-gaps"},"event":"agent_delta","seq":383}
+{"data":{"delta":"cannot be assessed based","id":"an-reproducibility"},"event":"agent_delta","seq":384}
+{"data":{"delta":"hm that can be applied t","id":"dd-1"},"event":"agent_delta","seq":385}
+{"data":{"delta":"MCMC samplers [#3].","id":"an-trends"},"event":"agent_delta","seq":386}
+{"data":{"delta":"nference from a distinct","id":"an-consensus"},"event":"agent_delta","seq":387}
+{"data":{"delta":"\n   Although particle sm","id":"an-gaps"},"event":"agent_delta","seq":388}
+{"data":{"delta":" on the given cards.","id":"an-reproducibility"},"event":"agent_delta","seq":389}
+{"data":{"delta":"o Bayesian inference in ","id":"dd-1"},"event":"agent_delta","seq":390}
+{"data":{"completionTokens":118,"id":"an-trends","promptTokens":270},"event":"token_usage","seq":391}
+{"data":{"id":"an-trends","status":"done"},"event":"agent_status","seq":392}
+{"data":{"delta":" perspective, focusing o","id":"an-consensus"},"event":"agent_delta","seq":393}
+{"data":{"delta":"oothing has shown promis","id":"an-gaps"},"event":"agent_delta","seq":394}
+{"data":{"completionTokens":127,"id":"an-reproducibility","promptTokens":256},"event":"token_usage","seq":395}
+{"data":{"id":"an-reproducibility","status":"done"},"event":"agent_status","seq":396}
+{"data":{"delta":"dynamic survival models,","id":"dd-1"},"event":"agent_delta","seq":397}
+{"data":{"delta":"n either methodological ","id":"an-consensus"},"event":"agent_delta","seq":398}
+{"data":{"delta":"e, its application to LL","id":"an-gaps"},"event":"agent_delta","seq":399}
+{"data":{"delta":" potentially applicable ","id":"dd-1"},"event":"agent_delta","seq":400}
+{"data":{"delta":"challenges or computatio","id":"an-consensus"},"event":"agent_delta","seq":401}
+{"data":{"delta":"M inference on NPUs is s","id":"an-gaps"},"event":"agent_delta","seq":402}
+{"data":{"delta":"to LLM inference on NPUs","id":"dd-1"},"event":"agent_delta","seq":403}
+{"data":{"delta":"nal efficiency.","id":"an-consensus"},"event":"agent_delta","seq":404}
+{"data":{"delta":"till an open problem [#3","id":"an-gaps"},"event":"agent_delta","seq":405}
+{"data":{"delta":".","id":"dd-1"},"event":"agent_delta","seq":406}
+{"data":{"completionTokens":118,"id":"an-consensus","promptTokens":258},"event":"token_usage","seq":407}
+{"data":{"id":"an-consensus","status":"done"},"event":"agent_status","seq":408}
+{"data":{"delta":"].","id":"an-gaps"},"event":"agent_delta","seq":409}
+{"data":{"completionTokens":151,"id":"dd-1","promptTokens":260},"event":"token_usage","seq":410}
+{"data":{"id":"dd-1","status":"done"},"event":"agent_status","seq":411}
+{"data":{"completionTokens":143,"id":"an-gaps","promptTokens":270},"event":"token_usage","seq":412}
+{"data":{"id":"an-gaps","status":"done"},"event":"agent_status","seq":413}
+{"data":{"analyst":"methodology","name":"Methodology Analyst","text":"Based on the provided cards, I classify the approaches and core techniques as follows:\n\n**Approaches:**\n\n1. **Maximum-Entropy Inference** [#1]\n2. **Computational Algebraic Geometry** [#2]\n3. **Particle Smoothing (PS) algorithm** [#3]\n\n**Core Techniques:**\n\n1. **Groebner bases** [#2]\n2. **Particle filters** [#3]\n3. **Maximum-Entropy Inference for non-commuting observables** [#1]\n\nThese approaches and techniques are relevant to efficient LLM inference on NPUs, particularly in the context of Bayesian inference and causal structure classification."},"event":"analyst_done","seq":414}
+{"data":{"analyst":"benchmarks","name":"Benchmark Aggregator","text":"<think>\n\n</think>\n\nThe provided cards focus on inference methods rather than LLM efficiency on NPUs. No relevant performance/efficiency data for efficient LLM inference on NPUs is available."},"event":"analyst_done","seq":415}
+{"data":{"analyst":"trends","name":"Trend & Timeline Analyst","text":"Here's the evolution of the field by year:\n\n- 2013: Discontinuities in the Maximum-Entropy Inference method were discovered, indicating limitations in the inference method for non-commuting observables [#1].\n- 2015: Causal inference via algebraic geometry was explored, introducing a method to classify functional causal structures and derive necessary conditions for joint distributions [#2].\n- 2018: Efficient Particle Smoothing for Bayesian Inference in Dynamic Survival Models was developed, showcasing a particle smoothing algorithm with improved sample size compared to MCMC samplers [#3]."},"event":"analyst_done","seq":416}
+{"data":{"analyst":"consensus","name":"Consensus vs Conflict Finder","text":"<think>\n\n</think>\n\nThe papers agree that efficient inference methods are crucial for computational performance. [#1] and [#3] both highlight challenges in inference methods—[#1] discusses discontinuities in maximum-entropy inference, while [#3] compares particle smoothing to MCMC, showing significant efficiency gains. [#2] introduces a different approach using algebraic geometry for causal inference, which does not directly address efficiency but provides a structured framework for causal structure classification. No direct contradiction is found; each paper addresses inference from a distinct perspective, focusing on either methodological challenges or computational efficiency."},"event":"analyst_done","seq":417}
+{"data":{"analyst":"gaps","name":"Gap & Open-Problem Finder","text":"Open problems not addressed:\n\n1. Handling discontinuities in Maximum-Entropy Inference for efficient LLM inference on NPUs. \n   This is due to the existence of discontinuities in the inference method for non-commuting observables [#1].\n\n2. Developing a scalable and efficient method for causal inference on large-scale LLMs using NPUs. \n   Current methods, such as computational algebraic geometry, may not be feasible for complex causal structures [#2].\n\n3. Improving the efficiency of particle smoothing algorithms for Bayesian inference in dynamic survival models on NPUs. \n   Although particle smoothing has shown promise, its application to LLM inference on NPUs is still an open problem [#3]."},"event":"analyst_done","seq":418}
+{"data":{"analyst":"reproducibility","name":"Reproducibility Checker","text":"<think>\n\n</think>\n\nThe provided cards do not directly relate to 'efficient LLM inference on NPUs'. Card #1 discusses discontinuities in Maximum-Entropy Inference, which is unrelated to LLMs or NPUs. Card #2 covers causal inference using algebraic geometry, which is not relevant to LLM inference efficiency. Card #3 describes particle smoothing for Bayesian inference in dynamic survival models, also unrelated to LLMs or NPUs. None of the cards provide code, data, or checkpoint availability for efficient LLM inference on NPUs. Thus, reproducibility cannot be assessed based on the given cards."},"event":"analyst_done","seq":419}
+{"data":{"analyst":"taxonomy","name":"Taxonomy / Clustering","text":"**Theme Structure: Efficient LLM Inference on NPUs**\n\n1. **Inference Methods**\n\t* [#1] Maximum-Entropy Inference\n\t* [#2] Computational Algebraic Geometry\n\t* [#3] Particle Smoothing (PS) algorithm\n2. **Non-Commuting Observables**\n\t* [#1] Existence of discontinuities in inference method\n3. **Causal Structures**\n\t* [#2] Inductive scheme for classifying causal structures\n4. **Efficient Inference**\n\t* [#3] Effective sample size more than two orders of magnitude larger than MCMC sampler"},"event":"analyst_done","seq":420}
+{"data":{"analyst":"grounding","name":"Evidence-Grounding Critic","text":"<think>\n\n</think>\n\nThe claim that \"efficient LLM inference on NPUs\" is supported by none of the provided cards. Card [#1] discusses discontinuities in Maximum-Entropy Inference, unrelated to LLMs or NPUs. Card [#2] covers causal inference using algebraic geometry, also not relevant. Card [#3] addresses Bayesian inference in survival models with particle smoothing, again not related to LLMs or NPUs. Thus, no source supports the claim."},"event":"analyst_done","seq":421}
+{"data":{"analyst":"cluster:1","name":"Deep-dive: Other","text":"For efficient LLM inference on NPUs, we'll focus on the 'Other' cluster. \n\n- **Maximum-Entropy Inference** (2013) [#1] is not directly applicable to LLM inference on NPUs, as it deals with discontinuities in inference methods for non-commuting observables.\n- **Causal inference via algebraic geometry** (2015) [#2] is also not directly relevant, as it focuses on classifying functional causal structures using computational algebraic geometry.\n- **Efficient Particle Smoothing** (2018) [#3] is more relevant, as it presents a particle smoothing algorithm that can be applied to Bayesian inference in dynamic survival models, potentially applicable to LLM inference on NPUs."},"event":"analyst_done","seq":422}
+{"data":{"id":"grounding","status":"streaming"},"event":"agent_status","seq":423}
+{"data":{"endpoint":"sub2","id":"grounding","key":"a118fa881daa"},"event":"cache_hit","seq":424}
+{"data":{"delta":"<think>\n\n</think>\n\nThe c","id":"grounding"},"event":"agent_delta","seq":425}
+{"data":{"delta":"laim that \"efficient LLM","id":"grounding"},"event":"agent_delta","seq":426}
+{"data":{"delta":" inference on NPUs\" is n","id":"grounding"},"event":"agent_delta","seq":427}
+{"data":{"delta":"ot supported by any of t","id":"grounding"},"event":"agent_delta","seq":428}
+{"data":{"delta":"he provided cards. The c","id":"grounding"},"event":"agent_delta","seq":429}
+{"data":{"cumWh":0.4591,"devices":[{"arch":"rngd","avgCoreUtilization":null,"device":"npu0","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":35.68},{"arch":"rngd","avgCoreUtilization":null,"device":"npu1","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":33.87},{"arch":"rngd","avgCoreUtilization":null,"device":"npu2","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":33.32},{"arch":"rngd","avgCoreUtilization":null,"device":"npu3","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":40.0,"tempC":35.34},{"arch":"rngd","avgCoreUtilization":null,"device":"npu4","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":39.0,"tempC":33.97},{"arch":"rngd","avgCoreUtilization":null,"device":"npu5","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":39.0,"tempC":31.57},{"arch":"rngd","avgCoreUtilization":null,"device":"npu6","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":39.0,"tempC":28.51},{"arch":"rngd","avgCoreUtilization":null,"device":"npu7","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":32.04}],"ts":1782611671.2702124,"watts":309.0},"event":"power_sample","seq":430}
+{"data":{"delta":"ards discuss inference m","id":"grounding"},"event":"agent_delta","seq":431}
+{"data":{"delta":"ethods (e.g., Maximum-En","id":"grounding"},"event":"agent_delta","seq":432}
+{"data":{"delta":"tropy Inference, Particl","id":"grounding"},"event":"agent_delta","seq":433}
+{"data":{"delta":"e Smoothing) and causal ","id":"grounding"},"event":"agent_delta","seq":434}
+{"data":{"delta":"inference techniques, bu","id":"grounding"},"event":"agent_delta","seq":435}
+{"data":{"delta":"t none address LLM effic","id":"grounding"},"event":"agent_delta","seq":436}
+{"data":{"delta":"iency on NPUs. Thus, the","id":"grounding"},"event":"agent_delta","seq":437}
+{"data":{"delta":" claim lacks grounding i","id":"grounding"},"event":"agent_delta","seq":438}
+{"data":{"delta":"n the cited papers.","id":"grounding"},"event":"agent_delta","seq":439}
+{"data":{"completionTokens":72,"id":"grounding","promptTokens":911},"event":"token_usage","seq":440}
+{"data":{"id":"grounding","status":"done"},"event":"agent_status","seq":441}
+{"data":{"cumTokensIn":4152,"cumTokensOut":1637,"deltaEnergyWh":0.2489,"deltaTokensIn":3278,"deltaTokensOut":1127,"deltaTokensTotal":4405,"elapsedSeconds":6.44,"energyWh":0.4591,"key":"analyze","stepSeconds":2.68},"event":"milestone_done","seq":442}
+{"data":{"key":"synthesize"},"event":"milestone_start","seq":443}
+{"data":{"devices":["npu0","npu1","npu2","npu3"],"endpointKey":"main","endpointLabel":"Qwen3 32B Master","group":"synthesis","id":"synth","model":"furiosa-ai/Qwen3-32B-FP8","paperId":null,"role":"Report Synthesizer"},"event":"agent_register","seq":444}
+{"data":{"id":"synth","status":"queued"},"event":"agent_status","seq":445}
+{"data":{"id":"synth","status":"streaming"},"event":"agent_status","seq":446}
+{"data":{"endpoint":"main","id":"synth","key":"50f9d2149b8d"},"event":"cache_hit","seq":447}
+{"data":{"delta":"<think>\n\n</think>\n\n# Fin","id":"synth"},"event":"agent_delta","seq":448}
+{"data":{"delta":"<think>\n\n</think>\n\n# Fin"},"event":"report_delta","seq":449}
+{"data":{"delta":"al Research Report: Effi","id":"synth"},"event":"agent_delta","seq":450}
+{"data":{"delta":"al Research Report: Effi"},"event":"report_delta","seq":451}
+{"data":{"delta":"cient LLM Inference on N","id":"synth"},"event":"agent_delta","seq":452}
+{"data":{"delta":"cient LLM Inference on N"},"event":"report_delta","seq":453}
+{"data":{"delta":"PUs\n\n## Executive Summar","id":"synth"},"event":"agent_delta","seq":454}
+{"data":{"delta":"PUs\n\n## Executive Summar"},"event":"report_delta","seq":455}
+{"data":{"delta":"y\n\nEfficient inference f","id":"synth"},"event":"agent_delta","seq":456}
+{"data":{"delta":"y\n\nEfficient inference f"},"event":"report_delta","seq":457}
+{"data":{"delta":"or large language models","id":"synth"},"event":"agent_delta","seq":458}
+{"data":{"delta":"or large language models"},"event":"report_delta","seq":459}
+{"data":{"delta":" (LLMs) on neural proces","id":"synth"},"event":"agent_delta","seq":460}
+{"data":{"delta":" (LLMs) on neural proces"},"event":"report_delta","seq":461}
+{"data":{"delta":"sing units (NPUs) is a c","id":"synth"},"event":"agent_delta","seq":462}
+{"data":{"delta":"sing units (NPUs) is a c"},"event":"report_delta","seq":463}
+{"data":{"delta":"ritical challenge in mod","id":"synth"},"event":"agent_delta","seq":464}
+{"data":{"delta":"ritical challenge in mod"},"event":"report_delta","seq":465}
+{"data":{"delta":"ern AI deployment. This ","id":"synth"},"event":"agent_delta","seq":466}
+{"data":{"delta":"ern AI deployment. This "},"event":"report_delta","seq":467}
+{"data":{"delta":"report synthesizes recen","id":"synth"},"event":"agent_delta","seq":468}
+{"data":{"delta":"report synthesizes recen"},"event":"report_delta","seq":469}
+{"data":{"delta":"t research on inference ","id":"synth"},"event":"agent_delta","seq":470}
+{"data":{"delta":"t research on inference "},"event":"report_delta","seq":471}
+{"data":{"delta":"methods and techniques t","id":"synth"},"event":"agent_delta","seq":472}
+{"data":{"delta":"methods and techniques t"},"event":"report_delta","seq":473}
+{"data":{"delta":"hat could be adapted for","id":"synth"},"event":"agent_delta","seq":474}
+{"data":{"delta":"hat could be adapted for"},"event":"report_delta","seq":475}
+{"data":{"cumWh":0.5836,"devices":[{"arch":"rngd","avgCoreUtilization":null,"device":"npu0","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":35.86},{"arch":"rngd","avgCoreUtilization":null,"device":"npu1","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":33.87},{"arch":"rngd","avgCoreUtilization":null,"device":"npu2","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":33.13},{"arch":"rngd","avgCoreUtilization":null,"device":"npu3","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":40.0,"tempC":35.15},{"arch":"rngd","avgCoreUtilization":null,"device":"npu4","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":39.0,"tempC":34.16},{"arch":"rngd","avgCoreUtilization":null,"device":"npu5","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":39.0,"tempC":31.57},{"arch":"rngd","avgCoreUtilization":null,"device":"npu6","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":39.0,"tempC":28.32},{"arch":"rngd","avgCoreUtilization":null,"device":"npu7","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":32.04}],"ts":1782611672.7205236,"watts":309.0},"event":"power_sample","seq":476}
+{"data":{"delta":" efficient LLM inference","id":"synth"},"event":"agent_delta","seq":477}
+{"data":{"delta":" efficient LLM inference"},"event":"report_delta","seq":478}
+{"data":{"delta":" on NPUs. While the prov","id":"synth"},"event":"agent_delta","seq":479}
+{"data":{"delta":" on NPUs. While the prov"},"event":"report_delta","seq":480}
+{"data":{"delta":"ided literature does not","id":"synth"},"event":"agent_delta","seq":481}
+{"data":{"delta":"ided literature does not"},"event":"report_delta","seq":482}
+{"data":{"delta":" directly address LLMs o","id":"synth"},"event":"agent_delta","seq":483}
+{"data":{"delta":" directly address LLMs o"},"event":"report_delta","seq":484}
+{"data":{"delta":"r NPUs, it offers insigh","id":"synth"},"event":"agent_delta","seq":485}
+{"data":{"delta":"r NPUs, it offers insigh"},"event":"report_delta","seq":486}
+{"data":{"delta":"ts into inference method","id":"synth"},"event":"agent_delta","seq":487}
+{"data":{"delta":"ts into inference method"},"event":"report_delta","seq":488}
+{"data":{"delta":"ologies that may be rele","id":"synth"},"event":"agent_delta","seq":489}
+{"data":{"delta":"ologies that may be rele"},"event":"report_delta","seq":490}
+{"data":{"delta":"vant to the field. The r","id":"synth"},"event":"agent_delta","seq":491}
+{"data":{"delta":"vant to the field. The r"},"event":"report_delta","seq":492}
+{"data":{"delta":"eport categorizes approa","id":"synth"},"event":"agent_delta","seq":493}
+{"data":{"delta":"eport categorizes approa"},"event":"report_delta","seq":494}
+{"data":{"delta":"ches, highlights trends,","id":"synth"},"event":"agent_delta","seq":495}
+{"data":{"delta":"ches, highlights trends,"},"event":"report_delta","seq":496}
+{"data":{"delta":" and identifies open cha","id":"synth"},"event":"agent_delta","seq":497}
+{"data":{"delta":" and identifies open cha"},"event":"report_delta","seq":498}
+{"data":{"delta":"llenges and future direc","id":"synth"},"event":"agent_delta","seq":499}
+{"data":{"delta":"llenges and future direc"},"event":"report_delta","seq":500}
+{"data":{"delta":"tions.\n\n## Taxonomy\n\nThe","id":"synth"},"event":"agent_delta","seq":501}
+{"data":{"delta":"tions.\n\n## Taxonomy\n\nThe"},"event":"report_delta","seq":502}
+{"data":{"delta":" research on efficient L","id":"synth"},"event":"agent_delta","seq":503}
+{"data":{"delta":" research on efficient L"},"event":"report_delta","seq":504}
+{"data":{"delta":"LM inference on NPUs can","id":"synth"},"event":"agent_delta","seq":505}
+{"data":{"delta":"LM inference on NPUs can"},"event":"report_delta","seq":506}
+{"data":{"delta":" be categorized into the","id":"synth"},"event":"agent_delta","seq":507}
+{"data":{"delta":" be categorized into the"},"event":"report_delta","seq":508}
+{"data":{"delta":" following themes:\n\n1. *","id":"synth"},"event":"agent_delta","seq":509}
+{"data":{"delta":" following themes:\n\n1. *"},"event":"report_delta","seq":510}
+{"data":{"delta":"*Inference Methods**\n   ","id":"synth"},"event":"agent_delta","seq":511}
+{"data":{"delta":"*Inference Methods**\n   "},"event":"report_delta","seq":512}
+{"data":{"delta":"- **Maximum-Entropy Infe","id":"synth"},"event":"agent_delta","seq":513}
+{"data":{"delta":"- **Maximum-Entropy Infe"},"event":"report_delta","seq":514}
+{"data":{"delta":"rence** [#1]\n   - **Comp","id":"synth"},"event":"agent_delta","seq":515}
+{"data":{"delta":"rence** [#1]\n   - **Comp"},"event":"report_delta","seq":516}
+{"data":{"delta":"utational Algebraic Geom","id":"synth"},"event":"agent_delta","seq":517}
+{"data":{"delta":"utational Algebraic Geom"},"event":"report_delta","seq":518}
+{"data":{"delta":"etry** [#2]\n   - **Parti","id":"synth"},"event":"agent_delta","seq":519}
+{"data":{"delta":"etry** [#2]\n   - **Parti"},"event":"report_delta","seq":520}
+{"data":{"delta":"cle Smoothing (PS) algor","id":"synth"},"event":"agent_delta","seq":521}
+{"data":{"delta":"cle Smoothing (PS) algor"},"event":"report_delta","seq":522}
+{"data":{"cumWh":0.706,"devices":[{"arch":"rngd","avgCoreUtilization":null,"device":"npu0","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":35.68},{"arch":"rngd","avgCoreUtilization":null,"device":"npu1","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":33.87},{"arch":"rngd","avgCoreUtilization":null,"device":"npu2","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":33.32},{"arch":"rngd","avgCoreUtilization":null,"device":"npu3","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":40.0,"tempC":35.15},{"arch":"rngd","avgCoreUtilization":null,"device":"npu4","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":39.0,"tempC":34.16},{"arch":"rngd","avgCoreUtilization":null,"device":"npu5","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":39.0,"tempC":31.57},{"arch":"rngd","avgCoreUtilization":null,"device":"npu6","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":39.0,"tempC":28.32},{"arch":"rngd","avgCoreUtilization":null,"device":"npu7","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":32.23}],"ts":1782611674.146179,"watts":309.0},"event":"power_sample","seq":523}
+{"data":{"delta":"ithm** [#3]\n\n2. **Non-Co","id":"synth"},"event":"agent_delta","seq":524}
+{"data":{"delta":"ithm** [#3]\n\n2. **Non-Co"},"event":"report_delta","seq":525}
+{"data":{"delta":"mmuting Observables**\n  ","id":"synth"},"event":"agent_delta","seq":526}
+{"data":{"delta":"mmuting Observables**\n  "},"event":"report_delta","seq":527}
+{"data":{"delta":" - **Discontinuities in ","id":"synth"},"event":"agent_delta","seq":528}
+{"data":{"delta":" - **Discontinuities in "},"event":"report_delta","seq":529}
+{"data":{"delta":"Maximum-Entropy Inferenc","id":"synth"},"event":"agent_delta","seq":530}
+{"data":{"delta":"Maximum-Entropy Inferenc"},"event":"report_delta","seq":531}
+{"data":{"delta":"e** [#1]\n\n3. **Causal St","id":"synth"},"event":"agent_delta","seq":532}
+{"data":{"delta":"e** [#1]\n\n3. **Causal St"},"event":"report_delta","seq":533}
+{"data":{"delta":"ructures**\n   - **Induct","id":"synth"},"event":"agent_delta","seq":534}
+{"data":{"delta":"ructures**\n   - **Induct"},"event":"report_delta","seq":535}
+{"data":{"delta":"ive scheme for classifyi","id":"synth"},"event":"agent_delta","seq":536}
+{"data":{"delta":"ive scheme for classifyi"},"event":"report_delta","seq":537}
+{"data":{"delta":"ng causal structures** [","id":"synth"},"event":"agent_delta","seq":538}
+{"data":{"delta":"ng causal structures** ["},"event":"report_delta","seq":539}
+{"data":{"delta":"#2]\n\n4. **Efficient Infe","id":"synth"},"event":"agent_delta","seq":540}
+{"data":{"delta":"#2]\n\n4. **Efficient Infe"},"event":"report_delta","seq":541}
+{"data":{"delta":"rence**\n   - **Effective","id":"synth"},"event":"agent_delta","seq":542}
+{"data":{"delta":"rence**\n   - **Effective"},"event":"report_delta","seq":543}
+{"data":{"delta":" sample size in particle","id":"synth"},"event":"agent_delta","seq":544}
+{"data":{"delta":" sample size in particle"},"event":"report_delta","seq":545}
+{"data":{"delta":" smoothing** [#3]\n\n## Co","id":"synth"},"event":"agent_delta","seq":546}
+{"data":{"delta":" smoothing** [#3]\n\n## Co"},"event":"report_delta","seq":547}
+{"data":{"delta":"mparison Table\n\n| Method","id":"synth"},"event":"agent_delta","seq":548}
+{"data":{"delta":"mparison Table\n\n| Method"},"event":"report_delta","seq":549}
+{"data":{"delta":" | Year | Core Technique","id":"synth"},"event":"agent_delta","seq":550}
+{"data":{"delta":" | Year | Core Technique"},"event":"report_delta","seq":551}
+{"data":{"delta":" | Relevance to LLM Infe","id":"synth"},"event":"agent_delta","seq":552}
+{"data":{"delta":" | Relevance to LLM Infe"},"event":"report_delta","seq":553}
+{"data":{"delta":"rence on NPUs | Efficien","id":"synth"},"event":"agent_delta","seq":554}
+{"data":{"delta":"rence on NPUs | Efficien"},"event":"report_delta","seq":555}
+{"data":{"delta":"cy | Notes |\n|--------|-","id":"synth"},"event":"agent_delta","seq":556}
+{"data":{"delta":"cy | Notes |\n|--------|-"},"event":"report_delta","seq":557}
+{"data":{"delta":"-----|----------------|-","id":"synth"},"event":"agent_delta","seq":558}
+{"data":{"delta":"-----|----------------|-"},"event":"report_delta","seq":559}
+{"data":{"delta":"------------------------","id":"synth"},"event":"agent_delta","seq":560}
+{"data":{"delta":"------------------------"},"event":"report_delta","seq":561}
+{"data":{"delta":"-----------|------------","id":"synth"},"event":"agent_delta","seq":562}
+{"data":{"delta":"-----------|------------"},"event":"report_delta","seq":563}
+{"data":{"delta":"|-------|\n| Maximum-Entr","id":"synth"},"event":"agent_delta","seq":564}
+{"data":{"delta":"|-------|\n| Maximum-Entr"},"event":"report_delta","seq":565}
+{"data":{"delta":"opy Inference | 2013 | M","id":"synth"},"event":"agent_delta","seq":566}
+{"data":{"delta":"opy Inference | 2013 | M"},"event":"report_delta","seq":567}
+{"data":{"delta":"aximum-Entropy for non-c","id":"synth"},"event":"agent_delta","seq":568}
+{"data":{"delta":"aximum-Entropy for non-c"},"event":"report_delta","seq":569}
+{"data":{"delta":"ommuting observables | L","id":"synth"},"event":"agent_delta","seq":570}
+{"data":{"delta":"ommuting observables | L"},"event":"report_delta","seq":571}
+{"data":{"cumWh":0.8277,"devices":[{"arch":"rngd","avgCoreUtilization":null,"device":"npu0","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":35.49},{"arch":"rngd","avgCoreUtilization":null,"device":"npu1","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":33.87},{"arch":"rngd","avgCoreUtilization":null,"device":"npu2","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":33.32},{"arch":"rngd","avgCoreUtilization":null,"device":"npu3","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":40.0,"tempC":35.15},{"arch":"rngd","avgCoreUtilization":null,"device":"npu4","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":39.0,"tempC":33.97},{"arch":"rngd","avgCoreUtilization":null,"device":"npu5","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":39.0,"tempC":31.76},{"arch":"rngd","avgCoreUtilization":null,"device":"npu6","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":39.0,"tempC":28.32},{"arch":"rngd","avgCoreUtilization":null,"device":"npu7","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":32.04}],"ts":1782611675.564681,"watts":309.0},"event":"power_sample","seq":572}
+{"data":{"delta":"ow | N/A | Discontinuiti","id":"synth"},"event":"agent_delta","seq":573}
+{"data":{"delta":"ow | N/A | Discontinuiti"},"event":"report_delta","seq":574}
+{"data":{"delta":"es in inference method [","id":"synth"},"event":"agent_delta","seq":575}
+{"data":{"delta":"es in inference method ["},"event":"report_delta","seq":576}
+{"data":{"delta":"#1] |\n| Computational Al","id":"synth"},"event":"agent_delta","seq":577}
+{"data":{"delta":"#1] |\n| Computational Al"},"event":"report_delta","seq":578}
+{"data":{"delta":"gebraic Geometry | 2015 ","id":"synth"},"event":"agent_delta","seq":579}
+{"data":{"delta":"gebraic Geometry | 2015 "},"event":"report_delta","seq":580}
+{"data":{"delta":"| Groebner bases | Low |","id":"synth"},"event":"agent_delta","seq":581}
+{"data":{"delta":"| Groebner bases | Low |"},"event":"report_delta","seq":582}
+{"data":{"delta":" N/A | Causal structure ","id":"synth"},"event":"agent_delta","seq":583}
+{"data":{"delta":" N/A | Causal structure "},"event":"report_delta","seq":584}
+{"data":{"delta":"classification [#2] |\n| ","id":"synth"},"event":"agent_delta","seq":585}
+{"data":{"delta":"classification [#2] |\n| "},"event":"report_delta","seq":586}
+{"data":{"delta":"Particle Smoothing | 201","id":"synth"},"event":"agent_delta","seq":587}
+{"data":{"delta":"Particle Smoothing | 201"},"event":"report_delta","seq":588}
+{"data":{"delta":"8 | Particle filters | M","id":"synth"},"event":"agent_delta","seq":589}
+{"data":{"delta":"8 | Particle filters | M"},"event":"report_delta","seq":590}
+{"data":{"delta":"oderate | High | Efficie","id":"synth"},"event":"agent_delta","seq":591}
+{"data":{"delta":"oderate | High | Efficie"},"event":"report_delta","seq":592}
+{"data":{"delta":"nt Bayesian inference in","id":"synth"},"event":"agent_delta","seq":593}
+{"data":{"delta":"nt Bayesian inference in"},"event":"report_delta","seq":594}
+{"data":{"delta":" dynamic models [#3] |\n\n","id":"synth"},"event":"agent_delta","seq":595}
+{"data":{"delta":" dynamic models [#3] |\n\n"},"event":"report_delta","seq":596}
+{"data":{"delta":"## Trends\n\n- **2013**: D","id":"synth"},"event":"agent_delta","seq":597}
+{"data":{"delta":"## Trends\n\n- **2013**: D"},"event":"report_delta","seq":598}
+{"data":{"delta":"iscontinuities in the Ma","id":"synth"},"event":"agent_delta","seq":599}
+{"data":{"delta":"iscontinuities in the Ma"},"event":"report_delta","seq":600}
+{"data":{"delta":"ximum-Entropy Inference ","id":"synth"},"event":"agent_delta","seq":601}
+{"data":{"delta":"ximum-Entropy Inference "},"event":"report_delta","seq":602}
+{"data":{"delta":"method were identified, ","id":"synth"},"event":"agent_delta","seq":603}
+{"data":{"delta":"method were identified, "},"event":"report_delta","seq":604}
+{"data":{"delta":"indicating limitations i","id":"synth"},"event":"agent_delta","seq":605}
+{"data":{"delta":"indicating limitations i"},"event":"report_delta","seq":606}
+{"data":{"delta":"n the inference method f","id":"synth"},"event":"agent_delta","seq":607}
+{"data":{"delta":"n the inference method f"},"event":"report_delta","seq":608}
+{"data":{"delta":"or non-commuting observa","id":"synth"},"event":"agent_delta","seq":609}
+{"data":{"delta":"or non-commuting observa"},"event":"report_delta","seq":610}
+{"data":{"delta":"bles [#1].\n- **2015**: C","id":"synth"},"event":"agent_delta","seq":611}
+{"data":{"delta":"bles [#1].\n- **2015**: C"},"event":"report_delta","seq":612}
+{"data":{"delta":"ausal inference via alge","id":"synth"},"event":"agent_delta","seq":613}
+{"data":{"delta":"ausal inference via alge"},"event":"report_delta","seq":614}
+{"data":{"delta":"braic geometry was explo","id":"synth"},"event":"agent_delta","seq":615}
+{"data":{"delta":"braic geometry was explo"},"event":"report_delta","seq":616}
+{"data":{"delta":"red, introducing a metho","id":"synth"},"event":"agent_delta","seq":617}
+{"data":{"delta":"red, introducing a metho"},"event":"report_delta","seq":618}
+{"data":{"delta":"d to classify functional","id":"synth"},"event":"agent_delta","seq":619}
+{"data":{"delta":"d to classify functional"},"event":"report_delta","seq":620}
+{"data":{"cumWh":0.9517,"devices":[{"arch":"rngd","avgCoreUtilization":null,"device":"npu0","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":35.68},{"arch":"rngd","avgCoreUtilization":null,"device":"npu1","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":34.05},{"arch":"rngd","avgCoreUtilization":null,"device":"npu2","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":33.5},{"arch":"rngd","avgCoreUtilization":null,"device":"npu3","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":40.0,"tempC":34.97},{"arch":"rngd","avgCoreUtilization":null,"device":"npu4","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":39.0,"tempC":34.16},{"arch":"rngd","avgCoreUtilization":null,"device":"npu5","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":39.0,"tempC":31.76},{"arch":"rngd","avgCoreUtilization":null,"device":"npu6","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":39.0,"tempC":28.32},{"arch":"rngd","avgCoreUtilization":null,"device":"npu7","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":32.04}],"ts":1782611677.008935,"watts":309.0},"event":"power_sample","seq":621}
+{"data":{"delta":" causal structures and d","id":"synth"},"event":"agent_delta","seq":622}
+{"data":{"delta":" causal structures and d"},"event":"report_delta","seq":623}
+{"data":{"delta":"erive necessary conditio","id":"synth"},"event":"agent_delta","seq":624}
+{"data":{"delta":"erive necessary conditio"},"event":"report_delta","seq":625}
+{"data":{"delta":"ns for joint distributio","id":"synth"},"event":"agent_delta","seq":626}
+{"data":{"delta":"ns for joint distributio"},"event":"report_delta","seq":627}
+{"data":{"delta":"ns [#2].\n- **2018**: Eff","id":"synth"},"event":"agent_delta","seq":628}
+{"data":{"delta":"ns [#2].\n- **2018**: Eff"},"event":"report_delta","seq":629}
+{"data":{"delta":"icient Particle Smoothin","id":"synth"},"event":"agent_delta","seq":630}
+{"data":{"delta":"icient Particle Smoothin"},"event":"report_delta","seq":631}
+{"data":{"delta":"g for Bayesian Inference","id":"synth"},"event":"agent_delta","seq":632}
+{"data":{"delta":"g for Bayesian Inference"},"event":"report_delta","seq":633}
+{"data":{"delta":" in Dynamic Survival Mod","id":"synth"},"event":"agent_delta","seq":634}
+{"data":{"delta":" in Dynamic Survival Mod"},"event":"report_delta","seq":635}
+{"data":{"delta":"els was developed, showc","id":"synth"},"event":"agent_delta","seq":636}
+{"data":{"delta":"els was developed, showc"},"event":"report_delta","seq":637}
+{"data":{"delta":"asing a particle smoothi","id":"synth"},"event":"agent_delta","seq":638}
+{"data":{"delta":"asing a particle smoothi"},"event":"report_delta","seq":639}
+{"data":{"delta":"ng algorithm with improv","id":"synth"},"event":"agent_delta","seq":640}
+{"data":{"delta":"ng algorithm with improv"},"event":"report_delta","seq":641}
+{"data":{"delta":"ed sample size compared ","id":"synth"},"event":"agent_delta","seq":642}
+{"data":{"delta":"ed sample size compared "},"event":"report_delta","seq":643}
+{"data":{"delta":"to MCMC samplers [#3].\n\n","id":"synth"},"event":"agent_delta","seq":644}
+{"data":{"delta":"to MCMC samplers [#3].\n\n"},"event":"report_delta","seq":645}
+{"data":{"delta":"## Consensus & Open Deba","id":"synth"},"event":"agent_delta","seq":646}
+{"data":{"delta":"## Consensus & Open Deba"},"event":"report_delta","seq":647}
+{"data":{"delta":"tes\n\nThe papers agree th","id":"synth"},"event":"agent_delta","seq":648}
+{"data":{"delta":"tes\n\nThe papers agree th"},"event":"report_delta","seq":649}
+{"data":{"delta":"at efficient inference m","id":"synth"},"event":"agent_delta","seq":650}
+{"data":{"delta":"at efficient inference m"},"event":"report_delta","seq":651}
+{"data":{"delta":"ethods are crucial for c","id":"synth"},"event":"agent_delta","seq":652}
+{"data":{"delta":"ethods are crucial for c"},"event":"report_delta","seq":653}
+{"data":{"delta":"omputational performance","id":"synth"},"event":"agent_delta","seq":654}
+{"data":{"delta":"omputational performance"},"event":"report_delta","seq":655}
+{"data":{"delta":". [#1] and [#3] both hig","id":"synth"},"event":"agent_delta","seq":656}
+{"data":{"delta":". [#1] and [#3] both hig"},"event":"report_delta","seq":657}
+{"data":{"delta":"hlight challenges in inf","id":"synth"},"event":"agent_delta","seq":658}
+{"data":{"delta":"hlight challenges in inf"},"event":"report_delta","seq":659}
+{"data":{"delta":"erence methods—[#1] disc","id":"synth"},"event":"agent_delta","seq":660}
+{"data":{"delta":"erence methods—[#1] disc"},"event":"report_delta","seq":661}
+{"data":{"delta":"usses discontinuities in","id":"synth"},"event":"agent_delta","seq":662}
+{"data":{"delta":"usses discontinuities in"},"event":"report_delta","seq":663}
+{"data":{"delta":" maximum-entropy inferen","id":"synth"},"event":"agent_delta","seq":664}
+{"data":{"delta":" maximum-entropy inferen"},"event":"report_delta","seq":665}
+{"data":{"delta":"ce, while [#3] compares ","id":"synth"},"event":"agent_delta","seq":666}
+{"data":{"delta":"ce, while [#3] compares "},"event":"report_delta","seq":667}
+{"data":{"cumWh":1.0755,"devices":[{"arch":"rngd","avgCoreUtilization":null,"device":"npu0","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":35.68},{"arch":"rngd","avgCoreUtilization":null,"device":"npu1","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":33.87},{"arch":"rngd","avgCoreUtilization":null,"device":"npu2","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":33.32},{"arch":"rngd","avgCoreUtilization":null,"device":"npu3","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":40.0,"tempC":34.97},{"arch":"rngd","avgCoreUtilization":null,"device":"npu4","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":39.0,"tempC":33.97},{"arch":"rngd","avgCoreUtilization":null,"device":"npu5","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":39.0,"tempC":31.57},{"arch":"rngd","avgCoreUtilization":null,"device":"npu6","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":39.0,"tempC":28.32},{"arch":"rngd","avgCoreUtilization":null,"device":"npu7","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":32.04}],"ts":1782611678.4520137,"watts":309.0},"event":"power_sample","seq":668}
+{"data":{"delta":"particle smoothing to MC","id":"synth"},"event":"agent_delta","seq":669}
+{"data":{"delta":"particle smoothing to MC"},"event":"report_delta","seq":670}
+{"data":{"delta":"MC, showing significant ","id":"synth"},"event":"agent_delta","seq":671}
+{"data":{"delta":"MC, showing significant "},"event":"report_delta","seq":672}
+{"data":{"delta":"efficiency gains. [#2] i","id":"synth"},"event":"agent_delta","seq":673}
+{"data":{"delta":"efficiency gains. [#2] i"},"event":"report_delta","seq":674}
+{"data":{"delta":"ntroduces a different ap","id":"synth"},"event":"agent_delta","seq":675}
+{"data":{"delta":"ntroduces a different ap"},"event":"report_delta","seq":676}
+{"data":{"delta":"proach using algebraic g","id":"synth"},"event":"agent_delta","seq":677}
+{"data":{"delta":"proach using algebraic g"},"event":"report_delta","seq":678}
+{"data":{"delta":"eometry for causal infer","id":"synth"},"event":"agent_delta","seq":679}
+{"data":{"delta":"eometry for causal infer"},"event":"report_delta","seq":680}
+{"data":{"delta":"ence, which does not dir","id":"synth"},"event":"agent_delta","seq":681}
+{"data":{"delta":"ence, which does not dir"},"event":"report_delta","seq":682}
+{"data":{"delta":"ectly address efficiency","id":"synth"},"event":"agent_delta","seq":683}
+{"data":{"delta":"ectly address efficiency"},"event":"report_delta","seq":684}
+{"data":{"delta":" but provides a structur","id":"synth"},"event":"agent_delta","seq":685}
+{"data":{"delta":" but provides a structur"},"event":"report_delta","seq":686}
+{"data":{"delta":"ed framework for causal ","id":"synth"},"event":"agent_delta","seq":687}
+{"data":{"delta":"ed framework for causal "},"event":"report_delta","seq":688}
+{"data":{"delta":"structure classification","id":"synth"},"event":"agent_delta","seq":689}
+{"data":{"delta":"structure classification"},"event":"report_delta","seq":690}
+{"data":{"delta":". No direct contradictio","id":"synth"},"event":"agent_delta","seq":691}
+{"data":{"delta":". No direct contradictio"},"event":"report_delta","seq":692}
+{"data":{"delta":"n is found; each paper a","id":"synth"},"event":"agent_delta","seq":693}
+{"data":{"delta":"n is found; each paper a"},"event":"report_delta","seq":694}
+{"data":{"delta":"ddresses inference from ","id":"synth"},"event":"agent_delta","seq":695}
+{"data":{"delta":"ddresses inference from "},"event":"report_delta","seq":696}
+{"data":{"delta":"a distinct perspective, ","id":"synth"},"event":"agent_delta","seq":697}
+{"data":{"delta":"a distinct perspective, "},"event":"report_delta","seq":698}
+{"data":{"delta":"focusing on either metho","id":"synth"},"event":"agent_delta","seq":699}
+{"data":{"delta":"focusing on either metho"},"event":"report_delta","seq":700}
+{"data":{"delta":"dological challenges or ","id":"synth"},"event":"agent_delta","seq":701}
+{"data":{"delta":"dological challenges or "},"event":"report_delta","seq":702}
+{"data":{"delta":"computational efficiency","id":"synth"},"event":"agent_delta","seq":703}
+{"data":{"delta":"computational efficiency"},"event":"report_delta","seq":704}
+{"data":{"delta":".\n\n## Gaps & Future Dire","id":"synth"},"event":"agent_delta","seq":705}
+{"data":{"delta":".\n\n## Gaps & Future Dire"},"event":"report_delta","seq":706}
+{"data":{"delta":"ctions\n\nOpen problems no","id":"synth"},"event":"agent_delta","seq":707}
+{"data":{"delta":"ctions\n\nOpen problems no"},"event":"report_delta","seq":708}
+{"data":{"delta":"t addressed:\n\n1. **Handl","id":"synth"},"event":"agent_delta","seq":709}
+{"data":{"delta":"t addressed:\n\n1. **Handl"},"event":"report_delta","seq":710}
+{"data":{"delta":"ing discontinuities in M","id":"synth"},"event":"agent_delta","seq":711}
+{"data":{"delta":"ing discontinuities in M"},"event":"report_delta","seq":712}
+{"data":{"delta":"aximum-Entropy Inference","id":"synth"},"event":"agent_delta","seq":713}
+{"data":{"delta":"aximum-Entropy Inference"},"event":"report_delta","seq":714}
+{"data":{"delta":" for efficient LLM infer","id":"synth"},"event":"agent_delta","seq":715}
+{"data":{"delta":" for efficient LLM infer"},"event":"report_delta","seq":716}
+{"data":{"cumWh":1.199,"devices":[{"arch":"rngd","avgCoreUtilization":null,"device":"npu0","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":35.68},{"arch":"rngd","avgCoreUtilization":null,"device":"npu1","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":33.87},{"arch":"rngd","avgCoreUtilization":null,"device":"npu2","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":33.32},{"arch":"rngd","avgCoreUtilization":null,"device":"npu3","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":40.0,"tempC":35.34},{"arch":"rngd","avgCoreUtilization":null,"device":"npu4","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":39.0,"tempC":33.97},{"arch":"rngd","avgCoreUtilization":null,"device":"npu5","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":39.0,"tempC":31.76},{"arch":"rngd","avgCoreUtilization":null,"device":"npu6","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":39.0,"tempC":28.32},{"arch":"rngd","avgCoreUtilization":null,"device":"npu7","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":31.86}],"ts":1782611679.8904784,"watts":309.0},"event":"power_sample","seq":717}
+{"data":{"delta":"ence on NPUs.** This is ","id":"synth"},"event":"agent_delta","seq":718}
+{"data":{"delta":"ence on NPUs.** This is "},"event":"report_delta","seq":719}
+{"data":{"delta":"due to the existence of ","id":"synth"},"event":"agent_delta","seq":720}
+{"data":{"delta":"due to the existence of "},"event":"report_delta","seq":721}
+{"data":{"delta":"discontinuities in the i","id":"synth"},"event":"agent_delta","seq":722}
+{"data":{"delta":"discontinuities in the i"},"event":"report_delta","seq":723}
+{"data":{"delta":"nference method for non-","id":"synth"},"event":"agent_delta","seq":724}
+{"data":{"delta":"nference method for non-"},"event":"report_delta","seq":725}
+{"data":{"delta":"commuting observables [#","id":"synth"},"event":"agent_delta","seq":726}
+{"data":{"delta":"commuting observables [#"},"event":"report_delta","seq":727}
+{"data":{"delta":"1].\n2. **Developing a sc","id":"synth"},"event":"agent_delta","seq":728}
+{"data":{"delta":"1].\n2. **Developing a sc"},"event":"report_delta","seq":729}
+{"data":{"delta":"alable and efficient met","id":"synth"},"event":"agent_delta","seq":730}
+{"data":{"delta":"alable and efficient met"},"event":"report_delta","seq":731}
+{"data":{"delta":"hod for causal inference","id":"synth"},"event":"agent_delta","seq":732}
+{"data":{"delta":"hod for causal inference"},"event":"report_delta","seq":733}
+{"data":{"delta":" on large-scale LLMs usi","id":"synth"},"event":"agent_delta","seq":734}
+{"data":{"delta":" on large-scale LLMs usi"},"event":"report_delta","seq":735}
+{"data":{"delta":"ng NPUs.** Current metho","id":"synth"},"event":"agent_delta","seq":736}
+{"data":{"delta":"ng NPUs.** Current metho"},"event":"report_delta","seq":737}
+{"data":{"delta":"ds, such as computationa","id":"synth"},"event":"agent_delta","seq":738}
+{"data":{"delta":"ds, such as computationa"},"event":"report_delta","seq":739}
+{"data":{"delta":"l algebraic geometry, ma","id":"synth"},"event":"agent_delta","seq":740}
+{"data":{"delta":"l algebraic geometry, ma"},"event":"report_delta","seq":741}
+{"data":{"delta":"y not be feasible for co","id":"synth"},"event":"agent_delta","seq":742}
+{"data":{"delta":"y not be feasible for co"},"event":"report_delta","seq":743}
+{"data":{"delta":"mplex causal structures ","id":"synth"},"event":"agent_delta","seq":744}
+{"data":{"delta":"mplex causal structures "},"event":"report_delta","seq":745}
+{"data":{"delta":"[#2].\n3. **Improving the","id":"synth"},"event":"agent_delta","seq":746}
+{"data":{"delta":"[#2].\n3. **Improving the"},"event":"report_delta","seq":747}
+{"data":{"delta":" efficiency of particle ","id":"synth"},"event":"agent_delta","seq":748}
+{"data":{"delta":" efficiency of particle "},"event":"report_delta","seq":749}
+{"data":{"delta":"smoothing algorithms for","id":"synth"},"event":"agent_delta","seq":750}
+{"data":{"delta":"smoothing algorithms for"},"event":"report_delta","seq":751}
+{"data":{"delta":" Bayesian inference in d","id":"synth"},"event":"agent_delta","seq":752}
+{"data":{"delta":" Bayesian inference in d"},"event":"report_delta","seq":753}
+{"data":{"delta":"ynamic survival models o","id":"synth"},"event":"agent_delta","seq":754}
+{"data":{"delta":"ynamic survival models o"},"event":"report_delta","seq":755}
+{"data":{"delta":"n NPUs.** Although parti","id":"synth"},"event":"agent_delta","seq":756}
+{"data":{"delta":"n NPUs.** Although parti"},"event":"report_delta","seq":757}
+{"data":{"delta":"cle smoothing has shown ","id":"synth"},"event":"agent_delta","seq":758}
+{"data":{"delta":"cle smoothing has shown "},"event":"report_delta","seq":759}
+{"data":{"delta":"promise, its application","id":"synth"},"event":"agent_delta","seq":760}
+{"data":{"delta":"promise, its application"},"event":"report_delta","seq":761}
+{"data":{"delta":" to LLM inference on NPU","id":"synth"},"event":"agent_delta","seq":762}
+{"data":{"delta":" to LLM inference on NPU"},"event":"report_delta","seq":763}
+{"data":{"cumWh":1.3202,"devices":[{"arch":"rngd","avgCoreUtilization":null,"device":"npu0","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":35.49},{"arch":"rngd","avgCoreUtilization":null,"device":"npu1","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":33.87},{"arch":"rngd","avgCoreUtilization":null,"device":"npu2","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":33.32},{"arch":"rngd","avgCoreUtilization":null,"device":"npu3","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":40.0,"tempC":35.15},{"arch":"rngd","avgCoreUtilization":null,"device":"npu4","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":39.0,"tempC":33.97},{"arch":"rngd","avgCoreUtilization":null,"device":"npu5","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":39.0,"tempC":31.57},{"arch":"rngd","avgCoreUtilization":null,"device":"npu6","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":39.0,"tempC":28.51},{"arch":"rngd","avgCoreUtilization":null,"device":"npu7","firmware":"2026.2.0, a5db283","liveness":"unknown","powerW":38.0,"tempC":32.04}],"ts":1782611681.3028867,"watts":309.0},"event":"power_sample","seq":764}
+{"data":{"delta":"s is still an open probl","id":"synth"},"event":"agent_delta","seq":765}
+{"data":{"delta":"s is still an open probl"},"event":"report_delta","seq":766}
+{"data":{"delta":"em [#3].\n\n## References\n","id":"synth"},"event":"agent_delta","seq":767}
+{"data":{"delta":"em [#3].\n\n## References\n"},"event":"report_delta","seq":768}
+{"data":{"delta":"\n1. [#1] Discontinuities","id":"synth"},"event":"agent_delta","seq":769}
+{"data":{"delta":"\n1. [#1] Discontinuities"},"event":"report_delta","seq":770}
+{"data":{"delta":" in Maximum-Entropy Infe","id":"synth"},"event":"agent_delta","seq":771}
+{"data":{"delta":" in Maximum-Entropy Infe"},"event":"report_delta","seq":772}
+{"data":{"delta":"rence for non-commuting ","id":"synth"},"event":"agent_delta","seq":773}
+{"data":{"delta":"rence for non-commuting "},"event":"report_delta","seq":774}
+{"data":{"delta":"observables.\n2. [#2] Cau","id":"synth"},"event":"agent_delta","seq":775}
+{"data":{"delta":"observables.\n2. [#2] Cau"},"event":"report_delta","seq":776}
+{"data":{"delta":"sal inference via algebr","id":"synth"},"event":"agent_delta","seq":777}
+{"data":{"delta":"sal inference via algebr"},"event":"report_delta","seq":778}
+{"data":{"delta":"aic geometry for functio","id":"synth"},"event":"agent_delta","seq":779}
+{"data":{"delta":"aic geometry for functio"},"event":"report_delta","seq":780}
+{"data":{"delta":"nal causal structures.\n3","id":"synth"},"event":"agent_delta","seq":781}
+{"data":{"delta":"nal causal structures.\n3"},"event":"report_delta","seq":782}
+{"data":{"delta":". [#3] Efficient Particl","id":"synth"},"event":"agent_delta","seq":783}
+{"data":{"delta":". [#3] Efficient Particl"},"event":"report_delta","seq":784}
+{"data":{"delta":"e Smoothing for Bayesian","id":"synth"},"event":"agent_delta","seq":785}
+{"data":{"delta":"e Smoothing for Bayesian"},"event":"report_delta","seq":786}
+{"data":{"delta":" Inference in Dynamic Su","id":"synth"},"event":"agent_delta","seq":787}
+{"data":{"delta":" Inference in Dynamic Su"},"event":"report_delta","seq":788}
+{"data":{"delta":"rvival Models.","id":"synth"},"event":"agent_delta","seq":789}
+{"data":{"delta":"rvival Models."},"event":"report_delta","seq":790}
+{"data":{"completionTokens":844,"id":"synth","promptTokens":1173},"event":"token_usage","seq":791}
+{"data":{"id":"synth","status":"done"},"event":"agent_status","seq":792}
+{"data":{"agent":"synth"},"event":"synthesis_complete","seq":793}
+{"data":{"cumTokensIn":5325,"cumTokensOut":2481,"deltaEnergyWh":0.8611,"deltaTokensIn":1173,"deltaTokensOut":844,"deltaTokensTotal":2017,"elapsedSeconds":16.68,"energyWh":1.3202,"key":"synthesize","stepSeconds":10.23},"event":"milestone_done","seq":794}
+{"data":{"citedPapers":3,"clusterCoverage":1.0,"coverage":1.0,"groundedRate":1.0,"pass":true,"reason":"ok"},"event":"gate_result","seq":795}
+{"data":{"agentCount":15,"artifacts":{"cards":"data/cards/20260628T015425Z-432ec693.json","events":"data/runs/20260628T015425Z-432ec693.jsonl","manifest":"data/runs/20260628T015425Z-432ec693.manifest.json","report":"data/reports/20260628T015425Z-432ec693.md"},"elapsedSeconds":16.68,"energyWh":1.3202,"mode":"live","paperCount":3,"runId":"20260628T015425Z-432ec693","totalTokensIn":5325,"totalTokensOut":2481},"event":"run_complete","seq":796}

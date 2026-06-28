@@ -1,0 +1,18 @@
+{
+  "key": "5b039467db0e",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "e673546f3546",
+  "text": "{\n  \"problem\": \"Password-Typed Key Agreement Scheme Security\",\n  \"method\": \"Enhanced Verifier Typed Key Agreement Scheme\",\n  \"datasets\": \"Lee, Kim and Yoo scheme\",\n  \"metrics\": \"Security, Efficiency\",\n  \"results\": \"Resists against password guessing attack and stolen verifier attack\",\n  \"limitations\": \"Not secure against certain attacks\",\n  \"hardware\": \"Not specified\"\n}",
+  "usage": {
+    "promptTokens": 191,
+    "completionTokens": 87
+  }
+}

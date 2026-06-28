@@ -1,0 +1,18 @@
+{
+  "key": "9dc5f5d1ba97",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 500,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "c2ad5f8bcefe",
+  "text": "Here's the evolution of the field by year:\n\n- 2013: Discontinuities in the Maximum-Entropy Inference method were discovered, indicating limitations in the inference method for non-commuting observables [#1].\n- 2015: Causal inference via algebraic geometry was explored, introducing a new approach to classify functional causal structures and derive necessary conditions for joint distributions [#2].\n- 2018: Efficient Particle Smoothing for Bayesian Inference in Dynamic Survival Models was developed, showcasing a significant improvement in effective sample size compared to traditional MCMC samplers [#3].\n- 2018: The Theory and Algorithm of Ergodic Inference was established, providing a theoretical foundation for future development of practical algorithms [#4].",
+  "usage": {
+    "promptTokens": 328,
+    "completionTokens": 149
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "runId": "20260628T010717Z-b92564f8",
+  "cards": [
+    {
+      "paperId": 1,
+      "title": "Discontinuities in the Maximum-Entropy Inference",
+      "year": "2013",
+      "url": "http://arxiv.org/abs/1308.6126v1",
+      "modelKey": "sub1",
+      "problem": "Discontinuities in the Maximum-Entropy Inference of a finite-level quantum system",
+      "method": "Maximum-Entropy Inference",
+      "datasets": "Quantum system with linear constraints and expected values of fixed observables",
+      "metrics": "Characterization of discontinuities in terms of the openness of the linear map",
+      "results": "Existence of discontinuities in the inference method for non-commuting observables",
+      "limitations": "Inference method is continuous for mutually commuting observables",
+      "hardware": "Quantum system with finite levels"
+    },
+    {
+      "paperId": 2,
+      "title": "Causal inference via algebraic geometry: feasibility tests for functional causal structures with two binary observed variables",
+      "year": "2015",
+      "url": "http://arxiv.org/abs/1506.03880v2",
+      "modelKey": "sub2",
+      "problem": "Inferring causal relations from uncontrolled statistical data with two binary observed variables using algebraic geometry tools.",
+      "method": "Computational algebraic geometry, specifically Groebner bases, to classify functional causal structures and derive constraints on joint distributions.",
+      "datasets": "Uncontrolled statistical data with two binary observed variables.",
+      "metrics": "Identifiability of causal parameters, constraints on joint distributions for observational equivalence classes.",
+      "results": "Inductive scheme for classifying causal structures, procedures for deriving necessary and sufficient conditions for joint distributions, and methods for determining identifiable causal parameters.",
+      "limitations": "Focus on two binary observed variables; potential complexity in extending to more variables or non-binary cases.",
+      "hardware": "Not specified in the document."
+    },
+    {
+      "paperId": 3,
+      "title": "Efficient Particle Smoothing for Bayesian Inference in Dynamic Survival Models",
+      "year": "2018",
+      "url": "http://arxiv.org/abs/1806.07048v3",
+      "modelKey": "sub1",
+      "problem": "Efficient Bayesian inference for piecewise exponential hazard (PEH) models",
+      "method": "Particle smoothing (PS) algorithm with three particle filters",
+      "datasets": "Simulated and real data",
+      "metrics": "Effective sample size",
+      "results": "Effective sample size more than two orders of magnitude larger than MCMC sampler for the same computing time",
+      "limitations": "Not specified",
+      "hardware": "Not specified"
+    },
+    {
+      "paperId": 4,
+      "title": "The Theory and Algorithm of Ergodic Inference",
+      "year": "2018",
+      "url": "http://arxiv.org/abs/1811.07192v1",
+      "modelKey": "sub2",
+      "problem": "Improving computational scalability and statistical efficiency of existing variational inference (VI) and Markov chain Monte Carlo (MCMC) methods.",
+      "method": "Ergodic Inference, a new theoretical inference framework based on the fundamental property of ergodic transformations.",
+      "datasets": [],
+      "metrics": [],
+      "results": "Established the theoretical foundation of ergodic inference for future development of practical algorithms.",
+      "limitations": "No specific limitations mentioned in the abstract.",
+      "hardware": []
+    },
+    {
+      "paperId": 5,
+      "title": "Double Robust Semi-Supervised Inference for the Mean: Selection Bias under MAR Labeling with Decaying Overlap",
+      "year": "2021",
+      "url": "http://arxiv.org/abs/2104.06667v2",
+      "modelKey": "sub1",
+      "problem": "Estimation of the response's mean under semi-supervised setting with selection bias and decaying overlap",
+      "method": "Double Robust Semi-Supervised (DRSS) mean estimator",
+      "datasets": "Extensive simulations and real data application",
+      "metrics": "Consistency, asymptotic properties, non-standard consistency rate",
+      "results": "Consistency of DRSS estimator under MAR labeling, inference results with non-standard consistency rate, extension to causal inference",
+      "limitations": "Assumes MAR labeling, decaying propensity score",
+      "hardware": "Not specified"
+    }
+  ]
+}

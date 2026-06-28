@@ -1,0 +1,18 @@
+{
+  "key": "5ef8446a0aab",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 400,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "3fb8d1e51e2b",
+  "text": "For efficient LLM inference on NPUs, we'll focus on the 'Other' cluster. \n\n- **Maximum-Entropy Inference** (2013) [#1] is not directly applicable to LLM inference on NPUs due to its focus on discontinuities in non-commuting observables.\n- **Causal inference via algebraic geometry** (2015) [#2] is also not directly applicable as it deals with functional causal structures and binary observed variables.\n- **Efficient Particle Smoothing** (2018) [#3] is relevant as it improves Bayesian inference in dynamic survival models using particle filters, which can be applied to LLM inference on NPUs.\n- **Ergodic Inference** (2018) [#4] is a theoretical framework that can be applied to LLM inference on NPUs, providing a foundation for future algorithm development.\n\nThese methods can be compared based on their computational efficiency, accuracy, and applicability to LLM inference on NPUs.",
+  "usage": {
+    "promptTokens": 318,
+    "completionTokens": 201
+  }
+}

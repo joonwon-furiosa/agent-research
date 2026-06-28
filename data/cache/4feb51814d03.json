@@ -1,0 +1,18 @@
+{
+  "key": "4feb51814d03",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "d2405714cc4f",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Computational difficulties of large language model (LLM) inference, particularly bottlenecked by data transfer during token-generation for long input sequences and large batches.\",\n  \"method\": \"SparQ Attention, a technique that increases inference throughput by utilising memory bandwidth more efficiently within attention layers through selective fetching of the cached history.\",\n  \"datasets\": [\"Llama 2\", \"Llama 3\", \"Mistral\", \"Gemma\", \"Pythia\"],\n  \"metrics\": [\"Attention data transfer savings\", \"Accuracy\"],\n  \"results\": \"Up to 8x savings in attention data transfers without substantial drops in accuracy across evaluated models.\",\n  \"limitations\": \"No specific limitations mentioned in the abstract.\",\n  \"hardware\": \"Not specified in the abstract.\"\n}",
+  "usage": {
+    "promptTokens": 279,
+    "completionTokens": 167
+  }
+}

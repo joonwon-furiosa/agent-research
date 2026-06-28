@@ -1,0 +1,18 @@
+{
+  "key": "aaa948e97d84",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 1024,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "6a19ae87a976",
+  "text": "**Approaches and Core Techniques for Efficient LLM Inference on NPUs**\n\nThe task of efficient LLM inference on NPUs involves various approaches and core techniques. Based on the provided cards, we can categorize these approaches into three main categories: **Quantum-Inspired Methods**, **Algebraic Geometry and Variational Inference**, and **Stochastic and Hybrid Methods**.\n\n**Quantum-Inspired Methods**\n\n* **Maximum-Entropy Inference** [#2]: This method uses linear constraints to specify expected values of fixed observables, leading to the existence of discontinuities in the maximum-entropy inference method, a pure quantum phenomenon.\n* **Ergodic Inference** [#12]: This new theoretical inference framework is based on the fundamental property of ergodic transformations, establishing the theoretical foundation for future practical algorithm development.\n\n**Algebraic Geometry and Variational Inference**\n\n* **Causal Inference via Algebraic Geometry** [#3]: This method uses computational algebraic geometry and Groebner bases to constrain joint distributions and develop an inductive scheme for classification.\n* **Robust Variational Inference** [#7]: This method improves the evidence lower bound on original datasets and outperforms non-robust evidence lower bound on synthetic datasets.\n* **Truncation-free Hybrid Inference for DPMM** [#8]: This method combines MCMC and variational methods for more efficient updates and increased model flexibility.\n\n**Stochastic and Hybrid Methods**\n\n* **Stochastic Collapsed Variational Inference** [#4]: This method is more efficient and accurate than stochastic variational inference for sequential data.\n* **Inference Networks for Sequential Monte Carlo** [#5]: This method learns heuristic approximations to stochastic inverses for use as proposal distributions in sequential Monte Carlo.\n* **Efficient Stochastic Inference of Bitwise Deep Neural Networks** [#6]: This method uses ensemble decisions based on multiple stochastically sampled network models to achieve high-quality proposal distributions.\n* **Likelihood-free Inference with Emulator Networks** [#10]: This method uses probabilistic neural emulator networks to learn synthetic likelihoods for accurate and efficient inference on high-dimensional problems.\n* **Efficient Particle Smoothing for Bayesian Inference in Dynamic Survival Models** [#11]: This method uses the particle smoothing algorithm with three particle filters to achieve effective sample sizes more than two orders of magnitude larger than MCMC samplers.\n\n**Additional Techniques**\n\n* **8-bit Low Precision Inference** [#9]: This method uses the IntelCaffe framework with 8-bit low precision inference and model optimization techniques to improve throughput and latency.\n\nThese approaches and core techniques can be used to develop efficient LLM inference methods on NPUs, with potential applications in various fields such as computer vision, natural language processing, and machine learning.",
+  "usage": {
+    "promptTokens": 775,
+    "completionTokens": 567
+  }
+}

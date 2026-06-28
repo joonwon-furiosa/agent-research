@@ -1,0 +1,18 @@
+{
+  "key": "4a3ee4e1940d",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "d5662ad2b895",
+  "text": "{\n  \"problem\": \"Optimizing LLM inference in multi-stage pipelines with diverse hardware and software configurations\",\n  \"method\": \"MIST: A Co-Design Framework for Heterogeneous, Multi-Stage LLM Inference\",\n  \"datasets\": \"Real hardware traces and analytical modeling\",\n  \"metrics\": \"End-to-end latency, memory bandwidth contention, inter-cluster communication latency, batching efficiency\",\n  \"results\": \"Actionable insights into optimizing hardware-software co-design for next-generation AI workloads\",\n  \"limitations\": \"None mentioned in the abstract\",\n  \"hardware\": \"AMD GPUs, TPUs, custom ASICs, CPU-accelerator deployments\"\n}",
+  "usage": {
+    "promptTokens": 435,
+    "completionTokens": 139
+  }
+}

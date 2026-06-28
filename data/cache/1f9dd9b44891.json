@@ -1,0 +1,18 @@
+{
+  "key": "1f9dd9b44891",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "171a42286097",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"High computational and memory demands of LLMs limit their accessibility and affordability for broader users and researchers.\",\n  \"method\": \"Transformer-based federated learning with model-parallel distributed training, incentive mechanism, memory hierarchy strategies, and SVD on weight matrices.\",\n  \"datasets\": [],\n  \"metrics\": [\"Resource use optimization\", \"Computational efficiency\", \"Memory efficiency\"],\n  \"results\": \"Significant optimization of resource use, democratizing access to cutting-edge LLMs for a wide range of users.\",\n  \"limitations\": \"No specific limitations mentioned in the abstract.\",\n  \"hardware\": []\n}",
+  "usage": {
+    "promptTokens": 319,
+    "completionTokens": 132
+  }
+}

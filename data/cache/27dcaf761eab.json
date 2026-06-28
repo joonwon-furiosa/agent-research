@@ -1,0 +1,18 @@
+{
+  "key": "27dcaf761eab",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "8bc3be6af0f2",
+  "text": "{\n  \"problem\": \"Accelerating end-to-end inference of transformer-based large language models (LLMs) in datacenters\",\n  \"method\": \"IANUS: Integrated Accelerator based on NPU-PIM Unified Memory System\",\n  \"datasets\": \"GPT-2\",\n  \"metrics\": \"Performance improvement\",\n  \"results\": {\n    \"performance_improvement\": \"6.2$\\times$ and 3.2$\\times$ compared to the NVIDIA A100 GPU and the state-of-the-art accelerator\"\n  },\n  \"limitations\": \"Normal memory accesses and PIM computations cannot be performed simultaneously\",\n  \"hardware\": \"NPU, PIM, FPGA-based PIM controller\"\n}",
+  "usage": {
+    "promptTokens": 483,
+    "completionTokens": 145
+  }
+}

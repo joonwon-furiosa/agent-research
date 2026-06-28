@@ -1,0 +1,18 @@
+{
+  "key": "1697b5e1f8f1",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "72d1b45179a5",
+  "text": "{\n  \"problem\": \"Efficient out-of-core inference for billion-scale graph neural networks\",\n  \"method\": \"ATLAS: a disk-based GNN inference framework with broadcast-based model, tiered memory-disk hierarchy, and GPU-accelerated pipeline\",\n  \"datasets\": \"out-of-core graphs with up to 4B edges and 550 GiB features\",\n  \"metrics\": \"end-to-end inference time\",\n  \"results\": \"12--30x improvement over SOTA OOC baselines on a single workstation, within 5% when features fit in memory\",\n  \"limitations\": \"not specified\",\n  \"hardware\": \"single workstation with 128 GiB RAM and 2 TiB SSD\"\n}",
+  "usage": {
+    "promptTokens": 399,
+    "completionTokens": 150
+  }
+}

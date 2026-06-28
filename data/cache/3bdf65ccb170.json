@@ -1,0 +1,18 @@
+{
+  "key": "3bdf65ccb170",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "880ebf1c6911",
+  "text": "{\n  \"problem\": \"Efficient AI inference in resource-constrained edge environments\",\n  \"method\": \"eIQ Neutron efficient-NPU with co-designed compiler algorithms\",\n  \"datasets\": \"Standard AI-benchmarks\",\n  \"metrics\": \"Speedup, TOPS, memory resources\",\n  \"results\": {\n    \"average speedup\": \"1.8x (4x peak)\",\n    \"peak speedup\": \"4x\",\n    \"performance against leading NPU\": \"up to 3.3x higher\"\n  },\n  \"limitations\": \"None mentioned\",\n  \"hardware\": \"Commercial flagship MPU with integrated eIQ Neutron efficient-NPU\"\n}",
+  "usage": {
+    "promptTokens": 329,
+    "completionTokens": 139
+  }
+}

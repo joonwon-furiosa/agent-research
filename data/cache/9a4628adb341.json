@@ -1,0 +1,18 @@
+{
+  "key": "9a4628adb341",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "d271ad5fa888",
+  "text": "{\n  \"problem\": \"Efficient inference of Large Language Models (LLMs) on edge devices\",\n  \"method\": \"R-Sparse: Rank-Aware Activation Sparsity for Efficient LLM Inference\",\n  \"datasets\": \"Llama-2/3, Mistral models across ten diverse tasks\",\n  \"metrics\": \"Model-level sparsity, end-to-end efficient improvements\",\n  \"results\": \"Comparable performance at 50% model-level sparsity, 43% end-to-end efficient improvements\",\n  \"limitations\": \"Non-ReLU activation function, heavy continual training, difficulty in predicting active channels, limited achievable sparsity ratios\",\n  \"hardware\": \"Edge devices\"\n}",
+  "usage": {
+    "promptTokens": 443,
+    "completionTokens": 141
+  }
+}

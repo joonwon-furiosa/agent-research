@@ -1,0 +1,18 @@
+{
+  "key": "ae040a8541bc",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "538fd1f5dc2d",
+  "text": "{\n  \"problem\": \"Efficient Large Language Model (LLM) inference\",\n  \"method\": \"Weight-aware Mixed-Granularity Training-free Activation Sparsity (WiSparse)\",\n  \"datasets\": \"Three representative models\",\n  \"metrics\": \"Inference speed and performance\",\n  \"results\": \"97% of dense performance preserved at 50% sparsity, 21.4% acceleration in end-to-end inference speed\",\n  \"limitations\": \"None mentioned\",\n  \"hardware\": \"Not specified\"\n}",
+  "usage": {
+    "promptTokens": 421,
+    "completionTokens": 106
+  }
+}

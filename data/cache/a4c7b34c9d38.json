@@ -1,0 +1,18 @@
+{
+  "key": "a4c7b34c9d38",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "5e05d28f350b",
+  "text": "{\n  \"problem\": \"Large Language Models (LLMs) tend to hallucinate and generate fictitious responses\",\n  \"method\": \"Retrieval-Augmented Large Language Model (RETA-LLM) toolkit\",\n  \"datasets\": \"External corpora as references\",\n  \"metrics\": \"Factual text generation, in-domain question answering\",\n  \"results\": \"More accurate and informative responses\",\n  \"limitations\": \"Not specified\",\n  \"hardware\": \"Not specified\"\n}",
+  "usage": {
+    "promptTokens": 416,
+    "completionTokens": 100
+  }
+}

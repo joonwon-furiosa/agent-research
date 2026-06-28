@@ -1,0 +1,18 @@
+{
+  "key": "83fc43e33724",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "70c7a122f04e",
+  "text": "{\n  \"problem\": \"Current NPU deployments expose physical devices directly to applications, limiting runtime control over scheduling and making it difficult to adapt execution to phase-level workload behavior.\",\n  \"method\": \"FlexNPU, a transparent user-space virtualization layer for Ascend NPUs, interposes on AscendCL APIs and routes NPU operations through per-device daemons.\",\n  \"datasets\": \"Typical LLM workloads, including DeepSeek-R1 and Qwen2.5-7B.\",\n  \"metrics\": \"Inference overhead, throughput, TTFT (Time to First Task), TPOT (Tasks Per Second).\",\n  \"results\": {\n    \"FlexNPU vs. direct NPU passthrough\": \"No measurable inference overhead, slightly improved throughput in some scenarios.\",\n    \"FlexNPU vs. static PD disaggregation\": \"Improved throughput by 5.15% and 26.33% on DeepSeek-R1.\",\n    \"FlexNPU vs. static PD co-location\": \"Comparable throughput, reduced TTFT by over 92% on Qwen2.5-7B.\"\n  },\n  \"limitations\": \"Not specified.\",\n  \"hardware\": \"Huawei Ascend NPUs, 384-card Ascend 910C deployment.\"\n}",
+  "usage": {
+    "promptTokens": 510,
+    "completionTokens": 261
+  }
+}

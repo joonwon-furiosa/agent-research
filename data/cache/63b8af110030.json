@@ -1,0 +1,18 @@
+{
+  "key": "63b8af110030",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "e955ebfebcbb",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Memory-bound challenges during autoregressive decoding on heterogeneous NPU platforms, including the Model Scaling Paradox from static deployment of single-sized models and kernel synchronization overhead from fine-grained speculative decoding.\",\n  \"method\": \"Adaptive Inference Orchestration (A-IO) to address memory-bound issues and improve efficiency.\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": \"Severe limitations of relying solely on micro-level acceleration algorithms like Prompt LookUp Decoding (PLD).\",\n  \"hardware\": \"NPU platforms (e.g., Ascend 910B)\"\n}",
+  "usage": {
+    "promptTokens": 228,
+    "completionTokens": 138
+  }
+}

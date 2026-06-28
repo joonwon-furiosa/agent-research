@@ -1,0 +1,18 @@
+{
+  "key": "a118fa881daa",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 300,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "ef0f6b57884b",
+  "text": "<think>\n\n</think>\n\nThe claim that \"efficient LLM inference on NPUs\" is not supported by any of the provided cards. The cards discuss inference methods (e.g., Maximum-Entropy Inference, Particle Smoothing) and causal inference techniques, but none address LLM efficiency on NPUs. Thus, the claim lacks grounding in the cited papers.",
+  "usage": {
+    "promptTokens": 911,
+    "completionTokens": 72
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "7b89fb9dc8a5",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "4f2295293e41",
+  "text": "{\n  \"problem\": \"High energy consumption and carbon emissions from LLM inference clusters\",\n  \"method\": \"DynamoLLM: an energy-management framework for LLM inference environments\",\n  \"datasets\": \"LLM inference workloads with strict Service Level Objectives (SLOs)\",\n  \"metrics\": \"Energy consumption, operational carbon emissions, cost, latency\",\n  \"results\": \"53% energy conservation, 38% reduction in operational carbon emissions, 61% cost reduction\",\n  \"limitations\": \"None mentioned\",\n  \"hardware\": \"Power-hungry GPUs, inference clusters\"\n}",
+  "usage": {
+    "promptTokens": 388,
+    "completionTokens": 124
+  }
+}
