@@ -1,0 +1,18 @@
+{
+  "key": "8d0dd1a857e5",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "708cff5ef7fc",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"The complexity of LLM serving workloads has increased due to integration with external tool invocations.\",\n  \"method\": \"Conveyor, an efficient LLM serving system optimized for handling requests involving external tools, with a novel interface for tool developers and a request scheduler for partial tool execution.\",\n  \"datasets\": [],\n  \"metrics\": [\"request completion latency\"],\n  \"results\": [\n    {\n      \"metric\": \"request completion latency\",\n      \"value\": \"38.8%\",\n      \"unit\": \"%\"\n    }\n  ],\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": [\n    {\n      \"metric\": \"request completion latency\",\n      \"value\": \"38.8%\",\n      \"unit\": \"%\"\n    }\n  ]\n}",
+  "usage": {
+    "promptTokens": 307,
+    "completionTokens": 166
+  }
+}

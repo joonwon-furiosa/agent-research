@@ -1,0 +1,18 @@
+{
+  "key": "d45536a7515d",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "994069812168",
+  "text": "{\n  \"problem\": \"Efficient LLM inference systems\",\n  \"method\": \"Developing a theoretical framework and proposing the Resource-Aware Dynamic (RAD) scheduler and the SLO-Aware LLM Inference (SLAI) scheduler\",\n  \"datasets\": \"Openchat ShareGPT4 dataset\",\n  \"metrics\": \"Time Between Token (TBT), Time To First Token (TTFT)\",\n  \"results\": {\n    \"median TTFT\": \"0.5 seconds\",\n    \"median TTFT reduction\": \"53%\",\n    \"maximum serving capacity increase\": \"26%\",\n    \"tail TBT latency constraints\": \"met\"\n  },\n  \"limitations\": \"\",\n  \"hardware\": \"NVIDIA RTX ADA 6000 GPU\",\n  \"findings\": [\n    {\"metric\": \"53\", \"value\": \"53\", \"unit\": \"%\"},\n    {\"metric\": \"26\", \"value\": \"26\", \"unit\": \"%\"},\n    {\"metric\": \"0.5\", \"value\": \"0.5\", \"unit\": \"seconds\"},\n    {\"metric\": \"0.5\", \"value\": \"0.5\", \"unit\": \"seconds\"},\n    {\"metric\": \"7B\", \"value\": \"7B\", \"unit\": \"\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 533,
+    "completionTokens": 264
+  }
+}

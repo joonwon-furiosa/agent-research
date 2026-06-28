@@ -1,0 +1,18 @@
+{
+  "key": "f66a26042cda",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "9ee6b141b85c",
+  "text": "{\n  \"problem\": \"Long Context LLM Inference\",\n  \"method\": \"Product Quantization-based KVCache (PQCache)\",\n  \"datasets\": \"InfiniteBench\",\n  \"metrics\": \"score improvement\",\n  \"results\": {\n    \"4.60%\": {\"metric\": \"score improvement\", \"value\": 4.60, \"unit\": \"%\"}\n  },\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": [\n    {\"metric\": \"score improvement\", \"value\": 4.60, \"unit\": \"%\"},\n    {\"metric\": \"system latency\", \"value\": \"low\", \"unit\": \"\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 477,
+    "completionTokens": 140
+  }
+}

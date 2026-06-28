@@ -1,0 +1,18 @@
+{
+  "key": "1e6217feeed0",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "d7bc56f1b519",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Inefficient resource utilization and limited draft acceptance in existing speculative inference methods, constraining scalability and effectiveness.\",\n  \"method\": \"CoSine, a novel speculative inference system that decouples sequential speculative decoding from parallel verification, enabling efficient collaboration among multiple nodes. It routes inference requests to specialized drafters, uses a confidence-based token fusion mechanism, and dynamically orchestrates execution with batch scheduling and adaptive speculation control.\",\n  \"datasets\": [],\n  \"metrics\": [\"latency\", \"throughput\"],\n  \"results\": [\n    {\n      \"metric\": \"latency\",\n      \"value\": \"23.2%\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"throughput\",\n      \"value\": \"32.5%\",\n      \"unit\": \"%\"\n    }\n  ],\n  \"limitations\": \"The paper does not explicitly mention limitations beyond the challenges of existing methods.\",\n  \"hardware\": [],\n  \"findings\": [\n    {\n      \"metric\": \"latency\",\n      \"value\": \"23.2%\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"throughput\",\n      \"value\": \"32.5%\",\n      \"unit\": \"%\"\n    }\n  ]\n}",
+  "usage": {
+    "promptTokens": 467,
+    "completionTokens": 261
+  }
+}

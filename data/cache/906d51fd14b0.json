@@ -1,0 +1,18 @@
+{
+  "key": "906d51fd14b0",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "a3ab2e84d07a",
+  "text": "{\n  \"problem\": \"Deploying and serving Large Language Models (LLMs) at scale with optimal throughput and latency\",\n  \"method\": \"Expert Router, a scalable routing architecture that directs prompts to specialized expert models\",\n  \"datasets\": [],\n  \"metrics\": [\"throughput\", \"latency\"],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": \"up to 1,000 concurrent users\",\n  \"findings\": [\n    {\"metric\": \"latency\", \"value\": \"minimal\", \"unit\": \"\"},\n    {\"metric\": \"throughput\", \"value\": \"stable\", \"unit\": \"\"},\n    {\"metric\": \"concurrency\", \"value\": \"moderate\", \"unit\": \"\"},\n    {\"metric\": \"performance\", \"value\": \"competitive\", \"unit\": \"\"},\n    {\"metric\": \"performance\", \"value\": \"dominating\", \"unit\": \"\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 404,
+    "completionTokens": 186
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "921128209626",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 800,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "f49cacc3475d",
+  "text": "<think>\n\n</think>\n\nQuantization techniques for efficient LLM inference on NPUs focus on reducing computational and memory demands while maintaining performance. **Agile-Quant** [5] achieves 2.55x speedup in 8- and 4-bit scenarios through activation-guided quantization, emphasizing on-device efficiency. **QUICK** [8] introduces quantization-aware interleaving and conflict-free kernels, delivering 1.91x speedup and 1.94x throughput gain. **LLMEasyQuant** [15] offers scalable quantization for distributed inference, achieving substantial speedups in GEMM execution and HBM load time, with near-linear multi-GPU scaling. **PQCache** [17] improves score by 4.6% using product quantization for KVCache. **Progressive Mixed-Precision Decoding (PMPD)** [20] provides speedups of 1.4–12.2x in matrix-vector multiplications and throughput gains of 3.8–8.0x. **HACK** [27] reduces JCT by up to 70.9% through KV cache compression. **DILEMMA** [29] jointly optimizes layer placement and quantization, achieving 12.75% quantization ratio with no model loss. **MNN-LLM** [33] delivers up to 8.6x speed increase via model quantization and hybrid storage. **KVTC** [41] offers 20x compression, with 40x in specific cases. **SPARQLe** [49] reduces prefill latency by 16–24.3% and decode latency by 13.5–23.4%. The strongest result is **MNN-LLM** [33] with 8.6x speed increase. Disagreement exists on performance trade-offs: **LLMEasyQuant** [15] emphasizes scalability, while **SPARQLe** [49] highlights latency and energy efficiency. **PQCache** [17] and **HACK** [27] focus on KVCache optimization, showing different approaches to memory efficiency.",
+  "usage": {
+    "promptTokens": 1623,
+    "completionTokens": 465
+  }
+}

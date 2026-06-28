@@ -1,0 +1,18 @@
+{
+  "key": "d52c4001203f",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "277a8367cd5e",
+  "text": "{\n  \"problem\": \"Measuring power consumption of LLM inference\",\n  \"method\": \"TokenPowerBench, a lightweight and extensible benchmark\",\n  \"datasets\": \"Four model series: Llama, Falcon, Qwen, and Mistral\",\n  \"metrics\": \"Joules per token, energy-efficiency metrics\",\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 496,
+    "completionTokens": 92
+  }
+}

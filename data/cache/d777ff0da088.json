@@ -1,0 +1,18 @@
+{
+  "key": "d777ff0da088",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "ccf7eb8799d2",
+  "text": "{\n  \"problem\": \"deploying LLMs in EC systems\",\n  \"method\": \"jointly optimizing layer placement and layer quantization\",\n  \"datasets\": [\"OPT-350 model\", \"SQuAD dataset\"],\n  \"metrics\": [\"inference delay\", \"model loss\", \"quantization ratio\"],\n  \"results\": {\n    \"quantization ratio\": \"12.75%\",\n    \"model loss\": \"preserved\"\n  },\n  \"limitations\": [],\n  \"hardware\": \"Edge Computing (EC) systems\",\n  \"findings\": [\n    {\"metric\": \"quantization ratio\", \"value\": 12.75, \"unit\": \"%\"},\n    {\"metric\": \"model loss\", \"value\": 0, \"unit\": \"\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 411,
+    "completionTokens": 158
+  }
+}

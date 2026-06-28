@@ -1,0 +1,18 @@
+{
+  "key": "2f3ffee25e77",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "a7661cc0f6d6",
+  "text": "{\n  \"problem\": \"efficient key-value (KV) cache management for large language models (LLMs)\",\n  \"method\": \"KVTC, a lightweight transform coder that combines PCA-based feature decorrelation, adaptive quantization, and entropy coding\",\n  \"datasets\": \"AIME25, GSM8K, LiveCodeBench, LongBench, MATH-500, MMLU, Qasper and RULER\",\n  \"metrics\": \"compression ratio, reasoning and long-context accuracy\",\n  \"results\": \"up to 20$\\times$ compression, 40$\\times$ or higher for specific use cases\",\n  \"limitations\": \"\",\n  \"hardware\": \"GPU\",\n  \"findings\": [\n    {\"metric\": \"compression ratio\", \"value\": \"20\", \"unit\": \"x\"},\n    {\"metric\": \"accuracy\", \"value\": \"40\", \"unit\": \"x or higher\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 464,
+    "completionTokens": 190
+  }
+}

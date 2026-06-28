@@ -1,0 +1,18 @@
+{
+  "key": "cb4a8f1a1568",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 1024,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "6d3ea9e902e4",
+  "text": "<think>\n\n</think>\n\n## Key findings  \n- Speculative decoding methods achieve significant latency reductions, with some reaching up to 3.16x improvements [#3].  \n- Quantization techniques, such as Agile-Quant and LLMEasyQuant, provide substantial speedups, with up to 2.55x and 1.91x improvements respectively [#5], [#8].  \n- Throughput gains from optimized scheduling and inference pipelines can reach 86% improvements [#2].  \n- Hardware-specific optimizations, like SPAD and MNN-LLM, enable up to 8.6x speed increases and 52% cost reductions [#33], [#38].  \n- Energy efficiency improvements are achievable through quantization and mixed-precision techniques, with up to 100x energy reductions in compute-bound scenarios [#44].  \n\n## Evidence & numbers  \n- Staged speculative decoding reduces latency by 3.16x with 762M parameters [#3].  \n- Agile-Quant provides 2.55x speedup in 8- and 4-bit scenarios [#5].  \n- QUICK achieves 1.91x speedup and 1.94x throughput gain [#8].  \n- LLM-Pilot reduces costs by 60% while meeting 33% of performance requirements [#18].  \n- SpecExec enables 4-6 tokens/s and 2-3 tokens/s performance on consumer devices [#14].  \n- KVTC achieves up to 40x compression for specific use cases [#41].  \n- ModeSwitch-LLM provides a 2.10x latency speedup and 51.7% lower energy per token [#48].  \n- TokenPowerBench highlights energy reductions up to 100x in compute-bound regimes [#44].  \n\n## Confidence  \nHigh: Multiple independent studies and diverse methods consistently show performance improvements across latency, throughput, and energy efficiency.  \n\n## Open questions  \n- How do quantization techniques affect multilingual LLMs, particularly in terms of accuracy and performance degradation?  \n- What are the long-term implications of speculative decoding on model accuracy and error propagation?  \n- How can we further optimize hardware-specific designs for NPUs to maximize efficiency and reduce costs?",
+  "usage": {
+    "promptTokens": 4531,
+    "completionTokens": 475
+  }
+}

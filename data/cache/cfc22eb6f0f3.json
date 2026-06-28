@@ -1,0 +1,18 @@
+{
+  "key": "cfc22eb6f0f3",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "8de1023c9855",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Deploying large language models (LLMs) is challenging due to their high memory requirements and the need for high memory bandwidth.\",\n  \"method\": \"Automatic INT4 weight-only quantization flow and a special LLM runtime with highly-optimized kernels for CPU inference.\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": \"CPUs\",\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 330,
+    "completionTokens": 99
+  }
+}

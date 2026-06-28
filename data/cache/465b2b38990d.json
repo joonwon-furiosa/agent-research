@@ -1,0 +1,18 @@
+{
+  "key": "465b2b38990d",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "4a7c1cc19346",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Unknown decode lengths in LLM inference lead to potential memory overflow and system instability.\",\n  \"method\": \"Flow-controlled scheduling framework that controls the rate at which prompts join the active set.\",\n  \"datasets\": [],\n  \"metrics\": [\n    \"token throughput\",\n    \"request throughput\",\n    \"average latency\",\n    \"tail latency\",\n    \"KV cache utilization\"\n  ],\n  \"results\": \"Our approach achieves higher token and request throughput, lower average and tail latency, and more stable KV cache utilization.\",\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": [\n    {\n      \"metric\": \"token throughput\",\n      \"value\": \"higher\",\n      \"unit\": \"\"\n    },\n    {\n      \"metric\": \"request throughput\",\n      \"value\": \"higher\",\n      \"unit\": \"\"\n    },\n    {\n      \"metric\": \"average latency\",\n      \"value\": \"lower\",\n      \"unit\": \"\"\n    },\n    {\n      \"metric\": \"tail latency\",\n      \"value\": \"lower\",\n      \"unit\": \"\"\n    },\n    {\n      \"metric\": \"KV cache utilization\",\n      \"value\": \"more stable\",\n      \"unit\": \"\"\n    }\n  ]\n}",
+  "usage": {
+    "promptTokens": 342,
+    "completionTokens": 254
+  }
+}

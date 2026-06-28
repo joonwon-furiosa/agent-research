@@ -1,0 +1,18 @@
+{
+  "key": "c5b4143b3ba1",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "245cfa9e2cc7",
+  "text": "{\n  \"problem\": \"LLM deployment on cost-efficient accelerators like Google's Tensor Processing Units (TPUs)\",\n  \"method\": \"Ragged Paged Attention (RPA) kernel for TPUs\",\n  \"datasets\": \"Llama 3 8B\",\n  \"metrics\": [\"memory bandwidth utilization (MBU)\", \"model FLOPs utilization (MFU)\"],\n  \"results\": {\n    \"decode\": {\"metric\": \"MBU\", \"value\": 86, \"unit\": \"%\"},\n    \"prefill\": {\"metric\": \"MFU\", \"value\": 73, \"unit\": \"%\"}\n  },\n  \"limitations\": [],\n  \"hardware\": \"TPU7x\",\n  \"findings\": [\n    {\"metric\": \"MBU\", \"value\": 86, \"unit\": \"%\"},\n    {\"metric\": \"MFU\", \"value\": 73, \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 483,
+    "completionTokens": 194
+  }
+}

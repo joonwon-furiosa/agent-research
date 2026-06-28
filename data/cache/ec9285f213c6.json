@@ -1,0 +1,18 @@
+{
+  "key": "ec9285f213c6",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "81d25bd020a8",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Improving single-GPU large language model inference efficiency by selecting appropriate inference modes.\",\n  \"method\": \"A lightweight request-boundary controller that routes each request to an appropriate fixed inference mode using workload-level features.\",\n  \"datasets\": \"Meta-Llama-3.1-8B-Instruct\",\n  \"metrics\": \"Latency, Energy ratio, Accuracy\",\n  \"results\": \"2.10x mean latency speedup, 0.48x mean energy ratio, 51.7% lower energy per token, +0.17 percentage points accuracy delta\",\n  \"limitations\": \"Lightweight learned routers do not clearly outperform the rule-based controller due to routing overhead and mode selection violations.\",\n  \"hardware\": \"NVIDIA A100 GPU\",\n  \"findings\": [\n    {\"metric\": \"latency speedup\", \"value\": \"2.10x\", \"unit\": \"x\"},\n    {\"metric\": \"energy ratio\", \"value\": \"0.48x\", \"unit\": \"x\"},\n    {\"metric\": \"energy per token\", \"value\": \"51.7%\", \"unit\": \"%\"},\n    {\"metric\": \"accuracy delta\", \"value\": \"+0.17\", \"unit\": \"percentage points\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 442,
+    "completionTokens": 276
+  }
+}

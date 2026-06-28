@@ -1,0 +1,18 @@
+{
+  "key": "c750237ec791",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "b11fd19f0b24",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"High computational costs in LLM inference.\",\n  \"method\": \"LLM-powered response length perception and sequence scheduling technique using micro-batches.\",\n  \"datasets\": \"Real-world instruction datasets.\",\n  \"metrics\": \"Inference throughput.\",\n  \"results\": \"86% improvement in inference throughput.\",\n  \"limitations\": \"Not specified in the abstract.\",\n  \"hardware\": \"Not specified in the abstract.\",\n  \"findings\": [\n    {\n      \"metric\": \"Inference throughput improvement\",\n      \"value\": \"86%\",\n      \"unit\": \"%\"\n    }\n  ]\n}",
+  "usage": {
+    "promptTokens": 367,
+    "completionTokens": 130
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "e8b8bbfb95ad",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "895c48e3b386",
+  "text": "{\n  \"problem\": \"workload imbalance in the decode phase of LLM inference\",\n  \"method\": \"STAR, a decode rescheduling system powered by length prediction\",\n  \"datasets\": [],\n  \"metrics\": [\"MAE\", \"P99 TPOT\", \"goodput\"],\n  \"results\": {\n    \"MAE\": {\"metric\": \"MAE\", \"value\": \"49.42\", \"unit\": \"%\"},\n    \"P99 TPOT\": {\"metric\": \"P99 TPOT\", \"value\": \"75.1\", \"unit\": \"%\"},\n    \"goodput\": {\"metric\": \"goodput\", \"value\": \"2.63\", \"unit\": \"times\"}\n  },\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": [\n    {\"metric\": \"MAE\", \"value\": \"49.42\", \"unit\": \"%\"},\n    {\"metric\": \"P99 TPOT\", \"value\": \"75.1\", \"unit\": \"%\"},\n    {\"metric\": \"goodput\", \"value\": \"2.63\", \"unit\": \"times\"},\n    {\"metric\": \"predictor parameters\", \"value\": \"93.28\", \"unit\": \"%\"},\n    {\"metric\": \"predictor parameters\", \"value\": \"49.42\", \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 404,
+    "completionTokens": 275
+  }
+}

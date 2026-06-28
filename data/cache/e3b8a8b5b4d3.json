@@ -1,0 +1,18 @@
+{
+  "key": "e3b8a8b5b4d3",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "973ecbecabdb",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Simulating the next generation of LLM inference systems with emerging paradigms like MoE and disaggregated architectures.\",\n  \"method\": \"Frontier, a high-fidelity simulator designed for co-located and disaggregated systems, with native support for MoE inference and advanced pipelining strategies.\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 366,
+    "completionTokens": 103
+  }
+}

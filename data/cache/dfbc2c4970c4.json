@@ -1,0 +1,18 @@
+{
+  "key": "dfbc2c4970c4",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "58ea60aeee1e",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Inference acceleration of large language models (LLMs) with speculative decoding, where draft models generate draft tokens without considering correlations between tokens, leading to high decoding speed but unsatisfactory acceptance rate.\",\n  \"method\": \"Proposing a CTC-based draft model that strengthens correlations between draft tokens during the draft phase to generate higher-quality draft candidate sequences.\",\n  \"datasets\": [],\n  \"metrics\": [\"acceptance rate\", \"inference speed\"],\n  \"results\": [],\n  \"limitations\": \"The paper does not provide specific numeric results or limitations.\",\n  \"hardware\": [],\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 399,
+    "completionTokens": 133
+  }
+}

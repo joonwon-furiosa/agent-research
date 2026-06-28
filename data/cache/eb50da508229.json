@@ -1,0 +1,18 @@
+{
+  "key": "eb50da508229",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 1024,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "c386640966da",
+  "text": "## Key findings\n* Speculative decoding methods can achieve significant speedups, with up to 2.8x over standard autoregressive decoding [#28].\n* Hierarchical verification of speculative beams can accelerate LLM inference, achieving substantial reductions in inference time and energy consumption [#37].\n* ModeSwitch-LLM, a lightweight phase-aware controller, can achieve 2.10x mean latency speedup, 0.48x mean energy ratio, and 51.7% lower energy per token [#48].\n* TokenPowerBench, a benchmarking tool, has shown up to 100 times energy reduction in LLM inference [#44].\n\n## Evidence & numbers\n* SpecInfer achieved 1.5-2.8x speedup and 2.6-3.5x throughput improvement [#1].\n* Response Length Perception and Sequence Scheduling achieved 86% improvement in inference throughput [#2].\n* Accelerating LLM Inference with Staged Speculative Decoding achieved 3.16x latency reduction and 762M parameter count [#3].\n* Agile-Quant achieved 2.55x on-device speedup in 8- and 4-bit scenario [#5].\n* QUICK achieved 1.91x speedup and 1.94x throughput gain [#8].\n* LLM-Pilot achieved 33% performance requirements met and 60% cost reduction [#18].\n* MNN-LLM achieved up to 8.6x speed increase [#33].\n* LLMs on a Budget? Say HOLA achieved 17.6% EMA, 10.5% MCA, and 23.2% latency reduction [#34].\n* TokenPowerBench achieved up to 100 times energy reduction [#44].\n* ModeSwitch-LLM achieved 2.10x mean latency speedup, 0.48x mean energy ratio, and 51.7% lower energy per token [#48].\n* SPARQLe achieved 16-24.3% prefill latency reduction, 13.5-23.4% decode latency reduction, 17-26.7% prefill energy reduction, and 6.5-14.5% decode energy reduction [#49].\n\n## Confidence\nHigh. The findings are based on a large number of studies and experiments, and the results are consistent across different methods and scenarios.\n\n## Open questions\n* How can we further optimize LLM inference on NPUs, considering the trade-offs between energy efficiency, inference speed, and accuracy?\n* Can we develop more efficient methods for hierarchical verification of speculative beams, and how can we apply them to real-world scenarios?\n* How can we design more effective phase-aware controllers, and what are the key factors that affect their performance?\n* Can we develop more efficient methods for quantization-aware interleaving and conflict-free kernel, and how can we apply them to real-world scenarios?\n* How can we design more effective speculative decoding methods, and what are the key factors that affect their performance?",
+  "usage": {
+    "promptTokens": 5240,
+    "completionTokens": 616
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "7e422f01244f",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "eff0a313fbae",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"High energy consumption in LLM inference serving due to compute and memory requirements.\",\n  \"method\": \"Exploring trade-offs for energy efficiency in LLM inference under performance SLOs by characterizing the impact of various knobs on latency, throughput, and energy.\",\n  \"datasets\": [],\n  \"metrics\": [\"latency\", \"throughput\", \"energy\"],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": [\"top-of-the-line GPUs\"],\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 385,
+    "completionTokens": 111
+  }
+}

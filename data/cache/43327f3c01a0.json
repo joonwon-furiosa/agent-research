@@ -1,0 +1,18 @@
+{
+  "key": "43327f3c01a0",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "36ecf2903cf0",
+  "text": "{\n  \"problem\": \"inference efficiency of large language models\",\n  \"method\": \"Hierarchical Verification Tree (HVT)\",\n  \"datasets\": \"multiple datasets and models\",\n  \"metrics\": \"inference time, energy consumption, output quality\",\n  \"results\": \"substantial reductions in inference time and energy consumption\",\n  \"limitations\": \"\",\n  \"hardware\": \"\",\n  \"findings\": [\n    {\"metric\": \"reductions\", \"value\": \"substantial\", \"unit\": \"\"},\n    {\"metric\": \"inference time\", \"value\": \"substantial\", \"unit\": \"\"},\n    {\"metric\": \"energy consumption\", \"value\": \"substantial\", \"unit\": \"\"},\n    {\"metric\": \"output quality\", \"value\": \"maintaining or enhancing\", \"unit\": \"\"},\n    []\n  ]\n}",
+  "usage": {
+    "promptTokens": 387,
+    "completionTokens": 169
+  }
+}

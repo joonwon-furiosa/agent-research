@@ -741,13 +741,18 @@ async def phase_map(run: Run, papers: list[dict[str, Any]]) -> list[dict[str, An
         wkey = WORKER_KEYS[i % len(WORKER_KEYS)]
         aid = f"map-{p['id']}"
         source_text = p.get("text") or p.get("abstract", "")
-        prompt = ("Extract a structured card. Return JSON only with keys problem, method, datasets, "
-                  f"metrics, results, limitations, hardware.\nDocument:\n{source_text}")
+        prompt = ("Extract a structured card from THIS paper only. Return JSON only with keys problem, method, "
+                  "datasets, metrics, results, limitations, hardware, findings. "
+                  "\"findings\" is a list (max 5) of the paper's OWN headline numeric results, each an object "
+                  "{\"metric\": short name, \"value\": the number exactly as written, \"unit\": e.g. x / % / FPS / tokens/s}. "
+                  "Include ONLY numbers that literally appear in this document; if there are none, use []. "
+                  f"\nDocument:\n{source_text}")
         async with sem:
             text = await stream_agent(run, wkey, prompt, aid, "card", p, max_tokens=int(env("MAP_TOKENS", "512")))
         parsed = parse_json_object(text)
         card = {"paperId": p["id"], "title": p["title"], "year": p.get("year", ""),
                 "url": p.get("url", ""), "modelKey": wkey,
+                "findings": extract_verified_findings(parsed, source_text),
                 **{f: parsed.get(f, "") for f in ("problem", "method", "datasets", "metrics", "results", "limitations", "hardware")}}
         cards[i] = card
         done["n"] += 1
@@ -893,22 +898,30 @@ async def phase_synthesize(run: Run, cards: list[dict[str, Any]], analyses: dict
     report_system = ("You are a senior research scientist writing a COMPREHENSIVE, publication-quality survey "
                      "report. Write in depth and complete every requested section fully — do NOT be brief and do "
                      "NOT stop early. Do not reveal chain-of-thought.")
+    # The comparison table is built deterministically from each paper's own verified
+    # findings (NOT free-generated), so it cannot borrow numbers across papers. The LLM
+    # only emits a placeholder for section 3, which we replace below.
+    table, table_warnings = build_comparison_table(cards)
     prompt = (f"Write the COMPLETE final research report on '{run.topic}' in Markdown.\n\n"
               "Your report MUST contain EXACTLY these six top-level sections, in this order, each with its own "
               "`##` heading and substantial content. Use these headings verbatim and DO NOT reuse the headings "
               "from the source notes:\n"
               "## 1. Executive summary\n"
               "## 2. Taxonomy of approaches\n"
-              "## 3. Comparison table  — a real Markdown table with columns: Paper [#id] | Approach | Key result | Hardware\n"
+              "## 3. Comparison table\n"
               "## 4. Trends over time\n"
               "## 5. Consensus & open debates\n"
               "## 6. Gaps & future directions\n\n"
+              "IMPORTANT: Under '## 3. Comparison table' write ONLY this exact placeholder line and nothing else "
+              "(no table of your own): {{COMPARISON_TABLE}}\n\n"
               "Requirements: ground every claim with [#id] citations taken from the source notes; reference at "
-              "least 15 distinct papers across the report; the comparison table should list at least 12 papers. "
-              "The source notes below are analysts' working notes — use them ONLY as evidence, not as a template.\n\n"
+              "least 15 distinct papers across the report. The source notes below are analysts' working notes — "
+              "use them ONLY as evidence, not as a template.\n\n"
               f"SOURCE NOTES:\n{notes[:12000]}")
     report = await stream_agent(run, "main", prompt, "synth", "report", "",
                                 max_tokens=REPORT_TOKENS, report=True, system=report_system)
+    report = inject_comparison_table(report, table)
+    await run.emit("table_audit", {"rows": table.count("| [#"), "warnings": table_warnings})
     await run.emit("synthesis_complete", {"agent": "synth"})
     await ms_done(run, "synthesize")
     return report
@@ -982,14 +995,118 @@ def parse_arxiv_atom(xml_text: str) -> list[dict[str, Any]]:
 
 
 def compact_cards(cards: list[dict[str, Any]], limit: int = 120) -> str:
+    def nums(c: dict[str, Any]) -> str:
+        fs = c.get("findings") or []
+        parts = [" ".join(x for x in [str(f.get("value", "")).strip(), str(f.get("unit", "")).strip(),
+                                      str(f.get("metric", "")).strip()] if x).strip() for f in fs[:3]]
+        parts = [p for p in parts if p]
+        return f" | nums: {'; '.join(parts)}" if parts else ""
     return "\n".join(
         f"[#{c['paperId']}] {c['title']} ({c.get('year','')}) | method: {preview(c.get('method',''),limit)} | "
-        f"results: {preview(c.get('results',''),limit)}" for c in cards)
+        f"results: {preview(c.get('results',''),limit)}{nums(c)}" for c in cards)
 
 
 def preview(text: str, limit: int = 120) -> str:
     s = re.sub(r"\s+", " ", str(text)).strip()
     return s if len(s) <= limit else s[:limit - 1].rstrip() + "…"
+
+
+def extract_verified_findings(parsed: dict[str, Any], source_text: str) -> list[dict[str, str]]:
+    """Keep only structured numeric findings whose number actually appears in THIS
+    paper's own source text. This is the core anti-hallucination guard: it prevents a
+    paper's row from borrowing numbers that belong to a different paper."""
+    src = source_text or ""
+    out: list[dict[str, str]] = []
+    seen: set[str] = set()
+    for f in (parsed.get("findings") or [])[:6]:
+        if not isinstance(f, dict):
+            continue
+        value = str(f.get("value", "")).strip()
+        if not value:
+            continue
+        m = re.search(r"\d+(?:\.\d+)?", value)
+        if not m or m.group(0) not in src:  # the bare number must exist in the paper text
+            continue
+        metric = preview(str(f.get("metric", "")).strip(), 40)
+        unit = preview(str(f.get("unit", "")).strip(), 12)
+        key = f"{m.group(0)}|{unit}|{metric}".lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append({"metric": metric, "value": value, "unit": unit})
+    return out
+
+
+def build_comparison_table(cards: list[dict[str, Any]], max_rows: int = 24) -> tuple[str, list[str]]:
+    """Deterministically build the comparison table from each paper's OWN verified
+    findings — never free-generated by the LLM, so a row can only ever cite its own
+    numbers. Returns (markdown_table, audit_warnings)."""
+    def esc(s: Any) -> str:
+        return preview(str(s).replace("|", "/").replace("\n", " "), 70)
+
+    def clean_math(s: str) -> str:
+        s = s.replace("\\times", "×")
+        s = re.sub(r"[\t ]?imes\b", "×", s)  # JSON parsed "\times" -> TAB+"imes"
+        s = re.sub(r"\\[a-zA-Z]+", "", s)    # drop any other stray LaTeX command
+        s = s.replace("$", "").replace("\\", "")
+        return re.sub(r"\s+", " ", s).strip()
+
+    def fmt_result(f: dict[str, Any]) -> str:
+        val = clean_math(str(f.get("value", "")).strip())
+        unit = clean_math(str(f.get("unit", "")).strip())
+        metric = clean_math(str(f.get("metric", "")).strip())
+        if unit:  # drop unit when the value already carries it (avoids "86% %", "1.91x x")
+            u = unit.lower()
+            if val.lower().endswith(u) or (u in ("x", "×", "%") and re.search(r"[x×%]$", val)):
+                unit = ""
+        num = (val + (" " + unit if unit else "")).strip()
+        if metric and metric.lower() not in num.lower() and num.lower() not in metric.lower():
+            return f"{num} — {metric}".strip(" —")
+        return num or metric
+
+    def clean_hw(s: Any) -> str:
+        s = str(s).strip()
+        if s.startswith("[") and s.endswith("]"):  # python-list repr leaking through
+            s = re.sub(r"['\"]", "", s[1:-1]).strip()
+        s = clean_math(s)
+        if not s or re.match(r"(?i)^(none|n/?a|unknown|not\b)", s):
+            return "—"
+        return esc(s)
+
+    selected: list[dict[str, Any]] = []
+    for c in sorted(cards, key=lambda x: int(x["paperId"])):
+        fs = c.get("findings") or []
+        if not fs:
+            continue
+        result = fmt_result(fs[0])
+        if not result:
+            continue
+        selected.append({"id": int(c["paperId"]), "title": esc(c["title"]),
+                         "approach": esc(c.get("method", "")) or "—",
+                         "result": result, "hw": clean_hw(c.get("hardware", ""))})
+        if len(selected) >= max_rows:
+            break
+
+    if not selected:
+        return "_No quantitative results could be grounded in the corpus._", ["empty table"]
+    lines = ["| Paper | Approach | Key result | Hardware |", "|---|---|---|---|"]
+    for r in selected:
+        lines.append(f"| [#{r['id']}] {r['title']} | {r['approach']} | {r['result']} | {r['hw']} |")
+
+    counts: dict[str, int] = {}
+    for r in selected:
+        counts[r["result"]] = counts.get(r["result"], 0) + 1
+    warnings = [f"identical result '{v}' on {n} rows (auto-suspect)" for v, n in sorted(counts.items()) if n > 1]
+    return "\n".join(lines), warnings
+
+
+def inject_comparison_table(report: str, table: str) -> str:
+    if "{{COMPARISON_TABLE}}" in report:
+        return report.replace("{{COMPARISON_TABLE}}", table)
+    m = re.search(r"(?im)^#{2,3}\s*3\..*comparison table.*$", report)
+    if m:
+        return report[:m.end()] + "\n\n" + table + "\n" + report[m.end():]
+    return report + "\n\n## 3. Comparison table\n\n" + table + "\n"
 
 
 def clean_model_text(text: str) -> str:

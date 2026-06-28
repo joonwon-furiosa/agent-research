@@ -1,0 +1,18 @@
+{
+  "key": "e64a94d49b1d",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "77c92c9bfed8",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Communication cost in tensor parallel LLM inference increases with model size, necessitating efficient communication strategies.\",\n  \"method\": \"A quantization method that leverages consistent outliers in communicated features to reduce bit usage while preserving performance.\",\n  \"datasets\": [],\n  \"metrics\": [\"bits per value\", \"performance retention (%)\"],\n  \"results\": {\n    \"findings\": [\n      {\"metric\": \"bits per value\", \"value\": \"16\", \"unit\": \"bits\"},\n      {\"metric\": \"bits per value\", \"value\": \"4.2\", \"unit\": \"bits\"},\n      {\"metric\": \"performance retention\", \"value\": \"98.0\", \"unit\": \"%\"},\n      {\"metric\": \"performance retention\", \"value\": \"99.5\", \"unit\": \"%\"}\n    ]\n  },\n  \"limitations\": \"The method avoids quantizing features critical for tensor parallelism, which may limit its applicability in certain scenarios.\",\n  \"hardware\": [],\n  \"findings\": [\n    {\"metric\": \"bits per value\", \"value\": \"16\", \"unit\": \"bits\"},\n    {\"metric\": \"bits per value\", \"value\": \"4.2\", \"unit\": \"bits\"},\n    {\"metric\": \"performance retention\", \"value\": \"98.0\", \"unit\": \"%\"},\n    {\"metric\": \"performance retention\", \"value\": \"99.5\", \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 352,
+    "completionTokens": 308
+  }
+}

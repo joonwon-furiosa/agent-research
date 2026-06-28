@@ -1,0 +1,18 @@
+{
+  "key": "bf3e56d9c5ab",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "3fd8396fcf97",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Quantization's impact on multilingual large language models (LLMs) across languages and tasks.\",\n  \"method\": \"Automatic benchmarks, LLM-as-a-Judge, and human evaluation to assess performance degradation from quantization.\",\n  \"datasets\": \"Not explicitly mentioned in the abstract, but likely includes multilingual benchmarks and realistic prompts.\",\n  \"metrics\": \"Automatic metrics and human evaluation scores for performance across languages and tasks.\",\n  \"results\": [\n    {\n      \"metric\": \"Average drop in Japanese\",\n      \"value\": \"1.7%\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"Human-reported drop in Japanese\",\n      \"value\": \"16.0%\",\n      \"unit\": \"%\"\n    }\n  ],\n  \"limitations\": \"The study focuses on multilingual performance and does not provide detailed information on specific datasets or hardware configurations.\",\n  \"hardware\": \"Not mentioned in the abstract.\",\n  \"findings\": [\n    {\n      \"metric\": \"Average drop in Japanese\",\n      \"value\": \"1.7%\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"Human-reported drop in Japanese\",\n      \"value\": \"16.0%\",\n      \"unit\": \"%\"\n    }\n  ]\n}",
+  "usage": {
+    "promptTokens": 388,
+    "completionTokens": 268
+  }
+}

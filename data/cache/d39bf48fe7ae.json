@@ -1,0 +1,18 @@
+{
+  "key": "d39bf48fe7ae",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "e46bdc6d4c9f",
+  "text": "{\n  \"problem\": \"Large Language Models (LLMs) demanding computational and memory needs for edge devices\",\n  \"method\": \"Activation-Guided Quantization framework (Agile-Quant)\",\n  \"datasets\": \"LLaMA, OPT, BLOOM\",\n  \"metrics\": \"task performance, real inference speed, on-device speedup\",\n  \"results\": \"2.55x on-device speedup in 8- and 4-bit scenario\",\n  \"limitations\": \"\",\n  \"hardware\": \"multiple edge devices\",\n  \"findings\": [\n    {\"metric\": \"speedup\", \"value\": \"2.55\", \"unit\": \"x\"},\n    []\n  ]\n}",
+  "usage": {
+    "promptTokens": 572,
+    "completionTokens": 143
+  }
+}

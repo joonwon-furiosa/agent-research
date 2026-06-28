@@ -1,0 +1,18 @@
+{
+  "key": "3a2135b4121c",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "9e8acca00ad3",
+  "text": "{\n  \"problem\": \"faster inference latency in Large Language Models (LLMs)\",\n  \"method\": \"Tensor Parallel with fine grained quantization techniques\",\n  \"datasets\": [],\n  \"metrics\": [\"time-to-first-token (TTFT)\"],\n  \"results\": {\n    \"TTFT\": {\"metric\": \"TTFT\", \"value\": \"2\", \"unit\": \"x\"}\n  },\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": [\n    {\"metric\": \"compression\", \"value\": \"3.5\", \"unit\": \"x\"},\n    {\"metric\": \"compression\", \"value\": \"4.5\", \"unit\": \"x\"},\n    {\"metric\": \"TTFT reduction\", \"value\": \"2\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 320,
+    "completionTokens": 166
+  }
+}

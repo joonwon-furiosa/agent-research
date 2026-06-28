@@ -56,14 +56,60 @@ def parse_arxiv_atom(xml_text: str) -> list[dict]:
     return out
 
 
+# On-topic gate: a paper must look like an LLM/language-model *inference* paper.
+TOPIC_REQUIRE_ANY = ("llm", "large language model", "language model", "transformer", "gpt", "llama")
+INFERENCE_REQUIRE_ANY = ("inference", "decoding", "serving", "latency", "throughput",
+                         "quantiz", "kv cache", "kv-cache", "speculative", "prefill")
+# Off-topic domains that keep contaminating an "LLM inference" corpus.
+TOPIC_EXCLUDE = ("nerf", "super-resolution", "super resolution", "image super",
+                 "object detection", "semantic segmentation", "image classification",
+                 "point cloud", "speech recognition", "text-to-image", "text to image",
+                 "diffusion model", "video generation", "medical imaging", "recommendation",
+                 "autonomous driving", "robot")
+
+
+def is_on_topic(p: dict) -> bool:
+    hay = f"{p.get('title','')} {p.get('abstract','')}".lower()
+    if any(bad in hay for bad in TOPIC_EXCLUDE):
+        return False
+    if not any(t in hay for t in TOPIC_REQUIRE_ANY):
+        return False
+    if not any(t in hay for t in INFERENCE_REQUIRE_ANY):
+        return False
+    return True
+
+
+def _norm_title(t: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", (t or "").lower()).strip()
+
+
 def fetch_arxiv(topic: str, n: int) -> list[dict]:
     import httpx  # local import so --offline works without httpx quirks
-    params = {"search_query": f"all:{topic}", "start": 0, "max_results": n,
+    # Category-restricted, topic-forced query (cs.CL/cs.LG/cs.AR), then locally
+    # filter to on-topic LLM-inference papers and dedupe. Over-fetch so the on-topic
+    # survivors still reach n.
+    query = ('(cat:cs.CL OR cat:cs.LG OR cat:cs.AR) AND '
+             '(abs:"large language model" OR abs:"language model" OR abs:LLM OR ti:LLM) AND '
+             '(abs:inference OR abs:decoding OR abs:serving OR abs:quantization OR ti:inference)')
+    params = {"search_query": query, "start": 0, "max_results": max(n * 4, 80),
               "sortBy": "relevance", "sortOrder": "descending"}
     with httpx.Client(timeout=60, trust_env=False) as client:
         r = client.get(ARXIV_API, params=params)
         r.raise_for_status()
-        papers = parse_arxiv_atom(r.text)
+        fetched = parse_arxiv_atom(r.text)
+
+    on_topic = [p for p in fetched if is_on_topic(p)]
+    # dedupe by normalized title, keep first occurrence
+    seen: set[str] = set()
+    deduped: list[dict] = []
+    for p in on_topic:
+        key = _norm_title(p["title"])
+        if key and key not in seen:
+            seen.add(key)
+            deduped.append(p)
+    print(f"[build_db] arXiv returned {len(fetched)}, on-topic {len(on_topic)}, deduped {len(deduped)}")
+
+    papers = deduped[:n]
     # stable order: by arxiv id ascending, then re-number
     papers.sort(key=lambda p: p["url"])
     for i, p in enumerate(papers, start=1):

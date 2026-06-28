@@ -1,0 +1,18 @@
+{
+  "key": "738f9233f450",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "a465eb02d34e",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Computation integrity of remote large language model (LLM) serving is questionable.\",\n  \"method\": \"Communication-efficient TEE-GPU Attention (VeriAttn) offloads both linear and non-linear computations of attention to the GPU, while TEE performs verification. It uses a two-level pipeline for prefill and partitions attention across TEE and GPU for decoding.\",\n  \"datasets\": [],\n  \"metrics\": [\"acceleration\"],\n  \"results\": {\n    \"acceleration\": \"2.60-3.38× for 6k-token prompts\",\n    \"acceleration\": \"3.86-5.42× for 10k-token outputs\"\n  },\n  \"limitations\": \"Direct application of TSDP to Transformer-based LLMs incurs significant TEE computation and TEE-GPU communication overhead.\",\n  \"hardware\": \"Intel TDX platform\",\n  \"findings\": [\n    {\"metric\": \"acceleration\", \"value\": \"2.60-3.38×\", \"unit\": \"×\"},\n    {\"metric\": \"acceleration\", \"value\": \"3.86-5.42×\", \"unit\": \"×\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 477,
+    "completionTokens": 260
+  }
+}

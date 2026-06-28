@@ -1,0 +1,18 @@
+{
+  "key": "a0370c844dc2",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "6e74d41ed334",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Characterizing and optimizing performance of LLM inference services across different hardware configurations.\",\n  \"method\": \"LLM-Pilot performs benchmarking under a realistic workload across various GPUs, optimizes service configuration for each GPU, and learns a predictive model to recommend cost-effective hardware.\",\n  \"datasets\": [],\n  \"metrics\": [\"performance requirements met\", \"cost reduction\"],\n  \"results\": [\n    {\"metric\": \"performance requirements met\", \"value\": \"33%\", \"unit\": \"%\"},\n    {\"metric\": \"cost reduction\", \"value\": \"60%\", \"unit\": \"%\"}\n  ],\n  \"limitations\": [],\n  \"hardware\": [\"various GPUs\"],\n  \"findings\": [\n    {\"metric\": \"performance requirements met\", \"value\": \"33%\", \"unit\": \"%\"},\n    {\"metric\": \"cost reduction\", \"value\": \"60%\", \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 380,
+    "completionTokens": 195
+  }
+}

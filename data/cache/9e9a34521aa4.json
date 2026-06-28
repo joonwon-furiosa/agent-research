@@ -1,0 +1,18 @@
+{
+  "key": "9e9a34521aa4",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "afcc25188821",
+  "text": "{\n  \"problem\": \"LLM inference performance sensitive to CPU interference\",\n  \"method\": \"Blink: CPU-Free LLM Inference by Delegating the Serving Stack to GPU and SmartNIC\",\n  \"datasets\": \"TensorRT-LLM, vLLM, SGLang\",\n  \"metrics\": \"P99 TTFT, P99 TPOT, decode throughput, energy per token\",\n  \"results\": {\n    \"P99 TTFT\": \"up to 8.47$\\times$\",\n    \"P99 TPOT\": \"up to 3.40$\\times$\",\n    \"decode throughput\": \"up to 2.1$\\times$\",\n    \"energy per token\": \"up to 48.6$\\%$\"\n  },\n  \"limitations\": \"None mentioned\",\n  \"hardware\": \"GPU, SmartNIC\",\n  \"findings\": [\n    {\"metric\": \"P99 TTFT\", \"value\": \"8.47\", \"unit\": \"x\"},\n    {\"metric\": \"P99 TPOT\", \"value\": \"3.40\", \"unit\": \"x\"},\n    {\"metric\": \"decode throughput\", \"value\": \"2.1\", \"unit\": \"x\"},\n    {\"metric\": \"energy per token\", \"value\": \"48.6\", \"unit\": \"%\"},\n    []\n  ]\n}",
+  "usage": {
+    "promptTokens": 471,
+    "completionTokens": 281
+  }
+}

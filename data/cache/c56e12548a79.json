@@ -1,0 +1,18 @@
+{
+  "key": "c56e12548a79",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "5d26715242c3",
+  "text": "{\n  \"problem\": \"Accurate carbon footprint prediction for LLM inferences\",\n  \"method\": \"Graph neural network (GNN)-based model\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 413,
+    "completionTokens": 65
+  }
+}

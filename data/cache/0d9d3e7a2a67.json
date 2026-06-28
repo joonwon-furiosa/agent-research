@@ -1,0 +1,18 @@
+{
+  "key": "0d9d3e7a2a67",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "70947f7442c5",
+  "text": "{\n  \"problem\": \"Disaggregated Large Language Model (LLM) inference bottleneck\",\n  \"method\": \"Homomorphic Acceleration via Compression of the Key-Value Cache (HACK)\",\n  \"datasets\": \"trace-driven experiments\",\n  \"metrics\": \"Job Completion Time (JCT)\",\n  \"results\": {\n    \"JCT reduction\": {\n      \"baseline\": \"up to 70.9%\",\n      \"KV quantization methods\": \"up to 52.3%\"\n    }\n  },\n  \"limitations\": \"None mentioned\",\n  \"hardware\": \"None mentioned\",\n  \"findings\": [\n    {\"metric\": \"JCT reduction\", \"value\": \"70.9\", \"unit\": \"%\"},\n    {\"metric\": \"JCT reduction\", \"value\": \"52.3\", \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 452,
+    "completionTokens": 174
+  }
+}

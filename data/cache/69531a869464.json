@@ -1,0 +1,18 @@
+{
+  "key": "69531a869464",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "a1defe2a8d37",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"LLM inference has two phases with distinct characteristics: compute-bound prefill and memory-bound decode. Existing hardware poorly matches these requirements, leading to underutilization of resources and increased serving costs.\",\n  \"method\": \"SPAD (Specialized Prefill and Decode hardware) adopts a less-is-more methodology to design specialized chips tailored to the distinct characteristics of prefill and decode phases. Prefill Chips have larger systolic arrays and use cost-effective GDDR memory, while Decode Chips retain high memory bandwidth but reduce compute capacity.\",\n  \"datasets\": [],\n  \"metrics\": [\n    \"prefill performance\",\n    \"hardware cost\",\n    \"TDP\",\n    \"hardware cost reduction\",\n    \"TDP reduction\",\n    \"cost reduction with reallocation\"\n  ],\n  \"results\": {\n    \"prefill performance\": \"8%\",\n    \"hardware cost\": \"52%\",\n    \"TDP\": \"28%\",\n    \"hardware cost reduction\": \"19%-41%\",\n    \"TDP reduction\": \"2%-17%\",\n    \"cost reduction with reallocation\": \"11%-43%\"\n  },\n  \"limitations\": \"The paper does not explicitly mention limitations.\",\n  \"hardware\": \"Prefill Chips and Decode Chips\",\n  \"findings\": [\n    {\"metric\": \"prefill performance\", \"value\": \"8%\", \"unit\": \"%\"},\n    {\"metric\": \"hardware cost\", \"value\": \"52%\", \"unit\": \"%\"},\n    {\"metric\": \"TDP\", \"value\": \"28%\", \"unit\": \"%\"},\n    {\"metric\": \"hardware cost reduction\", \"value\": \"19%-41%\", \"unit\": \"%\"},\n    {\"metric\": \"TDP reduction\", \"value\": \"2%-17%\", \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 532,
+    "completionTokens": 378
+  }
+}

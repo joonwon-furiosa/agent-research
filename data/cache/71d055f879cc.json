@@ -1,0 +1,18 @@
+{
+  "key": "71d055f879cc",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "3673da39c90f",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"High power consumption of AI accelerators in datacenters increases the total cost of ownership (TCO) for LLM inference.\",\n  \"method\": \"Analyzing computational characteristics of LLM inference from a TCO perspective and presenting a generalizable framework to compare AI accelerators across diverse operational requirements.\",\n  \"datasets\": [],\n  \"metrics\": [\n    \"TCO\",\n    \"Throughput\",\n    \"Utilization\",\n    \"Power consumption\",\n    \"FP8-quantized model performance\"\n  ],\n  \"results\": \"We find that Gaudi HPUs achieve superior utilization on thin GEMMs compared to their counterparts, especially in FP8-quantized models.\",\n  \"limitations\": \"The study focuses on specific AI accelerators (Intel Gaudi 2 & 3, NVIDIA H100 & H200) and does not generalize to all hardware or workloads.\",\n  \"hardware\": \"Intel Gaudi 2 & 3, NVIDIA H100 & H200\",\n  \"findings\": [\n    {\n      \"metric\": \"Utilization\",\n      \"value\": \"superior\",\n      \"unit\": \"\"\n    }\n  ]\n}",
+  "usage": {
+    "promptTokens": 490,
+    "completionTokens": 250
+  }
+}

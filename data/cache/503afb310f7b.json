@@ -1,0 +1,18 @@
+{
+  "key": "503afb310f7b",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "790e2de08c76",
+  "text": "{\n  \"problem\": \"large language models (LLMs) growth in size and deployment scale\",\n  \"method\": \"LLMEasyQuant, a modular, system-aware quantization framework\",\n  \"datasets\": [],\n  \"metrics\": [\"speedup\", \"latency\", \"memory\", \"accuracy\"],\n  \"results\": {\n    \"GEMM execution\": \"substantial speedup\",\n    \"HBM load time\": \"substantial speedup\",\n    \"multi-GPU scaling\": \"near-linear\"\n  },\n  \"limitations\": [],\n  \"hardware\": [\"single-node multi-GPU\", \"multi-node\", \"edge hardware\"],\n  \"findings\": [\n    {\"metric\": \"speedup\", \"value\": \"substantial\", \"unit\": \"\"},\n    {\"metric\": \"latency\", \"value\": \"\", \"unit\": \"\"},\n    {\"metric\": \"memory\", \"value\": \"\", \"unit\": \"\"},\n    {\"metric\": \"accuracy\", \"value\": \"\", \"unit\": \"\"},\n    {\"metric\": \"FPS\", \"value\": \"\", \"unit\": \"\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 427,
+    "completionTokens": 220
+  }
+}

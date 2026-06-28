@@ -1,0 +1,18 @@
+{
+  "key": "60c61a834472",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 1024,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "520951c23421",
+  "text": "<think>\n\n</think>\n\n## Key findings  \n- Speculative decoding methods consistently show significant latency reductions, with some achieving up to 3.16x improvements [#3].  \n- Quantization techniques, such as Agile-Quant and LLMEasyQuant, offer substantial speedups, with 2.55x and 1.91x improvements respectively [#5][#8].  \n- Throughput gains from scheduling and inference optimization techniques range from 1.94x to 8.0x, depending on the method [#8][#20].  \n- Energy efficiency improvements are observed in quantization and hardware-specific optimizations, with some methods achieving up to 100x energy reduction [#44].  \n\n## Evidence & numbers  \n- Speculative decoding reduces latency by 3.16x with 762M parameters [#3].  \n- Agile-Quant provides 2.55x speedup in 8- and 4-bit scenarios [#5].  \n- QUICK achieves 1.91x speedup and 1.94x throughput gain [#8].  \n- Progressive Mixed-Precision Decoding offers 3.8–8.0x throughput gains over FP16 models [#20].  \n- KVTC achieves up to 40x compression for specific use cases [#41].  \n- TokenPowerBench highlights energy reduction up to 100x in compute-bound regimes [#44].  \n\n## Confidence  \nHigh: Multiple studies consistently report significant improvements in latency, throughput, and energy efficiency using similar methodologies.  \n\n## Open questions  \n- How do different quantization methods affect multilingual LLM performance, particularly in languages like Japanese?  \n- What are the long-term reliability and accuracy implications of aggressive quantization and speculative decoding?  \n- How can we further optimize hardware-specific designs for NPUs to match the performance of GPUs and TPUs?",
+  "usage": {
+    "promptTokens": 4534,
+    "completionTokens": 391
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "1123e54f808c",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "564716d20fb6",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Energy consumption and latency of LLM inference in production environments.\",\n  \"method\": \"Empirical study of LLM inference energy and latency on NVIDIA H100 GPUs, analyzing quantization, batch size, and serving configuration.\",\n  \"datasets\": [],\n  \"metrics\": [\"Energy consumption\", \"Latency\", \"Energy efficiency\"],\n  \"results\": \"Lower-precision formats only yield energy gains in compute-bound regimes; batching improves energy efficiency, especially in memory-bound phases like decoding; structured request timing (arrival shaping) can reduce per-request energy by up to 100 times.\",\n  \"limitations\": \"The study focuses on NVIDIA H100 GPUs and specific serving configurations, limiting generalizability to other hardware or setups.\",\n  \"hardware\": \"NVIDIA H100 GPUs\",\n  \"findings\": [\n    {\"metric\": \"Energy reduction\", \"value\": \"up to 100 times\", \"unit\": \"x\"},\n    {\"metric\": \"Energy efficiency\", \"value\": \"improves with batching\", \"unit\": \"\"},\n    {\"metric\": \"Energy gains\", \"value\": \"only in compute-bound regimes\", \"unit\": \"\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 408,
+    "completionTokens": 252
+  }
+}

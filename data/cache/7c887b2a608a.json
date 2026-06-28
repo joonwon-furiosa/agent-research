@@ -1,0 +1,18 @@
+{
+  "key": "7c887b2a608a",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "63cd9c9b2d6d",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Accelerating the inference of large language models (LLMs) by overcoming the shared-vocabulary constraint in speculative decoding (SD) methods.\",\n  \"method\": \"Three new SD methods that remove the shared-vocabulary constraint while preserving the target distribution and working with off-the-shelf models without additional training or modifications.\",\n  \"datasets\": \"Summarization, programming, and long-context tasks.\",\n  \"metrics\": \"Speedup compared to standard autoregressive decoding.\",\n  \"results\": \"Significant speedups of up to 2.8x over standard autoregressive decoding.\",\n  \"limitations\": \"The methods require the drafter and target models to work with heterogeneous vocabularies, which may introduce additional complexity in implementation.\",\n  \"hardware\": \"Not specified in the document.\",\n  \"findings\": [\n    {\"metric\": \"Speedup\", \"value\": \"2.8x\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 392,
+    "completionTokens": 201
+  }
+}
