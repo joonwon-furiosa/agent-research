@@ -357,15 +357,10 @@ function renderResource() {
   el.resource.innerHTML = order.map((name) => {
     const real = known.get(name);
     const act = activeByDev.get(name) || 0;
-    let power, temp;
-    if (real) { power = real.powerW || 0; temp = real.tempC; }
-    else { power = Math.min(50, 34 + act * 9); temp = Math.min(58, 33 + act * 3); }
+    const power = real ? (real.powerW || 0) : Math.min(50, 34 + act * 9);
     return `<div class="npu ${act ? "hot" : ""}">
       <div class="npu-id">${esc(name)}</div>
-      <div class="npu-vals">
-        <span class="npu-p">${fmt(power)}<i>W</i></span>
-        <span class="npu-t">${temp != null ? Math.round(temp) : "—"}<i>°C</i></span>
-      </div>
+      <div class="npu-vals"><span class="npu-p">${fmt(power)}<i>W</i></span></div>
     </div>`;
   }).join("");
 }
@@ -390,6 +385,12 @@ function drawAll() {
     stroke: "#54d6a6", glow: "rgba(43,185,138,.5)",
     fill: ["rgba(43,185,138,.28)", "rgba(43,185,138,0)"] });
 }
+function fmtNum(v) {
+  const a = Math.abs(v);
+  if (a >= 1000) return (v / 1000).toFixed(a >= 10000 ? 0 : 1) + "k";
+  if (a >= 10 || a === 0 || Number.isInteger(v)) return String(Math.round(v));
+  return v.toFixed(1);
+}
 function drawChart(canvas, yacc, opts = {}) {
   const ctx = canvas.getContext("2d");
   const dpr = window.devicePixelRatio || 1;
@@ -401,8 +402,9 @@ function drawChart(canvas, yacc, opts = {}) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, W, H);
 
-  const padL = 10, padR = 16, padT = 12, padB = 20;
+  const padL = 44, padR = 26, padT = 14, padB = 26;
   const x0 = padL, y0 = H - padB, x1 = W - padR, y1 = padT;
+  const yfmt = opts.yfmt || fmtNum;
 
   const pts = state.series;
   const maxT = pts.length ? Math.max(pts[pts.length - 1].t, 1) : 1;
@@ -411,15 +413,28 @@ function drawChart(canvas, yacc, opts = {}) {
   const X = (t) => x0 + (t / maxT) * (x1 - x0);
   const Y = (v) => y0 - (v / maxY) * (y0 - y1);
 
-  // horizontal grid
-  ctx.strokeStyle = "rgba(255,255,255,.06)"; ctx.lineWidth = 1;
+  // horizontal grid + y-axis tick labels
+  ctx.font = "10px ui-monospace,Menlo,monospace";
+  ctx.textAlign = "right"; ctx.textBaseline = "middle";
   for (let g = 0; g <= 3; g++) {
     const yy = y0 - (g / 3) * (y0 - y1);
+    ctx.strokeStyle = "rgba(255,255,255,.06)"; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(x0, yy); ctx.lineTo(x1, yy); ctx.stroke();
+    ctx.fillStyle = "#80838f"; ctx.fillText(yfmt(maxY * g / 3), x0 - 7, yy);
   }
   // base axes
-  ctx.strokeStyle = "rgba(255,255,255,.16)"; ctx.lineWidth = 1.25;
+  ctx.strokeStyle = "rgba(255,255,255,.18)"; ctx.lineWidth = 1.25;
   ctx.beginPath(); ctx.moveTo(x0, y1 - 2); ctx.lineTo(x0, y0); ctx.lineTo(x1, y0); ctx.stroke();
+
+  // x-axis tick marks + labels
+  ctx.textBaseline = "top"; ctx.fillStyle = "#80838f";
+  for (let g = 0; g <= 4; g++) {
+    const xx = x0 + (g / 4) * (x1 - x0);
+    ctx.strokeStyle = "rgba(255,255,255,.18)"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(xx, y0); ctx.lineTo(xx, y0 + 3); ctx.stroke();
+    ctx.textAlign = g === 0 ? "left" : g === 4 ? "right" : "center";
+    ctx.fillText(fmtNum(maxT * g / 4), xx, y0 + 5);
+  }
 
   if (pts.length < 2) return;
 

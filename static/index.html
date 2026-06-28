@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Research Agent — FuriosaAI</title>
-  <link rel="stylesheet" href="/static/styles.css?v=9" />
+  <link rel="stylesheet" href="/static/styles.css?v=10" />
 </head>
 <body>
 <main class="shell">
@@ -52,7 +52,7 @@
       </section>
 
       <section class="module">
-        <h2 class="mod-title">Resource allocation <span class="mod-hint">npu id · power · temp</span></h2>
+        <h2 class="mod-title">Resource allocation <span class="mod-hint">8× RNGD · power</span></h2>
         <div id="resource" class="resource"></div>
       </section>
 
@@ -103,12 +103,10 @@
           <h2 class="mod-title">Time-series for key metrics</h2>
 
           <div class="chart-block">
-            <div class="chart-head">
-              <span class="axis-y">Cumulative token generation</span>
-              <div class="tok-chips">
-                <span class="chip blue">in <b id="tok-in">0</b></span>
-                <span class="chip green">out <b id="tok-out">0</b></span>
-              </div>
+            <span class="axis-y">Cumulative token generation</span>
+            <div class="tok-chips">
+              <span class="chip blue">in <b id="tok-in">0</b></span>
+              <span class="chip green">out <b id="tok-out">0</b></span>
             </div>
             <canvas id="chart-tokens" height="150"></canvas>
             <div class="axis-x">Time (s)</div>
@@ -131,6 +129,6 @@
     </div>
   </div>
 </main>
-<script src="/static/app.js?v=9"></script>
+<script src="/static/app.js?v=10"></script>
 </body>
 </html>
