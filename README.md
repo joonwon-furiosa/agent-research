@@ -2,33 +2,70 @@
 
 A FuriosaAI live demo of a **large agentic swarm**. A `Qwen3 32B` master
 orchestrates **60+ worker agents** (`Llama 3.1 8B` + `Qwen3 8B`) that, for a
-single topic, ingest ~50 papers, extract a structured card per paper (map),
-cluster them, analyze from **8 angles + 5 per-cluster deep-dives**, ground the
-claims, and synthesize a report — streaming every agent's tokens to the browser
-over SSE, with **live `furiosa-smi` power** integrated into watt-hours.
+single topic, load ~50 cached papers, extract a structured card per paper (map),
+build a 5-theme taxonomy, analyze from **8 angles + 5 per-theme deep-dives**,
+ground and revise the claims, then synthesize a report — streaming every agent's
+tokens to the browser over SSE, with **live `furiosa-smi` power** integrated into
+watt-hours.
 
 The point of the demo: dozens of agents run mass inference concurrently while
 total power stays flat (~1.2 kW) — and you can see it, in real time, next to a
 GPU comparison.
 
-## Concept workflow
+## Workflow
 
+A single topic flows top-down through four token-spending stages. The `Qwen3 32B`
+master **plans**, builds the **taxonomy**, and **synthesizes**; `Llama 3.1 8B` +
+`Qwen3 8B` workers do the per-paper and per-angle work in parallel. Every stage
+streams power and tokens to the dashboard over SSE.
+
+```mermaid
+flowchart TD
+  U([Topic · user input]):::io --> P
+
+  P["① Plan — Master · Qwen3-32B<br/>research questions &amp; strategy<br/>npu0–3"]:::master
+  P --> DB[("Knowledge DB — cached<br/>fixed 50 papers · no live fetch")]:::data
+  DB --> MAP["② Map — Workers · Llama-3.1-8B + Qwen3-8B<br/>one structured card per paper<br/>problem · method · results · limits<br/>parallel ×50, 24 concurrent · npu4–7"]:::worker
+
+  subgraph A["③ Analyze"]
+    direction TB
+    TAX["Taxonomy — Master · Qwen3-32B<br/>define 5 themes → assign every paper"]:::master
+    TAX --> V1["8 Analysts — draft v1<br/>structured, evidence-cited"]:::worker
+    V1 --> CR["Grounding critic<br/>flag unsupported / overstated claims"]:::critic
+    CR --> V2["8 Analysts — revise v2<br/>keep only valid citations"]:::worker
+    TAX --> DD["5 Deep-dives<br/>one per theme"]:::worker
+  end
+
+  MAP --> TAX
+
+  V2 --> SY["④ Synthesize — Master · Qwen3-32B<br/>final report: taxonomy · comparison · trends · gaps"]:::master
+  DD --> SY
+
+  SY --> G{"Quality gate<br/>coverage · grounding · citation check · theme balance"}:::gate
+  G -->|pass| OUT([Final report · downloadable .md]):::io
+  G -.->|fail → recommend re-analyze| TAX
+
+  MAP -.-> T
+  A -.-> T
+  SY -.-> T
+  T[/"Telemetry, every stage:<br/>furiosa-smi power → Wh · tokens in/out → SSE → live dashboard"/]:::tel
+
+  classDef io fill:#15151b,stroke:#9aa3b2,color:#ffffff;
+  classDef master fill:#0b3b2e,stroke:#2bb98a,color:#d7f5e9;
+  classDef worker fill:#0e2a44,stroke:#5aa6f0,color:#cfe6ff;
+  classDef critic fill:#3a2a0c,stroke:#e0942f,color:#f4d9ad;
+  classDef data fill:#1b1b22,stroke:#8a8f9c,color:#e3e3e8;
+  classDef gate fill:#3a1414,stroke:#f0502f,color:#ffd2c6;
+  classDef tel fill:#241a33,stroke:#9a90f0,color:#e6e1f7;
 ```
-Topic
-  └─ ① Qwen3 32B Master  — plan · cluster · synthesize · quality gate
-       └─ ② Ingest → Knowledge DB        (arXiv 50 papers · mock fallback)
-            └─ ③ Map Extractor ×50       (Llama 8B · Qwen3 8B — per-paper cards)
-                 └─ Cluster · taxonomy
-                      ├─ ④ Analyst bots ×8         (8 angles in parallel)
-                      └─    Cluster deep-dive ×5    (top-5 themes)
-                           └─ Grounding critic
-                                └─ ⑤ Report Synthesizer → Final report
 
-Telemetry (every stage): power (furiosa-smi → Wh) + tokens in/out
-                         → SSE → live visualization (swarm grid · streams · HUD · comparator)
-```
+**50 papers → 67 agents:** master 1 · map 50 · taxonomy 1 · analysts 8 ·
+deep-dives 5 · grounding 1 · synthesis 1. The 8 analysts run **twice** (draft →
+revise) on the same agent ids, so Analyze performs ~16 analyst inferences plus
+the grounding pass. Scales with `MAX_PAPERS`.
 
-50 papers → **67 agents**: master 1 · ingest 1 · map 50 · analysts 8 · deep-dives 5 · grounding 1 · synthesis 1. Scales with `MAX_PAPERS` (100 → 117).
+> The quality gate is a **signal**: on fail it flags weak grounding / collapsed
+> themes and recommends re-analyzing (the auto re-run loop is on the roadmap).
 
 ## Reproducible runs (fixed DB + greedy decoding)
 
