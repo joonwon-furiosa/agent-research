@@ -1,0 +1,18 @@
+{
+  "key": "bec0375f1d07",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 400,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "33202c819c65",
+  "text": "{\n  \"problem\": \"Optimizing inference efficiency for on-device LLMs on mobile NPUs via fully static quantization\",\n  \"method\": \"Quant.npu: integer-only fully static quantization framework with learnable quantization parameters and rotation matrices\",\n  \"datasets\": \"Real-world mobile NPUs\",\n  \"metrics\": \"Inference latency, accuracy\",\n  \"results\": \"Comparable accuracy to state-of-the-art methods, up to 15.1% reduction in inference latency\",\n  \"limitations\": \"Requires initialization and selective optimization of quantization parameters for optimization stability\",\n  \"hardware\": \"Mobile NPUs\"\n}",
+  "usage": {
+    "promptTokens": 390,
+    "completionTokens": 130
+  }
+}

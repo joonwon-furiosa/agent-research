@@ -1,0 +1,18 @@
+{
+  "key": "9c82e4ad9ffc",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 400,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "84c5c09b2217",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Identifying the right memory architecture for next-generation inference accelerators in heterogeneous NPU systems, considering workload characteristics, NPU design dimensions, and memory system design.\",\n  \"method\": \"MemExplorer, a memory system synthesizer for heterogeneous NPU systems that provides a unified abstraction for modeling diverse memory technologies and automatically determines an efficient heterogeneous memory system along with NPU design choices.\",\n  \"datasets\": [],\n  \"metrics\": \"Energy efficiency, power efficiency, throughput, and performance under different workload phases (prefill and decode).\",\n  \"results\": \"Under the same power budget for agentic workloads, MemExplorer achieves up to 2.3x higher energy efficiency than the baseline NPU and 3.23x higher than H100 in the prefill-only setting. Under equivalent performance targets in the decode setting, it delivers up to 1.93x and 2.72x higher power efficiency over the baseline NPU and H100, respectively.\",\n  \"limitations\": \"The study focuses on agentic LLM workloads and may not cover all possible workload types or memory technologies.\",\n  \"hardware\": \"NVIDIA's Vera Rubin platform, H100, and heterogeneous NPU systems with various memory technologies (e.g., SRAM, HBM, LPDDR, GDDR, HBF).\"\n}",
+  "usage": {
+    "promptTokens": 471,
+    "completionTokens": 287
+  }
+}

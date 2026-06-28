@@ -1,0 +1,18 @@
+{
+  "key": "f2a525664823",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 400,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "67d0dd77c1a3",
+  "text": "{\n  \"problem\": \"Evaluating the energy efficiency of NPU-accelerated machine learning inference on embedded microcontrollers\",\n  \"method\": \"Experimental evaluation using the ARM Cortex-M55 core combined with the Ethos-U55 NPU on the Alif Semiconductor Ensemble E7 development board\",\n  \"datasets\": \"Six representative ML models: MiniResNet, MobileNetV2, FD-MobileNet, MNIST, TinyYolo, and SSD-MobileNet\",\n  \"metrics\": \"Latency and energy efficiency\",\n  \"results\": \"Substantial efficiency gains with latency improvements ranging from 7x to over 125x and per-inference net energy reductions up to 143x\",\n  \"limitations\": \"Not specified\",\n  \"hardware\": \"ARM Cortex-M55 core, Ethos-U55 NPU, Alif Semiconductor Ensemble E7 development board\"\n}",
+  "usage": {
+    "promptTokens": 424,
+    "completionTokens": 179
+  }
+}

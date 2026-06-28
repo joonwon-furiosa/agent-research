@@ -1,0 +1,18 @@
+{
+  "key": "f7c34275a17b",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 400,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "ab030b86387b",
+  "text": "<think>\n\n</think>\n\nFlashAttention, extended to NPUs and low-resource GPUs via FastAttention [#11], introduces a two-level tiling strategy, tiling-mask, and tiling-AllReduce to optimize memory and computation. On NPUs, it achieves **10.7x speedup** and **5.16x higher throughput** compared to baseline, while on GPUs, it offers **1.43x speedup** and **1.46x end-to-end speedup**. These results highlight its efficiency in reducing memory usage and improving parallelism. Compared to prior methods, FastAttention’s tiling strategies better exploit NPU architecture, enabling higher throughput with lower latency. The method is particularly effective for large-scale LLM inference, making it a strong candidate for NPUs.",
+  "usage": {
+    "promptTokens": 172,
+    "completionTokens": 164
+  }
+}

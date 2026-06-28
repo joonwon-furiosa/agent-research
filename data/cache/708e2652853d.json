@@ -1,0 +1,18 @@
+{
+  "key": "708e2652853d",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 500,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "2e9b1709894b",
+  "text": "<think>\n\n</think>\n\nPapers agree that discontinuities can occur in maximum-entropy inference for non-commuting observables [#1]. No contradiction is identified in the provided cards. The focus remains on the existence of such discontinuities, with no conflicting findings or methodologies presented. Thus, consensus exists on this specific result.",
+  "usage": {
+    "promptTokens": 126,
+    "completionTokens": 66
+  }
+}

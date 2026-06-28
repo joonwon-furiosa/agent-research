@@ -1,0 +1,18 @@
+{
+  "key": "e78a7b18abbe",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 400,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "70ca8b2e5809",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"High-performance sparse matrix-matrix multiplication (SpMM) on NPUs is hindered by inefficient coordination across heterogeneous compute units under a tile-based execution model.\",\n  \"method\": \"NeutronSparse, a coordination-first SpMM framework for NPUs, integrates Sparsity-aware coordination of heterogeneous engines and Locality-aware tile orchestrating.\",\n  \"datasets\": \"Not explicitly mentioned in the abstract.\",\n  \"metrics\": \"Speedup over NPU baselines (1.26x-7.78x) and over leading GPU libraries (1.03x-3.07x).\",\n  \"results\": \"NeutronSparse achieves significant speedups on Ascend 910B, outperforming both NPU baselines and GPU libraries on NVIDIA A100.\",\n  \"limitations\": \"The document does not specify limitations.\",\n  \"hardware\": \"Ascend 910B NPU and NVIDIA A100 GPU.\"\n}",
+  "usage": {
+    "promptTokens": 429,
+    "completionTokens": 207
+  }
+}

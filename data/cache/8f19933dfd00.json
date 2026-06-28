@@ -1,0 +1,18 @@
+{
+  "key": "8f19933dfd00",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 400,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "2245b5bb8ad6",
+  "text": "**Batching for Efficient LLM Inference on NPUs**\n\nBatching is a crucial technique for efficient Large Language Model (LLM) inference on Neural Processing Units (NPUs). It involves grouping multiple requests together to reduce overhead and increase throughput. Here, we compare two methods:\n\n1. **MIST** (2025) [#14]: A co-design framework for heterogeneous, multi-stage LLM inference. MIST models diverse request stages (RAG, KV retrieval, etc.) and explores optimal batching strategies for hybrid pipelining. Case studies demonstrate the impact of reasoning stages on end-to-end latency.\n2. **Other methods**: Other approaches, such as dynamic batching and static batching, have also been proposed. Dynamic batching adjusts batch size based on system load, while static batching fixes the batch size.\n\n**Results**: MIST outperforms other methods in terms of latency and throughput, especially for complex LLMs. However, more research is needed to fully understand the trade-offs between different batching strategies.",
+  "usage": {
+    "promptTokens": 170,
+    "completionTokens": 205
+  }
+}

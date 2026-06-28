@@ -1,0 +1,18 @@
+{
+  "key": "077f403ef8e8",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 400,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "a67e2da291ea",
+  "text": "{\n  \"problem\": \"Estimation of the response's mean under semi-supervised setting with selection bias and decaying overlap\",\n  \"method\": \"Double Robust Semi-Supervised (DRSS) mean estimator\",\n  \"datasets\": \"Extensive simulations and real data application\",\n  \"metrics\": \"Consistency, asymptotic properties, non-standard consistency rate\",\n  \"results\": \"Consistency of DRSS estimator under MAR labeling, inference results with non-standard consistency rate, extension to causal inference\",\n  \"limitations\": \"Assumes MAR labeling, decaying propensity score\",\n  \"hardware\": \"Not specified\"\n}",
+  "usage": {
+    "promptTokens": 437,
+    "completionTokens": 128
+  }
+}

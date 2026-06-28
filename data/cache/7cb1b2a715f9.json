@@ -1,0 +1,18 @@
+{
+  "key": "7cb1b2a715f9",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 400,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "ca1c93a18e78",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Efficient inference serving for Large Language Models (LLMs) in production environments, balancing throughput, latency, and resource utilization.\",\n  \"method\": \"Empirical evaluation of vLLM and HuggingFace TGI using LLaMA-2 models (7B to 70B parameters) across throughput, latency, GPU memory, and scalability.\",\n  \"datasets\": \"LLaMA-2 models ranging from 7B to 70B parameters.\",\n  \"metrics\": \"Throughput performance, end-to-end latency, GPU memory utilization, scalability characteristics.\",\n  \"results\": \"vLLM achieves up to 24x higher throughput than TGI under high-concurrency workloads; TGI shows lower tail latencies for interactive single-user scenarios.\",\n  \"limitations\": \"Results based on specific models and workloads; may not generalize to all LLM architectures or deployment environments.\",\n  \"hardware\": \"Not explicitly mentioned in the abstract, but likely involves GPU-based inference systems.\"\n}",
+  "usage": {
+    "promptTokens": 311,
+    "completionTokens": 213
+  }
+}

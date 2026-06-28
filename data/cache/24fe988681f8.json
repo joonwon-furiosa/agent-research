@@ -1,0 +1,18 @@
+{
+  "key": "24fe988681f8",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 400,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "f3b264010801",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Non-determinism in LLM inference due to floating-point non-associativity, dynamic batching, and GPU kernel reduction order variations.\",\n  \"method\": \"LLM-42 uses a scheduling-based approach with a non-deterministic fast path and a lightweight verify-rollback loop to enforce determinism.\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": \"LLM-42 mostly re-uses existing kernels and incurs overhead only in proportion to the traffic that requires determinism.\",\n  \"limitations\": \"LLM-42's effectiveness depends on the workload's need for determinism and the consistency of GPU kernels.\",\n  \"hardware\": \"GPU\"\n}",
+  "usage": {
+    "promptTokens": 388,
+    "completionTokens": 150
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "8572c4f8b835",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 500,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "e878036204fc",
+  "text": "Open problems not addressed:\n\n1. **Discontinuities in the Maximum-Entropy Inference** [#1] - The existence of discontinuities in the inference method for non-commuting observables is still an open problem.\n2. **Causal inference via algebraic geometry** [#2] - The inductive scheme for classifying causal structures and deriving necessary and sufficient conditions for joint distributions is still an open problem.\n3. **Efficient inference on NPUs for large language models** - Most of the existing work focuses on CPUs or GPUs, and there is a need for more research on efficient inference on NPUs for large language models.\n4. **Scalability of LLM inference on NPUs** - As the size of LLMs increases, the inference time on NPUs also increases, and there is a need for more research on scalability.\n5. **Energy efficiency of LLM inference on NPUs** - There is a need for more research on energy efficiency of LLM inference on NPUs, especially for mobile devices.\n6. **Robustness of LLM inference on NPUs** - There is a need for more research on robustness of LLM inference on NPUs, especially in the presence of adversarial attacks.\n7. **Efficient inference on NPUs for multi-task learning** - There is a need for more research on efficient inference on NPUs for multi-task learning, where multiple tasks need to be performed simultaneously.\n8. **Efficient inference on NPUs for transfer learning** - There is a need for more research on efficient inference on NPUs for transfer learning, where a pre-trained model is fine-tuned for a new task.\n9. **Efficient inference on NPUs for few-shot learning** - There is a need for more research on efficient inference on NPUs for few-shot learning, where a model is trained on a small number of examples.\n10. **Efficient inference on NPUs for online learning** - There is a need for more research on efficient inference on NPUs for online learning, where a model is updated incrementally as new data arrives.",
+  "usage": {
+    "promptTokens": 3924,
+    "completionTokens": 429
+  }
+}

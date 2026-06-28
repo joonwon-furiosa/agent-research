@@ -1,0 +1,18 @@
+{
+  "key": "ea1ed5261799",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 400,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "9e46f203b0dc",
+  "text": "For efficient LLM inference on NPUs, the 'Speculative' cluster presents various methods to improve performance and energy efficiency. \n\n- LP-Spec (2025) leverages a hybrid LPDDR5 PIM architecture with draft token pruning and dynamic workload scheduling, achieving 13.21x, 7.56x, and 99.87x improvements in performance, energy efficiency, and EDP, respectively (22).\n- Accelerating OpenPangu Inference on NPU via Speculative Decoding (2026) proposes an end-to-end speculative inference acceleration scheme for OpenPangu-7B, but results are not specified (35).\n- Efficient On-Device Diffusion LLM Inference with Mobile NPU (2026) presents llada.cpp, an NPU-aware inference framework with Multi-Block Speculative Decoding and Dual-Path Progressive Decoding, reducing LLaDA-8B generation latency by 17x-42x over the CPU baseline (48).",
+  "usage": {
+    "promptTokens": 323,
+    "completionTokens": 202
+  }
+}

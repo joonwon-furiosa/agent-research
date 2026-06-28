@@ -1,0 +1,18 @@
+{
+  "key": "82867f3463a9",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 400,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "57934e379ac4",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Improving computational scalability and statistical efficiency of existing variational inference (VI) and Markov chain Monte Carlo (MCMC) methods.\",\n  \"method\": \"Ergodic Inference, a new theoretical inference framework based on the fundamental property of ergodic transformations.\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": \"Established the theoretical foundation of ergodic inference for future development of practical algorithms.\",\n  \"limitations\": \"No specific limitations mentioned in the abstract.\",\n  \"hardware\": []\n}",
+  "usage": {
+    "promptTokens": 206,
+    "completionTokens": 115
+  }
+}

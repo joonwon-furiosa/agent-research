@@ -1,0 +1,18 @@
+{
+  "key": "bbb8539df520",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 300,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "53e498e8a02e",
+  "text": "<think>\n\n</think>\n\n**Well-Grounded Claims (Cited Papers):**  \n1. Maximum-Entropy Inference [#1]  \n2. Computational Algebraic Geometry [#2]  \n3. Particle Smoothing [#3]  \n4. Ergodic Inference [#4]  \n5. Double Robust Semi-Supervised Inference [#5]  \n6. Automatic INT4 Weight-Only Quantization [#6]  \n7. Heterogeneous Acceleration [#7]  \n8. KCache [#8]  \n9. GenZ [#9]  \n10. NPU Offloading [#10]  \n11. FastAttention [#11]  \n12. NITRO [#12]  \n13. xLSTM [#13]  \n14. MIST [#14]  \n15. ELIS [#15]  \n16. ShadowNPU [#23]  \n17. eIQ Neutron [#24]  \n\n**Ungrounded Claims (No Cited Papers):**  \nNone listed. All claims are supported by cited papers.",
+  "usage": {
+    "promptTokens": 1182,
+    "completionTokens": 224
+  }
+}

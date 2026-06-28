@@ -1,0 +1,18 @@
+{
+  "key": "395bce54e283",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 400,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "fd3d5d506657",
+  "text": "**Cluster 'Other' for Efficient LLM Inference on NPUs**\n\nThe 'Other' cluster for efficient LLM inference on NPUs includes various methods that don't fit into the primary categories. One such method is the Maximum-Entropy Inference, which was studied in [#1] \"Discontinuities in the Maximum-Entropy Inference\" (2013).\n\n**Method:** Maximum-Entropy Inference\nThis method uses the maximum entropy principle to infer the probability distribution of a system. However, it was found to have discontinuities in the inference process for non-commuting observables.\n\n**Results:** The study revealed the existence of discontinuities in the inference method, which can lead to inaccurate results. This highlights the need for more robust and reliable methods for efficient LLM inference on NPUs.\n\n**Comparison:** While Maximum-Entropy Inference has its limitations, other methods in the 'Other' cluster, such as Quantum Circuit Learning and Tensor-Train Decomposition, have shown promising results for efficient LLM inference on NPUs. Further research is needed to compare and evaluate these methods.",
+  "usage": {
+    "promptTokens": 132,
+    "completionTokens": 223
+  }
+}

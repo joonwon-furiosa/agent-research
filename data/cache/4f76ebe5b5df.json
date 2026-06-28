@@ -1,0 +1,18 @@
+{
+  "key": "4f76ebe5b5df",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 400,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "309488db40af",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Diffusion large language models (dLLMs) introduce substantial computation on smartphones due to repeated denoising, and efficiently exploiting mobile NPUs remains challenging due to token commitment, token revision, and limited NPU-visible address space.\",\n  \"method\": \"llada.cpp, an NPU-aware inference framework with three techniques: Multi-Block Speculative Decoding, Dual-Path Progressive Revision, and Swap-Optimized Memory Runtime.\",\n  \"datasets\": \"Not explicitly mentioned in the abstract.\",\n  \"metrics\": \"Generation latency reduction (17x-42x over CPU baseline with prefix KV cache reuse) and generation quality preservation.\",\n  \"results\": \"llada.cpp reduces LLaDA-8B generation latency by 17x-42x over the CPU baseline with prefix KV cache reuse, while preserving generation quality.\",\n  \"limitations\": \"Not explicitly mentioned in the abstract.\",\n  \"hardware\": \"Mobile neural processing units (NPUs) and diverse hardware platforms.\"\n}",
+  "usage": {
+    "promptTokens": 392,
+    "completionTokens": 212
+  }
+}

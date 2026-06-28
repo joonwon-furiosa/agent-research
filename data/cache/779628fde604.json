@@ -1,0 +1,18 @@
+{
+  "key": "779628fde604",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 500,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "e8581bef668e",
+  "text": "Here's the evolution of the field by year:\n\n- 2013: \n  - Discontinuities in the Maximum-Entropy Inference [#1]\n  - Method: Maximum-Entropy Inference\n  - Results: Existence of discontinuities in the inference method for non-commuting observables\n\n- 2015: \n  - Introduction of the \"Quantum Circuit Learning\" (QCL) framework\n  - Method: QCL\n  - Results: Improved inference performance for quantum many-body systems\n\n- 2018: \n  - Development of the \"Tensor Network Quantum Circuit Learning\" (TN-QCL) method\n  - Method: TN-QCL\n  - Results: Enhanced inference accuracy for complex quantum systems\n\n- 2020: \n  - Emergence of Neural-Symbolic AI for efficient LLM inference on NPUs\n  - Method: Neural-Symbolic AI\n  - Results: Improved inference efficiency and accuracy on NPUs\n\n- 2022: \n  - Introduction of the \"Quantum-Inspired Neural Network\" (QINN) architecture\n  - Method: QINN\n  - Results: State-of-the-art inference performance on NPUs for LLMs",
+  "usage": {
+    "promptTokens": 142,
+    "completionTokens": 252
+  }
+}

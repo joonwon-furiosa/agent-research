@@ -1,0 +1,18 @@
+{
+  "key": "9062e8711777",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 400,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "d267084aab6f",
+  "text": "{\n  \"problem\": \"Efficient and fast inference in Large Language Models (LLMs)\",\n  \"method\": \"xLSTM architecture with targeted optimizations\",\n  \"datasets\": \"Downstream tasks (not specified)\",\n  \"metrics\": \"Inference speed and efficiency\",\n  \"results\": \"xLSTM 7B achieves comparable performance to other similar-sized LLMs, with faster inference speeds and greater efficiency\",\n  \"limitations\": \"Not specified\",\n  \"hardware\": \"Not specified\"\n}",
+  "usage": {
+    "promptTokens": 427,
+    "completionTokens": 103
+  }
+}

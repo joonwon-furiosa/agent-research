@@ -1,0 +1,18 @@
+{
+  "key": "90436beb69bd",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 500,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "6bbbe9a0a313",
+  "text": "<think>\n\n</think>\n\nEfficient LLM inference on NPUs is supported by multiple studies. [#7] demonstrates 3.0x speedup with NPU+PIM. [#10] reports 22.4x faster prefill and 30.7x energy savings. [#11] provides 10.7x NPU speedup. [#22] shows 99.87x EDP improvement. [#23] highlights performance with limited CPU/GPU. [#24] achieves 1.8x speedup. [#25] reports 7x-125x latency improvements. [#26] enables smaller models to match larger ones. [#27] offers 1.32x-6.03x speedup. [#28] achieves higher accuracy than state-of-the-art quantization. [#29] provides 1.4x and 3.1x speedups. [#30] shows vLLM's 24x throughput over TGI. [#31] delivers real-time performance. [#34] evaluates HiFloat formats. [#36] outperforms existing compressors. [#37] reduces eDRAM refresh energy. [#38] improves energy efficiency. [#39] reduces latency and energy. [#41] reduces inference latency. [#42] notes CPU outperforms NPU in prefill. [#43] offers no measurable overhead. [#44] improves financial benchmarks. [#45] achieves 2.2x and 4.0x speedups. [#46] shows 9.1x embedding throughput. [#47] improves GEMM and GEMV performance. [#48] reduces generation latency. [#49] predicts latency with 2.15% error. [#50] achieves speedups on Ascend 910B.",
+  "usage": {
+    "promptTokens": 4108,
+    "completionTokens": 399
+  }
+}

@@ -38,6 +38,7 @@ the same order** and decode **deterministically**:
 - `data/papers.json` — the canonical corpus (the "DB"), built once with `build_db.py`. `phase_ingest` always loads it, so the input is frozen. Every paper includes a `text` field; today it is `title + authors + abstract` with `text_source=arxiv_abstract`.
 - `data/analysis.json` — the fixed analysis spec (8 angles, 5 clusters) and the decoding config.
 - Decoding is **greedy**: `temperature=0`, `top_p=1`, `n=1`, fixed `seed=0` (sent on every model call). Clustering, worker assignment, card ordering, and synthesis section ordering are deterministic too. This makes Furiosa and a GPU follow the same logical path (bit-identical output additionally needs identical weights/precision/kernels).
+- Exact token in/out repeatability is guaranteed by the deterministic response cache: with `DETERMINISTIC_CACHE=1`, the first successful live model call for a fixed prompt/model/seed is stored in `data/cache/`; later runs stream that cached response and reuse the same usage counts. Use the replay selector for a fully fixed end-to-end demo run.
 - Each run writes replayable artifacts: `data/runs/<run_id>.jsonl`, `data/runs/<run_id>.manifest.json`, `data/cards/<run_id>.json`, and `data/reports/<run_id>.md`.
 
 Build / refresh the DB:
@@ -117,6 +118,7 @@ data/analysis.json  fixed analyst/decoding spec
 data/runs/          replayable SSE event logs (generated)
 data/cards/         per-run extracted cards (generated)
 data/reports/       per-run final reports (generated)
+data/cache/         deterministic model response cache (generated)
 run.sh  .env.example  requirements.txt
 ```
 

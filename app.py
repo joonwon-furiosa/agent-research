@@ -105,6 +105,9 @@ ANALYSIS_PATH = env("ANALYSIS_PATH", os.path.join(BASE_DIR, "data", "analysis.js
 RUNS_DIR = env("RUNS_DIR", os.path.join(BASE_DIR, "data", "runs"))
 CARDS_DIR = env("CARDS_DIR", os.path.join(BASE_DIR, "data", "cards"))
 REPORTS_DIR = env("REPORTS_DIR", os.path.join(BASE_DIR, "data", "reports"))
+CACHE_DIR = env("CACHE_DIR", os.path.join(BASE_DIR, "data", "cache"))
+DETERMINISTIC_CACHE = env("DETERMINISTIC_CACHE", "1").lower() not in ("0", "false", "no", "off")
+CACHE_STREAM_CHARS = int(env("CACHE_STREAM_CHARS", "24"))
 DB_SOURCE = "none"
 
 
@@ -147,7 +150,7 @@ def load_db() -> dict[str, Any] | None:
 
 
 def ensure_artifact_dirs() -> None:
-    for path in (RUNS_DIR, CARDS_DIR, REPORTS_DIR):
+    for path in (RUNS_DIR, CARDS_DIR, REPORTS_DIR, CACHE_DIR):
         os.makedirs(path, exist_ok=True)
 
 
@@ -180,10 +183,13 @@ def analysis_summary() -> dict[str, Any]:
         "analystCount": len(ANALYSTS),
         "clusterCount": N_CLUSTERS,
         "decoding": {"temperature": TEMPERATURE, "top_p": TOP_P, "seed": SEED},
+        "deterministicCache": DETERMINISTIC_CACHE,
+        "cacheDir": os.path.relpath(CACHE_DIR, BASE_DIR),
         "fingerprint": short_hash({
             "analysts": ANALYSTS,
             "n_clusters": N_CLUSTERS,
             "decoding": {"temperature": TEMPERATURE, "top_p": TOP_P, "seed": SEED},
+            "deterministic_cache": DETERMINISTIC_CACHE,
         }),
     }
 
@@ -206,6 +212,49 @@ def append_jsonl(path: str, data: Any) -> None:
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "a", encoding="utf-8") as f:
         f.write(canonical_json(data) + "\n")
+
+
+def cache_key(endpoint: ModelEndpoint, prompt: str, max_tokens: int) -> str:
+    return short_hash({
+        "endpoint": endpoint.key,
+        "model": endpoint.model,
+        "prompt": prompt,
+        "max_tokens": max_tokens,
+        "temperature": TEMPERATURE,
+        "top_p": TOP_P,
+        "seed": SEED,
+        "n": 1,
+    })
+
+
+def cache_path(key: str) -> str:
+    return os.path.join(CACHE_DIR, f"{key}.json")
+
+
+def load_cached_response(key: str) -> dict[str, Any] | None:
+    if not DETERMINISTIC_CACHE:
+        return None
+    try:
+        with open(cache_path(key), encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return None
+
+
+def save_cached_response(key: str, endpoint: ModelEndpoint, prompt: str,
+                         max_tokens: int, text: str, usage: dict[str, int]) -> None:
+    if not DETERMINISTIC_CACHE:
+        return
+    write_json(cache_path(key), {
+        "key": key,
+        "endpoint": endpoint.key,
+        "model": endpoint.model,
+        "maxTokens": max_tokens,
+        "decoding": {"temperature": TEMPERATURE, "top_p": TOP_P, "seed": SEED, "n": 1},
+        "promptHash": short_hash(prompt),
+        "text": text,
+        "usage": usage,
+    })
 
 
 _load_analysis_spec()
@@ -540,7 +589,15 @@ async def stream_agent(run: Run, endpoint_key: str, prompt: str, aid: str,
     text = ""
     try:
         if run.mode == "live":
-            text, usage = await live_stream(run, endpoint, prompt, aid, max_tokens, report)
+            key = cache_key(endpoint, prompt, max_tokens)
+            cached = load_cached_response(key)
+            if cached:
+                await run.emit("cache_hit", {"id": aid, "key": key, "endpoint": endpoint.key})
+                text, usage = await cached_stream(run, cached, aid, report)
+            else:
+                await run.emit("cache_miss", {"id": aid, "key": key, "endpoint": endpoint.key})
+                text, usage = await live_stream(run, endpoint, prompt, aid, max_tokens, report)
+                save_cached_response(key, endpoint, prompt, max_tokens, text, usage)
         else:
             out = mock.mock_card(ctx) if kind == "card" else mock.mock_text(kind, str(ctx))
             async for d in mock.mock_stream(out):
@@ -559,6 +616,22 @@ async def stream_agent(run: Run, endpoint_key: str, prompt: str, aid: str,
     await run.emit("token_usage", {"id": aid, **usage})
     await run.emit("agent_status", {"id": aid, "status": "done"})
     return text
+
+
+async def cached_stream(run: Run, cached: dict[str, Any], aid: str,
+                        report: bool) -> tuple[str, dict[str, int]]:
+    text = str(cached.get("text", ""))
+    for i in range(0, len(text), CACHE_STREAM_CHARS):
+        delta = text[i:i + CACHE_STREAM_CHARS]
+        await run.emit("agent_delta", {"id": aid, "delta": delta})
+        if report:
+            await run.emit("report_delta", {"delta": delta})
+        await asyncio.sleep(0)
+    usage = cached.get("usage") or {}
+    return text, {
+        "promptTokens": int(usage.get("promptTokens", 0)),
+        "completionTokens": int(usage.get("completionTokens", 0)),
+    }
 
 
 async def live_stream(run: Run, endpoint: ModelEndpoint, prompt: str, aid: str,

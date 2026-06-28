@@ -1,0 +1,18 @@
+{
+  "key": "83f0d5e03e8f",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 300,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "eaf9dd34ec64",
+  "text": "<think>\n\n</think>\n\nThe provided card discusses discontinuities in Maximum-Entropy Inference for non-commuting observables, as noted in [#1]. This is a theoretical finding and does not directly relate to efficient LLM inference on NPUs. No practical implementation, code, or data sources are cited, limiting reproducibility. The card lacks details on computational efficiency, latency, or resource utilization, which are critical for evaluating NPUs' performance in LLM inference tasks. Thus, it does not contribute to benchmark aggregation for this specific domain.",
+  "usage": {
+    "promptTokens": 950,
+    "completionTokens": 110
+  }
+}

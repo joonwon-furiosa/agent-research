@@ -1,0 +1,18 @@
+{
+  "key": "bebe8af0fb41",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 400,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "e9d3a929c2a9",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Systematic characterization of NPU effectiveness at the operator and pipeline level in mobile LLM inference on heterogeneous SoCs.\",\n  \"method\": \"OPMASK-based controlled pipeline decomposition methodology to isolate communication, quantization, and computation overheads within the NPU execution path.\",\n  \"datasets\": \"Not explicitly mentioned in the abstract.\",\n  \"metrics\": \"Performance (speedup), energy consumption, scheduling overhead, cross-backend fallback.\",\n  \"results\": \"CPUs outperform NPUs in the compute-intensive Prefill stage (up to 1.6x), while NPUs provide limited acceleration in the memory-bound Decode stage (1.05-1.2x). Scheduling overhead and cross-backend fallback reduce practical benefits of NPU offloading. Increasing NPU offloading leads to higher energy consumption (up to 51%).\",\n  \"limitations\": \"No specific limitations mentioned in the abstract.\",\n  \"hardware\": \"CPU-NPU heterogeneous SoC.\"\n}",
+  "usage": {
+    "promptTokens": 305,
+    "completionTokens": 206
+  }
+}

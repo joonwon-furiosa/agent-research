@@ -1,0 +1,18 @@
+{
+  "key": "17197ce6b8d4",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 400,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "6b2363d542c5",
+  "text": "{\n  \"problem\": \"Efficient deployment of large language models (LLMs) for diverse inference use cases\",\n  \"method\": \"GenZ: an analytical tool to navigate the relationship between LLM model architectures, serving optimizations, and AI platform design parameters\",\n  \"datasets\": \"Various LLM models (Dense, GQA, MoE, Mamba) and real hardware platforms\",\n  \"metrics\": \"LLM inference performance metrics, compute, memory capacity, memory bandwidth, network latency, and network bandwidth requirements\",\n  \"results\": \"Max geomean error of 5.82, identification of compute, memory, and network requirements across diverse LLM inference use cases\",\n  \"limitations\": \"None mentioned\",\n  \"hardware\": \"Next-generation AI hardware accelerators and platforms\"\n}",
+  "usage": {
+    "promptTokens": 504,
+    "completionTokens": 164
+  }
+}

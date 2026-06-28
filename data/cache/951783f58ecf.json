@@ -1,0 +1,18 @@
+{
+  "key": "951783f58ecf",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 500,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "0b99a4657a16",
+  "text": "<think>\n\n</think>\n\nThe task focuses on efficient LLM inference on NPUs, with several relevant cards. [#6] presents CPU-based inference optimizations, while [#7] and [#10] highlight NPU-specific acceleration techniques, achieving up to 3.0x and 32.8x speedups, respectively. [#11] and [#28] introduce FastAttention and P3-LLM, offering 10.7x NPU speedup and improved accuracy. [#23] and [#32] discuss ShadowNPU and LLM-42, emphasizing resource efficiency and determinism. [#34] evaluates HiFloat formats for low-bit inference, and [#41] introduces Quant.npu for static quantization. [#48] and [#49] focus on diffusion LLMs and latency prediction. These cards collectively demonstrate diverse approaches to enhance LLM inference efficiency on NPUs, with varying methods and performance metrics.",
+  "usage": {
+    "promptTokens": 4105,
+    "completionTokens": 197
+  }
+}

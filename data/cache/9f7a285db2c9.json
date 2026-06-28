@@ -1,0 +1,18 @@
+{
+  "key": "9f7a285db2c9",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 400,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "5e7f8cbec499",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Energy cost of CPU inference in Retrieval-Augmented Generation (RAG) pipelines limits on-device deployment.\",\n  \"method\": \"End-to-end RAG pipeline running all neural stages (embedding, reranking, LLM generation) on Qualcomm Hexagon NPU of Snapdragon X Elite.\",\n  \"datasets\": [\"Wikipedia-passage benchmark\"],\n  \"metrics\": [\"Embedding throughput\", \"System energy\", \"LLM prefilling speed\", \"End-to-end query latency\", \"System energy\", \"Answer quality\"],\n  \"results\": \"NPU achieves 9.1x higher embedding throughput and 12.3x less system energy on indexing. On 120-query benchmark, 18.1x faster LLM prefilling, 4.0x lower latency, 4.0x less energy than CPU. Answer quality on par with CPU and GPU within evaluator noise.\",\n  \"limitations\": \"Results specific to Snapdragon X Elite / Hexagon class SoC; generalizability to other mobile NPUs depends on software stack maturity.\",\n  \"hardware\": \"Qualcomm Hexagon NPU, Snapdragon X Elite, Dell XPS 13 laptop, integrated GPU\"\n}",
+  "usage": {
+    "promptTokens": 494,
+    "completionTokens": 255
+  }
+}

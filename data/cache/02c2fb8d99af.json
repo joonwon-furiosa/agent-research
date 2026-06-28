@@ -1,0 +1,18 @@
+{
+  "key": "02c2fb8d99af",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 500,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "602dd595bf92",
+  "text": "**Trend & Timeline Analysis for Efficient LLM Inference on NPUs**\n\n**2013-2018: Foundational Research**\n\n* 2013: Discontinuities in Maximum-Entropy Inference [#1]\n* 2015: Causal inference via algebraic geometry [#2]\n* 2018: Efficient Particle Smoothing for Bayesian Inference in Dynamic Survival Models [#3] and The Theory and Algorithm of Ergodic Inference [#4]\n\n**2018-2021: Early NPU Adoption**\n\n* 2018: No NPU-related research\n* 2021: Double Robust Semi-Supervised Inference for the Mean [#5]\n\n**2023-2024: NPU Inference Efficiency**\n\n* 2023: Efficient LLM Inference on CPUs [#6]\n* 2024: NeuPIMs: NPU-PIM Heterogeneous Acceleration for Batched LLM Inferencing [#7], Efficient LLM Inference with Kcache [#8], Demystifying AI Platform Design for Distributed Inference of Next-Generation LLM models [#9], Fast On-device LLM Inference with NPUs [#10], FastAttention: Extend FlashAttention2 to NPUs and Low-resource GPUs [#11], NITRO: LLM Inference on Intel Laptop NPUs [#12]\n\n**2024-2025: NPU Inference Advancements**\n\n* 2024: xLSTM 7B: A Recurrent LLM for Fast and Efficient Inference [#13], MIST: A Co-Design Framework for Heterogeneous, Multi-Stage LLM Inference [#14], ELIS: Efficient LLM Iterative Scheduling System with Response Length Predictor [#15], An Attack to Break Permutation-Based Private Third-Party Inference Schemes for LLMs [#16], DINGO: Constrained Inference for Diffusion LLMs [#17], Saffron-1: Safety Inference Scaling [#18], Cascade: Token-Sharded Private LLM Inference [#19], NPUEval: Optimizing NPU Kernels with LLMs and Open Source Compilers [#20]\n* 2025: ShadowNPU: System and Algorithm Co-design for NPU-Centric On-Device LLM Inference [#23], eIQ Neutron: Redefining Edge-AI Inference with Integrated NPU and Compiler Innovations [#24], Evaluating the Energy Efficiency of NPU-A",
+  "usage": {
+    "promptTokens": 3924,
+    "completionTokens": 500
+  }
+}

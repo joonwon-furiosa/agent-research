@@ -1,0 +1,18 @@
+{
+  "key": "03e8737180a8",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 400,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "ca880d717a45",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Low-bit inference efficiency and accuracy on Ascend NPUs with LLMs.\",\n  \"method\": \"Evaluation of HiFloat formats (HiF8 and HiF4) on Ascend NPUs.\",\n  \"datasets\": [\"Weight-activation tasks\", \"KV-cache tasks\"],\n  \"metrics\": [\"Accuracy\", \"Efficiency\", \"Compatibility with post-training quantization frameworks\"],\n  \"results\": \"HiFloat formats provide high-efficiency LLM inference on NPUs, with HiF4 preventing accuracy collapse in 4-bit regimes.\",\n  \"limitations\": \"Limited to Ascend NPUs and specific low-bit formats.\",\n  \"hardware\": \"Ascend NPUs\"\n}",
+  "usage": {
+    "promptTokens": 271,
+    "completionTokens": 147
+  }
+}

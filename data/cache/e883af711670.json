@@ -1,0 +1,18 @@
+{
+  "key": "e883af711670",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 400,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "8f1dbeebeed5",
+  "text": "{\n  \"problem\": \"Efficient Bayesian inference for piecewise exponential hazard (PEH) models\",\n  \"method\": \"Particle smoothing (PS) algorithm with three particle filters\",\n  \"datasets\": \"Simulated and real data\",\n  \"metrics\": \"Effective sample size\",\n  \"results\": \"Effective sample size more than two orders of magnitude larger than MCMC sampler for the same computing time\",\n  \"limitations\": \"Not specified\",\n  \"hardware\": \"Not specified\"\n}",
+  "usage": {
+    "promptTokens": 257,
+    "completionTokens": 101
+  }
+}

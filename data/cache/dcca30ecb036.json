@@ -1,0 +1,18 @@
+{
+  "key": "dcca30ecb036",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 400,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "52d207e1f6ff",
+  "text": "{\n  \"problem\": \"Inefficiency of FlashAttention series on NPUs and low-resource GPUs\",\n  \"method\": \"Propose FastAttention with novel two-level tiling strategy, tiling-mask strategy, and tiling-AllReduce strategy for NPUs, and redesign operands layout and CPU-GPU cooperative strategy for GPUs\",\n  \"datasets\": \"Llama-7B, Pangu-38B\",\n  \"metrics\": \"Speedup, throughput\",\n  \"results\": {\n    \"NPU\": \"10.7x speedup, 5.16x higher throughput\",\n    \"GPU\": \"1.43x speedup, 1.46x end-to-end speedup\"\n  },\n  \"limitations\": \"Not easily transferrable to NPUs and low-resource GPUs, inefficient for multi-NPUs or GPUs inference scenarios\",\n  \"hardware\": \"Ascend NPUs, Volta-based GPUs, V100 GPUs\"\n}",
+  "usage": {
+    "promptTokens": 486,
+    "completionTokens": 195
+  }
+}

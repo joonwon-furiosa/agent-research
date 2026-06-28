@@ -1,0 +1,18 @@
+{
+  "key": "520aadc3fd46",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 400,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "bc5156a621b3",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Insecurity of permutation-based private third-party inference schemes for LLMs\",\n  \"method\": \"Novel reconstruction technique to recover original prompts from hidden states and extend it to reverse permuted hidden states\",\n  \"datasets\": \"State-of-the-art LLMs\",\n  \"metrics\": \"Accuracy of prompt recovery, effectiveness of reversing permuted hidden states\",\n  \"results\": \"Nearly perfect accuracy in recovering original prompts and reversing permuted hidden states; insecurity of three privacy schemes demonstrated\",\n  \"limitations\": \"Theoretical proofs of permutation security were found to be insufficient\",\n  \"hardware\": \"Not specified\"\n}",
+  "usage": {
+    "promptTokens": 350,
+    "completionTokens": 135
+  }
+}

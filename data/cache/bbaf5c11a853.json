@@ -1,0 +1,18 @@
+{
+  "key": "bbaf5c11a853",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 400,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "8278f6834686",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Estimating rare failure probabilities of large language models (LLMs) with tight confidence bounds under limited compute budgets.\",\n  \"method\": \"Learning a sampling distribution concentrated on failure-prone inputs via the cross-entropy method (CEM).\",\n  \"datasets\": \"Parameterized GSM8K templates.\",\n  \"metrics\": \"Failure rate estimation, inference reduction ratio.\",\n  \"results\": \"Up to 156.22x reduction in required inferences compared to uniform sampling. Models with similar accuracy on standard benchmarks can differ substantially in failure rates.\",\n  \"limitations\": \"Assumes failure patterns are systematic and can be captured by CEM. May not generalize to all LLMs or tasks.\",\n  \"hardware\": \"Not specified in the document.\"\n}",
+  "usage": {
+    "promptTokens": 457,
+    "completionTokens": 165
+  }
+}
