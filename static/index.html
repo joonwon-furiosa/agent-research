@@ -4,14 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Research Agent — FuriosaAI</title>
-  <link rel="stylesheet" href="/static/styles.css?v=10" />
+  <link rel="stylesheet" href="/static/styles.css?v=11" />
 </head>
 <body>
 <main class="shell">
 
   <header class="hero">
     <div class="hero-left">
-      <img class="logo" src="/static/furiosa-logo.png?v=7" alt="FuriosaAI" />
+      <img class="logo" src="/static/furiosa-logo.png?v=8" alt="FuriosaAI" />
       <div>
         <div class="title-row"><h1>Research Agent</h1><span id="mode-badge" class="live-badge">Live</span></div>
         <p class="subtitle">A research agentic system: a Qwen3 32B master plans and synthesizes while Llama 3.1 8B and Qwen3 8B workers ingest papers, extract per-paper cards, cluster, and analyze from many angles.</p>
@@ -52,7 +52,7 @@
       </section>
 
       <section class="module">
-        <h2 class="mod-title">Resource allocation <span class="mod-hint">8× RNGD · power</span></h2>
+        <h2 class="mod-title">Resource allocation <span class="mod-hint" id="resource-hint">accelerators · power</span></h2>
         <div id="resource" class="resource"></div>
       </section>
 
@@ -120,6 +120,9 @@
 
           <div class="chart-block">
             <span class="axis-y">Cumulative power (Wh)</span>
+            <div class="tok-chips pwr-legend">
+              <span class="chip">total <b id="pwr-wh">0 Wh</b></span>
+            </div>
             <canvas id="chart-power" height="130"></canvas>
             <div class="axis-x">Time (s)</div>
           </div>
@@ -129,6 +132,6 @@
     </div>
   </div>
 </main>
-<script src="/static/app.js?v=10"></script>
+<script src="/static/app.js?v=11"></script>
 </body>
 </html>

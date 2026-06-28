@@ -107,7 +107,10 @@ RUNS_DIR = env("RUNS_DIR", os.path.join(BASE_DIR, "data", "runs"))
 CARDS_DIR = env("CARDS_DIR", os.path.join(BASE_DIR, "data", "cards"))
 REPORTS_DIR = env("REPORTS_DIR", os.path.join(BASE_DIR, "data", "reports"))
 CACHE_DIR = env("CACHE_DIR", os.path.join(BASE_DIR, "data", "cache"))
-DETERMINISTIC_CACHE = env("DETERMINISTIC_CACHE", "1").lower() not in ("0", "false", "no", "off")
+# Default OFF: this demo must always run a REAL agentic workload and measure REAL
+# power. Replaying cached text leaves the GPUs idle and makes the energy meaningless.
+# Set DETERMINISTIC_CACHE=1 only if you explicitly want an instant offline replay.
+DETERMINISTIC_CACHE = env("DETERMINISTIC_CACHE", "0").lower() not in ("0", "false", "no", "off")
 CACHE_STREAM_CHARS = int(env("CACHE_STREAM_CHARS", "24"))
 CACHE_STREAM_DELAY = float(env("CACHE_STREAM_DELAY", "0.02"))
 DB_SOURCE = "none"
@@ -283,6 +286,8 @@ class Run:
     tokens_in: int = 0
     tokens_out: int = 0
     energy_wh: float = 0.0
+    energy_wh_dynamic: float = 0.0
+    idle_watts: float = 0.0
     watts: float = 0.0
     active: int = 0
     finished: bool = False
@@ -340,6 +345,7 @@ def write_run_manifest(run: Run, status: str) -> None:
         "tokensIn": run.tokens_in,
         "tokensOut": run.tokens_out,
         "energyWh": round(run.energy_wh, 4),
+        "dynamicEnergyWh": round(run.energy_wh_dynamic, 4),
         "elapsedSeconds": round(time.time() - run.t0, 2),
         "db": db_summary(),
         "analysis": analysis_summary(),
@@ -366,6 +372,7 @@ async def ms_start(run: Run, key: str) -> None:
         "tokens_in": run.tokens_in,
         "tokens_out": run.tokens_out,
         "energy_wh": run.energy_wh,
+        "energy_wh_dynamic": run.energy_wh_dynamic,
         "ts": time.time(),
     }
     await run.emit("milestone_start", {"key": key})
@@ -376,6 +383,7 @@ async def ms_done(run: Run, key: str) -> None:
     delta_in = run.tokens_in - int(mark.get("tokens_in", run.tokens_in))
     delta_out = run.tokens_out - int(mark.get("tokens_out", run.tokens_out))
     delta_wh = run.energy_wh - float(mark.get("energy_wh", run.energy_wh))
+    delta_dyn = run.energy_wh_dynamic - float(mark.get("energy_wh_dynamic", run.energy_wh_dynamic))
     await run.emit("milestone_done", {
         "key": key,
         "elapsedSeconds": round(time.time() - run.t0, 2),
@@ -387,6 +395,7 @@ async def ms_done(run: Run, key: str) -> None:
         "deltaTokensTotal": delta_in + delta_out,
         "energyWh": round(run.energy_wh, 4),
         "deltaEnergyWh": round(delta_wh, 4),
+        "deltaDynamicEnergyWh": round(delta_dyn, 4),
     })
 
 
@@ -403,6 +412,7 @@ async def config() -> dict[str, Any]:
     return {
         "endpoints": {k: e.__dict__ for k, e in ENDPOINTS.items()},
         "analysts": ANALYSTS, "milestones": MILESTONES, "power": POWER,
+        "deviceSummary": await device_summary(),
         "maxPapers": MAX_PAPERS, "mode": MODE,
         "decoding": {"temperature": TEMPERATURE, "top_p": TOP_P, "seed": SEED},
         "db": db_summary(),
@@ -536,7 +546,9 @@ async def _run_all(run: Run) -> None:
                 "runId": run.run_id, "elapsedSeconds": round(time.time() - run.t0, 2),
                 "paperCount": len(run.cards) or run.max_papers, "agentCount": run.agent_count,
                 "totalTokensIn": run.tokens_in, "totalTokensOut": run.tokens_out,
-                "energyWh": round(run.energy_wh, 4), "mode": run.mode,
+                "energyWh": round(run.energy_wh, 4),
+                "dynamicEnergyWh": round(run.energy_wh_dynamic, 4),
+                "idleWatts": round(run.idle_watts, 1), "mode": run.mode,
                 "artifacts": run_artifact_refs(run),
             })
             write_run_manifest(run, status="complete")
@@ -557,10 +569,25 @@ async def resolve_mode(client: httpx.AsyncClient) -> str:
 # Power sampler (integrates W -> Wh)
 # --------------------------------------------------------------------------- #
 async def power_sampler(run: Run) -> None:
+    """Integrate live accelerator power (W) into energy (Wh).
+
+    Two numbers are tracked so the result is honest and verifiable:
+      * energy_wh         — total board draw of ALL accelerators (what the rack pulls).
+      * energy_wh_dynamic — draw ABOVE the measured idle baseline, i.e. the energy
+                            actually attributable to this workload.
+    The idle baseline is sampled once before inference starts. NOTE: if a run is
+    served entirely from the deterministic cache (no real inference), the GPUs stay
+    idle and dynamic energy will be ~0 — that is the honest signal that no compute
+    happened, not a measurement bug.
+    """
+    interval = float(env("POWER_SAMPLE_INTERVAL", "0.5"))
+    if run.mode == "live":
+        run.idle_watts, _ = await live_power_snapshot()
+        await run.emit("power_baseline", {"idleWatts": round(run.idle_watts, 1)})
     last = time.time()
     try:
         while not run.finished:
-            await asyncio.sleep(1.0)
+            await asyncio.sleep(interval)
             now = time.time()
             dt = now - last
             last = now
@@ -568,10 +595,15 @@ async def power_sampler(run: Run) -> None:
                 w, devices = await live_power_snapshot()
             else:
                 w, devices = mock.mock_power(run.active), []
+            dyn = max(0.0, w - run.idle_watts)
             run.watts = w
             run.energy_wh += w * dt / 3600.0
+            run.energy_wh_dynamic += dyn * dt / 3600.0
             await run.emit("power_sample", {
-                "watts": round(w, 1), "cumWh": round(run.energy_wh, 4),
+                "watts": round(w, 1), "dynamicWatts": round(dyn, 1),
+                "idleWatts": round(run.idle_watts, 1),
+                "cumWh": round(run.energy_wh, 4),
+                "cumDynamicWh": round(run.energy_wh_dynamic, 4),
                 "ts": now, "devices": devices,
             })
     except asyncio.CancelledError:
@@ -584,9 +616,7 @@ async def live_total_power() -> float:
 
 
 async def live_power_snapshot() -> tuple[float, list[dict[str, Any]]]:
-    info = await run_command("furiosa-smi", "info")
-    devices = parse_device_info(info)
-    ordered = [devices[k] for k in sorted(devices, key=lambda n: int(n.removeprefix("npu")))]
+    ordered = await probe_devices()
     return round(sum(float(d.get("powerW") or 0) for d in ordered), 2), ordered
 
 
@@ -1149,22 +1179,120 @@ def parse_json_array(text: str) -> list[Any]:
 
 
 # --------------------------------------------------------------------------- #
-# furiosa-smi monitor
+# Hardware monitor — ONE code path that auto-detects the accelerator backend:
+#   * NVIDIA GPU  -> nvidia-smi
+#   * Furiosa NPU -> furiosa-smi
+# Both are normalized to the same device schema so the HUD + energy integrator
+# work unchanged on either platform. Force with DEVICE_BACKEND=nvidia|furiosa.
 # --------------------------------------------------------------------------- #
+DEVICE_BACKEND = env("DEVICE_BACKEND", "auto").lower()  # auto | nvidia | furiosa | none
+_BACKEND: dict[str, Any] = {"resolved": None}
+
+
+async def detect_backend() -> str:
+    """Resolve (and cache) which accelerator monitor is actually present."""
+    if DEVICE_BACKEND in ("nvidia", "furiosa", "none"):
+        return DEVICE_BACKEND
+    if _BACKEND["resolved"]:
+        return _BACKEND["resolved"]
+    nv = await run_command("nvidia-smi", "--query-gpu=index", "--format=csv,noheader")
+    if nv and not nv.startswith("ERROR") and re.search(r"\d", nv):
+        _BACKEND["resolved"] = "nvidia"
+    else:
+        fr = await run_command("furiosa-smi", "info")
+        _BACKEND["resolved"] = "furiosa" if (fr and not fr.startswith("ERROR") and "npu" in fr.lower()) else "none"
+    return _BACKEND["resolved"]
+
+
 @app.get("/api/monitor")
 async def monitor() -> dict[str, Any]:
-    info, status = await asyncio.gather(run_command("furiosa-smi", "info"), run_command("furiosa-smi", "status"))
-    devices = parse_device_info(info)
-    merge_device_status(devices, status)
+    devices = await probe_devices()
+    return {"timestamp": time.time(), "devices": devices,
+            "summary": await device_summary(devices)}
+
+
+async def probe_devices() -> list[dict[str, Any]]:
+    backend = await detect_backend()
+    if backend == "nvidia":
+        return await nvidia_smi_devices()
+    if backend == "furiosa":
+        return await furiosa_smi_devices()
+    return []
+
+
+async def device_summary(devices: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+    backend = await detect_backend()
+    if devices is None:
+        devices = await probe_devices()
+    archs = [str(d.get("arch")) for d in devices if d.get("arch")]
+    default_label = {"nvidia": "GPU", "furiosa": "RNGD", "none": "device"}[backend]
+    label = max(set(archs), key=archs.count) if archs else default_label
+    vendor = {"nvidia": "NVIDIA", "furiosa": "FuriosaAI", "none": "—"}[backend]
+    count = len(devices)
     return {
-        "timestamp": time.time(),
-        "devices": [devices[k] for k in sorted(devices, key=lambda n: int(n.removeprefix("npu")))],
-        "summary": {
-            "rngdCount": len(devices),
-            "totalPowerW": round(sum(float(d.get("powerW") or 0) for d in devices.values()), 2),
-            "avgTempC": round(sum(float(d.get("tempC") or 0) for d in devices.values()) / max(len(devices), 1), 2),
-        },
+        "backend": backend,
+        "vendor": vendor,
+        "label": label,
+        "deviceCount": count,
+        "shortLabel": f"{count}× {label}" if count else "no accelerators",
+        "totalPowerW": round(sum(float(d.get("powerW") or 0) for d in devices), 2),
+        "totalPowerLimitW": round(sum(float(d.get("powerLimitW") or 0) for d in devices), 2),
+        "avgTempC": round(sum(float(d.get("tempC") or 0) for d in devices) / max(count, 1), 1),
+        "rngdCount": count,  # legacy alias kept so old clients don't break
     }
+
+
+def _num(v: Any) -> float | None:
+    m = re.search(r"[-+]?[\d.]+", str(v))
+    return float(m.group(0)) if m else None
+
+
+def _nvidia_arch(name: str) -> str:
+    """'NVIDIA RTX PRO 6000 Blackwell Server Edition' -> 'RTX PRO 6000 Blackwell'."""
+    s = re.sub(r"^NVIDIA\s+", "", str(name).strip())
+    s = re.sub(r"\s+(Server Edition|Workstation Edition|Edition|Laptop GPU)$", "", s, flags=re.I)
+    return s.strip() or str(name).strip()
+
+
+async def nvidia_smi_devices() -> list[dict[str, Any]]:
+    """Per-GPU power/temp/util from nvidia-smi, ordered by index, normalized to the
+    shared device schema (device=gpu<idx>) so the HUD/grid + energy code are reused."""
+    out = await run_command(
+        "nvidia-smi",
+        "--query-gpu=index,name,power.draw,power.limit,temperature.gpu,utilization.gpu",
+        "--format=csv,noheader,nounits",
+    )
+    devices: dict[int, dict[str, Any]] = {}
+    for line in out.splitlines():
+        cells = [c.strip() for c in line.split(",")]
+        if len(cells) < 6 or not cells[0].isdigit():
+            continue
+        idx = int(cells[0])
+        devices[idx] = {
+            "device": f"gpu{idx}",
+            "vendor": "NVIDIA",
+            "arch": _nvidia_arch(cells[1]),
+            "firmware": None,
+            "tempC": _num(cells[4]),
+            "powerW": _num(cells[2]),
+            "powerLimitW": _num(cells[3]),
+            "liveness": "alive",
+            "avgCoreUtilization": _num(cells[5]),
+        }
+    return [devices[k] for k in sorted(devices)]
+
+
+async def furiosa_smi_devices() -> list[dict[str, Any]]:
+    """Per-NPU power/temp/util from furiosa-smi (info + status), normalized to the
+    shared schema. Selected automatically on Furiosa RNGD hosts."""
+    info = await run_command("furiosa-smi", "info")
+    devices = parse_device_info(info)
+    status = await run_command("furiosa-smi", "status")
+    merge_device_status(devices, status)
+    for d in devices.values():
+        d.setdefault("vendor", "FuriosaAI")
+        d.setdefault("powerLimitW", None)
+    return [devices[k] for k in sorted(devices)]
 
 
 async def run_command(*args: str) -> str:

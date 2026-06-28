@@ -305,6 +305,7 @@ button:disabled{opacity:.4;cursor:default}
 .chip b{display:block;font-size:14px;margin-top:1px;font-weight:600}
 .chip.blue b{color:var(--blue)}
 .chip.green b{color:var(--green)}
+.pwr-legend .chip,.pwr-legend .chip b{color:#fff}
 canvas{width:100%;display:block;height:130px}
 #chart-tokens{height:150px}
 

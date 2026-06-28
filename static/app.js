@@ -10,7 +10,7 @@ const STEP_META = {
 
 const state = {
   running: false, replaying: false, agents: new Map(), rows: new Map(), endpoints: {}, devices: [], milestones: [],
-  tin: 0, tout: 0, active: 0, wh: 0, watts: 0,
+  tin: 0, tout: 0, active: 0, wh: 0, whDyn: 0, watts: 0,
   series: [], phaseMarks: [], currentStep: null,
   papers: 0, themes: 0, findings: 0,
   t0: 0, replayClock: 0, raf: null, monitorTimer: null, needScroll: false,
@@ -22,13 +22,14 @@ const el = {
   status: $("#status"), runId: $("#run-id"),
   topic: $("#topic"), maxPapers: $("#max-papers"), run: $("#run"),
   runHistory: $("#run-history"), replayRun: $("#replay-run"),
-  resource: $("#resource"), steps: $("#steps"), productStep: $("#product-step"),
+  resource: $("#resource"), resourceHint: $("#resource-hint"), steps: $("#steps"), productStep: $("#product-step"),
   resultBody: $("#result-body"),
   statPapers: $("#stat-papers"), statThemes: $("#stat-themes"), statFindings: $("#stat-findings"), statGate: $("#stat-gate"),
   secThemes: $("#sec-themes"), themes: $("#themes"), themesN: $("#themes-n"),
   stream: $("#stream"),
   cTokens: $("#chart-tokens"), cActive: $("#chart-active"), cPower: $("#chart-power"),
   tokIn: $("#tok-in"), tokOut: $("#tok-out"), dlReport: $("#dl-report"),
+  pwrWh: $("#pwr-wh"), pwrDynWh: $("#pwr-dyn-wh"),
 };
 
 init();
@@ -39,6 +40,7 @@ async function init() {
     state.milestones = cfg.milestones || Object.keys(STEP_META);
     state.endpoints = cfg.endpoints || {};
     setMode(cfg.mode);
+    setDeviceHint(cfg.deviceSummary);
     renderConfig(cfg);
     el.maxPapers.value = cfg.maxPapers;
     buildSteps();
@@ -57,6 +59,11 @@ async function init() {
 function setMode(mode) {
   el.modeBadge.textContent = mode === "mock" ? "Mock" : "Live";
   el.modeBadge.className = "live-badge" + (mode === "mock" ? " mock" : "");
+}
+function setDeviceHint(summary) {
+  if (!summary || !el.resourceHint) return;
+  const label = summary.shortLabel || (summary.deviceCount ? `${summary.deviceCount}× ${summary.label || "device"}` : "accelerators");
+  el.resourceHint.textContent = `${label} · power`;
 }
 function renderConfig(cfg) {
   const db = cfg.db || {}; const dec = cfg.decoding || {};
@@ -234,7 +241,7 @@ function flushScroll() {
 
 function reset() {
   state.agents.clear(); state.rows.clear();
-  state.tin = state.tout = state.active = state.wh = 0;
+  state.tin = state.tout = state.active = state.wh = state.whDyn = 0;
   state.papers = state.themes = state.findings = 0;
   state.series = []; state.phaseMarks = []; state.currentStep = null;
   state.replayClock = 0; state.needScroll = false;
@@ -245,6 +252,7 @@ function reset() {
   el.secThemes.hidden = true;
   el.productStep.textContent = "running";
   el.tokIn.textContent = "0"; el.tokOut.textContent = "0"; el.runId.textContent = "";
+  updatePowerLegend();
   buildSteps(); renderResource(); drawAll();
 }
 
@@ -328,13 +336,22 @@ function onTokens(d) {
 }
 function onPower(d) {
   state.watts = d.watts; state.wh = d.cumWh;
+  if (d.cumDynamicWh != null) state.whDyn = d.cumDynamicWh;
+  updatePowerLegend();
   if (Array.isArray(d.devices) && d.devices.length) state.devices = d.devices;
   renderResource(); tick();
+}
+function updatePowerLegend() {
+  if (el.pwrWh) el.pwrWh.textContent = `${Number(state.wh || 0).toFixed(2)} Wh`;
+  if (el.pwrDynWh) el.pwrDynWh.textContent = `${Number(state.whDyn || 0).toFixed(2)} Wh`;
 }
 function onComplete(d) {
   el.status.textContent = `Done · ${d.paperCount} papers · ${d.elapsedSeconds}s · ${d.energyWh} Wh`;
   el.productStep.textContent = "done";
   if (d.runId) el.runId.textContent = d.runId;
+  if (d.energyWh != null) state.wh = d.energyWh;
+  if (d.dynamicEnergyWh != null) state.whDyn = d.dynamicEnergyWh;
+  updatePowerLegend();
   setReportAvailable(d.runId || state.currentRunId, true);
   if (d.totalTokensIn != null) { el.tokIn.textContent = fmt(d.totalTokensIn); el.tokOut.textContent = fmt(d.totalTokensOut); }
 }
@@ -369,6 +386,7 @@ async function pollMonitor() {
   if (state.running) return;
   try {
     const d = await (await fetch("/api/monitor", { cache: "no-store" })).json();
+    if (d.summary) setDeviceHint(d.summary);
     if (d.devices && d.devices.length) { state.devices = d.devices; renderResource(); }
   } catch (_) {}
 }
