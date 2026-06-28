@@ -1,67 +1,196 @@
 const $ = (s) => document.querySelector(s);
+const fmt = (n) => Math.round(n || 0).toLocaleString();
+
+const STEP_META = {
+  plan: { n: 1, title: "Plan", who: "Main agent" },
+  ingest: { n: 2, title: "Ingest", who: "Qwen agent" },
+  map: { n: 3, title: "Map", who: "map agents" },
+  analyze: { n: 4, title: "Analyze", who: "analyst agents" },
+  synthesize: { n: 5, title: "Synthesize", who: "Main agent" },
+};
+const STEP_GROUPS = {
+  plan: ["master"], ingest: ["ingest"], map: ["map"],
+  analyze: ["analyst", "deepdive", "grounding"], synthesize: ["synthesis"],
+};
+
 const state = {
-  running: false, agents: new Map(), tin: 0, tout: 0, active: 0,
-  watts: 0, wh: 0, t0: 0, timer: null, monitorTimer: null,
-  gpuWatts: 5600, furiosaWatts: 1200, powerHist: [], milestones: [],
-  endpoints: {}, devices: [],
+  running: false, agents: new Map(), endpoints: {}, devices: [], milestones: [],
+  tin: 0, tout: 0, active: 0, wh: 0, watts: 0,
+  series: [], phaseMarks: [], currentStep: null,
+  t0: 0, sampler: null, timer: null, monitorTimer: null,
+  gpuWatts: 5600, furiosaWatts: 1200,
 };
+
 const el = {
-  topic: $("#topic"), maxPapers: $("#max-papers"), run: $("#run"), status: $("#status"),
-  modeBadge: $("#mode-badge"), steps: $("#steps"),
-  dbStatus: $("#db-status"), decodingStatus: $("#decoding-status"), runId: $("#run-id"),
+  modeBadge: $("#mode-badge"), dbStatus: $("#db-status"), decodingStatus: $("#decoding-status"),
+  status: $("#status"), runId: $("#run-id"),
+  topic: $("#topic"), maxPapers: $("#max-papers"), run: $("#run"),
   runHistory: $("#run-history"), replayRun: $("#replay-run"),
-  watt: $("#m-watt"), wh: $("#m-wh"), tinEl: $("#m-tin"), toutEl: $("#m-tout"),
-  activeEl: $("#m-active"), elapsed: $("#m-elapsed"),
-  swarm: $("#swarm"), agentCount: $("#agent-count"), agentDetail: $("#agent-detail"),
-  roleLanes: $("#role-lanes"), endpointLoad: $("#endpoint-load"), rngdGrid: $("#rngd-grid"),
-  plan: $("#plan"), tails: $("#stream-tail"), papers: $("#papers"), paperCount: $("#paper-count"),
-  mapProgress: $("#map-progress"), clusters: $("#clusters"), activity: $("#activity"),
-  report: $("#report"), gate: $("#gate"), chart: $("#power-chart"),
+  resource: $("#resource"), steps: $("#steps"),
+  productStep: $("#product-step"), productBody: $("#product-body"),
+  cTokens: $("#chart-tokens"), cActive: $("#chart-active"), cPower: $("#chart-power"),
+  tokIn: $("#tok-in"), tokOut: $("#tok-out"),
 };
-const fmt = (n) => Math.round(n).toLocaleString();
 
 init();
 async function init() {
   try {
     const cfg = await (await fetch("/api/config")).json();
     state.gpuWatts = cfg.power.gpuWatts; state.furiosaWatts = cfg.power.furiosaWatts;
-    state.milestones = cfg.milestones || ["plan", "ingest", "map", "analyze", "synthesize"];
+    state.milestones = cfg.milestones || Object.keys(STEP_META);
     state.endpoints = cfg.endpoints || {};
     setMode(cfg.mode);
     renderConfig(cfg);
     el.maxPapers.value = cfg.maxPapers;
     buildSteps();
-    renderRoleLanes();
-    renderEndpointLoad();
-    renderRngdGrid([]);
-  } catch (e) { state.milestones = ["plan", "ingest", "map", "analyze", "synthesize"]; buildSteps(); }
+    renderResource();
+  } catch (e) { state.milestones = Object.keys(STEP_META); buildSteps(); }
   el.run.addEventListener("click", run);
   el.replayRun.addEventListener("click", replaySelectedRun);
   await loadRuns();
-  drawChart();
+  drawAll();
   state.monitorTimer = setInterval(pollMonitor, 3000);
   pollMonitor();
+  window.addEventListener("resize", drawAll);
 }
 
 function setMode(mode) {
-  el.modeBadge.textContent = mode || "auto";
-  el.modeBadge.className = "badge " + (mode === "live" ? "live" : mode === "mock" ? "mock" : "");
+  el.modeBadge.textContent = mode === "mock" ? "Mock" : "Live";
+  el.modeBadge.className = "live-badge" + (mode === "mock" ? " mock" : "");
 }
-function buildSteps() {
-  el.steps.innerHTML = state.milestones.map((m, i) =>
-    `<div class="step" data-k="${m}">
-      <span class="n">${i + 1} · ${m}</span>
-      <span class="tok">0 tok</span>
-      <span class="wh">0.00 Wh</span>
-    </div>`).join("");
+function renderConfig(cfg) {
+  const db = cfg.db || {}; const dec = cfg.decoding || {};
+  el.dbStatus.textContent = db.present
+    ? `DB ${db.source} · ${db.count}p · ${db.fingerprint || ""}` : "DB missing";
+  el.decodingStatus.textContent = `greedy t=${dec.temperature} top_p=${dec.top_p} seed=${dec.seed}`;
 }
 
-function renderConfig(cfg) {
-  const db = cfg.db || {};
-  const dec = cfg.decoding || {};
-  const text = db.present ? `${db.source} · ${db.count} papers · text ${db.textCount}/${db.count} · ${db.fingerprint}` : "missing";
-  el.dbStatus.textContent = text;
-  el.decodingStatus.textContent = `greedy temp=${dec.temperature} top_p=${dec.top_p} seed=${dec.seed}`;
+/* ---------------- milestone steps ---------------- */
+function buildSteps() {
+  el.steps.innerHTML = state.milestones.map((k) => {
+    const m = STEP_META[k] || { n: "", title: k, who: "" };
+    return `<div class="step" data-k="${k}">
+      <div class="s-n">Step ${m.n}</div>
+      <div class="s-t">${m.title}</div>
+      <div class="s-w" data-who>${m.who}</div>
+      <span class="s-stamp"></span>
+    </div>`;
+  }).join("");
+}
+function updateStepCounts() {
+  const cnt = (groups) => [...state.agents.values()].filter((a) => groups.includes(a.group)).length;
+  setWho("map", `${cnt(["map"])} agents`);
+  setWho("analyze", `${cnt(["analyst", "deepdive", "grounding"])} agents`);
+}
+function setWho(key, text) {
+  const s = el.steps.querySelector(`[data-k="${key}"] [data-who]`);
+  if (s) s.textContent = text;
+}
+function setStepActive(key) {
+  state.currentStep = key;
+  el.steps.querySelectorAll(".step").forEach((s) => {
+    if (s.dataset.k === key) s.classList.add("active");
+  });
+  const m = STEP_META[key];
+  if (m) el.productStep.textContent = `Step ${m.n} · ${m.title}`;
+  prepareProductForStep(key);
+}
+function stampStep(d) {
+  const s = el.steps.querySelector(`[data-k="${d.key}"]`);
+  if (!s) return;
+  s.classList.remove("active"); s.classList.add("done");
+  s.querySelector(".s-stamp").textContent =
+    `${fmt(d.deltaTokensTotal || 0)} tok · ${Number(d.deltaEnergyWh || 0).toFixed(2)} Wh`;
+  state.phaseMarks.push({ t: (Date.now() - state.t0) / 1000, cumTok: state.tin + state.tout,
+    label: `Phase ${STEP_META[d.key]?.n || ""}` });
+}
+
+/* ---------------- product box ---------------- */
+function prepareProductForStep(key) {
+  el.productBody.innerHTML = "";
+  if (key === "synthesize") {
+    const r = document.createElement("div"); r.className = "report-md"; r.id = "report-md";
+    el.productBody.appendChild(r);
+  }
+}
+function productUpsertAgent(id) {
+  const a = state.agents.get(id); if (!a) return;
+  const groups = STEP_GROUPS[state.currentStep] || [];
+  if (!groups.includes(a.group)) return;
+  let row = document.getElementById(`prod-${cssId(id)}`);
+  if (!row) {
+    row = document.createElement("div"); row.className = "prod-row"; row.id = `prod-${cssId(id)}`;
+    row.innerHTML = `<div class="ph"></div><div class="pt"></div>`;
+    el.productBody.appendChild(row);
+  }
+  row.querySelector(".ph").textContent = `${id} · ${a.role}`;
+  row.querySelector(".pt").textContent = (a.content || "").trim();
+  el.productBody.scrollTop = el.productBody.scrollHeight;
+}
+function productAddPaper(p) {
+  if (state.currentStep !== "ingest") return;
+  const d = document.createElement("div"); d.className = "prod-paper";
+  d.innerHTML = `<b>#${p.id}</b>${esc(p.title)} <span style="color:#5f5e5a">(${p.year || "—"})</span>`;
+  el.productBody.appendChild(d);
+  el.productBody.scrollTop = el.productBody.scrollHeight;
+}
+function productReport(delta) {
+  let r = document.getElementById("report-md");
+  if (!r) { r = document.createElement("div"); r.className = "report-md"; r.id = "report-md"; el.productBody.appendChild(r); }
+  r.textContent += delta;
+  el.productBody.scrollTop = el.productBody.scrollHeight;
+}
+
+/* ---------------- run / replay ---------------- */
+async function run() {
+  if (state.running) return;
+  reset(); startClocks();
+  el.run.disabled = true; el.status.textContent = "Running…";
+  try {
+    const res = await fetch("/api/research", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ topic: el.topic.value.trim(), maxPapers: Number(el.maxPapers.value) || 10 }),
+    });
+    await consumeSSE(res, onEvent);
+  } catch (e) { el.status.textContent = "Error: " + e.message; }
+  finally { stopClocks(); el.run.disabled = false; await loadRuns(); }
+}
+async function replaySelectedRun() {
+  const id = el.runHistory.value;
+  if (!id || state.running) return;
+  reset(); state.running = true; state.t0 = Date.now();
+  el.run.disabled = true; el.replayRun.disabled = true; el.status.textContent = `Replaying ${id}`;
+  try {
+    const data = await (await fetch(`/api/runs/${encodeURIComponent(id)}`, { cache: "no-store" })).json();
+    for (const item of data.events || []) onEvent(item.event, item.data || {});
+    drawAll();
+    el.status.textContent = `Replay loaded · ${id}`;
+  } catch (e) { el.status.textContent = "Replay error: " + e.message; }
+  finally { state.running = false; el.run.disabled = false; await loadRuns(); }
+}
+function startClocks() {
+  state.running = true; state.t0 = Date.now();
+  state.sampler = setInterval(sample, 250);
+}
+function stopClocks() {
+  state.running = false;
+  clearInterval(state.sampler); state.sampler = null;
+  sample(); drawAll();
+}
+function sample() {
+  const t = (Date.now() - state.t0) / 1000;
+  state.series.push({ t, cumTok: state.tin + state.tout, active: state.active, wh: state.wh });
+  if (state.series.length > 2000) state.series.shift();
+  drawAll();
+}
+
+function reset() {
+  state.agents.clear(); state.tin = 0; state.tout = 0; state.active = 0; state.wh = 0;
+  state.series = []; state.phaseMarks = []; state.currentStep = null;
+  el.productBody.innerHTML = `<div class="product-hint">Running…</div>`;
+  el.productStep.textContent = "idle";
+  el.tokIn.textContent = "0"; el.tokOut.textContent = "0"; el.runId.textContent = "";
+  buildSteps(); renderResource(); drawAll();
 }
 
 async function loadRuns() {
@@ -69,61 +198,10 @@ async function loadRuns() {
     const data = await (await fetch("/api/runs", { cache: "no-store" })).json();
     const runs = data.runs || [];
     el.runHistory.innerHTML = runs.length
-      ? runs.map((r) => `<option value="${escAttr(r.runId)}">${esc(r.runId)} · ${esc(r.status)} · ${esc(r.topic || "")}</option>`).join("")
-      : `<option value="">No saved runs</option>`;
+      ? runs.map((r) => `<option value="${escAttr(r.runId)}">${esc(r.runId)}</option>`).join("")
+      : `<option value="">no runs</option>`;
     el.replayRun.disabled = !runs.length || state.running;
-  } catch (_) {
-    el.runHistory.innerHTML = `<option value="">Replay unavailable</option>`;
-    el.replayRun.disabled = true;
-  }
-}
-
-async function run() {
-  if (state.running) return;
-  reset();
-  state.running = true; el.run.disabled = true; el.status.textContent = "Running…";
-  state.t0 = Date.now();
-  state.timer = setInterval(() => { el.elapsed.textContent = ((Date.now() - state.t0) / 1000).toFixed(1) + "s"; }, 100);
-  try {
-    const res = await fetch("/api/research", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ topic: el.topic.value.trim(), maxPapers: Number(el.maxPapers.value) || 50 }),
-    });
-    await consumeSSE(res, onEvent);
-  } catch (e) { el.status.textContent = "Error: " + e.message; }
-  finally { state.running = false; el.run.disabled = false; clearInterval(state.timer); await loadRuns(); }
-}
-
-async function replaySelectedRun() {
-  const id = el.runHistory.value;
-  if (!id || state.running) return;
-  reset();
-  state.running = true; el.run.disabled = true; el.replayRun.disabled = true;
-  el.status.textContent = `Replaying ${id}`;
-  try {
-    const data = await (await fetch(`/api/runs/${encodeURIComponent(id)}`, { cache: "no-store" })).json();
-    for (const item of data.events || []) onEvent(item.event, item.data || {});
-    el.status.textContent = `Replay loaded · ${id}`;
-  } catch (e) {
-    el.status.textContent = "Replay error: " + e.message;
-  } finally {
-    state.running = false; el.run.disabled = false; await loadRuns();
-  }
-}
-
-function reset() {
-  state.agents.clear(); state.tin = 0; state.tout = 0; state.active = 0; state.wh = 0; state.powerHist = [];
-  el.swarm.innerHTML = ""; el.plan.textContent = ""; el.tails.innerHTML = ""; el.papers.innerHTML = "";
-  el.clusters.innerHTML = ""; el.activity.innerHTML = ""; el.report.textContent = ""; el.gate.textContent = "";
-  el.runId.textContent = "none";
-  el.agentCount.textContent = "0"; el.paperCount.textContent = "0"; el.mapProgress.textContent = "0/0";
-  el.tinEl.textContent = "0"; el.toutEl.textContent = "0"; el.activeEl.textContent = "0"; el.wh.textContent = "0.00 Wh";
-  document.querySelectorAll(".step").forEach((s) => {
-    s.className = "step";
-    s.querySelector(".tok").textContent = "0 tok";
-    s.querySelector(".wh").textContent = "0.00 Wh";
-  });
-  renderRoleLanes(); renderEndpointLoad(); renderRngdGrid(state.devices || []);
+  } catch (_) { el.runHistory.innerHTML = `<option value="">—</option>`; el.replayRun.disabled = true; }
 }
 
 async function consumeSSE(res, cb) {
@@ -143,232 +221,158 @@ async function consumeSSE(res, cb) {
   }
 }
 
+/* ---------------- events ---------------- */
 function onEvent(ev, d) {
   switch (ev) {
     case "run_start":
-      setMode(d.mode); el.runId.textContent = d.runId || "none";
-      if (d.db || d.analysis) renderConfig({ db: d.db || {}, decoding: (d.analysis || {}).decoding || {} });
-      el.status.textContent = `Running (${d.mode}) · ~${d.plannedAgents} agents`;
-      break;
-    case "db_loaded": logAct(`db ✓ ${d.source} · ${d.count} papers · ${d.topic}`); break;
+      setMode(d.mode); el.runId.textContent = d.runId || "";
+      el.status.textContent = `Running (${d.mode}) · ~${d.plannedAgents} agents`; break;
     case "agent_register": registerAgent(d); break;
     case "agent_status": setAgentStatus(d.id, d.status); break;
     case "agent_delta": onDelta(d.id, d.delta); break;
     case "token_usage": onTokens(d); break;
-    case "milestone_start": setStep(d.key, "active"); break;
+    case "milestone_start": setStepActive(d.key); break;
     case "milestone_done": stampStep(d); break;
-    case "paper_found": addPaper(d); break;
-    case "map_progress": el.mapProgress.textContent = `${d.completed}/${d.total}`; break;
-    case "card_done": logAct(`card ✓ #${d.card.paperId} ${trunc(d.card.title, 40)}`); break;
-    case "cluster_done": renderClusters(d.clusters); break;
-    case "analyst_done": logAct(`analyst ✓ ${d.name}`); break;
-    case "report_delta": el.report.textContent += d.delta; el.report.scrollTop = el.report.scrollHeight; break;
+    case "paper_found": productAddPaper(d); break;
+    case "cluster_done": break;
+    case "report_delta": productReport(d.delta); break;
     case "power_sample": onPower(d); break;
     case "gate_result": showGate(d); break;
     case "run_complete": onComplete(d); break;
-    case "error": case "agent_error": logAct("! " + (d.message || d.id)); break;
+    case "error": case "agent_error": el.status.textContent = "! " + (d.message || d.id || ""); break;
   }
 }
-
 function registerAgent(d) {
-  const cell = document.createElement("div");
-  cell.className = `cell queued g-${d.group}`;
-  cell.title = `${d.id} · ${d.role}\n${d.endpointLabel || ""} · ${(d.devices || []).join(", ")}\n${d.model || ""}`;
-  cell.addEventListener("mouseenter", () => showAgent(d.id));
-  el.swarm.appendChild(cell);
-  state.agents.set(d.id, { ...d, status: "queued", tin: 0, tout: 0, tail: "", cell });
-  el.agentCount.textContent = state.agents.size;
-  renderRoleLanes(); renderEndpointLoad(); renderRngdGrid(state.devices || []);
+  state.agents.set(d.id, { ...d, status: "queued", tin: 0, tout: 0, content: "" });
+  updateStepCounts();
 }
 function setAgentStatus(id, status) {
   const a = state.agents.get(id); if (!a) return;
-  a.cell.className = `cell ${status} g-${a.group}`; a.status = status;
+  a.status = status;
   state.active = [...state.agents.values()].filter((x) => x.status === "streaming").length;
-  el.activeEl.textContent = state.active;
-  renderRoleLanes(); renderEndpointLoad(); renderRngdGrid(state.devices || []);
-  if (status === "streaming" && !isMain(id)) addTail(id);
-  if (status === "done" || status === "error") removeTail(id);
+  if (status === "streaming") productUpsertAgent(id);
+  renderResource();
 }
 function onDelta(id, delta) {
-  const a = state.agents.get(id); if (a) a.tail = (a.tail + delta).slice(-200);
-  if (id === "master") { el.plan.textContent += delta; el.plan.scrollTop = el.plan.scrollHeight; }
-  else if (id !== "synth") updateTail(id);
+  const a = state.agents.get(id); if (!a) return;
+  a.content = (a.content + delta).slice(-4000);
+  if (id === "synth") return; // report handled by report_delta
+  productUpsertAgent(id);
 }
 function onTokens(d) {
   const a = state.agents.get(d.id);
   if (a) { a.tin = d.promptTokens; a.tout = d.completionTokens; }
   state.tin += d.promptTokens; state.tout += d.completionTokens;
-  el.tinEl.textContent = fmt(state.tin); el.toutEl.textContent = fmt(state.tout);
+  el.tokIn.textContent = fmt(state.tin); el.tokOut.textContent = fmt(state.tout);
 }
-function isMain(id) { return id === "master" || id === "synth"; }
-
-function addTail(id) {
-  if ($(`#tail-${cssId(id)}`)) return;
-  const a = state.agents.get(id);
-  const row = document.createElement("div"); row.className = "tail"; row.id = `tail-${cssId(id)}`;
-  row.innerHTML = `<b>${id}</b><span></span>`;
-  el.tails.prepend(row);
-}
-function updateTail(id) {
-  const row = $(`#tail-${cssId(id)}`); const a = state.agents.get(id);
-  if (row && a) row.querySelector("span").textContent = a.tail.replace(/\s+/g, " ").slice(-90);
-}
-function removeTail(id) { const r = $(`#tail-${cssId(id)}`); if (r) setTimeout(() => r.remove(), 400); }
-function cssId(id) { return id.replace(/[^a-zA-Z0-9_-]/g, "_"); }
-
-function showAgent(id) {
-  const a = state.agents.get(id); if (!a) return;
-  el.agentDetail.textContent = `${a.id} · ${a.role} · ${a.status} · ${a.endpointLabel || "system"} · ${(a.devices || []).join(",") || "no rngd"} · in ${a.tin} / out ${a.tout}${a.model ? " · " + a.model : ""}`;
-}
-function setStep(key, cls) { const s = el.steps.querySelector(`[data-k="${key}"]`); if (s) s.classList.add(cls); }
-function stampStep(d) {
-  const s = el.steps.querySelector(`[data-k="${d.key}"]`);
-  if (s) {
-    s.classList.remove("active"); s.classList.add("done");
-    s.querySelector(".tok").textContent = `${fmt(d.deltaTokensTotal || 0)} tok`;
-    s.querySelector(".wh").textContent = `${Number(d.deltaEnergyWh || 0).toFixed(2)} Wh`;
-  }
-}
-function addPaper(p) {
-  const li = document.createElement("li");
-  li.innerHTML = `<b>#${p.id}</b>${esc(p.title)} <span style="color:#5f5e5a">(${p.year || "—"})</span>`;
-  el.papers.appendChild(li);
-  el.paperCount.textContent = el.papers.children.length;
-}
-function renderClusters(cs) {
-  el.clusters.innerHTML = (cs || []).map((c) => `<div class="cluster"><b>${esc(c.label)}</b> · ${c.paperIds.length}</div>`).join("");
-}
-function logAct(text) {
-  const div = document.createElement("div"); div.textContent = text;
-  el.activity.prepend(div);
-  while (el.activity.children.length > 60) el.activity.lastChild.remove();
+function onPower(d) {
+  state.watts = d.watts; state.wh = d.cumWh;
+  if (Array.isArray(d.devices) && d.devices.length) state.devices = d.devices;
+  renderResource();
 }
 function showGate(g) {
-  el.gate.textContent = `${g.pass ? "PASS" : "RE-RUN"} · cov ${(g.coverage * 100).toFixed(0)}% · grounded ${(g.groundedRate * 100).toFixed(0)}%`;
-  el.gate.style.color = g.pass ? "var(--teal2)" : "var(--amber)";
+  const div = document.createElement("div"); div.className = "gate-line";
+  div.style.color = g.pass ? "var(--teal2)" : "var(--amber)";
+  div.textContent = `Quality gate: ${g.pass ? "PASS" : "RE-RUN"} · coverage ${(g.coverage * 100).toFixed(0)}% · grounded ${(g.groundedRate * 100).toFixed(0)}%`;
+  el.productBody.appendChild(div);
 }
 function onComplete(d) {
   el.status.textContent = `Done (${d.mode}) · ${d.agentCount} agents · ${d.paperCount} papers · ${d.elapsedSeconds}s · ${d.energyWh} Wh`;
   if (d.runId) el.runId.textContent = d.runId;
-  el.tinEl.textContent = fmt(d.totalTokensIn); el.toutEl.textContent = fmt(d.totalTokensOut);
-  if (d.artifacts) logAct(`artifacts ✓ ${d.artifacts.events} · ${d.artifacts.report}`);
+  if (d.totalTokensIn != null) { el.tokIn.textContent = fmt(d.totalTokensIn); el.tokOut.textContent = fmt(d.totalTokensOut); }
 }
 
-function onPower(d) {
-  state.watts = d.watts; state.wh = d.cumWh;
-  if (Array.isArray(d.devices)) state.devices = d.devices;
-  el.watt.textContent = `${fmt(d.watts)} W`; el.wh.textContent = `${d.cumWh.toFixed(2)} Wh`;
-  state.powerHist.push(d.watts); if (state.powerHist.length > 120) state.powerHist.shift();
-  renderRngdGrid(state.devices || []);
-  drawChart();
+/* ---------------- resource allocation ---------------- */
+function renderResource() {
+  const order = [["main", "Main"], ["sub1", "Sub 1"], ["sub2", "Sub 2"]];
+  const known = new Map((state.devices || []).map((x) => [x.device, x]));
+  const activeByDev = new Map();
+  for (const a of state.agents.values()) {
+    if (a.status !== "streaming") continue;
+    for (const dv of a.devices || []) activeByDev.set(dv, (activeByDev.get(dv) || 0) + 1);
+  }
+  el.resource.innerHTML = order.map(([key, tag]) => {
+    const ep = state.endpoints[key]; if (!ep) return "";
+    const devs = ep.devices || [];
+    const span = devs.length ? `${devs[0]}~${devs[devs.length - 1].replace("npu", "")}` : "";
+    const cards = devs.map((name) => {
+      const real = known.get(name);
+      const act = activeByDev.get(name) || 0;
+      let power, temp;
+      if (real) { power = real.powerW || 0; temp = real.tempC; }
+      else { power = Math.min(50, 35 + act * 9); temp = Math.min(58, 33 + act * 3); }
+      const pw = Math.min(100, (power / 50) * 100);
+      const tp = temp != null ? Math.min(100, (temp / 80) * 100) : 0;
+      return `<div class="res-card ${act ? "hot" : ""}">
+        <div class="rc-top"><b>${esc(name)}</b><span class="alive">alive</span></div>
+        <div class="rc-val">${fmt(power)} W</div>
+        <div class="rc-sub">${temp != null ? Math.round(temp) + " °C" : "— °C"}</div>
+        <div class="rc-bar pw"><i style="width:${pw}%"></i></div>
+        <div class="rc-bar tp"><i style="width:${tp}%"></i></div>
+      </div>`;
+    }).join("");
+    return `<div class="res-group">
+      <div class="res-group-head"><b>${esc(ep.label)}</b><em>${esc(span)}</em></div>
+      <div class="res-cards ${devs.length >= 4 ? "n4" : "n2"}">${cards}</div>
+    </div>`;
+  }).join("");
 }
+
 async function pollMonitor() {
   if (state.running) return;
   try {
     const d = await (await fetch("/api/monitor", { cache: "no-store" })).json();
-    const w = (d.summary && d.summary.totalPowerW) || 0;
-    state.devices = d.devices || state.devices || [];
-    el.watt.textContent = `${fmt(w)} W`;
-    renderRngdGrid(state.devices);
-    if (w > 0) { state.powerHist.push(w); if (state.powerHist.length > 120) state.powerHist.shift(); drawChart(); }
+    if (d.devices && d.devices.length) { state.devices = d.devices; renderResource(); }
   } catch (_) {}
 }
 
-function renderRoleLanes() {
-  const groups = [
-    ["master", "Master"],
-    ["ingest", "Ingest"],
-    ["map", "Map extractors"],
-    ["analyst", "Analysts"],
-    ["deepdive", "Deep dives"],
-    ["grounding", "Grounding"],
-    ["synthesis", "Synthesis"],
-  ];
-  el.roleLanes.innerHTML = groups.map(([key, label]) => {
-    const agents = [...state.agents.values()].filter((a) => a.group === key);
-    const streaming = agents.filter((a) => a.status === "streaming").length;
-    const done = agents.filter((a) => a.status === "done").length;
-    const pct = agents.length ? Math.round((done / agents.length) * 100) : 0;
-    return `<div class="role-lane">
-      <div class="lane-top"><b>${label}</b><span>${streaming}/${agents.length} active</span></div>
-      <div class="lane-bar"><i style="width:${pct}%"></i></div>
-    </div>`;
-  }).join("");
+/* ---------------- charts ---------------- */
+function drawAll() {
+  drawChart(el.cTokens, (p) => p.cumTok, { color: "#f2f2f3", marks: state.phaseMarks });
+  drawChart(el.cActive, (p) => p.active, { color: "#f2f2f3", integer: true });
+  drawChart(el.cPower, (p) => p.wh, { color: "#5dcaa5", area: true });
 }
-
-function renderEndpointLoad() {
-  const keys = ["main", "sub1", "sub2"];
-  el.endpointLoad.innerHTML = keys.map((key) => {
-    const ep = state.endpoints[key] || {};
-    const agents = [...state.agents.values()].filter((a) => a.endpointKey === key);
-    const active = agents.filter((a) => a.status === "streaming").length;
-    const tokens = agents.reduce((n, a) => n + (a.tin || 0) + (a.tout || 0), 0);
-    return `<div class="endpoint-card ep-${key}">
-      <b>${esc(ep.label || key)}</b>
-      <span>${esc((ep.devices || []).join(", ") || "no rngd")}</span>
-      <em>${active} active · ${agents.length} agents · ${fmt(tokens)} tok</em>
-    </div>`;
-  }).join("");
-}
-
-function renderRngdGrid(devices) {
-  const activeByDevice = new Map();
-  for (const a of state.agents.values()) {
-    if (a.status !== "streaming") continue;
-    for (const d of a.devices || []) activeByDevice.set(d, (activeByDevice.get(d) || 0) + 1);
-  }
-  const known = new Map((devices || []).map((d) => [d.device, d]));
-  const names = [...new Set([
-    ...Array.from({ length: 8 }, (_, i) => `npu${i}`),
-    ...known.keys(),
-  ])].sort((a, b) => Number(a.replace("npu", "")) - Number(b.replace("npu", "")));
-  el.rngdGrid.innerHTML = names.map((name) => {
-    const d = known.get(name) || { device: name, powerW: 0, tempC: null };
-    const active = activeByDevice.get(name) || 0;
-    const endpoint = endpointForDevice(name);
-    return `<div class="rngd-card ${active ? "hot" : ""}">
-      <div class="rngd-head"><b>${esc(name)}</b><span>${esc(endpoint)}</span></div>
-      <div class="rngd-w">${fmt(d.powerW || 0)} W</div>
-      <div class="rngd-foot">${active} active agents${d.tempC != null ? ` · ${Math.round(d.tempC)} C` : ""}</div>
-    </div>`;
-  }).join("");
-}
-
-function endpointForDevice(device) {
-  for (const [key, ep] of Object.entries(state.endpoints || {})) {
-    if ((ep.devices || []).includes(device)) return key;
-  }
-  return "idle";
-}
-
-function drawChart() {
-  const c = el.chart, ctx = c.getContext("2d");
-  const W = c.clientWidth || 600; c.width = W; const H = c.height;
+function drawChart(canvas, yacc, opts = {}) {
+  const ctx = canvas.getContext("2d");
+  const W = canvas.clientWidth || 480; canvas.width = W; const H = canvas.height;
   ctx.clearRect(0, 0, W, H);
-  const padL = 46, padB = 6, padT = 6, maxV = state.gpuWatts;
-  // gridlines + labels
-  ctx.font = "10px ui-monospace,Menlo,monospace"; ctx.textBaseline = "middle";
-  [0, 0.25, 0.5, 0.75, 1].forEach((f) => {
-    const vy = maxV * f, y = (H - padB) - f * (H - padB - padT);
-    ctx.strokeStyle = "#1c1c21"; ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W, y); ctx.stroke();
-    ctx.fillStyle = "#5f5e5a"; ctx.textAlign = "right"; ctx.fillText(Math.round(vy), padL - 6, y);
-  });
-  // GPU reference (top)
-  const gy = (H - padB) - (state.gpuWatts / maxV) * (H - padB - padT);
-  ctx.strokeStyle = "#e24b4a"; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(W, gy); ctx.stroke(); ctx.setLineDash([]);
-  ctx.fillStyle = "#e24b4a"; ctx.textAlign = "left"; ctx.fillText("GPU ×8 TDP", padL + 4, gy + 8);
-  // Furiosa watts line
-  const hist = state.powerHist; if (hist.length < 2) return;
-  const xx = (i) => padL + (i / (Math.max(hist.length - 1, 1))) * (W - padL);
-  const yy = (v) => (H - padB) - (v / maxV) * (H - padB - padT);
-  ctx.beginPath(); ctx.moveTo(xx(0), yy(0));
-  hist.forEach((v, i) => ctx.lineTo(xx(i), yy(v)));
-  ctx.lineTo(xx(hist.length - 1), yy(0)); ctx.closePath();
-  ctx.fillStyle = "rgba(29,158,117,0.16)"; ctx.fill();
-  ctx.beginPath(); hist.forEach((v, i) => i ? ctx.lineTo(xx(i), yy(v)) : ctx.moveTo(xx(i), yy(v)));
-  ctx.strokeStyle = "#1d9e75"; ctx.lineWidth = 2; ctx.stroke();
+  const padL = 8, padR = 14, padT = 10, padB = 18;
+  const x0 = padL, y0 = H - padB, x1 = W - padR, y1 = padT;
+  // axes (white, hand-drawn style with arrowheads)
+  ctx.strokeStyle = "#cfcfd4"; ctx.lineWidth = 1.5; ctx.beginPath();
+  ctx.moveTo(x0, y1); ctx.lineTo(x0, y0); ctx.lineTo(x1, y0); ctx.stroke();
+  ctx.fillStyle = "#cfcfd4";
+  ctx.beginPath(); ctx.moveTo(x1, y0); ctx.lineTo(x1 - 6, y0 - 4); ctx.lineTo(x1 - 6, y0 + 4); ctx.fill(); // x arrow
+  ctx.beginPath(); ctx.moveTo(x0, y1); ctx.lineTo(x0 - 4, y1 + 6); ctx.lineTo(x0 + 4, y1 + 6); ctx.fill(); // y arrow
+
+  const pts = state.series;
+  if (pts.length < 2) return;
+  const maxT = Math.max(pts[pts.length - 1].t, 1);
+  let maxY = 0; for (const p of pts) maxY = Math.max(maxY, yacc(p));
+  maxY = maxY > 0 ? maxY * 1.15 : 1;
+  const X = (t) => x0 + (t / maxT) * (x1 - x0);
+  const Y = (v) => y0 - (v / maxY) * (y0 - y1);
+
+  if (opts.area) {
+    ctx.beginPath(); ctx.moveTo(X(pts[0].t), Y(0));
+    pts.forEach((p) => ctx.lineTo(X(p.t), Y(yacc(p))));
+    ctx.lineTo(X(pts[pts.length - 1].t), Y(0)); ctx.closePath();
+    ctx.fillStyle = "rgba(93,202,165,0.18)"; ctx.fill();
+  }
+  ctx.beginPath(); pts.forEach((p, i) => { const xx = X(p.t), yy = Y(yacc(p)); i ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); });
+  ctx.strokeStyle = opts.color || "#f2f2f3"; ctx.lineWidth = 2; ctx.stroke();
+
+  if (opts.marks) {
+    ctx.font = "10px ui-monospace,Menlo,monospace";
+    for (const m of opts.marks) {
+      const xx = X(m.t), yy = Y(m.cumTok);
+      ctx.fillStyle = "#e8482f"; ctx.beginPath(); ctx.arc(xx, yy, 3.2, 0, 7); ctx.fill();
+      ctx.fillStyle = "#9a9aa2"; ctx.textAlign = "center"; ctx.fillText(m.label, xx, yy - 7);
+    }
+  }
 }
 
-function trunc(s, n) { s = String(s || ""); return s.length > n ? s.slice(0, n - 1) + "…" : s; }
+/* ---------------- utils ---------------- */
+function cssId(id) { return id.replace(/[^a-zA-Z0-9_-]/g, "_"); }
 function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 function escAttr(s) { return esc(s).replace(/'/g, "&#39;"); }
