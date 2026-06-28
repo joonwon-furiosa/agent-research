@@ -1,0 +1,18 @@
+{
+  "key": "3efa0c803cd2",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "50833b96dcce",
+  "text": "{\n  \"problem\": \"Optimizing systems for efficient LLM inference\",\n  \"method\": \"Queueing fundamentals and fluid-limit framework for multi-class batched processing networks\",\n  \"datasets\": \"Real-world systems\",\n  \"metrics\": \"Throughput\",\n  \"results\": \"Orca and Sarathi-Serve are throughput-optimal\",\n  \"limitations\": \"Batch size limits and cyclic routing topologies\",\n  \"hardware\": \"Not specified\",\n  \"findings\": [\n    {\"metric\": \"Not specified\", \"value\": \"Not specified\", \"unit\": \"\"},\n    {\"metric\": \"Not specified\", \"value\": \"Not specified\", \"unit\": \"\"},\n    {\"metric\": \"Not specified\", \"value\": \"Not specified\", \"unit\": \"\"},\n    {\"metric\": \"Not specified\", \"value\": \"Not specified\", \"unit\": \"\"},\n    {\"metric\": \"Not specified\", \"value\": \"Not specified\", \"unit\": \"\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 447,
+    "completionTokens": 197
+  }
+}

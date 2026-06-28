@@ -1,0 +1,18 @@
+{
+  "key": "ba4a03b003e3",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 800,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "a314a47c6be2",
+  "text": "<think>\n\n</think>\n\nSpeculative decoding aims to accelerate LLM inference by predicting future tokens and verifying them in parallel. **SpecInfer** [2] achieves 1.5–2.8x speedup in distributed inference and 2.6–3.5x in offloading-based inference through tree-based speculative inference and verification. **Staged Speculative Decoding** [6] reduces single-batch decoding latency by 3.16x using a tree-structured speculative batch. **Medusa** [22] offers 2.2x and 2.3–3.6x speedups via multiple decoding heads. **Lookahead decoding** [25] achieves 1.8x speedup on MT-bench and 4x with strong GPU scaling. **SPACE** [29] provides 2.7–4.0x inference speedup. **RSD** [30] achieves 1.83 tokens/s and 1.83 FLOPs. **QSpec** [71] reports 1.64–1.55x speedup. **PMPD** [73] offers 1.4–12.2x speedup and 3.8–8.0x throughput gain. **FastMTP** [146] achieves 2.03x speedup. **CAS-Spec** [155] and **SpecEdge** [122] show 1.91x cost efficiency and 2.22x server throughput. **HAMburger** [126] provides up to 2x TPS and KV cache reduction. **QuickSilver** [132] reduces FLOPs by 39.6% with minimal perplexity degradation. **DART** [167] achieves 2.03–3.44x speedup. **SVD Contextual Sparsity Predictors** [175] reduce decoding time by 1.8x. **TokenStack** [185] offers 1.62x token throughput. **GELATO** [187] improves token throughput by 64.98% and reduces energy by 47.47%. **Lever** [191] achieves 1.50x latency reduction over conventional speculative decoding. **SpecExec** [49] delivers 4–6 tokens/s with 4-bit quantization. **QSpec** [71] and **PMPD** [73] show the strongest results, with PMPD achieving up to 12.2x speedup. The main disagreement lies in the effectiveness of different decoding strategies, with some methods like **Lookahead decoding** [25] and **Medusa** [22] showing varying performance across benchmarks.",
+  "usage": {
+    "promptTokens": 4774,
+    "completionTokens": 599
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "ceaf14760d8f",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "827e45376717",
+  "text": "{\n  \"problem\": \"Quantization-Friendly LLMs\",\n  \"method\": \"SmoothRot\",\n  \"datasets\": \"popular LLMs (LLaMA2 7B, LLaMA3.1 8B, and Mistral 7B)\",\n  \"metrics\": \"quantization accuracy, performance gap\",\n  \"results\": \"10-30%\",\n  \"limitations\": \"\",\n  \"hardware\": \"\",\n  \"findings\": [\n    {\"metric\": \"performance gap\", \"value\": \"10-30\", \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 363,
+    "completionTokens": 119
+  }
+}

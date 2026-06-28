@@ -1,0 +1,18 @@
+{
+  "key": "ddf669b9195e",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "4cb6680e3deb",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Inference-time sparsification of large language models (LLMs) on resource-constrained devices, with unreliable prompt-only signals for FFN neuron importance estimation.\",\n  \"method\": \"GLASS: a plug-and-play, training-free framework that aggregates local prompt-specific activations and a global model-intrinsic prior via rank aggregation.\",\n  \"datasets\": \"A diverse set of open-source LLMs.\",\n  \"metrics\": \"Perplexity, KL divergence, decoding speedup.\",\n  \"results\": \"Substantial improvements over prior training-free baselines in short-prompt, long-generation scenarios.\",\n  \"limitations\": \"No explicit limitations mentioned in the abstract.\",\n  \"hardware\": \"Not specified in the abstract.\",\n  \"findings\": [\n    {\"metric\": \"perplexity\", \"value\": \"45.10%\", \"unit\": \"%\"},\n    {\"metric\": \"KL divergence\", \"value\": \"25.73%\", \"unit\": \"%\"},\n    {\"metric\": \"decoding speedup\", \"value\": \"significant\", \"unit\": \"not specified\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 447,
+    "completionTokens": 233
+  }
+}

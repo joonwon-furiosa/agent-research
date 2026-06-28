@@ -1,0 +1,18 @@
+{
+  "key": "ae5e6974d6cc",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "42b7de7adb79",
+  "text": "{\n  \"problem\": \"KV cache quantization issues in LLM inference\",\n  \"method\": \"KVTuner framework for layer-wise KV quantization\",\n  \"datasets\": \"mathematical reasoning tasks\",\n  \"metrics\": \"inference throughput, latency, losslessness\",\n  \"results\": {\n    \"3.25-bit mixed precision KV cache quantization\",\n    \"4.0-bit for sensitive models\",\n    \"21.25% improvement in inference throughput\"\n  },\n  \"limitations\": \"high overhead of online fine-grained decision-making, low flexibility to different LLMs and constraints\",\n  \"hardware\": \"KV cache, transformer attention patterns\",\n  \"findings\": [\n    {\"metric\": \"3.25-bit\", \"value\": \"3.25\", \"unit\": \"bit\"},\n    {\"metric\": \"4.0-bit\", \"value\": \"4.0\", \"unit\": \"bit\"},\n    {\"metric\": \"21.25%\", \"value\": \"21.25\", \"unit\": \"%\"},\n    [],\n    []\n  ]\n}",
+  "usage": {
+    "promptTokens": 519,
+    "completionTokens": 219
+  }
+}

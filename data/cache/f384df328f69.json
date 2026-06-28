@@ -1,0 +1,18 @@
+{
+  "key": "f384df328f69",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "5eb13f479131",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Existing PTQ methods require FP operations during inference, including quantization, de-quantization, and non-linear operators, hindering deployment on edge and cloud devices.\",\n  \"method\": \"I-LLM, a novel integer-only fully-quantized PTQ framework for LLMs, including FSBR, DI-MatMul, and DI-ClippedSoftmax, DI-Exp, DI-Normalization.\",\n  \"datasets\": [],\n  \"metrics\": [\"Accuracy\", \"Speed\", \"Energy Efficiency\"],\n  \"results\": [\n    {\"metric\": \"Accuracy\", \"value\": \"Comparable to FP baseline\", \"unit\": \"\"},\n    {\"metric\": \"Speed\", \"value\": \"W4A4\", \"unit\": \"\"},\n    {\"metric\": \"Energy Efficiency\", \"value\": \"Negligible loss of accuracy\", \"unit\": \"\"}\n  ],\n  \"limitations\": \"The paper does not explicitly mention limitations in the provided text.\",\n  \"hardware\": [],\n  \"findings\": [\n    {\"metric\": \"Accuracy\", \"value\": \"Comparable to FP baseline\", \"unit\": \"\"},\n    {\"metric\": \"Speed\", \"value\": \"W4A4\", \"unit\": \"\"},\n    {\"metric\": \"Energy Efficiency\", \"value\": \"Negligible loss of accuracy\", \"unit\": \"\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 553,
+    "completionTokens": 279
+  }
+}

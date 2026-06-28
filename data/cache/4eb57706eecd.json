@@ -1,0 +1,18 @@
+{
+  "key": "4eb57706eecd",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "d5adef52067d",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"High memory consumption and inference costs of large language models (LLMs) when deployed on consumer-grade GPUs or personal devices.\",\n  \"method\": \"NeUQI, a method that efficiently determines near-optimal initialization for uniform quantization by simplifying the joint optimization of the scale and zero-point.\",\n  \"datasets\": [\"LLaMA\", \"Qwen\"],\n  \"metrics\": [\"model performance\", \"decoding latency\", \"memory footprint\"],\n  \"results\": \"NeUQI consistently outperforms existing methods in experiments with the LLaMA and Qwen families on various settings and tasks. When combined with a lightweight distillation strategy, NeUQI even achieves superior performance to PV-tuning.\",\n  \"limitations\": \"The initialization of quantization parameters remains underexplored and still relies on the conventional Min-Max formula.\",\n  \"hardware\": \"Consumer-grade GPUs or personal devices such as laptops.\",\n  \"findings\": [\n    {\"metric\": \"model performance\", \"value\": \"superior\", \"unit\": \"\"},\n    {\"metric\": \"decoding latency\", \"value\": \"reduced\", \"unit\": \"\"},\n    {\"metric\": \"memory footprint\", \"value\": \"reduced\", \"unit\": \"\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 473,
+    "completionTokens": 263
+  }
+}

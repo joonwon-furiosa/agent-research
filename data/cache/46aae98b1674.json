@@ -1,0 +1,18 @@
+{
+  "key": "46aae98b1674",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "b9eec11b8d1b",
+  "text": "{\n  \"problem\": \"Accurate sub-8-bit quantization for both weights and activations without relying on quantization-aware training\",\n  \"method\": \"Block Clustered Quantization (BCQ)\",\n  \"datasets\": \"several LLMs and downstream tasks\",\n  \"metrics\": \"inference accuracy\",\n  \"results\": \"<1% loss\",\n  \"limitations\": \"\",\n  \"hardware\": \"\",\n  \"findings\": [\n    {\"metric\": \"loss\", \"value\": \"<1\", \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 467,
+    "completionTokens": 111
+  }
+}

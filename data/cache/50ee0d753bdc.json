@@ -1,0 +1,18 @@
+{
+  "key": "50ee0d753bdc",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "9f3cbd49415b",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Substantial memory bandwidth and capacity demands constrain LLM inference efficiency.\",\n  \"method\": \"Enhancing on-chip memory controller with lossless block compression (e.g., LZ4 and ZSTD) of model weights and key-value (KV) cache, and enabling memory bandwidth and energy consumption to scale with context-dependent dynamic quantization.\",\n  \"datasets\": [],\n  \"metrics\": [\n    \"memory footprint reduction for model weights\",\n    \"memory footprint reduction for KV cache\",\n    \"throughput\",\n    \"area overhead\"\n  ],\n  \"results\": {\n    \"memory footprint reduction for model weights\": \"25.2%\",\n    \"memory footprint reduction for KV cache\": \"46.9%\",\n    \"throughput\": \"8 TB/s\",\n    \"area overhead\": \"under 3.8 mm²\"\n  },\n  \"limitations\": [],\n  \"hardware\": \"4 GHz and 32 lanes (7 nm)\",\n  \"findings\": [\n    {\"metric\": \"memory footprint reduction for model weights\", \"value\": \"25.2%\", \"unit\": \"%\"},\n    {\"metric\": \"memory footprint reduction for KV cache\", \"value\": \"46.9%\", \"unit\": \"%\"},\n    {\"metric\": \"throughput\", \"value\": \"8\", \"unit\": \"TB/s\"},\n    {\"metric\": \"area overhead\", \"value\": \"under 3.8\", \"unit\": \"mm²\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 494,
+    "completionTokens": 307
+  }
+}

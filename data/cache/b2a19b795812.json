@@ -1,0 +1,18 @@
+{
+  "key": "b2a19b795812",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 800,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "07be0d04b526",
+  "text": "Memory Optimization for Efficient LLM Inference on NPUs:\n\nSeveral papers have proposed methods to optimize memory usage and improve inference efficiency for Large Language Models (LLMs) on Neural Processing Units (NPUs). This deep dive compares the methods and results of these papers.\n\n**SpQR (2023)**: SpQR uses a Sparse-Quantized Representation (SpQR) to identify and isolate outlier weights causing large quantization errors, enabling near-lossless compression of LLMs with relative accuracy losses of less than 1% and a 15% speedup, while achieving more than 4x memory compression gain [#4].\n\n**SparQ Attention (2023)**: SparQ Attention increases inference throughput by reducing attention data transfers, achieving up to 8x savings in attention data transfers [#15].\n\n**Efficient LLM Inference Solution (2023)**: This paper simplifies the LLM decoder layer, segment KV cache policy, and customized Scaled-Dot-Product-Attention kernel, resulting in up to 7x lower token latency and 27x higher throughput [#19].\n\n**GEAR (2024)**: GEAR is an efficient KV cache compression framework that achieves up to 2.38x throughput improvement and 2.29x peak-memory size reduction, using 4-bit quantization [#37].\n\n**CHAI (2024)**: CHAI combines heads with high correlation for self-attention at runtime, reducing memory usage by up to 21.4% and latency by up to 1.73x, with a maximum accuracy deviation of 3.2% [#38].\n\n**Dynamic Memory Compression (2024)**: DMC achieves up to 7x throughput increase and 4x cache compression by retrofitting LLMs for accelerated inference [#39].\n\n**Kcache (2024)**: Kcache alleviates memory bottlenecks without training, resulting in a 40% improvement in throughput [#42].\n\n**Strongest Result**: SpQR achieves the strongest result, with near-lossless compression of LLMs and a 15% speedup, while achieving more than 4x memory compression gain.\n\n**Main Disagreement**: The main disagreement lies in the choice of optimization techniques. Some papers focus on quantization and compression, while others focus on attention mechanisms and cache optimization. A comprehensive comparison of these techniques is necessary to determine the most effective approach for efficient LLM inference on NPUs.",
+  "usage": {
+    "promptTokens": 823,
+    "completionTokens": 495
+  }
+}

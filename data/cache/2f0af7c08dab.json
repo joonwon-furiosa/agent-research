@@ -1,0 +1,18 @@
+{
+  "key": "2f0af7c08dab",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "b11fd19f0b24",
+  "text": "{\n  \"problem\": \"efficient LLM inference pipeline\",\n  \"method\": \"LLM-empowered sequence scheduling technique\",\n  \"datasets\": \"real-world instruction datasets\",\n  \"metrics\": \"inference throughput, effectiveness\",\n  \"results\": {\n    \"86%\": {\"metric\": \"improvement in inference throughput\", \"value\": 86, \"unit\": \"%\"}\n  },\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": [\n    {\"metric\": \"86%\", \"value\": 86, \"unit\": \"%\"},\n    {\"metric\": \"improvement\", \"value\": 1, \"unit\": \"\"},\n    {\"metric\": \"inference throughput\", \"value\": 1, \"unit\": \"\"},\n    {\"metric\": \"effectiveness\", \"value\": 1, \"unit\": \"\"},\n    {\"metric\": \"LLaMA-based model\", \"value\": 1, \"unit\": \"\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 388,
+    "completionTokens": 196
+  }
+}

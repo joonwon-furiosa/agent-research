@@ -1,0 +1,18 @@
+{
+  "key": "7a03463b3073",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 1024,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "8850685f53bd",
+  "text": "## Key findings\n* Efficient LLM inference on NPUs has seen significant advancements in recent years, with various techniques and optimizations being developed to improve speed, memory usage, and energy efficiency.\n* Quantization and mixed-precision techniques have become a cornerstone of LLM inference optimization, with various methods achieving speedups of up to 4.3x on NPUs.\n* Speculative decoding has emerged as a powerful method to accelerate inference, with some approaches achieving up to 3.16x reductions in decoding latency and 2.8x improvements in throughput.\n* Memory optimization techniques, such as KV cache compression and dynamic memory management, have shown promising results, with some methods reducing memory usage by up to 46.9% and improving throughput by up to 11.1x.\n* Hybrid and mixed-precision approaches, such as W4A8KV4 and FP6, offer a balance between performance and efficiency, achieving up to 2.65x normalized inference throughput.\n\n## Evidence & numbers\n* **Speedup**: 4.3x speedup for LLM inference on NPUs [#58]; 3.65x throughput with fine-grained quantization [#7]; 3.16x reduction in decoding latency with staged speculative decoding [#6]; 2.8x speedup with lossless speculative decoding [#156]; 2.65x normalized inference throughput with FP6-LLM [#23].\n* **Throughput**: 27x higher throughput with optimized decoder layers and segment KV cache policy [#19]; 1.33x end-to-end throughput with SARATHI [#8]; 11.1x throughput improvement with InstInfer [#133]; 8.8x effective throughput with Apt-Serve [#112].\n* **Accuracy**: <1% accuracy loss with SpQR [#4]; 24% accuracy improvement with MASE compiler [#5]; 2.5x throughput with Atom: Low-bit Quantization [#11]; 2.65x normalized inference throughput with FP6-LLM [#23].\n\n## Challenges\n* The trade-offs between accuracy, speed, and energy efficiency in LLM inference remain a significant challenge.\n* The impact of NPU architecture on LLM inference performance is still not well understood.\n* The need for more research on the effectiveness of different quantization and mixed-precision techniques.\n\n## Future directions\n* Further research is needed to develop more efficient and effective LLM inference techniques.\n* The development of new NPU architectures that are optimized for LLM inference is an important area of research.\n* The exploration of new quantization and mixed-precision techniques that can achieve better trade-offs between accuracy, speed, and energy efficiency.",
+  "usage": {
+    "promptTokens": 18471,
+    "completionTokens": 546
+  }
+}

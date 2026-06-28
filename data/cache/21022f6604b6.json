@@ -1,0 +1,18 @@
+{
+  "key": "21022f6604b6",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "9e8acca00ad3",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"High latency in Tensor Parallel LLM inference due to inter-accelerator communication.\",\n  \"method\": \"Fine-grained quantization techniques to compress selected activations.\",\n  \"datasets\": [],\n  \"metrics\": [\"time-to-first-token (TTFT)\"],\n  \"results\": \"Up to 2x reduction of time-to-first-token (TTFT) with negligible model performance degradation.\",\n  \"limitations\": [],\n  \"hardware\": \"Multiple hardware accelerators\",\n  \"findings\": [\n    {\"metric\": \"TTFT\", \"value\": \"2x\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 298,
+    "completionTokens": 133
+  }
+}

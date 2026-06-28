@@ -10,9 +10,9 @@
     "n": 1
   },
   "promptHash": "ccf7eb8799d2",
-  "text": "{\n  \"problem\": \"deploying LLMs in EC systems\",\n  \"method\": \"jointly optimizing layer placement and layer quantization\",\n  \"datasets\": [\"OPT-350 model\", \"SQuAD dataset\"],\n  \"metrics\": [\"inference delay\", \"model loss\", \"quantization ratio\"],\n  \"results\": {\n    \"quantization ratio\": \"12.75%\",\n    \"model loss\": \"preserved\"\n  },\n  \"limitations\": [],\n  \"hardware\": \"Edge Computing (EC) systems\",\n  \"findings\": [\n    {\"metric\": \"quantization ratio\", \"value\": 12.75, \"unit\": \"%\"},\n    {\"metric\": \"model loss\", \"value\": 0, \"unit\": \"\"}\n  ]\n}",
+  "text": "{\n  \"problem\": \"deploying LLMs in EC systems\",\n  \"method\": \"DILEMMA framework\",\n  \"datasets\": \"SQuAD\",\n  \"metrics\": \"inference delay, model loss, quantization ratio\",\n  \"results\": {\n    \"quantization ratio\": \"12.75%\",\n    \"model loss\": \"preserved\"\n  },\n  \"limitations\": \"limited capacity in EC servers\",\n  \"hardware\": \"EC systems\",\n  \"findings\": [\n    {\"metric\": \"quantization ratio\", \"value\": 12.75, \"unit\": \"%\"},\n    {\"metric\": \"model loss\", \"value\": \"preserved\", \"unit\": \"\"}\n  ]\n}",
   "usage": {
     "promptTokens": 411,
-    "completionTokens": 158
+    "completionTokens": 148
   }
 }

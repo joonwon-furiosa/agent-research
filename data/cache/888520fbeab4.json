@@ -1,0 +1,18 @@
+{
+  "key": "888520fbeab4",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "3c1df534c0c0",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Efficient edge inference for ternary LLMs\",\n  \"method\": \"Bitnet.cpp, an inference system optimized for BitNet b1.58 and ternary LLMs with a novel mpGEMM library, Ternary Lookup Table (TL), and Int2 with a Scale (I2_S)\",\n  \"datasets\": [],\n  \"metrics\": [\"speed\", \"inference time\"],\n  \"results\": {\n    \"speed\": \"6.25x\",\n    \"speed\": \"2.32x\"\n  },\n  \"limitations\": \"Research and practical applications focusing on efficient edge inference for ternary LLMs remain scarce\",\n  \"hardware\": \"Edge devices\",\n  \"findings\": [\n    {\"metric\": \"speed\", \"value\": \"6.25x\", \"unit\": \"x\"},\n    {\"metric\": \"speed\", \"value\": \"2.32x\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 488,
+    "completionTokens": 209
+  }
+}

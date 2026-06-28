@@ -1,0 +1,18 @@
+{
+  "key": "1640c4f54455",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "ec1e7121ff26",
+  "text": "{\n  \"problem\": \"Evaluating the Correctness of Inference Patterns Used by LLMs for Judgment\",\n  \"method\": \"Analyzing inference patterns used by Large Language Models (LLMs) for judgment\",\n  \"datasets\": \"Legal LLMs\",\n  \"metrics\": \"Quantifying interactions between input phrases used by the LLM as primitive inference patterns\",\n  \"results\": \"A significant portion of the inference patterns used by the LLM for the legal judgment may represent misleading or irrelevant logic\",\n  \"limitations\": \"None mentioned\",\n  \"hardware\": \"None mentioned\",\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 377,
+    "completionTokens": 128
+  }
+}

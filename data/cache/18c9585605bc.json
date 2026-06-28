@@ -1,0 +1,18 @@
+{
+  "key": "18c9585605bc",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "674403612fe1",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Isolation of inference and finetuning on separate GPU clusters leads to resource waste and under-utilization of hardware.\",\n  \"method\": \"FlexLLM co-serves LLM inference and PEFT-based finetuning on shared GPUs by fusing computation at the token level, using static compilation optimizations like dependent parallelization and graph pruning, along with a novel token-level finetuning mechanism and hybrid token scheduler.\",\n  \"datasets\": [],\n  \"metrics\": [\"req/s\", \"finetuning throughput\", \"finetuning progress\"],\n  \"results\": [\n    {\"metric\": \"req/s\", \"value\": \"20\", \"unit\": \"req/s\"},\n    {\"metric\": \"finetuning throughput\", \"value\": \"1.9-4.8\\times\", \"unit\": \"x\"},\n    {\"metric\": \"finetuning throughput\", \"value\": \"2.5-6.8\\times\", \"unit\": \"x\"},\n    {\"metric\": \"finetuning progress\", \"value\": \"76%\", \"unit\": \"%\"}\n  ],\n  \"limitations\": \"The paper does not explicitly mention limitations.\",\n  \"hardware\": \"Shared GPUs\",\n  \"findings\": [\n    {\"metric\": \"req/s\", \"value\": \"20\", \"unit\": \"req/s\"},\n    {\"metric\": \"finetuning throughput\", \"value\": \"1.9-4.8\\times\", \"unit\": \"x\"},\n    {\"metric\": \"finetuning throughput\", \"value\": \"2.5-6.8\\times\", \"unit\": \"x\"},\n    {\"metric\": \"finetuning progress\", \"value\": \"76%\", \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 475,
+    "completionTokens": 364
+  }
+}

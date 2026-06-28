@@ -1,0 +1,18 @@
+{
+  "key": "6c85686358bc",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "9f2fa3d96add",
+  "text": "{\n  \"problem\": \"low GPU utilization due to memory-bound nature and insufficient batching in dynamic workloads\",\n  \"method\": \"co-locating parameter-efficient finetuning (PEFT) tasks with LLM decode instances\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": {\n    \"finetune throughput\": \"46.2% (up to 92.0%)\"\n  },\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": [\n    {\"metric\": \"finetune throughput\", \"value\": 46.2, \"unit\": \"%\"},\n    {\"metric\": \"finetune throughput\", \"value\": 92.0, \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 450,
+    "completionTokens": 151
+  }
+}

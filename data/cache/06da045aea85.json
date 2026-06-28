@@ -1,0 +1,18 @@
+{
+  "key": "06da045aea85",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 1024,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "e0869a1f7ab2",
+  "text": "<think>\n\n</think>\n\n## Key findings\n- Efficient LLM inference on NPUs has seen significant advancements, with a growing number of techniques and optimizations achieving up to 4.3x speedup [#58].\n- Quantization and mixed-precision techniques, such as W4A8KV4 and FP6, have become a cornerstone of LLM inference optimization, with some methods achieving up to 3.65x throughput [#7] and 2.65x normalized inference throughput [#23].\n- Speculative decoding has emerged as a powerful method to accelerate inference, with some approaches achieving up to 3.16x reduction in decoding latency and 2.8x improvements in throughput [#6].\n- Memory optimization techniques, such as KV cache compression and dynamic memory management, have shown promising results, with some methods reducing memory usage by up to 46.9% and improving throughput by up to 11.1x [#106].\n- Edge and mobile inference solutions, such as Bitnet.cpp and TerEffic, demonstrate high efficiency with speedups up to 6.25x and 455 tokens/s/W [#100], [#102].\n\n## Evidence & numbers\n- **Speedup**: 4.3x speedup for LLM inference on NPUs [#58]; 3.65x throughput with fine-grained quantization [#7]; 3.16x reduction in decoding latency with staged speculative decoding [#6]; 2.8x speedup with lossless speculative decoding [#156]; 2.65x normalized inference throughput with FP6-LLM [#23].\n- **Throughput**: 27x higher throughput with optimized decoder layers and segment KV cache policy [#19]; 11.1x throughput improvement with InstInfer [#133]; 8.8x effective throughput with Apt-Serve [#112]; 2.65x normalized inference throughput with FP6-LLM [#23]; 1.33x end-to-end throughput with SARATHI [#8].\n- **Accuracy**: <1% accuracy loss with SpQR and 4-bit quantization [#4]; <1% performance drop with AdaInfer [#35]; 1.7% drop in Japanese with quantization [#54]; 10.15 to 9.12 perplexity with DecDEC [#85].\n- **Memory**: 46.9% memory footprint reduction for KV cache with compression-aware memory controller [#106]; 25.2% memory footprint reduction for model weights with compression-aware memory controller [#106]; 4.2 bits with low-bit communication for tensor parallel inference [#79].\n- **Energy**: 73% energy reduction with proper inference optimizations [#116]; 36.3% energy reduction with VoltanaLLM [#143]; 30-47% per-token energy with TokenStack [#185].\n\n## Confidence\nHigh - The findings are supported by a wide range of empirical results and concrete metrics from multiple studies, covering various aspects of LLM inference efficiency on NPUs.\n\n## Open questions\n- How do different quantization methods affect the accuracy and performance of LLMs in real-world applications?\n- What are the long-term implications of using speculative decoding and other inference acceleration techniques on model reliability and security?\n- How can we further optimize memory usage and reduce energy consumption in LLM inference on NPUs while maintaining high throughput and accuracy?",
+  "usage": {
+    "promptTokens": 19347,
+    "completionTokens": 736
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "1cd9ee44d644",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "6826a3deb170",
+  "text": "{\n  \"problem\": \"efficient LLM inference on CPUs\",\n  \"method\": \"SAIL (SRAM-Accelerated Inference of LLMs)\",\n  \"datasets\": \"modified gem5 simulator\",\n  \"metrics\": \"speedup, cost efficiency, tokens per dollar\",\n  \"results\": {\n    \"speedup\": \"up to 10.7x\",\n    \"cost efficiency\": \"up to 7.04x\",\n    \"tokens per dollar\": \"up to 19.9x\"\n  },\n  \"limitations\": \"none mentioned\",\n  \"hardware\": \"ARM Neoverse-N1 CPU, NVIDIA V100 GPU\",\n  \"findings\": [\n    {\"metric\": \"speedup\", \"value\": \"10.7\", \"unit\": \"x\"},\n    {\"metric\": \"cost efficiency\", \"value\": \"7.04\", \"unit\": \"x\"},\n    {\"metric\": \"tokens per dollar\", \"value\": \"19.9\", \"unit\": \"x\"},\n    {\"metric\": \"reduction in computation cycles\", \"value\": \"13.8\", \"unit\": \"%\"},\n    {\"metric\": \"hardware overhead\", \"value\": \"2\", \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 557,
+    "completionTokens": 255
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "f24e3e1fb27c",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "88f3ba53b299",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Efficiently serving large language model (LLM) inference tasks with challenges in request routing due to input dependency, cross-request coupling, and nonlinear latency responses.\",\n  \"method\": \"Lodestar, a novel learning-based request routing system that uses an online reward predictor to route inference requests to maximize reward (e.g., minimizing TTFT).\",\n  \"datasets\": [],\n  \"metrics\": [\n    \"average TTFT\",\n    \"P99 TTFT\",\n    \"homogeneous clusters\",\n    \"heterogeneous clusters\"\n  ],\n  \"results\": {\n    \"average TTFT\": \"1.41x lower\",\n    \"P99 TTFT\": \"1.47x lower\",\n    \"homogeneous clusters\": \"2.15x/1.86x\",\n    \"heterogeneous clusters\": \"4.38x/4.42x\"\n  },\n  \"limitations\": \"The paper does not explicitly mention limitations.\",\n  \"hardware\": \"Public cloud GPU cluster\",\n  \"findings\": [\n    {\"metric\": \"average TTFT\", \"value\": \"1.41x\", \"unit\": \"x\"},\n    {\"metric\": \"P99 TTFT\", \"value\": \"1.47x\", \"unit\": \"x\"},\n    {\"metric\": \"homogeneous clusters\", \"value\": \"2.15x\", \"unit\": \"x\"},\n    {\"metric\": \"homogeneous clusters\", \"value\": \"1.86x\", \"unit\": \"x\"},\n    {\"metric\": \"heterogeneous clusters\", \"value\": \"4.38x\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 503,
+    "completionTokens": 356
+  }
+}

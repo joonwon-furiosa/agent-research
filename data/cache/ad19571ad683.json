@@ -1,0 +1,18 @@
+{
+  "key": "ad19571ad683",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "6a06a7e72f01",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Low compute utilization in the decode phase of LLM inference due to generating one token at a time per request, leading to inefficiencies with pipeline parallelism.\",\n  \"method\": \"Chunked-prefills and decode-maximal batching. Chunked-prefills split prefill requests into chunks, while decode-maximal batching constructs batches using a single prefill chunk and fills remaining slots with decodes.\",\n  \"datasets\": [],\n  \"metrics\": [\n    \"decode throughput\",\n    \"end-to-end throughput\",\n    \"bubble reduction\",\n    \"end-to-end throughput improvement\"\n  ],\n  \"results\": \"SARATHI improves decode throughput by up to 10x for LLaMA-13B on A6000 GPU, accelerates end-to-end throughput by up to 1.33x for LLaMA-13B on A6000 GPU, achieves 1.25x higher end-to-end-throughput for LLaMa-33B on A100 GPU, up to 4.25x higher decode throughput for LLaMa-33B on A100 GPU, and reduces bubbles by 6.29x for GPT-3 with pipeline parallelism.\",\n  \"limitations\": [],\n  \"hardware\": \"A6000 GPU, A100 GPU, GPT-3\",\n  \"findings\": [\n    {\"metric\": \"decode throughput\", \"value\": \"10x\", \"unit\": \"x\"},\n    {\"metric\": \"end-to-end throughput\", \"value\": \"1.33x\", \"unit\": \"x\"},\n    {\"metric\": \"end-to-end-throughput\", \"value\": \"1.25x\", \"unit\": \"x\"},\n    {\"metric\": \"decode throughput\", \"value\": \"4.25x\", \"unit\": \"x\"},\n    {\"metric\": \"bubble reduction\", \"value\": \"6.29x\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 594,
+    "completionTokens": 428
+  }
+}

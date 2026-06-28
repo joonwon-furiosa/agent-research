@@ -1,0 +1,18 @@
+{
+  "key": "3723341382c7",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "116096b918f1",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Deploying LLMs for inference on commodity CPUs is challenging due to their size, resource requirements, and inefficiencies in group quantization formats.\",\n  \"method\": \"Highly optimized kernels that amortize operand loading and weight unpacking costs across multiple output rows, along with an optimized interleaved group data layout and decompression path optimizations for reduced operations and dequantization overhead.\",\n  \"datasets\": [],\n  \"metrics\": [\"prompt processing\", \"autoregressive decoding\"],\n  \"results\": {\n    \"prompt processing\": \"3-3.2x improvement\",\n    \"autoregressive decoding\": \"2x improvement\"\n  },\n  \"limitations\": \"The paper does not explicitly mention limitations.\",\n  \"hardware\": \"Arm CPUs\",\n  \"findings\": [\n    {\"metric\": \"prompt processing\", \"value\": \"3-3.2x\", \"unit\": \"x\"},\n    {\"metric\": \"autoregressive decoding\", \"value\": \"2x\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 540,
+    "completionTokens": 217
+  }
+}

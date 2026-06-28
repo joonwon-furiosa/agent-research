@@ -1,0 +1,18 @@
+{
+  "key": "cad46d02713f",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "3233e629e652",
+  "text": "{\n  \"problem\": \"effect of quantisation on energy consumption and inference time of StarCoder2\",\n  \"method\": \"quantisation and pruning strategies\",\n  \"datasets\": [],\n  \"metrics\": [\"energy consumption\", \"inference time\", \"accuracy\"],\n  \"results\": [],\n  \"limitations\": [\"challenges and trade-offs in LLM model compression\"],\n  \"hardware\": \"StarCoder2\",\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 287,
+    "completionTokens": 91
+  }
+}

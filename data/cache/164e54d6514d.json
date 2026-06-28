@@ -1,0 +1,18 @@
+{
+  "key": "164e54d6514d",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "b1d0da2170e1",
+  "text": "{\n  \"problem\": \"Efficient LLM decoding on edge devices with limited memory capacity and bandwidth\",\n  \"method\": \"Proposing a hardware accelerator for LLM inference on the Zynq-based KV260 platform\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": {\n    \"decoding speed\": \"5 token/s\",\n    \"memory capacity utilization\": \"93.3%\",\n    \"decoding speed of theoretical memory bandwidth limit\": \"85%\"\n  },\n  \"limitations\": [],\n  \"hardware\": \"Zynq-based KV260 platform with 4GB of 64-bit 2400Mbps DDR4 memory\",\n  \"findings\": [\n    {\"metric\": \"decoding speed\", \"value\": \"5\", \"unit\": \"token/s\"},\n    {\"metric\": \"memory capacity utilization\", \"value\": \"93.3\", \"unit\": \"%\"},\n    {\"metric\": \"decoding speed of theoretical memory bandwidth limit\", \"value\": \"85\", \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 518,
+    "completionTokens": 210
+  }
+}

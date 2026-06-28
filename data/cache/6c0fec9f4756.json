@@ -1,0 +1,18 @@
+{
+  "key": "6c0fec9f4756",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "781414f1a250",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Inefficient LLM inference due to linear growth of KV cache and forward FLOPs with output length.\",\n  \"method\": \"HAMburger, a Hierarchically Auto-regressive Model that smashes multiple tokens into a single KV and generates several tokens per step, using a compositional embedder and a micro-step decoder.\",\n  \"datasets\": [],\n  \"metrics\": [\"KV cache computation\", \"TPS\", \"perplexity\", \"output structure\"],\n  \"results\": [\n    {\"metric\": \"KV cache computation\", \"value\": \"up to 2\\\\times\", \"unit\": \"x\"},\n    {\"metric\": \"TPS\", \"value\": \"up to 2\\\\times\", \"unit\": \"x\"}\n  ],\n  \"limitations\": \"The method explores an extremely challenging inference regime that requires both computation- and memory-efficiency with a hardware-agnostic design.\",\n  \"hardware\": \"Hardware-agnostic design.\",\n  \"findings\": [\n    {\"metric\": \"KV cache computation\", \"value\": \"up to 2\\\\times\", \"unit\": \"x\"},\n    {\"metric\": \"TPS\", \"value\": \"up to 2\\\\times\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 466,
+    "completionTokens": 260
+  }
+}

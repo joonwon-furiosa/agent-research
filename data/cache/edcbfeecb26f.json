@@ -1,0 +1,18 @@
+{
+  "key": "edcbfeecb26f",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "7815b945b75d",
+  "text": "{\n  \"problem\": \"achieving per-token resource scheduling in device-edge collaborative LLM inference\",\n  \"method\": \"Generative Entropy- and Lyapunov-based Adaptive Token Offloading framework (GELATO)\",\n  \"datasets\": [],\n  \"metrics\": [\"token throughput\", \"energy consumption\"],\n  \"results\": {\n    \"token throughput\": \"64.98%\",\n    \"energy consumption\": \"47.47%\"\n  },\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": [\n    {\"metric\": \"token throughput\", \"value\": 64.98, \"unit\": \"%\"},\n    {\"metric\": \"energy consumption\", \"value\": 47.47, \"unit\": \"%\"},\n    []\n  ]\n}",
+  "usage": {
+    "promptTokens": 462,
+    "completionTokens": 154
+  }
+}

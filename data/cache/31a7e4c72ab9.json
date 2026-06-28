@@ -1,0 +1,18 @@
+{
+  "key": "31a7e4c72ab9",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "6c8ae53babbb",
+  "text": "{\n  \"problem\": \"Quantization of Large Language Models (LLMs) in low-bit settings\",\n  \"method\": \"DecDEC: an inference scheme that stores residual matrix in CPU and dynamically fetches residuals for salient channels\",\n  \"datasets\": \"Llama-3-8B-Instruct\",\n  \"metrics\": \"perplexity\",\n  \"results\": {\n    \"perplexity\": \"10.15 -> 9.12\"\n  },\n  \"limitations\": \"GPU memory usage and inference slowdown\",\n  \"hardware\": \"NVIDIA RTX 4050 Mobile\",\n  \"findings\": [\n    {\"metric\": \"perplexity\", \"value\": \"10.15\", \"unit\": \"/\"},\n    {\"metric\": \"perplexity\", \"value\": \"9.12\", \"unit\": \"/\"},\n    {\"metric\": \"GPU memory usage\", \"value\": \"0.0003\", \"unit\": \"%\"},\n    {\"metric\": \"inference slowdown\", \"value\": \"1.7\", \"unit\": \"%\"},\n    {\"metric\": \"perplexity\", \"value\": \"3.5\", \"unit\": \"/\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 490,
+    "completionTokens": 242
+  }
+}

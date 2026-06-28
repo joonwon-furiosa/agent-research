@@ -1,0 +1,18 @@
+{
+  "key": "f94ab147b6b0",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "6ef5b426dd1c",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"High frame rates in audio codecs slow down training and inference, especially for autoregressive models.\",\n  \"method\": \"Low Frame-rate Speech Codec (LFSC) using finite scalar quantization and adversarial training with large speech language models.\",\n  \"datasets\": [],\n  \"metrics\": [\"bitrate\", \"frames per second\", \"inference speed\", \"intelligibility\", \"quality\"],\n  \"results\": {\n    \"bitrate\": \"1.89 kbps\",\n    \"frames per second\": \"21.5\",\n    \"inference speed\": \"3x faster\",\n    \"intelligibility\": \"improved\",\n    \"quality\": \"comparable to previous models\"\n  },\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": [\n    {\"metric\": \"bitrate\", \"value\": \"1.89 kbps\", \"unit\": \"kbps\"},\n    {\"metric\": \"frames per second\", \"value\": \"21.5\", \"unit\": \"frames per second\"},\n    {\"metric\": \"inference speed\", \"value\": \"3x\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 352,
+    "completionTokens": 247
+  }
+}

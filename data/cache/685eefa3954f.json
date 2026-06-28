@@ -1,0 +1,18 @@
+{
+  "key": "685eefa3954f",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "bc1fedec51ee",
+  "text": "{\n  \"problem\": \"Large Language Model (LLM) inference is hard\",\n  \"method\": \"Highlighting four architecture research opportunities\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": [\n    \"High Bandwidth Flash\",\n    \"HBM-like bandwidth\",\n    \"Processing-Near-Memory\",\n    \"3D memory-logic stacking\",\n    \"low-latency interconnect\"\n  ],\n  \"findings\": [\n    {\"metric\": \"10X\", \"value\": \"10\", \"unit\": \"X\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 309,
+    "completionTokens": 125
+  }
+}

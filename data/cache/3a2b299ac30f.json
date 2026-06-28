@@ -1,0 +1,18 @@
+{
+  "key": "3a2b299ac30f",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "508417fefdb6",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"LLMs use autoregressive decoding, which lacks parallelism in inference and results in slow inference speed.\",\n  \"method\": \"Amphista, an enhanced speculative decoding framework based on Medusa, with an Auto-embedding Block and Staged Adaptation Layers.\",\n  \"datasets\": [\"MT-Bench\", \"Spec-Bench\"],\n  \"metrics\": [\"speedup\", \"wall-clock time\"],\n  \"results\": [\n    {\n      \"metric\": \"speedup\",\n      \"value\": \"2.75\",\n      \"unit\": \"x\"\n    },\n    {\n      \"metric\": \"speedup\",\n      \"value\": \"1.40\",\n      \"unit\": \"x\"\n    }\n  ],\n  \"limitations\": \"The paper does not explicitly mention limitations.\",\n  \"hardware\": \"Not specified in the document.\",\n  \"findings\": [\n    {\n      \"metric\": \"speedup\",\n      \"value\": \"2.75\",\n      \"unit\": \"x\"\n    },\n    {\n      \"metric\": \"speedup\",\n      \"value\": \"1.40\",\n      \"unit\": \"x\"\n    }\n  ]\n}",
+  "usage": {
+    "promptTokens": 406,
+    "completionTokens": 247
+  }
+}

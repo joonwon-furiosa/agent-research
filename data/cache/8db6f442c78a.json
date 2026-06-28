@@ -1,0 +1,18 @@
+{
+  "key": "8db6f442c78a",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "e46bdc6d4c9f",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"LLMs' computational and memory demands hinder their use on edge devices.\",\n  \"method\": \"Agile-Quant, an activation-guided quantization framework with activation-aware token pruning, SIMD-based 4-bit multiplier, and efficient TRIP matrix multiplication.\",\n  \"datasets\": [],\n  \"metrics\": [\"speedup\", \"task performance\"],\n  \"results\": [\n    {\"metric\": \"speedup\", \"value\": \"2.55x\", \"unit\": \"x\"},\n    {\"metric\": \"task performance\", \"value\": \"comparable to existing weight-only quantization methods\", \"unit\": \"\"}\n  ],\n  \"limitations\": \"Mainstream commodity edge devices struggle to execute sub-8-bit quantized networks effectively.\",\n  \"hardware\": \"Multiple edge devices\",\n  \"findings\": [\n    {\"metric\": \"speedup\", \"value\": \"2.55x\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 553,
+    "completionTokens": 200
+  }
+}

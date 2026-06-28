@@ -1,0 +1,18 @@
+{
+  "key": "adfe665a1ab0",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "3d14ed7561f6",
+  "text": "{\n  \"problem\": \"Escalating memory requirement of the key-value (KV) cache in offline LLM inference\",\n  \"method\": \"InstInfer: a novel LLM inference system that offloads attention computation and data to Computational Storage Drives (CSDs)\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": {\n    \"throughput improvement\": \"up to 11.1$\\times$\"\n  },\n  \"limitations\": [],\n  \"hardware\": \"NVIDIA A6000 GPU, Computational Storage Drives (CSDs)\",\n  \"findings\": [\n    {\"metric\": \"throughput improvement\", \"value\": \"11.1\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 497,
+    "completionTokens": 150
+  }
+}

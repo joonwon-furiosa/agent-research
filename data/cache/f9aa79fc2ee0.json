@@ -1,0 +1,18 @@
+{
+  "key": "f9aa79fc2ee0",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 1024,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "1b6bb62d720f",
+  "text": "<think>\n\n</think>\n\n## Key findings  \n- Multiple methods achieve significant speedups in LLM inference, with some reaching up to 3.65x throughput improvements [#7].  \n- Quantization techniques, such as 4-bit and 8-bit, enable efficient inference with minimal accuracy loss, often below 1% [#4].  \n- Speculative decoding and parallel processing methods reduce latency, with some achieving up to 3.16x reduction in decoding latency [#6].  \n\n## Evidence & numbers  \n- SpecInfer achieves 1.5-2.8x speedup in distributed LLM inference and 2.6-3.5x in offloading-based inference [#2].  \n- SARATHI improves decode throughput by up to 10x for LLaMA-13B on A6000 GPU, accelerates end-to-end throughput by up to 1.33x [#8].  \n- SparQ Attention reduces attention data transfers by up to 8x [#15].  \n- QServe achieves 1.2-1.4x speedup with W4A8KV4 quantization [#43].  \n- I-LLM enables integer-only inference with W4A4 precision, comparable to FP baselines [#44].  \n- Dynamic Memory Compression increases throughput by up to 7x and cache compression by 4x [#39].  \n- Staged speculative decoding reduces single-batch decoding latency by 3.16x [#6].  \n- Medusa achieves 2.2x speedup and 2.3-3.6x speedup in different scenarios [#22].  \n- Recursive Speculative Decoding achieves 1.83 tokens/s and 1.83 FLOPs [#29].  \n\n## Confidence  \nHigh: Multiple independent studies report consistent speedups and efficiency gains across different quantization and speculative decoding methods.  \n\n## Open questions  \n- How do different quantization strategies affect model accuracy across varying model sizes and tasks?  \n- What are the long-term implications of speculative decoding on model reliability and error propagation?  \n- How can energy efficiency be further optimized without compromising inference speed or model accuracy?",
+  "usage": {
+    "promptTokens": 5145,
+    "completionTokens": 454
+  }
+}

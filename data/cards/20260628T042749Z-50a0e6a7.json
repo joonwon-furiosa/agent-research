@@ -1,0 +1,1474 @@
+{
+  "runId": "20260628T042749Z-50a0e6a7",
+  "cards": [
+    {
+      "paperId": 1,
+      "title": "Inference with Reference: Lossless Acceleration of Large Language Models",
+      "year": "2023",
+      "url": "http://arxiv.org/abs/2304.04487v1",
+      "modelKey": "sub1",
+      "findings": [
+        {
+          "metric": "speed-up",
+          "value": "2",
+          "unit": "x"
+        }
+      ],
+      "problem": "LLM inference speed-up",
+      "method": "LLMA (Lossless LLM accelerator)",
+      "datasets": [],
+      "metrics": [],
+      "results": [],
+      "limitations": [],
+      "hardware": []
+    },
+    {
+      "paperId": 2,
+      "title": "SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification",
+      "year": "2023",
+      "url": "http://arxiv.org/abs/2305.09781v4",
+      "modelKey": "sub2",
+      "findings": [
+        {
+          "metric": "distributed LLM inference",
+          "value": "1.5-2.8x",
+          "unit": "x"
+        },
+        {
+          "metric": "offloading-based LLM inference",
+          "value": "2.6-3.5x",
+          "unit": "x"
+        }
+      ],
+      "problem": "Accelerating generative large language model (LLM) serving with tree-based speculative inference and verification.",
+      "method": "SpecInfer uses tree-based speculative inference and verification, leveraging small speculative models to predict LLM outputs and verifying candidate token sequences in parallel using a novel tree-based parallel decoding mechanism.",
+      "datasets": [],
+      "metrics": [
+        "end-to-end latency",
+        "computational requirement",
+        "generative performance"
+      ],
+      "results": [
+        {
+          "metric": "distributed LLM inference",
+          "value": "1.5-2.8x",
+          "unit": "x"
+        },
+        {
+          "metric": "offloading-based LLM inference",
+          "value": "2.6-3.5x",
+          "unit": "x"
+        },
+        {
+          "metric": "generative performance",
+          "value": "same",
+          "unit": ""
+        }
+      ],
+      "limitations": [],
+      "hardware": []
+    },
+    {
+      "paperId": 3,
+      "title": "Response Length Perception and Sequence Scheduling: An LLM-Empowered LLM Inference Pipeline",
+      "year": "2023",
+      "url": "http://arxiv.org/abs/2305.13144v2",
+      "modelKey": "sub1",
+      "findings": [
+        {
+          "metric": "86%",
+          "value": "86",
+          "unit": "%"
+        }
+      ],
+      "problem": "efficient LLM inference pipeline",
+      "method": "LLM-empowered sequence scheduling technique",
+      "datasets": "real-world instruction datasets",
+      "metrics": "inference throughput, effectiveness",
+      "results": {
+        "86%": {
+          "metric": "improvement in inference throughput",
+          "value": 86,
+          "unit": "%"
+        }
+      },
+      "limitations": [],
+      "hardware": []
+    },
+    {
+      "paperId": 4,
+      "title": "SpQR: A Sparse-Quantized Representation for Near-Lossless LLM Weight Compression",
+      "year": "2023",
+      "url": "http://arxiv.org/abs/2306.03078v1",
+      "modelKey": "sub2",
+      "findings": [
+        {
+          "metric": "accuracy loss",
+          "value": "less than 1%",
+          "unit": "%"
+        },
+        {
+          "metric": "speedup",
+          "value": "15%",
+          "unit": "x"
+        },
+        {
+          "metric": "memory compression gain",
+          "value": "more than 4x",
+          "unit": "x"
+        }
+      ],
+      "problem": "High accuracy losses in LLMs when compressed to 3-4 bits per parameter, especially for smaller models in the 1-10B parameter range.",
+      "method": "Sparse-Quantized Representation (SpQR), which identifies and isolates outlier weights causing large quantization errors, storing them in higher precision while compressing other weights to 3-4 bits.",
+      "datasets": [],
+      "metrics": [
+        "perplexity",
+        "speedup",
+        "memory compression gain"
+      ],
+      "results": "SpQR enables near-lossless compression of LLMs across model scales with relative accuracy losses of less than 1% in perplexity for highly-accurate LLaMA and Falcon LLMs. It allows running 33B parameter LLM on a single 24 GB consumer GPU without performance degradation at 15% speedup. It provides memory compression gains of more than 4x compared to 16-bit baselines.",
+      "limitations": "The paper does not explicitly mention limitations.",
+      "hardware": "Single 24 GB consumer GPU"
+    },
+    {
+      "paperId": 5,
+      "title": "A Dataflow Compiler for Efficient LLM Inference using Custom Microscaling Formats",
+      "year": "2023",
+      "url": "http://arxiv.org/abs/2307.15517v2",
+      "modelKey": "sub1",
+      "findings": [
+        {
+          "metric": "precision",
+          "value": "4",
+          "unit": "bits"
+        },
+        {
+          "metric": "accuracy improvement",
+          "value": "24",
+          "unit": "%"
+        },
+        {
+          "metric": "energy efficiency overhead",
+          "value": "3",
+          "unit": "%"
+        },
+        {
+          "metric": "bitwidth",
+          "value": "8",
+          "unit": "bits"
+        }
+      ],
+      "problem": "Efficient LLM inference using custom microscaling formats",
+      "method": "MASE compiler for exploring mixed-precision MX formats on dataflow hardware accelerators",
+      "datasets": "range of LLMs",
+      "metrics": "accuracy, energy efficiency",
+      "results": {
+        "Δ accuracy": "24%",
+        "energy efficiency overhead": "3%"
+      },
+      "limitations": "",
+      "hardware": "dataflow hardware accelerators"
+    },
+    {
+      "paperId": 6,
+      "title": "Accelerating LLM Inference with Staged Speculative Decoding",
+      "year": "2023",
+      "url": "http://arxiv.org/abs/2308.04623v1",
+      "modelKey": "sub2",
+      "findings": [
+        {
+          "metric": "decoding latency",
+          "value": "reduced by 3.16x",
+          "unit": "x"
+        }
+      ],
+      "problem": "Low arithmetic intensity of small-batch LLM inference",
+      "method": "Staged speculative decoding with a tree-structured speculative batch and a second stage of speculative decoding",
+      "datasets": [],
+      "metrics": [
+        "decoding latency"
+      ],
+      "results": {
+        "single-batch decoding latency": "reduced by 3.16x"
+      },
+      "limitations": [],
+      "hardware": []
+    },
+    {
+      "paperId": 7,
+      "title": "FineQuant: Unlocking Efficiency with Fine-Grained Weight-Only Quantization for LLMs",
+      "year": "2023",
+      "url": "http://arxiv.org/abs/2308.09723v1",
+      "modelKey": "sub1",
+      "findings": [
+        {
+          "metric": "throughput",
+          "value": "3.65",
+          "unit": "times"
+        }
+      ],
+      "problem": "Large Language Models (LLMs) memory requirements and inference costs",
+      "method": "Fine-Grained Weight-Only Quantization",
+      "datasets": "OPT-175B and internal MoE models",
+      "metrics": "accuracy, throughput",
+      "results": "up to 3.65 times higher throughput",
+      "limitations": "",
+      "hardware": "GPU"
+    },
+    {
+      "paperId": 8,
+      "title": "SARATHI: Efficient LLM Inference by Piggybacking Decodes with Chunked Prefills",
+      "year": "2023",
+      "url": "http://arxiv.org/abs/2308.16369v1",
+      "modelKey": "sub2",
+      "findings": [
+        {
+          "metric": "decode throughput",
+          "value": "10x",
+          "unit": "x"
+        },
+        {
+          "metric": "end-to-end throughput",
+          "value": "1.33x",
+          "unit": "x"
+        },
+        {
+          "metric": "end-to-end-throughput",
+          "value": "1.25x",
+          "unit": "x"
+        },
+        {
+          "metric": "decode throughput",
+          "value": "4.25x",
+          "unit": "x"
+        },
+        {
+          "metric": "bubble reduction",
+          "value": "6.29x",
+          "unit": "x"
+        }
+      ],
+      "problem": "Low compute utilization in the decode phase of LLM inference due to generating one token at a time per request, leading to inefficiencies with pipeline parallelism.",
+      "method": "Chunked-prefills and decode-maximal batching. Chunked-prefills split prefill requests into chunks, while decode-maximal batching constructs batches using a single prefill chunk and fills remaining slots with decodes.",
+      "datasets": [],
+      "metrics": [
+        "decode throughput",
+        "end-to-end throughput",
+        "bubble reduction",
+        "end-to-end throughput improvement"
+      ],
+      "results": "SARATHI improves decode throughput by up to 10x for LLaMA-13B on A6000 GPU, accelerates end-to-end throughput by up to 1.33x for LLaMA-13B on A6000 GPU, achieves 1.25x higher end-to-end-throughput for LLaMa-33B on A100 GPU, up to 4.25x higher decode throughput for LLaMa-33B on A100 GPU, and reduces bubbles by 6.29x for GPT-3 with pipeline parallelism.",
+      "limitations": [],
+      "hardware": "A6000 GPU, A100 GPU, GPT-3"
+    },
+    {
+      "paperId": 9,
+      "title": "Revolutionizing Mobile Interaction: Enabling a 3 Billion Parameter GPT LLM on Mobile",
+      "year": "2023",
+      "url": "http://arxiv.org/abs/2310.01434v1",
+      "modelKey": "sub1",
+      "findings": [],
+      "problem": "Cloud-based LLMs latency and privacy concerns",
+      "method": "Native code and model quantization techniques",
+      "datasets": [],
+      "metrics": [],
+      "results": [],
+      "limitations": [],
+      "hardware": "4GB of memory"
+    },
+    {
+      "paperId": 10,
+      "title": "Watermarking LLMs with Weight Quantization",
+      "year": "2023",
+      "url": "http://arxiv.org/abs/2310.11237v1",
+      "modelKey": "sub2",
+      "findings": [],
+      "problem": "Abuse of large language models and the need to protect model weights from malicious usage.",
+      "method": "A novel watermarking strategy that plants watermarks in the quantization process of large language models without pre-defined triggers during inference.",
+      "datasets": [
+        "GPT-Neo",
+        "LLaMA"
+      ],
+      "metrics": [],
+      "results": [],
+      "limitations": [],
+      "hardware": []
+    },
+    {
+      "paperId": 11,
+      "title": "Atom: Low-bit Quantization for Efficient and Accurate LLM Serving",
+      "year": "2023",
+      "url": "http://arxiv.org/abs/2310.19102v3",
+      "modelKey": "sub1",
+      "findings": [
+        {
+          "metric": "throughput",
+          "value": "7.7",
+          "unit": "x"
+        },
+        {
+          "metric": "throughput",
+          "value": "2.5",
+          "unit": "x"
+        }
+      ],
+      "problem": "Efficient and accurate LLM serving",
+      "method": "Atom: Low-bit Quantization",
+      "datasets": [],
+      "metrics": [
+        "throughput",
+        "accuracy",
+        "latency"
+      ],
+      "results": {
+        "throughput": {
+          "metric": "throughput",
+          "value": 7.7,
+          "unit": "x"
+        },
+        "accuracy": {
+          "metric": "accuracy",
+          "value": "negligible",
+          "unit": ""
+        },
+        "latency": {
+          "metric": "latency",
+          "value": "same",
+          "unit": ""
+        }
+      },
+      "limitations": [],
+      "hardware": "GPU"
+    },
+    {
+      "paperId": 12,
+      "title": "Efficient LLM Inference on CPUs",
+      "year": "2023",
+      "url": "http://arxiv.org/abs/2311.00502v2",
+      "modelKey": "sub2",
+      "findings": [],
+      "problem": "Deploying large language models (LLMs) is challenging due to their high memory requirements and the need for high memory bandwidth.",
+      "method": "Automatic INT4 weight-only quantization flow and a special LLM runtime with highly-optimized kernels for CPU inference.",
+      "datasets": [],
+      "metrics": [],
+      "results": [],
+      "limitations": [],
+      "hardware": "CPUs"
+    },
+    {
+      "paperId": 13,
+      "title": "A Speed Odyssey for Deployable Quantization of LLMs",
+      "year": "2023",
+      "url": "http://arxiv.org/abs/2311.09550v1",
+      "modelKey": "sub1",
+      "findings": [
+        {
+          "metric": "speed boosting",
+          "value": "4",
+          "unit": "x"
+        },
+        {
+          "metric": "speed boosting",
+          "value": "2.23",
+          "unit": "x"
+        },
+        {
+          "metric": "speed boosting",
+          "value": "1.45",
+          "unit": "x"
+        }
+      ],
+      "problem": "faster and less costly inference for large language models",
+      "method": "OdysseyLLM with FastGEMM and combined quantization strategies",
+      "datasets": [],
+      "metrics": [],
+      "results": {
+        "Hugging Face FP16 inference": "4$\times$",
+        "TensorRT-LLM in FP16": "2.23$\times$",
+        "TensorRT-LLM in INT8": "1.45$\times$"
+      },
+      "limitations": [],
+      "hardware": []
+    },
+    {
+      "paperId": 14,
+      "title": "Predictive Minds: LLMs As Atypical Active Inference Agents",
+      "year": "2023",
+      "url": "http://arxiv.org/abs/2311.10215v1",
+      "modelKey": "sub2",
+      "findings": [],
+      "problem": "LLMs are conceptualized as passive predictors lacking a tight feedback loop between acting in the world and perceiving the impacts of their actions.",
+      "method": "Conceptualizing LLMs through the theory of active inference from cognitive science and neuroscience, examining similarities and differences with traditional active inference systems.",
+      "datasets": [],
+      "metrics": [],
+      "results": [],
+      "limitations": "LLMs currently lack a tight feedback loop between acting in the world and perceiving the impacts of their actions.",
+      "hardware": []
+    },
+    {
+      "paperId": 15,
+      "title": "SparQ Attention: Bandwidth-Efficient LLM Inference",
+      "year": "2023",
+      "url": "http://arxiv.org/abs/2312.04985v6",
+      "modelKey": "sub1",
+      "findings": [
+        {
+          "metric": "attention data transfers",
+          "value": "8x",
+          "unit": "savings"
+        }
+      ],
+      "problem": "computational difficulties of large language model (LLM) inference",
+      "method": "SparQ Attention, a technique for increasing the inference throughput of LLMs",
+      "datasets": "downstream tasks",
+      "metrics": "accuracy, attention data transfers",
+      "results": "up to 8x savings in attention data transfers",
+      "limitations": "substantial drops in accuracy",
+      "hardware": "not specified"
+    },
+    {
+      "paperId": 16,
+      "title": "Agile-Quant: Activation-Guided Quantization for Faster Inference of LLMs on the Edge",
+      "year": "2023",
+      "url": "http://arxiv.org/abs/2312.05693v2",
+      "modelKey": "sub2",
+      "findings": [
+        {
+          "metric": "speedup",
+          "value": "2.55x",
+          "unit": "x"
+        }
+      ],
+      "problem": "LLMs' computational and memory demands hinder their use on edge devices.",
+      "method": "Agile-Quant, an activation-guided quantization framework with activation-aware token pruning, SIMD-based 4-bit multiplier, and efficient TRIP matrix multiplication.",
+      "datasets": [],
+      "metrics": [
+        "speedup",
+        "task performance"
+      ],
+      "results": [
+        {
+          "metric": "speedup",
+          "value": "2.55x",
+          "unit": "x"
+        },
+        {
+          "metric": "task performance",
+          "value": "comparable to existing weight-only quantization methods",
+          "unit": ""
+        }
+      ],
+      "limitations": "Mainstream commodity edge devices struggle to execute sub-8-bit quantized networks effectively.",
+      "hardware": "Multiple edge devices"
+    },
+    {
+      "paperId": 17,
+      "title": "Cascade Speculative Drafting for Even Faster LLM Inference",
+      "year": "2023",
+      "url": "http://arxiv.org/abs/2312.11462v5",
+      "modelKey": "sub1",
+      "findings": [],
+      "problem": "inefficiencies in speculative decoding",
+      "method": "Cascade Speculative Drafting (CS Drafting)",
+      "datasets": [],
+      "metrics": [],
+      "results": [],
+      "limitations": [],
+      "hardware": []
+    },
+    {
+      "paperId": 18,
+      "title": "Understanding LLMs: A Comprehensive Overview from Training to Inference",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2401.02038v2",
+      "modelKey": "sub2",
+      "findings": [],
+      "problem": "Cost-efficient training and deployment of Large Language Models (LLMs).",
+      "method": "Review of training techniques and inference deployment technologies for cost-efficient LLMs.",
+      "datasets": [],
+      "metrics": [],
+      "results": [],
+      "limitations": [],
+      "hardware": []
+    },
+    {
+      "paperId": 19,
+      "title": "Efficient LLM inference solution on Intel GPU",
+      "year": "2023",
+      "url": "http://arxiv.org/abs/2401.05391v2",
+      "modelKey": "sub1",
+      "findings": [
+        {
+          "metric": "token latency",
+          "value": "7",
+          "unit": "x"
+        },
+        {
+          "metric": "throughput",
+          "value": "27",
+          "unit": "x"
+        }
+      ],
+      "problem": "Efficiency of LLM inference",
+      "method": "Simplifying LLM decoder layer, segment KV cache policy, customized Scaled-Dot-Product-Attention kernel",
+      "datasets": "popular LLMs",
+      "metrics": "token latency, throughput",
+      "results": "up to 7x lower token latency, 27x higher throughput",
+      "limitations": "",
+      "hardware": "Intel GPU"
+    },
+    {
+      "paperId": 20,
+      "title": "Unlocking Efficiency in Large Language Model Inference: A Comprehensive Survey of Speculative Decoding",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2401.07851v3",
+      "modelKey": "sub2",
+      "findings": [],
+      "problem": "High inference latency in Large Language Models (LLMs) due to autoregressive decoding.",
+      "method": "Speculative Decoding, which drafts several future tokens efficiently and verifies them in parallel.",
+      "datasets": [],
+      "metrics": [],
+      "results": [],
+      "limitations": [],
+      "hardware": []
+    },
+    {
+      "paperId": 21,
+      "title": "Inferflow: an Efficient and Highly Configurable Inference Engine for Large Language Models",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2401.08294v1",
+      "modelKey": "sub1",
+      "findings": [
+        {
+          "metric": "3.5-bit",
+          "value": "3.5",
+          "unit": "bit"
+        },
+        {
+          "metric": "3-bit",
+          "value": "3",
+          "unit": "bit"
+        },
+        {
+          "metric": "4-bit",
+          "value": "4",
+          "unit": "bit"
+        }
+      ],
+      "problem": "efficient inference engine for large language models",
+      "method": "Inferflow",
+      "datasets": [],
+      "metrics": [],
+      "results": [],
+      "limitations": [],
+      "hardware": "multi-GPU"
+    },
+    {
+      "paperId": 22,
+      "title": "Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2401.10774v3",
+      "modelKey": "sub2",
+      "findings": [
+        {
+          "metric": "speedup",
+          "value": "2.2x",
+          "unit": "x"
+        },
+        {
+          "metric": "speedup",
+          "value": "2.3-3.6x",
+          "unit": "x"
+        }
+      ],
+      "problem": "LLMs use auto-regressive decoding requiring sequential computation, creating a bottleneck by moving full model parameters from HBM to accelerator's cache.",
+      "method": "Medusa adds extra decoding heads to predict multiple subsequent tokens in parallel using a tree-based attention mechanism. It includes two fine-tuning procedures (Medusa-1 and Medusa-2) and extensions like self-distillation and acceptance schemes.",
+      "datasets": [],
+      "metrics": [
+        "speedup",
+        "generation quality"
+      ],
+      "results": [
+        {
+          "metric": "speedup",
+          "value": "2.2x",
+          "unit": "x"
+        },
+        {
+          "metric": "speedup",
+          "value": "2.3-3.6x",
+          "unit": "x"
+        }
+      ],
+      "limitations": "Medusa-2 requires a special training recipe to preserve the backbone model's capabilities.",
+      "hardware": []
+    },
+    {
+      "paperId": 23,
+      "title": "FP6-LLM: Efficiently Serving Large Language Models Through FP6-Centric Algorithm-System Co-Design",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2401.14112v2",
+      "modelKey": "sub1",
+      "findings": [
+        {
+          "metric": "normalized inference throughput",
+          "value": "1.69",
+          "unit": "x"
+        },
+        {
+          "metric": "normalized inference throughput",
+          "value": "2.65",
+          "unit": "x"
+        }
+      ],
+      "problem": "unfriendly memory access of model weights with irregular bit-width and high runtime overhead of weight de-quantization",
+      "method": "TC-FPx, a full-stack GPU kernel design scheme with unified Tensor Core support of float-point weights for various quantization bit-width",
+      "datasets": "LLaMA-70b",
+      "metrics": "normalized inference throughput",
+      "results": "1.69x-2.65x",
+      "limitations": "",
+      "hardware": "single GPU"
+    },
+    {
+      "paperId": 24,
+      "title": "InferCept: Efficient Intercept Support for Augmented Large Language Model Inference",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2402.01869v2",
+      "modelKey": "sub2",
+      "findings": [
+        {
+          "metric": "throughput",
+          "value": "1.6x-2x",
+          "unit": "x"
+        },
+        {
+          "metric": "requests per second",
+          "value": "2x",
+          "unit": "x"
+        }
+      ],
+      "problem": "LLM inference systems are designed for standalone models, leading to unnecessary recomputation of contexts during external interactions, accounting for 37-40% of total model forwarding time.",
+      "method": "InferCept, an LLM inference framework that supports efficient interception of LLM generation to minimize GPU resource waste and improve serving throughput.",
+      "datasets": [],
+      "metrics": [
+        "throughput",
+        "requests per second"
+      ],
+      "results": [
+        {
+          "metric": "throughput",
+          "value": "1.6x-2x",
+          "unit": "x"
+        },
+        {
+          "metric": "requests per second",
+          "value": "2x",
+          "unit": "x"
+        }
+      ],
+      "limitations": [],
+      "hardware": [
+        "GPU"
+      ]
+    },
+    {
+      "paperId": 25,
+      "title": "Break the Sequential Dependency of LLM Inference Using Lookahead Decoding",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2402.02057v1",
+      "modelKey": "sub1",
+      "findings": [
+        {
+          "metric": "speed up on MT-bench",
+          "value": "1.8",
+          "unit": "x"
+        },
+        {
+          "metric": "speed up with strong scaling on multipl…",
+          "value": "4",
+          "unit": "x"
+        }
+      ],
+      "problem": "high latency and significant wastes of the parallel processing power of modern accelerators",
+      "method": "Lookahead decoding",
+      "datasets": "MT-bench",
+      "metrics": "FLOPs, latency",
+      "results": {
+        "speed up on MT-bench": "1.8x",
+        "speed up with strong scaling on multiple GPUs": "4x"
+      },
+      "limitations": "none mentioned",
+      "hardware": "modern accelerators, multiple GPUs"
+    },
+    {
+      "paperId": 26,
+      "title": "A Thorough Examination of Decoding Methods in the Era of LLMs",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2402.06925v3",
+      "modelKey": "sub2",
+      "findings": [],
+      "problem": "Decoding methods in the era of large language models (LLMs) require thorough examination due to their task-dependent performance and the complexity introduced by recent decoding strategies.",
+      "method": "Comprehensive and multifaceted analysis of various decoding methods within the context of LLMs, evaluating performance, robustness to hyperparameter changes, and decoding speeds across a wide range of tasks, models, and deployment environments.",
+      "datasets": [],
+      "metrics": [
+        "performance",
+        "robustness to hyperparameter changes",
+        "decoding speeds"
+      ],
+      "results": [],
+      "limitations": "The paper does not provide specific numeric results or metrics in the abstract, and no numeric results are mentioned in the provided text.",
+      "hardware": []
+    },
+    {
+      "paperId": 27,
+      "title": "QUICK: Quantization-aware Interleaving and Conflict-free Kernel for efficient LLM inference",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2402.10076v1",
+      "modelKey": "sub1",
+      "findings": [
+        {
+          "metric": "speedup",
+          "value": "1.91",
+          "unit": "x"
+        },
+        {
+          "metric": "throughput gain",
+          "value": "1.94",
+          "unit": "x"
+        }
+      ],
+      "problem": "shared memory bank-conflict problem",
+      "method": "QUICK, a group of novel optimized CUDA kernels",
+      "datasets": [],
+      "metrics": [
+        "speedup",
+        "throughput gain"
+      ],
+      "results": {
+        "speedup": "up to 1.91x",
+        "throughput gain": "up to 1.94x"
+      },
+      "limitations": [],
+      "hardware": "NVIDIA GPU devices"
+    },
+    {
+      "paperId": 28,
+      "title": "Any-Precision LLM: Low-Cost Deployment of Multiple, Different-Sized LLMs",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2402.10517v4",
+      "modelKey": "sub2",
+      "findings": [],
+      "problem": "High deployment costs of multiple, different-sized LLMs.",
+      "method": "Lightweight method for any-precision quantization of LLMs using post-training quantization framework and a specialized software engine for efficient serving.",
+      "datasets": [],
+      "metrics": [
+        "inference throughput"
+      ],
+      "results": [],
+      "limitations": [],
+      "hardware": []
+    },
+    {
+      "paperId": 29,
+      "title": "Generation Meets Verification: Accelerating Large Language Model Inference with Smart Parallel Auto-Correct Decoding",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2402.11809v3",
+      "modelKey": "sub1",
+      "findings": [
+        {
+          "metric": "inference speedup",
+          "value": "2.7",
+          "unit": "x"
+        },
+        {
+          "metric": "inference speedup",
+          "value": "4.0",
+          "unit": "x"
+        }
+      ],
+      "problem": "accelerating large language model inference",
+      "method": "Smart Parallel Auto-Correct Decoding (SPACE)",
+      "datasets": "HumanEval-X",
+      "metrics": "inference speedup, output quality",
+      "results": {
+        "inference speedup": "2.7x-4.0x"
+      },
+      "limitations": "",
+      "hardware": ""
+    },
+    {
+      "paperId": 30,
+      "title": "Recursive Speculative Decoding: Accelerating LLM Inference via Sampling Without Replacement",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2402.14160v2",
+      "modelKey": "sub2",
+      "findings": [],
+      "problem": "Accelerating LLM inference with speculative decoding while maintaining performance and efficiency.",
+      "method": "Recursive Speculative Decoding (RSD), a tree-based method that samples draft tokens without replacement to maximize diversity and reduce computational cost.",
+      "datasets": [],
+      "metrics": [
+        "tokens/s",
+        "FLOPs",
+        "time"
+      ],
+      "results": [
+        {
+          "metric": "tokens/s",
+          "value": "1.83",
+          "unit": "tokens/s"
+        },
+        {
+          "metric": "FLOPs",
+          "value": "1.83",
+          "unit": "FLOPs"
+        },
+        {
+          "metric": "time",
+          "value": "0.55",
+          "unit": "s"
+        }
+      ],
+      "limitations": "Empirical superiority has been shown for fixed length of sequences, and no studies have been conducted with fixed target computational budgets.",
+      "hardware": []
+    },
+    {
+      "paperId": 31,
+      "title": "Distillation Contrastive Decoding: Improving LLMs Reasoning with Contrastive Decoding and Distillation",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2402.14874v2",
+      "modelKey": "sub1",
+      "findings": [],
+      "problem": "Improving LLMs Reasoning",
+      "method": "Distillation Contrastive Decoding (DCD)",
+      "datasets": [
+        "GSM8K",
+        "StrategyQA"
+      ],
+      "metrics": [],
+      "results": [],
+      "limitations": [
+        "Contrastive Decoding (CD) requires both an expert and an amateur model"
+      ],
+      "hardware": []
+    },
+    {
+      "paperId": 32,
+      "title": "LLM Inference Unveiled: Survey and Roofline Model Insights",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2402.16363v6",
+      "modelKey": "sub2",
+      "findings": [],
+      "problem": "Efficient Large Language Model (LLM) inference presents challenges in understanding bottlenecks, memory usage, and hardware compatibility.",
+      "method": "A survey and roofline model framework for systematic analysis of LLM inference techniques, covering model compression, algorithm improvements, and hardware/system-level enhancements.",
+      "datasets": [],
+      "metrics": [],
+      "results": [],
+      "limitations": "The survey does not provide specific numeric results or metrics in the abstract, focusing instead on framework and analysis.",
+      "hardware": "Not specified in the abstract, but the framework addresses hardware deployment bottlenecks."
+    },
+    {
+      "paperId": 33,
+      "title": "A Comprehensive Evaluation of Quantization Strategies for Large Language Models",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2402.16775v2",
+      "modelKey": "sub1",
+      "findings": [
+        {
+          "metric": "4-bit",
+          "value": "4",
+          "unit": "bits"
+        }
+      ],
+      "problem": "Quantization techniques for large language models",
+      "method": "Proposed a structured evaluation framework with three dimensions: knowledge & capacity, alignment, and efficiency",
+      "datasets": "Ten diverse benchmarks",
+      "metrics": "Perplexity, benchmark performance",
+      "results": "LLMs with 4-bit quantization retain performance comparable to non-quantized counterparts, perplexity can serve as a proxy metric, larger parameter scales can outperform smaller LLMs",
+      "limitations": "Quantization can slow down inference speed, substantial engineering efforts and hardware support are needed",
+      "hardware": "None specified"
+    },
+    {
+      "paperId": 34,
+      "title": "FlexLLM: Token-Level Co-Serving of LLM Inference and Finetuning with SLO Guarantees",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2402.18789v3",
+      "modelKey": "sub2",
+      "findings": [
+        {
+          "metric": "req/s",
+          "value": "20",
+          "unit": "req/s"
+        },
+        {
+          "metric": "finetuning throughput",
+          "value": "1.9-4.8\times",
+          "unit": "x"
+        },
+        {
+          "metric": "finetuning throughput",
+          "value": "2.5-6.8\times",
+          "unit": "x"
+        },
+        {
+          "metric": "finetuning progress",
+          "value": "76%",
+          "unit": "%"
+        }
+      ],
+      "problem": "Isolation of inference and finetuning on separate GPU clusters leads to resource waste and under-utilization of hardware.",
+      "method": "FlexLLM co-serves LLM inference and PEFT-based finetuning on shared GPUs by fusing computation at the token level, using static compilation optimizations like dependent parallelization and graph pruning, along with a novel token-level finetuning mechanism and hybrid token scheduler.",
+      "datasets": [],
+      "metrics": [
+        "req/s",
+        "finetuning throughput",
+        "finetuning progress"
+      ],
+      "results": [
+        {
+          "metric": "req/s",
+          "value": "20",
+          "unit": "req/s"
+        },
+        {
+          "metric": "finetuning throughput",
+          "value": "1.9-4.8\times",
+          "unit": "x"
+        },
+        {
+          "metric": "finetuning throughput",
+          "value": "2.5-6.8\times",
+          "unit": "x"
+        },
+        {
+          "metric": "finetuning progress",
+          "value": "76%",
+          "unit": "%"
+        }
+      ],
+      "limitations": "The paper does not explicitly mention limitations.",
+      "hardware": "Shared GPUs"
+    },
+    {
+      "paperId": 35,
+      "title": "Not All Layers of LLMs Are Necessary During Inference",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2403.02181v3",
+      "modelKey": "sub1",
+      "findings": [
+        {
+          "metric": "pruning ratio",
+          "value": "17.8",
+          "unit": "%"
+        },
+        {
+          "metric": "pruning ratio",
+          "value": "43",
+          "unit": "%"
+        },
+        {
+          "metric": "performance drop",
+          "value": "1",
+          "unit": "%"
+        }
+      ],
+      "problem": "inference phase of Large Language Models (LLMs) is resource-intensive",
+      "method": "AdaInfer algorithm",
+      "datasets": "well-known LLMs like the Llama2 series and OPT",
+      "metrics": "pruning ratio, performance drop",
+      "results": {
+        "pruning ratio": "17.8%",
+        "performance drop": "<1%"
+      },
+      "limitations": "",
+      "hardware": ""
+    },
+    {
+      "paperId": 36,
+      "title": "Regression-aware Inference with LLMs",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2403.04182v3",
+      "modelKey": "sub2",
+      "findings": [],
+      "problem": "Sub-optimal inference strategies for regression and scoring tasks using autoregressive sampling from LLMs.",
+      "method": "Regression-aware inference strategies based on Minimum Bayes Risk decoding to estimate Bayes-optimal solutions in closed-form from sampled responses.",
+      "datasets": [],
+      "metrics": [
+        "regression metrics",
+        "scoring evaluation metrics"
+      ],
+      "results": [],
+      "limitations": [],
+      "hardware": []
+    },
+    {
+      "paperId": 37,
+      "title": "GEAR: An Efficient KV Cache Compression Recipe for Near-Lossless Generative Inference of LLM",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2403.05527v4",
+      "modelKey": "sub1",
+      "findings": [
+        {
+          "metric": "throughput improvement",
+          "value": "2.38",
+          "unit": "x"
+        },
+        {
+          "metric": "peak-memory size",
+          "value": "2.29",
+          "unit": "x"
+        },
+        {
+          "metric": "bit",
+          "value": "4",
+          "unit": "bit"
+        }
+      ],
+      "problem": "memory bound problem in LLM inference",
+      "method": "GEAR, an efficient KV cache compression framework",
+      "datasets": [],
+      "metrics": [
+        "throughput improvement",
+        "peak-memory size"
+      ],
+      "results": {
+        "throughput improvement": "up to 2.38x",
+        "peak-memory size": "up to 2.29x"
+      },
+      "limitations": [],
+      "hardware": []
+    },
+    {
+      "paperId": 38,
+      "title": "CHAI: Clustered Head Attention for Efficient LLM Inference",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2403.08058v2",
+      "modelKey": "sub2",
+      "findings": [
+        {
+          "metric": "memory reduction",
+          "value": "21.4%",
+          "unit": "%"
+        },
+        {
+          "metric": "latency reduction",
+          "value": "1.73x",
+          "unit": "x"
+        },
+        {
+          "metric": "accuracy deviation",
+          "value": "3.2%",
+          "unit": "%"
+        }
+      ],
+      "problem": "High memory and compute requirements for serving large language models (LLMs) during inference, particularly due to the computational intensity of multi-head attention.",
+      "method": "Clustered Head Attention (CHAI), which combines heads with high correlation for self-attention at runtime to reduce memory and compute usage.",
+      "datasets": [
+        "OPT-66B",
+        "LLAMA-7B",
+        "LLAMA-33B",
+        "5 different evaluation datasets"
+      ],
+      "metrics": [
+        "memory requirements for storing K,V cache",
+        "inference time latency",
+        "accuracy deviation"
+      ],
+      "results": {
+        "memory reduction": "up to 21.4%",
+        "latency reduction": "up to 1.73x",
+        "accuracy deviation": "maximum 3.2%"
+      },
+      "limitations": "No specific limitations mentioned in the abstract.",
+      "hardware": "Not specified in the abstract."
+    },
+    {
+      "paperId": 39,
+      "title": "Dynamic Memory Compression: Retrofitting LLMs for Accelerated Inference",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2403.09636v2",
+      "modelKey": "sub1",
+      "findings": [
+        {
+          "metric": "throughput increase",
+          "value": "7",
+          "unit": "x"
+        },
+        {
+          "metric": "cache compression",
+          "value": "4",
+          "unit": "x"
+        }
+      ],
+      "problem": "inefficient generation in LLMs due to key-value cache size",
+      "method": "Dynamic Memory Compression (DMC)",
+      "datasets": [],
+      "metrics": [],
+      "results": {
+        "throughput increase": "up to 7x",
+        "cache compression": "up to 4x"
+      },
+      "limitations": [],
+      "hardware": "NVIDIA H100 GPU"
+    },
+    {
+      "paperId": 40,
+      "title": "Towards Greener LLMs: Bringing Energy-Efficiency to the Forefront of LLM Inference",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2403.20306v1",
+      "modelKey": "sub2",
+      "findings": [],
+      "problem": "High energy consumption in LLM inference serving due to compute and memory requirements.",
+      "method": "Exploring trade-offs for energy efficiency in LLM inference under performance SLOs, characterizing the impact of various knobs on latency, throughput, and energy.",
+      "datasets": [],
+      "metrics": [
+        "latency",
+        "throughput",
+        "energy"
+      ],
+      "results": [],
+      "limitations": [],
+      "hardware": [
+        "top-of-the-line GPUs"
+      ]
+    },
+    {
+      "paperId": 41,
+      "title": "Performance Characterization of Expert Router for Scalable LLM Inference",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2404.15153v2",
+      "modelKey": "sub1",
+      "findings": [],
+      "problem": "Deploying and serving Large Language Models (LLMs) at scale with optimal throughput and latency",
+      "method": "Expert Router, a scalable routing architecture that directs prompts to specialized expert models",
+      "datasets": [],
+      "metrics": [
+        "throughput",
+        "latency"
+      ],
+      "results": [],
+      "limitations": [],
+      "hardware": "up to 1,000 concurrent users"
+    },
+    {
+      "paperId": 42,
+      "title": "Efficient LLM Inference with Kcache",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2404.18057v1",
+      "modelKey": "sub2",
+      "findings": [
+        {
+          "metric": "throughput",
+          "value": "40%",
+          "unit": "%"
+        }
+      ],
+      "problem": "Memory overhead introduced by KV Cache during LLMs inference.",
+      "method": "Proposed KCache technique to alleviate memory bottleneck without training.",
+      "datasets": [],
+      "metrics": [
+        "throughput"
+      ],
+      "results": {
+        "throughput": "40% improvement"
+      },
+      "limitations": [],
+      "hardware": []
+    },
+    {
+      "paperId": 43,
+      "title": "QServe: W4A8KV4 Quantization and System Co-design for Efficient LLM Serving",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2405.04532v3",
+      "modelKey": "sub1",
+      "findings": [],
+      "problem": "Accelerating large language model (LLM) inference with lower precision quantization",
+      "method": "QoQ, a W4A8KV4 quantization algorithm with 4-bit weight, 8-bit activation, and 4-bit KV cache",
+      "datasets": "Llama-3-8B, Qwen1.5-72B",
+      "metrics": "throughput, dollar cost",
+      "results": {
+        "findings": [
+          {
+            "metric": "1.2x",
+            "value": 1.2,
+            "unit": ""
+          },
+          {
+            "metric": "1.4x",
+            "value": 1.4,
+            "unit": ""
+          },
+          {
+            "metric": "2.4x",
+            "value": 2.4,
+            "unit": ""
+          },
+          {
+            "metric": "3.5x",
+            "value": 3.5,
+            "unit": ""
+          },
+          {
+            "metric": "3x",
+            "value": 3,
+            "unit": ""
+          }
+        ]
+      },
+      "limitations": "None mentioned",
+      "hardware": "A100, L40S"
+    },
+    {
+      "paperId": 44,
+      "title": "I-LLM: Efficient Integer-Only Inference for Fully-Quantized Low-Bit Large Language Models",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2405.17849v2",
+      "modelKey": "sub2",
+      "findings": [
+        {
+          "metric": "Speed",
+          "value": "W4A4",
+          "unit": ""
+        }
+      ],
+      "problem": "Existing PTQ methods require FP operations during inference, including quantization, de-quantization, and non-linear operators, hindering deployment on edge and cloud devices.",
+      "method": "I-LLM, a novel integer-only fully-quantized PTQ framework for LLMs, including FSBR, DI-MatMul, and DI-ClippedSoftmax, DI-Exp, DI-Normalization.",
+      "datasets": [],
+      "metrics": [
+        "Accuracy",
+        "Speed",
+        "Energy Efficiency"
+      ],
+      "results": [
+        {
+          "metric": "Accuracy",
+          "value": "Comparable to FP baseline",
+          "unit": ""
+        },
+        {
+          "metric": "Speed",
+          "value": "W4A4",
+          "unit": ""
+        },
+        {
+          "metric": "Energy Efficiency",
+          "value": "Negligible loss of accuracy",
+          "unit": ""
+        }
+      ],
+      "limitations": "The paper does not explicitly mention limitations in the provided text.",
+      "hardware": []
+    },
+    {
+      "paperId": 45,
+      "title": "Hardware-Aware Parallel Prompt Decoding for Memory-Efficient Acceleration of LLM Inference",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2405.18628v3",
+      "modelKey": "sub1",
+      "findings": [
+        {
+          "metric": "speedup",
+          "value": "2.49",
+          "unit": "x"
+        },
+        {
+          "metric": "memory overhead",
+          "value": "0.0004",
+          "unit": "%"
+        },
+        {
+          "metric": "further speed improvement",
+          "value": "1.22",
+          "unit": "x"
+        },
+        {
+          "metric": "acceptance rate",
+          "value": "28",
+          "unit": "%"
+        },
+        {
+          "metric": "trainable parameters",
+          "value": "0.0002",
+          "unit": "%"
+        }
+      ],
+      "problem": "significant overheads in hardware performance of LLMs",
+      "method": "parallel prompt decoding",
+      "datasets": "benchmarks",
+      "metrics": "throughput, memory consumption, training cost, acceptance rate, speedup",
+      "results": {
+        "speedup": "up to 2.49$\times$",
+        "memory overhead": "just $0.0004$%",
+        "further speed improvement": "up to $1.22\times$",
+        "acceptance rate": "up to 28% higher"
+      },
+      "limitations": "neglecting metrics essential for real-life deployments",
+      "hardware": "A100-40GB GPU"
+    },
+    {
+      "paperId": 46,
+      "title": "Conveyor: Efficient Tool-aware LLM Serving with Tool Partial Execution",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2406.00059v2",
+      "modelKey": "sub2",
+      "findings": [
+        {
+          "metric": "request completion latency",
+          "value": "38.8%",
+          "unit": "%"
+        }
+      ],
+      "problem": "The complexity of LLM serving workloads has increased due to integration with external tool invocations.",
+      "method": "Conveyor, an efficient LLM serving system optimized for handling requests involving external tools, with a novel interface for tool developers and a request scheduler for partial tool execution.",
+      "datasets": [],
+      "metrics": [
+        "request completion latency"
+      ],
+      "results": [
+        {
+          "metric": "request completion latency",
+          "value": "38.8%",
+          "unit": "%"
+        }
+      ],
+      "limitations": [],
+      "hardware": []
+    },
+    {
+      "paperId": 47,
+      "title": "Helix: Serving Large Language Models over Heterogeneous GPUs and Network via Max-Flow",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2406.01566v2",
+      "modelKey": "sub1",
+      "findings": [
+        {
+          "metric": "serving throughput",
+          "value": "3.3",
+          "unit": "x"
+        },
+        {
+          "metric": "prompting latency",
+          "value": "66",
+          "unit": "%"
+        },
+        {
+          "metric": "decoding latency",
+          "value": "24",
+          "unit": "%"
+        }
+      ],
+      "problem": "large language model serving in heterogeneous GPU clusters",
+      "method": "max-flow problem on directed, weighted graphs with mixed integer linear programming (MILP) algorithm",
+      "datasets": "heterogeneous clusters ranging from 24 to 42 GPU nodes",
+      "metrics": "serving throughput, prompting and decoding latency",
+      "results": {
+        "improvement in serving throughput": "up to 3.3x",
+        "reduction in prompting latency": "up to 66%",
+        "reduction in decoding latency": "up to 24%"
+      },
+      "limitations": [],
+      "hardware": "heterogeneous GPU clusters"
+    },
+    {
+      "paperId": 48,
+      "title": "Demystifying AI Platform Design for Distributed Inference of Next-Generation LLM models",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2406.01698v3",
+      "modelKey": "sub2",
+      "findings": [
+        {
+          "metric": "max geomean error",
+          "value": "5.82",
+          "unit": ""
+        }
+      ],
+      "problem": "Efficient deployment of large language models (LLMs) for diverse inference use cases requires careful hardware platform design to meet Service Level Objectives (SLOs).",
+      "method": "GenZ, an analytical tool that estimates LLM inference performance metrics based on model architectures, serving optimizations, and AI platform design parameters.",
+      "datasets": [],
+      "metrics": [
+        "geomean error",
+        "compute",
+        "memory capacity",
+        "memory bandwidth",
+        "network latency",
+        "network bandwidth"
+      ],
+      "results": {
+        "max geomean error": "5.82"
+      },
+      "limitations": "The tool's accuracy depends on the assumptions made about model architectures, serving optimizations, and platform design parameters.",
+      "hardware": "Real hardware platforms running various different LLM models."
+    },
+    {
+      "paperId": 49,
+      "title": "SpecExec: Massively Parallel Speculative Decoding for Interactive LLM Inference on Consumer Devices",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2406.02532v3",
+      "modelKey": "sub1",
+      "findings": [
+        {
+          "metric": "tokens per second",
+          "value": "4-6",
+          "unit": "tokens/s"
+        },
+        {
+          "metric": "tokens per second",
+          "value": "2-3",
+          "unit": "tokens/s"
+        }
+      ],
+      "problem": "Efficiently running large language models on consumer devices",
+      "method": "Speculative Decoding with SpecExec",
+      "datasets": [],
+      "metrics": [],
+      "results": {
+        "4-bit quantization": "4-6 tokens per second",
+        "16-bit weights": "2-3 tokens per second"
+      },
+      "limitations": [],
+      "hardware": "Consumer GPUs with RAM offloading"
+    },
+    {
+      "paperId": 50,
+      "title": "Amphista: Bi-directional Multi-head Decoding for Accelerating LLM Inference",
+      "year": "2024",
+      "url": "http://arxiv.org/abs/2406.13170v2",
+      "modelKey": "sub2",
+      "findings": [
+        {
+          "metric": "speedup",
+          "value": "2.75",
+          "unit": "x"
+        },
+        {
+          "metric": "speedup",
+          "value": "1.40",
+          "unit": "x"
+        }
+      ],
+      "problem": "LLMs use autoregressive decoding, which lacks parallelism in inference and results in slow inference speed.",
+      "method": "Amphista, an enhanced speculative decoding framework based on Medusa, with an Auto-embedding Block and Staged Adaptation Layers.",
+      "datasets": [
+        "MT-Bench",
+        "Spec-Bench"
+      ],
+      "metrics": [
+        "speedup",
+        "wall-clock time"
+      ],
+      "results": [
+        {
+          "metric": "speedup",
+          "value": "2.75",
+          "unit": "x"
+        },
+        {
+          "metric": "speedup",
+          "value": "1.40",
+          "unit": "x"
+        }
+      ],
+      "limitations": "The paper does not explicitly mention limitations.",
+      "hardware": "Not specified in the document."
+    }
+  ]
+}

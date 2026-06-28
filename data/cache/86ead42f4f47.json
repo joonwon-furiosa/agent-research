@@ -1,0 +1,18 @@
+{
+  "key": "86ead42f4f47",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "3caa809c0a81",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Memory and bandwidth bottlenecks in bit-exact LLM serving.\",\n  \"method\": \"ZipServ, a lossless compression framework with Tensor-Core-Aware Triple Bitmap Encoding (TCA-TBE) and fused decompression-GEMM (ZipGEMM) kernel.\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [\n    {\"metric\": \"model size reduction\", \"value\": \"30%\", \"unit\": \"%\"},\n    {\"metric\": \"kernel-level speedup\", \"value\": \"2.21x\", \"unit\": \"x\"},\n    {\"metric\": \"end-to-end inference speedup\", \"value\": \"1.22x\", \"unit\": \"x\"}\n  ],\n  \"limitations\": [],\n  \"hardware\": \"NVIDIA GPUs\",\n  \"findings\": [\n    {\"metric\": \"model size reduction\", \"value\": \"30%\", \"unit\": \"%\"},\n    {\"metric\": \"kernel-level speedup\", \"value\": \"2.21x\", \"unit\": \"x\"},\n    {\"metric\": \"end-to-end inference speedup\", \"value\": \"1.22x\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 457,
+    "completionTokens": 257
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "60fa6d5f8cb2",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "cdfdde1ce86f",
+  "text": "{\n  \"problem\": \"memory and bandwidth pressure during autoregressive decoding due to the expanding Key-Value (KV) cache\",\n  \"method\": \"cooperatively leveraging CUDA cores and Tensor Cores\",\n  \"datasets\": \"LLaMA-3.1-8B\",\n  \"metrics\": \"decoding speedup, decoding latency\",\n  \"results\": {\n    \"average decoding speedup over FP16 FlashDecoding-v2\": \"7.5x\",\n    \"decoding speedup on Blackwell with NVFP4\": \"8.6x\",\n    \"decoding speedup over state-of-the-art approaches\": \"4.3x\",\n    \"single-batch decoding latency reduction\": \"3x\"\n  },\n  \"limitations\": [],\n  \"hardware\": \"Blackwell, Hopper, Ampere GPUs\",\n  \"findings\": [\n    {\"metric\": \"decoding speedup\", \"value\": \"7.5\", \"unit\": \"x\"},\n    {\"metric\": \"decoding speedup\", \"value\": \"8.6\", \"unit\": \"x\"},\n    {\"metric\": \"decoding speedup\", \"value\": \"4.3\", \"unit\": \"x\"},\n    {\"metric\": \"latency reduction\", \"value\": \"3\", \"unit\": \"x\"},\n    []\n  ]\n}",
+  "usage": {
+    "promptTokens": 522,
+    "completionTokens": 277
+  }
+}

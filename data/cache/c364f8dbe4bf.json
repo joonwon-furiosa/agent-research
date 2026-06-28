@@ -1,0 +1,18 @@
+{
+  "key": "c364f8dbe4bf",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "1b1c49504a76",
+  "text": "{\n  \"problem\": \"efficient GPU attention kernels for high-throughput and low-latency inference\",\n  \"method\": \"FlashInfer: a customizable and efficient attention engine\",\n  \"datasets\": [],\n  \"metrics\": [\"inter-token-latency\", \"latency\", \"speedup\"],\n  \"results\": {\n    \"29-69%\": {\"metric\": \"inter-token-latency reduction\", \"value\": \"29-69\", \"unit\": \"%\"},\n    \"28-30%\": {\"metric\": \"latency reduction\", \"value\": \"28-30\", \"unit\": \"%\"},\n    \"13-17%\": {\"metric\": \"speedup\", \"value\": \"13-17\", \"unit\": \"%\"}\n  },\n  \"limitations\": [],\n  \"hardware\": \"GPU\",\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 471,
+    "completionTokens": 171
+  }
+}

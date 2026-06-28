@@ -1,0 +1,18 @@
+{
+  "key": "c7270ab957e0",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "be7c4324ed55",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"High deployment costs of multiple, different-sized LLMs.\",\n  \"method\": \"Lightweight method for any-precision quantization of LLMs using post-training quantization framework and a specialized software engine for efficient serving.\",\n  \"datasets\": [],\n  \"metrics\": [\"inference throughput\"],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 438,
+    "completionTokens": 92
+  }
+}

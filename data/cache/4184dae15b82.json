@@ -1,0 +1,18 @@
+{
+  "key": "4184dae15b82",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 1024,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "2aab48490fff",
+  "text": "<think>\n\n</think>\n\n## Key findings\n- Efficient LLM inference on NPUs achieves significant speedups, with some methods reporting up to 3.65 times higher throughput [#7].\n- Techniques like speculative decoding and quantization enable substantial improvements in inference speed, with some methods achieving up to 3.16x reduction in decoding latency [#6].\n- Memory optimization techniques, such as sparse-quantized representation and dynamic memory compression, offer significant gains in memory efficiency, with some methods achieving up to 4x memory compression gain [#4].\n\n## Evidence & numbers\n- The LLMA method provides a 2x speed-up for inference with reference [#1].\n- SpecInfer achieves 1.5-2.8x speedup in distributed LLM inference and 2.6-3.5x in offloading-based inference [#2].\n- The LLM-empowered sequence scheduling technique improves inference throughput by 86% [#3].\n- SpQR enables near-lossless compression of LLMs across model scales with relative accuracy losses of less than 1% in per-layer quantization and 15% speedup [#4].\n- The MASE compiler achieves 24% accuracy improvement with 4-bit precision [#5].\n- SARATHI improves decode throughput by up to 10x for LLaMA-13B on A6000 GPU, accelerates end-to-end throughput by up to 1.33x [#8].\n- SparQ Attention reduces attention data transfers by 8x [#15].\n- Agile-Quant provides a 2.55x speedup with comparable task performance [#16].\n- The Intel GPU method achieves 7x lower token latency and 27x higher throughput [#19].\n- QUICK provides up to 1.91x speedup and 1.94x throughput gain [#27].\n- SPACE achieves 2.7x-4.0x inference speedup [#29].\n- Recursive Speculative Decoding (RSD) achieves 1.83 tokens/s and 1.83 FLOPs [#30].\n- GEAR improves throughput by up to 2.38x and reduces peak memory size by up to 2.29x [#37].\n- CHAI reduces memory usage by up to 21.4% and latency by up to 1.73x [#38].\n- Dynamic Memory Compression (DMC) increases throughput by up to 7x and cache compression by up to 4x [#39].\n- KCache improves throughput by 40% [#42].\n- QServe achieves 1.2x-1.4x speedup with W4A8KV4 quantization [#43].\n- I-LLM achieves W4A4 speed with accuracy comparable to FP baseline [#44].\n- Parallel prompt decoding provides up to 2.49x speedup with minimal memory overhead [#45].\n- Helix improves serving throughput by up to 3.3x and reduces decoding latency by 24% [#47].\n- SpecExec achieves 4-6 tokens/s with 4-bit quantization and 2-3 tokens/s with 16-bit weights [#49].\n- Amphista provides 2.75x and 1.40x speedup with enhanced speculative decoding [#50].\n\n## Confidence\nHigh - The findings are supported by multiple studies with concrete metrics and results.\n\n## Open questions\n- How do these methods perform on different types of NPUs and hardware configurations?\n- What are the trade-offs between inference speed, memory usage, and model accuracy across various techniques?\n- How do these methods scale with increasing model size and complexity?",
+  "usage": {
+    "promptTokens": 5538,
+    "completionTokens": 778
+  }
+}

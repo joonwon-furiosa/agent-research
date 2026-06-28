@@ -1,0 +1,18 @@
+{
+  "key": "f11c9ac985ad",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "0126e944b41a",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"The sequential nature of autoregressive generation creates a throughput bottleneck limiting practical deployment of large language models (LLMs).\",\n  \"method\": \"FastMTP, a method that improves multi-step draft quality by aligning MTP training with its inference pattern, fine-tunes a single MTP head with position-shared weights on self-distilled data, and integrates language-aware dynamic vocabulary compression into the MTP head.\",\n  \"datasets\": \"Seven diverse benchmarks\",\n  \"metrics\": \"Speedup, acceptance rates, computational overhead\",\n  \"results\": \"FastMTP achieves an average of 2.03x speedup compared to standard next token prediction with lossless output quality, outperforming vanilla MTP by 82%.\",\n  \"limitations\": \"The paper does not explicitly mention limitations.\",\n  \"hardware\": \"Not specified in the document.\",\n  \"findings\": [\n    {\"metric\": \"speedup\", \"value\": \"2.03x\", \"unit\": \"x\"},\n    {\"metric\": \"speedup\", \"value\": \"82%\", \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 422,
+    "completionTokens": 238
+  }
+}

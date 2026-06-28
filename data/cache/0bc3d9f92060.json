@@ -1,0 +1,18 @@
+{
+  "key": "0bc3d9f92060",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "10d2d806f9a1",
+  "text": "{\n  \"problem\": \"large language model (LLM) inference efficiency\",\n  \"method\": \"fine-grained mixed precision (FGMP) quantization\",\n  \"datasets\": [\"Wikitext-103\"],\n  \"metrics\": [\"perplexity\"],\n  \"results\": {\n    \"perplexity degradation\": \"<1%\",\n    \"energy consumption\": \"14% less\",\n    \"weight memory\": \"30% less\"\n  },\n  \"limitations\": [],\n  \"hardware\": [\"NVFP4\", \"FP8\"],\n  \"findings\": [\n    {\"metric\": \"perplexity degradation\", \"value\": \"<1\", \"unit\": \"%\"},\n    {\"metric\": \"energy consumption\", \"value\": \"14\", \"unit\": \"% less\"},\n    {\"metric\": \"weight memory\", \"value\": \"30\", \"unit\": \"% less\"},\n    {\"metric\": \"perplexity degradation\", \"value\": \"1\", \"unit\": \"%\"},\n    {\"metric\": \"energy consumption\", \"value\": \"14\", \"unit\": \"% less\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 576,
+    "completionTokens": 220
+  }
+}

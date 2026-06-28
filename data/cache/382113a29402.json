@@ -1,0 +1,18 @@
+{
+  "key": "382113a29402",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "0b1175bbc450",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Outliers in weights and activations cause large quantization errors and accuracy degradation in reasoning LLMs.\",\n  \"method\": \"Pairwise Rotation Quantization (ParoQuant) combining hardware-efficient Givens rotations and channel-wise scaling.\",\n  \"datasets\": [],\n  \"metrics\": [\"accuracy\", \"overhead\"],\n  \"results\": [\n    {\"metric\": \"accuracy improvement\", \"value\": \"2.4%\", \"unit\": \"%\"},\n    {\"metric\": \"overhead\", \"value\": \"less than 10%\", \"unit\": \"%\"}\n  ],\n  \"limitations\": \"The paper does not explicitly mention limitations.\",\n  \"hardware\": \"GPU\",\n  \"findings\": [\n    {\"metric\": \"accuracy improvement\", \"value\": \"2.4%\", \"unit\": \"%\"},\n    {\"metric\": \"overhead\", \"value\": \"less than 10%\", \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 427,
+    "completionTokens": 198
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "6e59550ea979",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "fc86ce46ee83",
+  "text": "{\n  \"problem\": \"energy-aware large language model (LLM) inference optimization\",\n  \"method\": \"EnergyLens, an end-to-end framework with einsum-based interface\",\n  \"datasets\": \"Llama3 and Qwen3-MoE\",\n  \"metrics\": \"mean absolute percentage errors (MAPEs), energy variation\",\n  \"results\": {\n    \"MAPEs\": {\n      \"prefill and decode energy\": \"9.25% - 13.19%\",\n      \"SM allocations\": \"12.97%\"\n    },\n    \"energy variation\": {\n      \"prefill efficiency\": \"1.47x\",\n      \"decode efficiency\": \"52.9x\"\n    }\n  },\n  \"limitations\": \"none mentioned\",\n  \"hardware\": \"multi-GPU\",\n  \"findings\": [\n    {\"metric\": \"MAPEs\", \"value\": \"9.25\", \"unit\": \"%\"},\n    {\"metric\": \"MAPEs\", \"value\": \"13.19\", \"unit\": \"%\"},\n    {\"metric\": \"MAPEs\", \"value\": \"12.97\", \"unit\": \"%\"},\n    {\"metric\": \"energy variation\", \"value\": \"1.47\", \"unit\": \"x\"},\n    {\"metric\": \"energy variation\", \"value\": \"52.9\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 496,
+    "completionTokens": 283
+  }
+}

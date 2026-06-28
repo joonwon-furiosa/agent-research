@@ -1,0 +1,18 @@
+{
+  "key": "ce37995017d7",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "a7661cc0f6d6",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Efficient key-value (KV) cache management in large language model (LLM) inference to reduce GPU memory usage and enable reuse across conversation turns.\",\n  \"method\": \"KVTC, a lightweight transform coder combining PCA-based feature decorrelation, adaptive quantization, and entropy coding for compressing KV caches.\",\n  \"datasets\": [\"AIME25\", \"GSM8K\", \"LiveCodeBench\", \"LongBench\", \"MATH-500\", \"MMLU\", \"Qasper\", \"RULER\"],\n  \"metrics\": [\"compression ratio\", \"reasoning accuracy\", \"long-context accuracy\"],\n  \"results\": \"KVTC achieves up to 20× compression while maintaining reasoning and long-context accuracy, and 40× or higher for specific use cases.\",\n  \"limitations\": \"Requires brief initial calibration and leaves model parameters unchanged.\",\n  \"hardware\": \"GPU\",\n  \"findings\": [\n    {\"metric\": \"compression ratio\", \"value\": \"20\\\\times\", \"unit\": \"x\"},\n    {\"metric\": \"compression ratio\", \"value\": \"40\\\\times\", \"unit\": \"x\"},\n    {\"metric\": \"reasoning accuracy\", \"value\": \"maintained\", \"unit\": \"\"},\n    {\"metric\": \"long-context accuracy\", \"value\": \"maintained\", \"unit\": \"\"},\n    {\"metric\": \"compression ratio\", \"value\": \"higher\", \"unit\": \"\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 445,
+    "completionTokens": 309
+  }
+}

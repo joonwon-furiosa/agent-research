@@ -1,0 +1,18 @@
+{
+  "key": "f19daea9071a",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "111f94382b7c",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Demographic bias in model generations due to inference acceleration optimizations.\",\n  \"method\": \"Analysis of outputs before and after inference acceleration using a wide range of metrics.\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": \"Bias effects are complex and unpredictable; a combination of an acceleration strategy and bias type may show little bias change in one model but may lead to a large effect in another.\",\n  \"hardware\": [],\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 400,
+    "completionTokens": 109
+  }
+}

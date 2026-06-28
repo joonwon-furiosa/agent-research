@@ -1,0 +1,42 @@
+{
+  "runId": "20260628T042944Z-72833e58",
+  "status": "complete",
+  "topic": "efficient LLM inference on NPUs",
+  "mode": "live",
+  "maxPapers": 200,
+  "paperCount": 200,
+  "agentCount": 217,
+  "tokensIn": 410184,
+  "tokensOut": 56775,
+  "energyWh": 24.4356,
+  "elapsedSeconds": 134.33,
+  "db": {
+    "present": true,
+    "source": "arxiv",
+    "count": 200,
+    "topic": "efficient LLM inference on NPUs",
+    "textCount": 200,
+    "fingerprint": "4d3c6d42e168",
+    "path": "data/papers.json"
+  },
+  "analysis": {
+    "path": "data/analysis.json",
+    "analystCount": 8,
+    "clusterCount": 5,
+    "decoding": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "seed": 0
+    },
+    "deterministicCache": true,
+    "cacheDir": "data/cache",
+    "fingerprint": "8643e67f0716"
+  },
+  "artifacts": {
+    "events": "data/runs/20260628T042944Z-72833e58.jsonl",
+    "manifest": "data/runs/20260628T042944Z-72833e58.manifest.json",
+    "cards": "data/cards/20260628T042944Z-72833e58.json",
+    "report": "data/reports/20260628T042944Z-72833e58.md"
+  },
+  "updated": "2026-06-28T04:31:58.403463Z"
+}

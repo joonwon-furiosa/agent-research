@@ -1,0 +1,18 @@
+{
+  "key": "28cc680c232b",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "c873259ab8a5",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Inefficient LLM serving systems with bottlenecks in end-to-end latency.\",\n  \"method\": \"ScaleLLM, an optimized system for resource-efficient LLM serving that addresses multiple efficiency bottlenecks.\",\n  \"datasets\": [],\n  \"metrics\": [\"speed up\", \"throughput\"],\n  \"results\": [\n    {\"metric\": \"speed up\", \"value\": \"4.3x\", \"unit\": \"x\"},\n    {\"metric\": \"throughput\", \"value\": \"1.5x\", \"unit\": \"x\"}\n  ],\n  \"limitations\": \"The paper does not explicitly mention limitations.\",\n  \"hardware\": [],\n  \"findings\": [\n    {\"metric\": \"speed up\", \"value\": \"4.3x\", \"unit\": \"x\"},\n    {\"metric\": \"throughput\", \"value\": \"1.5x\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 385,
+    "completionTokens": 196
+  }
+}

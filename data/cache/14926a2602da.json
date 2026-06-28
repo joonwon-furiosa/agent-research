@@ -1,0 +1,18 @@
+{
+  "key": "14926a2602da",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "c6d1e203fc5e",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Inefficient resource utilization and limited support for fine-grained Quality-of-Service (QoS) differentiation in existing LLM serving frameworks.\",\n  \"method\": \"Niyama introduces fine-grained QoS classification, dynamic chunking mechanism, hybrid prioritization policy, and selective request relegation.\",\n  \"datasets\": [],\n  \"metrics\": [\"SLO violations\", \"serving capacity\"],\n  \"results\": [\n    {\"metric\": \"serving capacity\", \"value\": \"32%\", \"unit\": \"%\"},\n    {\"metric\": \"SLO violations\", \"value\": \"order of magnitude\", \"unit\": \"x\"}\n  ],\n  \"limitations\": \"The paper does not explicitly mention limitations.\",\n  \"hardware\": [],\n  \"findings\": [\n    {\"metric\": \"serving capacity\", \"value\": \"32%\", \"unit\": \"%\"},\n    {\"metric\": \"SLO violations\", \"value\": \"order of magnitude\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 449,
+    "completionTokens": 211
+  }
+}

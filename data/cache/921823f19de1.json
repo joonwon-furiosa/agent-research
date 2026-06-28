@@ -1,0 +1,18 @@
+{
+  "key": "921823f19de1",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "d48234c77e20",
+  "text": "{\n  \"problem\": \"accelerating LLM inference\",\n  \"method\": \"DART (Diffusion-Inspired Speculative Decoding)\",\n  \"datasets\": \"multiple datasets\",\n  \"metrics\": \"wall-clock time speedup\",\n  \"results\": {\n    \"2.03x--3.44x\": {\n      \"metric\": \"wall-clock time speedup\",\n      \"value\": \"2.03\",\n      \"unit\": \"x\"\n    },\n    \"30%\": {\n      \"metric\": \"improvement over EAGLE3\",\n      \"value\": \"30\",\n      \"unit\": \"%\"\n    }\n  },\n  \"limitations\": \"\",\n  \"hardware\": \"\",\n  \"findings\": [\n    {\"metric\": \"wall-clock time speedup\", \"value\": \"2.03\", \"unit\": \"x\"},\n    {\"metric\": \"wall-clock time speedup\", \"value\": \"3.44\", \"unit\": \"x\"},\n    {\"metric\": \"improvement over EAGLE3\", \"value\": \"30\", \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 459,
+    "completionTokens": 229
+  }
+}

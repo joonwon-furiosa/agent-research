@@ -1,0 +1,18 @@
+{
+  "key": "3e0b141518e6",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "3b8a76fc0ee2",
+  "text": "{\n  \"problem\": \"efficient hardware acceleration for Large Language Models (LLMs)\",\n  \"method\": \"LLM-Inference-Bench, a comprehensive benchmarking suite\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": \"various models, hardware platforms, and inference frameworks\",\n  \"hardware\": \"GPUs from Nvidia and AMD, Intel Habana, SambaNova\",\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 407,
+    "completionTokens": 94
+  }
+}

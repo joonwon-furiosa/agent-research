@@ -1,0 +1,18 @@
+{
+  "key": "594af5dfcec3",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "08904f127840",
+  "text": "{\n  \"problem\": \"Improving LLMs Reasoning\",\n  \"method\": \"Distillation Contrastive Decoding (DCD)\",\n  \"datasets\": [\"GSM8K\", \"StrategyQA\"],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": [\"Contrastive Decoding (CD) requires both an expert and an amateur model\"],\n  \"hardware\": [],\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 363,
+    "completionTokens": 88
+  }
+}

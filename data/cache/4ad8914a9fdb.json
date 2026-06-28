@@ -1,0 +1,18 @@
+{
+  "key": "4ad8914a9fdb",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 1024,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "5e24687c5844",
+  "text": "<think>\n\n</think>\n\n## Key findings\n- Efficient LLM inference on NPUs can achieve up to 3.65 times higher throughput using fine-grained weight-only quantization [#7].\n- Techniques like speculative decoding can reduce decoding latency by up to 3.16x [#6].\n- Memory compression gains of more than 4x are achievable with sparse-quantized representations [#4].\n- Throughput improvements of up to 27x are possible with optimized decoder layers and segment KV cache policies [#19].\n- Attention data transfers can be reduced by up to 8x using SparQ Attention [#15].\n\n## Evidence & numbers\n- FineQuant achieves up to 3.65 times higher throughput [#7].\n- Staged speculative decoding reduces single-batch decoding latency by 3.16x [#6].\n- SpQR provides more than 4x memory compression gain [#4].\n- Intel GPU inference achieves up to 27x higher throughput [#19].\n- SparQ Attention saves up to 8x in attention data transfers [#15].\n\n## Confidence\nHigh - Multiple studies provide concrete metrics and results supporting the claims.\n\n## Open questions\n- How do these techniques perform on NPUs specifically, given their architecture differences from GPUs?\n- What are the trade-offs between inference speed and model accuracy when using low-bit quantization?\n- How scalable are these methods across different model sizes and inference workloads?",
+  "usage": {
+    "promptTokens": 4374,
+    "completionTokens": 294
+  }
+}

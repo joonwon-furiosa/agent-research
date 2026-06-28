@@ -1,0 +1,18 @@
+{
+  "key": "4157f5bb1887",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "ace33a7d2e89",
+  "text": "{\n  \"problem\": \"inefficiencies in LLM deployment due to separate workloads and idleness\",\n  \"method\": \"LeMix system for co-locating and managing concurrent LLM serving and training workloads\",\n  \"datasets\": [],\n  \"metrics\": [\"throughput\", \"inference loss\", \"response time SLO attainment\"],\n  \"results\": {\n    \"throughput\": \"up to 3.53x\",\n    \"inference loss\": \"up to 0.61x\",\n    \"response time SLO attainment\": \"up to 2.12x\"\n  },\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": [\n    {\"metric\": \"throughput\", \"value\": \"3.53\", \"unit\": \"x\"},\n    {\"metric\": \"inference loss\", \"value\": \"0.61\", \"unit\": \"x\"},\n    {\"metric\": \"response time SLO attainment\", \"value\": \"2.12\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 456,
+    "completionTokens": 214
+  }
+}

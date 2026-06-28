@@ -1,0 +1,18 @@
+{
+  "key": "5bf0ce0914d1",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 1024,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "1f6c3540cc56",
+  "text": "<think>\n\n</think>\n\n## Key findings\n- Efficient LLM inference on NPUs achieves speedups ranging from 1.5x to 3.65x, with some methods achieving up to 10x improvements in decode throughput [#7][#8][#19].\n- Quantization techniques, including 4-bit and 8-bit, enable significant efficiency gains, with some methods achieving up to 7x lower token latency and 27x higher throughput [#19][#33][#34].\n- Speculative decoding and parallel processing methods reduce inference latency by up to 3.16x and improve throughput by up to 4.0x, demonstrating substantial performance gains [#6][#29][#30].\n\n## Evidence & numbers\n- SpecInfer achieves 1.5-2.8x speedup in distributed LLM inference and 2.6-3.5x in offloading-based inference [#2].\n- FineQuant provides up to 3.65 times higher throughput through fine-grained weight-only quantization [#7].\n- SARATHI improves decode throughput by up to 10x for LLaMA-13B on A6000 GPU and accelerates end-to-end throughput by up to 1.33x [#8].\n- Intel GPU-based solutions achieve up to 7x lower token latency and 27x higher throughput through optimized decoding and kernel design [#19].\n- Speculative decoding methods, such as SpecExec, achieve 4-6 tokens per second with 4-bit quantization and 2-3 tokens per second with 16-bit weights [#49].\n\n## Confidence\nHigh - Multiple independent studies and methods report consistent performance improvements across various hardware platforms and quantization techniques.\n\n## Open questions\n- How do these methods perform on NPUs specifically, given the unique architecture and constraints?\n- What are the trade-offs between accuracy and efficiency in different quantization and speculative decoding approaches?\n- How do these techniques scale to very large models and real-time applications?",
+  "usage": {
+    "promptTokens": 5215,
+    "completionTokens": 426
+  }
+}

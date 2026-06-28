@@ -1,0 +1,18 @@
+{
+  "key": "93be365d484a",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "0bd441c77a3a",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Abuse of large language models and the need to protect model weights from malicious usage.\",\n  \"method\": \"A novel watermarking strategy that plants watermarks in the quantization process of large language models without pre-defined triggers during inference.\",\n  \"datasets\": [\"GPT-Neo\", \"LLaMA\"],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 340,
+    "completionTokens": 100
+  }
+}

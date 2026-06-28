@@ -1,0 +1,18 @@
+{
+  "key": "d6fad00a47b7",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 800,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "793eb57838b9",
+  "text": "<think>\n\n</think>\n\nDecoding methods for efficient LLM inference on NPUs have seen significant advancements. **Lookahead decoding** [25] breaks sequential dependencies, achieving **1.8x speedup on MT-bench** and **4x speedup with strong scaling on multiple GPUs**. This method is particularly effective in parallelizing inference tasks. **Smart Parallel Auto-Correct Decoding (SPACE)** [29] further improves efficiency, delivering **2.7x–4.0x inference speedup**, making it one of the strongest results in the field. \n\n**Distillation Contrastive Decoding (DCD)** [31] focuses on enhancing reasoning through contrastive decoding and distillation, though it lacks explicit performance metrics. **A Thorough Examination of Decoding Methods** [26] provides a comprehensive analysis of various techniques, highlighting their trade-offs in speed, accuracy, and resource usage, but does not report specific results.\n\nThe strongest result is **SPACE** with **4.0x inference speedup**, demonstrating superior efficiency. However, there is a **main disagreement** regarding the optimal balance between speed and accuracy. While **Lookahead decoding** excels in parallelization, **SPACE** prioritizes speed without compromising correctness. This divergence reflects differing priorities in inference optimization, with some methods favoring parallelism and others emphasizing correctness through auto-correction. Overall, these studies underscore the importance of tailoring decoding strategies to specific hardware and application requirements.",
+  "usage": {
+    "promptTokens": 366,
+    "completionTokens": 299
+  }
+}

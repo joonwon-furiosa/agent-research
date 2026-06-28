@@ -1,0 +1,18 @@
+{
+  "key": "1d8ee3fed634",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "4154cce980fb",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"LLM inference serving systems struggle to improve effective throughput due to memory-intensive KV cache limiting batch size expansion and rigid batch composition from First-Come-First-Serve scheduling.\",\n  \"method\": \"Apt-Serve introduces a hybrid cache scheme combining KV cache with a memory-efficient hidden cache and an adaptive runtime scheduling mechanism that dynamically optimizes batch composition.\",\n  \"datasets\": \"Three real-world datasets\",\n  \"metrics\": \"Effective throughput\",\n  \"results\": \"Apt-Serve achieves up to 8.8x improvement in effective throughput compared to the state-of-the-art inference serving systems.\",\n  \"limitations\": \"The paper does not explicitly mention limitations.\",\n  \"hardware\": \"Not specified in the document.\",\n  \"findings\": [\n    {\n      \"metric\": \"Effective throughput\",\n      \"value\": \"8.8x\",\n      \"unit\": \"x\"\n    }\n  ]\n}",
+  "usage": {
+    "promptTokens": 463,
+    "completionTokens": 193
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "0ba6d226bd8e",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "643eaad77c26",
+  "text": "{\n  \"problem\": \"unfriendly memory access of model weights with irregular bit-width and high runtime overhead of weight de-quantization\",\n  \"method\": \"TC-FPx, a full-stack GPU kernel design scheme with unified Tensor Core support of float-point weights for various quantization bit-width\",\n  \"datasets\": \"LLaMA-70b\",\n  \"metrics\": \"normalized inference throughput\",\n  \"results\": \"1.69x-2.65x\",\n  \"limitations\": \"\",\n  \"hardware\": \"single GPU\",\n  \"findings\": [\n    {\"metric\": \"normalized inference throughput\", \"value\": \"1.69\", \"unit\": \"x\"},\n    {\"metric\": \"normalized inference throughput\", \"value\": \"2.65\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 462,
+    "completionTokens": 165
+  }
+}

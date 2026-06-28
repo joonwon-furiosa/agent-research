@@ -1,0 +1,18 @@
+{
+  "key": "6de33a55abea",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "e190a3d55657",
+  "text": "{\n  \"problem\": \"significant overheads in hardware performance of LLMs\",\n  \"method\": \"parallel prompt decoding\",\n  \"datasets\": \"benchmarks\",\n  \"metrics\": \"throughput, memory consumption, training cost, acceptance rate, speedup\",\n  \"results\": {\n    \"speedup\": \"up to 2.49$\\times$\",\n    \"memory overhead\": \"just $0.0004$%\",\n    \"further speed improvement\": \"up to $1.22\\times$\",\n    \"acceptance rate\": \"up to 28% higher\"\n  },\n  \"limitations\": \"neglecting metrics essential for real-life deployments\",\n  \"hardware\": \"A100-40GB GPU\",\n  \"findings\": [\n    {\"metric\": \"speedup\", \"value\": \"2.49\", \"unit\": \"x\"},\n    {\"metric\": \"memory overhead\", \"value\": \"0.0004\", \"unit\": \"%\"},\n    {\"metric\": \"further speed improvement\", \"value\": \"1.22\", \"unit\": \"x\"},\n    {\"metric\": \"acceptance rate\", \"value\": \"28\", \"unit\": \"%\"},\n    {\"metric\": \"trainable parameters\", \"value\": \"0.0002\", \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 533,
+    "completionTokens": 271
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "611841821b9b",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "cdac4798b6a3",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Computation and I/O imbalance in batched LLM inference due to heterogeneous sequence lengths.\",\n  \"method\": \"PackInfer, a kernel-level attention framework that enables compute- and I/O-aware execution for heterogeneous batched inference through load-balanced execution groups, packed query-key regions, and I/O-aware grouping.\",\n  \"datasets\": [],\n  \"metrics\": [\"inference latency\", \"throughput\"],\n  \"results\": [\n    {\"metric\": \"inference latency\", \"value\": \"13.0-20.1%\", \"unit\": \"%\"},\n    {\"metric\": \"throughput\", \"value\": \"20%\", \"unit\": \"%\"}\n  ],\n  \"limitations\": [],\n  \"hardware\": \"GPU\",\n  \"findings\": [\n    {\"metric\": \"inference latency\", \"value\": \"13.0-20.1%\", \"unit\": \"%\"},\n    {\"metric\": \"throughput\", \"value\": \"20%\", \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 406,
+    "completionTokens": 217
+  }
+}

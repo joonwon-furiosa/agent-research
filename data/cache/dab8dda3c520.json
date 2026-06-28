@@ -1,0 +1,18 @@
+{
+  "key": "dab8dda3c520",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "db6f08fcd6a1",
+  "text": "{\n  \"problem\": \"Efficient LLM inference\",\n  \"method\": \"MixPE: a specialized mixed-precision processing element\",\n  \"datasets\": [],\n  \"metrics\": [\"speedup\", \"energy reduction\"],\n  \"results\": {\n    \"speedup\": \"$2.6\\times$\",\n    \"energy reduction\": \"$1.4\\times$\"\n  },\n  \"limitations\": [],\n  \"hardware\": [\"GPUs\", \"TPUs\"],\n  \"findings\": [\n    {\"metric\": \"speedup\", \"value\": \"2.6\", \"unit\": \"x\"},\n    {\"metric\": \"energy reduction\", \"value\": \"1.4\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 485,
+    "completionTokens": 149
+  }
+}

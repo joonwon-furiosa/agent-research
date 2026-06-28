@@ -1,0 +1,18 @@
+{
+  "key": "9326dc80775f",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "df9d79a92dd5",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"The large size of the KV cache has become a major bottleneck for serving LLMs with increasing context lengths.\",\n  \"method\": \"VeriCache uses the compressed KV cache to draft tokens, then verifies them against the full KV cache. It leverages parallelization between compressed-KV decoding and full-KV swap, and utilizes the similarity between compressed and full KV cache outputs to amortize full-KV swaps.\",\n  \"datasets\": [],\n  \"metrics\": [\"throughput\"],\n  \"results\": {\n    \"throughput\": \"4X higher throughput than full-KV inference\"\n  },\n  \"limitations\": \"The paper does not explicitly mention limitations.\",\n  \"hardware\": \"GPU memory and HBM/PCIe/network bandwidth\",\n  \"findings\": [\n    {\"metric\": \"throughput\", \"value\": \"4X\", \"unit\": \"X\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 512,
+    "completionTokens": 189
+  }
+}

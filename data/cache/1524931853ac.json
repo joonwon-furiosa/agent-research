@@ -1,0 +1,18 @@
+{
+  "key": "1524931853ac",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "13a7fe39c5e9",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Stability analysis of LLM inference with KV cache memory constraints\",\n  \"method\": \"Queueing-theoretic framework incorporating computation and GPU memory constraints\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 385,
+    "completionTokens": 74
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "5280769b1a10",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "aa000dbc4b19",
+  "text": "{\n  \"problem\": \"Replacing deep neural networks with a generalizable tensor operator\",\n  \"method\": \"Power Law Decoder Representations (PLDR-LLM)\",\n  \"datasets\": [],\n  \"metrics\": [\"RMSE\", \"determinant\"],\n  \"results\": {\n    \"RMSE\": \"up to 15 decimal places\",\n    \"determinant\": \"up to 15 decimal places\"\n  },\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": [\n    {\"metric\": \"RMSE\", \"value\": \"up to 15\", \"unit\": \"decimal places\"},\n    {\"metric\": \"determinant\", \"value\": \"up to 15\", \"unit\": \"decimal places\"},\n    {\"metric\": \"zero-shot benchmark scores\", \"value\": \"unchanged\", \"unit\": \"\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 493,
+    "completionTokens": 176
+  }
+}

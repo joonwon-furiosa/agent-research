@@ -1,0 +1,18 @@
+{
+  "key": "3f28bc383fc1",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "e4b29f07f166",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Accelerating generative large language model (LLM) serving with tree-based speculative inference and verification.\",\n  \"method\": \"SpecInfer uses tree-based speculative inference and verification, leveraging small speculative models to predict LLM outputs and verifying candidate token sequences in parallel using a novel tree-based parallel decoding mechanism.\",\n  \"datasets\": [],\n  \"metrics\": [\"end-to-end latency\", \"computational requirement\", \"generative performance\"],\n  \"results\": [\n    {\"metric\": \"distributed LLM inference\", \"value\": \"1.5-2.8x\", \"unit\": \"x\"},\n    {\"metric\": \"offloading-based LLM inference\", \"value\": \"2.6-3.5x\", \"unit\": \"x\"},\n    {\"metric\": \"generative performance\", \"value\": \"same\", \"unit\": \"\"}\n  ],\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": [\n    {\"metric\": \"distributed LLM inference\", \"value\": \"1.5-2.8x\", \"unit\": \"x\"},\n    {\"metric\": \"offloading-based LLM inference\", \"value\": \"2.6-3.5x\", \"unit\": \"x\"},\n    {\"metric\": \"generative performance\", \"value\": \"same\", \"unit\": \"\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 411,
+    "completionTokens": 281
+  }
+}

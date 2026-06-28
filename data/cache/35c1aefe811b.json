@@ -1,0 +1,18 @@
+{
+  "key": "35c1aefe811b",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "b08a32aebd0a",
+  "text": "{\n  \"problem\": \"Efficiency of LLM inference\",\n  \"method\": \"Simplifying LLM decoder layer, segment KV cache policy, customized Scaled-Dot-Product-Attention kernel\",\n  \"datasets\": \"popular LLMs\",\n  \"metrics\": \"token latency, throughput\",\n  \"results\": \"up to 7x lower token latency, 27x higher throughput\",\n  \"limitations\": \"\",\n  \"hardware\": \"Intel GPU\",\n  \"findings\": [\n    {\"metric\": \"token latency\", \"value\": \"7\", \"unit\": \"x\"},\n    {\"metric\": \"throughput\", \"value\": \"27\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 428,
+    "completionTokens": 145
+  }
+}

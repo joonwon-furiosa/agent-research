@@ -1,0 +1,18 @@
+{
+  "key": "c8de69d48745",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "640081940fac",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Large language model (LLM) reinforcement learning (RL) pipelines are bottlenecked by rollout generation, making end-to-end training slow. Training-inference mismatch destabilizes optimization by amplifying the gap between low-precision rollouts and full-precision learning updates.\",\n  \"method\": \"QaRL (Rollout-Aligned Quantization-Aware RL) aligns training-side forward with the quantized rollout to minimize mismatch. TBPO (Trust-Band Policy Optimization) is introduced as a sequence-level objective with dual clipping for negative samples to keep updates within the trust region.\",\n  \"datasets\": \"Qwen3-30B-A3B MoE for math problems\",\n  \"metrics\": \"Performance improvement, stability, low-bit throughput\",\n  \"results\": \"QaRL outperforms quantized-rollout training by +5.5 while improving stability and preserving low-bit throughput benefits.\",\n  \"limitations\": \"The paper does not explicitly mention limitations.\",\n  \"hardware\": \"Not specified in the document.\",\n  \"findings\": [\n    {\"metric\": \"Performance improvement\", \"value\": \"+5.5\", \"unit\": \"\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 420,
+    "completionTokens": 245
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "2b4e062f0c15",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "4ec81d096694",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"LLM inference constrained by GPU memory capacity due to growing model sizes and linear growth of the key-value (KV) cache during autoregressive decoding.\",\n  \"method\": \"Harvest, an opportunistic GPU cache management framework that uses peer-to-peer GPU interconnects to dynamically place model weights and KV cache in unused GPU memory.\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [\n    {\n      \"metric\": \"throughput speedup\",\n      \"value\": \"more than 2 times\",\n      \"unit\": \"x\"\n    }\n  ],\n  \"limitations\": \"The paper does not explicitly mention limitations.\",\n  \"hardware\": \"Peer-to-peer GPU interconnects.\",\n  \"findings\": [\n    {\n      \"metric\": \"throughput speedup\",\n      \"value\": \"more than 2 times\",\n      \"unit\": \"x\"\n    }\n  ]\n}",
+  "usage": {
+    "promptTokens": 334,
+    "completionTokens": 194
+  }
+}

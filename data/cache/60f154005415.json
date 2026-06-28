@@ -1,0 +1,18 @@
+{
+  "key": "60f154005415",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "f22e29d2b7c6",
+  "text": "{\n  \"problem\": \"resource underutilization in LLM serving systems\",\n  \"method\": \"Adrenaline: attention disaggregation and offloading mechanism\",\n  \"datasets\": [],\n  \"metrics\": [\"memory capacity\", \"memory bandwidth utilization\", \"compute utilization\", \"inference throughput\"],\n  \"results\": {\n    \"memory capacity\": \"2.28x\",\n    \"memory bandwidth utilization\": \"2.07x\",\n    \"compute utilization\": \"1.67x\",\n    \"inference throughput\": \"1.68x\"\n  },\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": [\n    {\"metric\": \"memory capacity\", \"value\": \"2.28\", \"unit\": \"x\"},\n    {\"metric\": \"memory bandwidth utilization\", \"value\": \"2.07\", \"unit\": \"x\"},\n    {\"metric\": \"compute utilization\", \"value\": \"1.67\", \"unit\": \"x\"},\n    {\"metric\": \"inference throughput\", \"value\": \"1.68\", \"unit\": \"x\"},\n    {\"metric\": \"prefill-decoding disaggregation\", \"value\": \"2.28\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 534,
+    "completionTokens": 249
+  }
+}

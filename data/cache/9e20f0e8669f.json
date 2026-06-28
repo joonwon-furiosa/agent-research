@@ -1,0 +1,18 @@
+{
+  "key": "9e20f0e8669f",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "da2a6ec0f2dc",
+  "text": "{\n  \"problem\": \"high-quality LLMs exceeding limited DRAM on smartphones\",\n  \"method\": \"speculative decoding with a small draft model in DRAM and a larger flash-resident target model\",\n  \"datasets\": [],\n  \"metrics\": [\"inference latency\"],\n  \"results\": {\n    \"inference latency\": {\n      \"baseline flash-offloaded inference\": \"2.93x\",\n      \"conventional speculative decoding\": \"1.50x\"\n    }\n  },\n  \"limitations\": [],\n  \"hardware\": \"smartphones, CPU-NPU\",\n  \"findings\": [\n    {\"metric\": \"latency\", \"value\": \"2.93\", \"unit\": \"x\"},\n    {\"metric\": \"latency\", \"value\": \"1.50\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 458,
+    "completionTokens": 171
+  }
+}

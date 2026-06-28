@@ -1,0 +1,18 @@
+{
+  "key": "76a221d857b9",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "a441ce4120ca",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"High memory and compute requirements for serving large language models (LLMs) during inference, particularly due to the computational intensity of multi-head attention.\",\n  \"method\": \"Clustered Head Attention (CHAI), which combines heads with high correlation for self-attention at runtime to reduce memory and compute usage.\",\n  \"datasets\": [\"OPT-66B\", \"LLAMA-7B\", \"LLAMA-33B\", \"5 different evaluation datasets\"],\n  \"metrics\": [\"memory requirements for storing K,V cache\", \"inference time latency\", \"accuracy deviation\"],\n  \"results\": {\n    \"memory reduction\": \"up to 21.4%\",\n    \"latency reduction\": \"up to 1.73x\",\n    \"accuracy deviation\": \"maximum 3.2%\"\n  },\n  \"limitations\": \"No specific limitations mentioned in the abstract.\",\n  \"hardware\": \"Not specified in the abstract.\",\n  \"findings\": [\n    {\"metric\": \"memory reduction\", \"value\": \"21.4%\", \"unit\": \"%\"},\n    {\"metric\": \"latency reduction\", \"value\": \"1.73x\", \"unit\": \"x\"},\n    {\"metric\": \"accuracy deviation\", \"value\": \"3.2%\", \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 433,
+    "completionTokens": 276
+  }
+}

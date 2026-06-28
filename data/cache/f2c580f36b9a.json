@@ -1,0 +1,18 @@
+{
+  "key": "f2c580f36b9a",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "9e4128637c23",
+  "text": "{\n  \"problem\": \"Scalability of Compute-in-Read-Only-Memory (CiROM) accelerators to Large Language Models (LLMs)\",\n  \"method\": \"Co-design with BitNet's 1.58-bit quantization model and introduction of three key innovations: Bidirectional ROM Array, Tri-Mode Local Accumulator, and Decode-Refresh (DR) eDRAM\",\n  \"datasets\": [],\n  \"metrics\": [\"TOPS/W\", \"bit density (kB/mm2)\", \"external DRAM access\"],\n  \"results\": {\n    \"20.8\": {\"metric\": \"TOPS/W\", \"value\": 20.8, \"unit\": \"TOPS/W\"},\n    \"4,967\": {\"metric\": \"bit density\", \"value\": 4967, \"unit\": \"kB/mm2\"},\n    \"43.6\": {\"metric\": \"external DRAM access\", \"value\": 43.6, \"unit\": \"%\"},\n    \"10\": {\"metric\": \"area efficiency\", \"value\": 10, \"unit\": \"x\"}\n  },\n  \"limitations\": [],\n  \"hardware\": \"65nm CMOS\",\n  \"findings\": [\n    {\"metric\": \"TOPS/W\", \"value\": 20.8, \"unit\": \"TOPS/W\"},\n    {\"metric\": \"bit density\", \"value\": 4967, \"unit\": \"kB/mm2\"},\n    {\"metric\": \"area efficiency\", \"value\": 10, \"unit\": \"x\"},\n    {\"metric\": \"external DRAM access\", \"value\": 43.6, \"unit\": \"%\"},\n    []\n  ]\n}",
+  "usage": {
+    "promptTokens": 509,
+    "completionTokens": 342
+  }
+}

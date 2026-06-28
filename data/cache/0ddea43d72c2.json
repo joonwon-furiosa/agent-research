@@ -1,0 +1,18 @@
+{
+  "key": "0ddea43d72c2",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "cb9debdc9649",
+  "text": "{\n  \"problem\": \"incomplete assessment of user-facing performance in LLM inference\",\n  \"method\": \"proposing Etalon, a comprehensive performance evaluation framework\",\n  \"datasets\": \"various existing open-source platforms and model-as-a-service offerings\",\n  \"metrics\": \"conventional latency and throughput metrics, fluidity-index\",\n  \"results\": \"evaluation of existing platforms and model-as-a-service offerings using Etalon\",\n  \"limitations\": \"none mentioned\",\n  \"hardware\": \"none mentioned\",\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 404,
+    "completionTokens": 111
+  }
+}

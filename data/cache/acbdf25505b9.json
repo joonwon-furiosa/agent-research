@@ -1,0 +1,18 @@
+{
+  "key": "acbdf25505b9",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "87396f9ddde5",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"LLMs' deployment is a major contributor to carbon emissions due to their massive parameter counts and extensive computing requirements, making it challenging to serve them on outdated hardware with limited HBM.\",\n  \"method\": \"Mixed-precision with model modularization algorithm and multi-level caching (M2Cache). M2Cache modulizes neurons, creates importance ranking, uses dynamic sparse mixed-precision quantization, and introduces a three-level cache management system with HBM, DRAM, and SSDs.\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": \"The limited HBM on outdated GPUs cannot support the loading of LLMs due to the gigantic model size and intermediate activation data.\",\n  \"hardware\": \"Old-fashioned GPUs such as M40, 3090 GPU with 24GB HBM, additional 64GB DRAM.\",\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 593,
+    "completionTokens": 198
+  }
+}

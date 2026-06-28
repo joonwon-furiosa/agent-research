@@ -1,0 +1,18 @@
+{
+  "key": "3ca32b73710e",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "27f271d96daf",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Limited performance improvements from prevalent quantization methods due to poor support for low-precision activation.\",\n  \"method\": \"Proposing a novel fine-grained mixed-precision quantization algorithm (FMPQ) and a highly optimized W4Ax kernel with a novel mixed-precision data layout and fine-grained SM scheduling.\",\n  \"datasets\": [],\n  \"metrics\": [\"speedup\", \"throughput improvement\"],\n  \"results\": [\n    {\n      \"metric\": \"speedup\",\n      \"value\": \"2.88\\times\",\n      \"unit\": \"x\"\n    },\n    {\n      \"metric\": \"throughput improvement\",\n      \"value\": \"2.02 \\times\",\n      \"unit\": \"x\"\n    }\n  ],\n  \"limitations\": \"The paper does not explicitly mention limitations.\",\n  \"hardware\": \"A100-80G-SMX4\",\n  \"findings\": [\n    {\n      \"metric\": \"speedup\",\n      \"value\": \"2.88\\times\",\n      \"unit\": \"x\"\n    },\n    {\n      \"metric\": \"throughput improvement\",\n      \"value\": \"2.02 \\times\",\n      \"unit\": \"x\"\n    }\n  ]\n}",
+  "usage": {
+    "promptTokens": 552,
+    "completionTokens": 265
+  }
+}

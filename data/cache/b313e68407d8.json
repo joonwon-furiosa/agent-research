@@ -1,0 +1,18 @@
+{
+  "key": "b313e68407d8",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "9c8b64953753",
+  "text": "{\n  \"problem\": \"Accelerating large language model (LLM) inference with lower precision quantization\",\n  \"method\": \"QoQ, a W4A8KV4 quantization algorithm with 4-bit weight, 8-bit activation, and 4-bit KV cache\",\n  \"datasets\": \"Llama-3-8B, Qwen1.5-72B\",\n  \"metrics\": \"throughput, dollar cost\",\n  \"results\": {\n    \"findings\": [\n      {\"metric\": \"1.2x\", \"value\": 1.2, \"unit\": \"\"},\n      {\"metric\": \"1.4x\", \"value\": 1.4, \"unit\": \"\"},\n      {\"metric\": \"2.4x\", \"value\": 2.4, \"unit\": \"\"},\n      {\"metric\": \"3.5x\", \"value\": 3.5, \"unit\": \"\"},\n      {\"metric\": \"3x\", \"value\": 3, \"unit\": \"\"}\n    ]\n  },\n  \"limitations\": \"None mentioned\",\n  \"hardware\": \"A100, L40S\"\n}",
+  "usage": {
+    "promptTokens": 671,
+    "completionTokens": 235
+  }
+}

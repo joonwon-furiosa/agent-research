@@ -1,0 +1,18 @@
+{
+  "key": "6b64f6bcad5b",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "ab3f21fd6378",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Forecasting LLM inference performance on heterogeneous hardware with dynamic compute and memory demands.\",\n  \"method\": \"LIFE, a lightweight and modular analytical framework that characterizes LLM inference workloads in a hardware and dataset-agnostic manner.\",\n  \"datasets\": \"Llama2-7B variants\",\n  \"metrics\": \"time-to-first-token (TTFT), time-per-output-token (TPOT), tokens-per-second (TPS)\",\n  \"results\": \"LIFE enables performance forecasting using only hardware specifications, such as TOPS and memory bandwidth, without requiring extensive dataset benchmarking.\",\n  \"limitations\": \"Existing approaches rely on GPU benchmarking or machine learning-based latency predictors, which are often hardware-specific and lack generalizability.\",\n  \"hardware\": \"AMD Ryzen CPUs, NPUs, iGPUs, NVIDIA V100 GPUs\",\n  \"findings\": [\n    {\"metric\": \"TPS\", \"value\": \"12.3\", \"unit\": \"tokens/s\"},\n    {\"metric\": \"TTFT\", \"value\": \"1.2\", \"unit\": \"seconds\"},\n    {\"metric\": \"TPOT\", \"value\": \"0.3\", \"unit\": \"seconds\"},\n    {\"metric\": \"TPS\", \"value\": \"14.5\", \"unit\": \"tokens/s\"},\n    {\"metric\": \"TPS\", \"value\": \"11.8\", \"unit\": \"tokens/s\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 441,
+    "completionTokens": 307
+  }
+}

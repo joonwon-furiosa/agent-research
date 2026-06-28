@@ -1,0 +1,18 @@
+{
+  "key": "297088db263d",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "83b79a7f0de6",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Low arithmetic intensity of small-batch LLM inference\",\n  \"method\": \"Staged speculative decoding with a tree-structured speculative batch and a second stage of speculative decoding\",\n  \"datasets\": [],\n  \"metrics\": [\"decoding latency\"],\n  \"results\": {\n    \"single-batch decoding latency\": \"reduced by 3.16x\"\n  },\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": [\n    {\n      \"metric\": \"decoding latency\",\n      \"value\": \"reduced by 3.16x\",\n      \"unit\": \"x\"\n    }\n  ]\n}",
+  "usage": {
+    "promptTokens": 293,
+    "completionTokens": 140
+  }
+}

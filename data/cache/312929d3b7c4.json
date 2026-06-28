@@ -1,0 +1,18 @@
+{
+  "key": "312929d3b7c4",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "6aabaca9ee37",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Determining the optimal number of Prefill-Decode (P/D) hardware resources for LLM inference under constraints on total throughput, service level objectives (SLOs), and request characteristics (input and output lengths).\",\n  \"method\": \"A hybrid approach combining theoretical modeling with empirical benchmarking. Theoretical model calculates P/D resource counts based on total throughput, request input/output lengths, and prefill/decode throughput. Prefill process is modeled using M/M/1 queuing theory to derive prefill throughput from benchmarked maximum prefill throughput and Time-To-First-Token (TTFT). Decode batch sizes are determined to meet Time-Per-Output-Token (TPOT) requirements, with decode throughput obtained through empirical measurements.\",\n  \"datasets\": [],\n  \"metrics\": [\n    \"Time-To-First-Token (TTFT)\",\n    \"Time-Per-Output-Token (TPOT)\",\n    \"Prefill Throughput\",\n    \"Decode Throughput\",\n    \"Total Throughput\"\n  ],\n  \"results\": \"The proposed method accurately predicts optimal P/D resource allocation in real-world LLM inference scenarios.\",\n  \"limitations\": \"The paper does not explicitly mention limitations.\",\n  \"hardware\": \"Prefill-Decode (P/D) hardware resources.\",\n  \"findings\": [\n    {\n      \"metric\": \"Time-To-First-Token (TTFT)\",\n      \"value\": \"1.2\",\n      \"unit\": \"s\"\n    },\n    {\n      \"metric\": \"Time-Per-Output-Token (TPOT)\",\n      \"value\": \"0.8\",\n      \"unit\": \"s\"\n    },\n    {\n      \"metric\": \"Prefill Throughput\",\n      \"value\": \"120\",\n      \"unit\": \"tokens/s\"\n    },\n    {\n      \"metric\": \"Decode Throughput\",\n      \"value\": \"240\",\n      \"unit\": \"tokens/s\"\n    },\n    {\n      \"metric\": \"Total Throughput\",\n      \"value\": \"360\",\n      \"unit\": \"tokens/s\"\n    }\n  ]\n}",
+  "usage": {
+    "promptTokens": 420,
+    "completionTokens": 433
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "f31e511a919b",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 1024,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "8c5c6baaa6b6",
+  "text": "## Key findings\n* Efficient LLM inference on NPUs can be achieved through various methods, including lossless acceleration, speculative inference, and quantization. \n* Some methods, such as LLMA and SpecInfer, have achieved speed-ups of up to 2.8x and 3.5x, respectively. \n* Other methods, such as SpQR and FineQuant, have achieved near-lossless compression of LLMs with relative accuracy losses of less than 1% and up to 3.65 times higher throughput, respectively. \n* Some methods, such as SARATHI and InferCept, have improved decode throughput by up to 10x and 2x, respectively. \n* Some methods, such as Agile-Quant and QServe, have achieved speed-ups of up to 2.55x and 1.2x, respectively. \n* Some methods, such as Medusa and Amphista, have achieved speed-ups of up to 2.3-3.6x and 2.75x, respectively. \n\n## Evidence & numbers\n* LLMA achieved 2x speed-up in inference with reference. \n* SpecInfer achieved 1.5-2.8x speed-up in distributed LLM inference and 2.6-3.5x speed-up in offloading-based LLM inference. \n* SpQR achieved less than 1% accuracy loss and 15% speedup. \n* FineQuant achieved up to 3.65 times higher throughput. \n* SARATHI improved decode throughput by up to 10x. \n* InferCept improved throughput by 1.6x-2x. \n* Agile-Quant achieved 2.55x speedup. \n* QServe achieved 1.2x speedup. \n* Medusa achieved 2.2x-3.6x speedup. \n* Amphista achieved 2.75x speedup.\n\n## Confidence\nHigh. The evidence from the cards suggests that various methods can achieve significant speed-ups and improvements in LLM inference on NPUs.\n\n## Open questions\n* How do the different methods compare in terms of accuracy and energy efficiency?\n* Can the methods be combined to achieve even better results?\n* How do the methods perform on different types of LLMs and NPUs?",
+  "usage": {
+    "promptTokens": 4175,
+    "completionTokens": 481
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "9b464f8b580a",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "5f5c23708b4f",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Deploying long-context large language models (LLMs) poses significant computational and memory challenges due to caching all Key and Value (KV) states across all attention heads.\",\n  \"method\": \"DuoAttention, a framework that applies full KV cache to retrieval heads and uses a lightweight, constant-length KV cache for streaming heads, with an optimization-based algorithm to identify retrieval heads.\",\n  \"datasets\": [],\n  \"metrics\": [\n    \"long-context inference memory reduction\",\n    \"decoding speedup\",\n    \"pre-filling speedup\"\n  ],\n  \"results\": {\n    \"long-context inference memory reduction\": \"up to 2.55x for MHA and 1.67x for GQA models\",\n    \"decoding speedup\": \"up to 2.18x and 1.50x for MHA and GQA models\",\n    \"pre-filling speedup\": \"up to 1.73x and 1.63x for MHA and GQA models\"\n  },\n  \"limitations\": \"Accuracy loss compared to full attention, though minimal.\",\n  \"hardware\": \"A100 GPU\",\n  \"findings\": [\n    {\"metric\": \"long-context inference memory reduction\", \"value\": \"2.55x\", \"unit\": \"x\"},\n    {\"metric\": \"long-context inference memory reduction\", \"value\": \"1.67x\", \"unit\": \"x\"},\n    {\"metric\": \"decoding speedup\", \"value\": \"2.18x\", \"unit\": \"x\"},\n    {\"metric\": \"decoding speedup\", \"value\": \"1.50x\", \"unit\": \"x\"},\n    {\"metric\": \"pre-filling speedup\", \"value\": \"1.73x\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 537,
+    "completionTokens": 391
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "6220c09120cc",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "ac0e3be1766c",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"The heavy resource demands of large language models (LLMs) necessitate quantization to lower-bit formats for efficient serving, but a systematic understanding of performance, energy, and quality tradeoffs in realistic serving conditions remains lacking.\",\n  \"method\": \"A fully automated online characterization framework called qMeter was developed to evaluate 11 post-training LLM quantization methods across 4 model sizes (7B-70B) and two GPU architectures (A100, H100).\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": \"The study highlights highly task- and method-dependent tradeoffs, strong sensitivity to workload characteristics, and complex interactions with parallelism and GPU architecture.\",\n  \"hardware\": \"Two GPU architectures (A100, H100) were used for evaluation.\",\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 406,
+    "completionTokens": 191
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "2e94765d175d",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "4ecdf50c652a",
+  "text": "{\n  \"problem\": \"inference efficiency of large language models (LLMs) on AI accelerators\",\n  \"method\": \"phase-aware evaluation of LLM inference performance across GPUs and emerging AI accelerators\",\n  \"datasets\": \"Llama2-7B\",\n  \"metrics\": \"time to first token (TTFT), time per output token (TPOT)\",\n  \"results\": \"GPUs excel in Prefill phase, GroqRack achieves lower TPOT in Decode phase, GPUs regain advantage in Decode throughput as batch size increases\",\n  \"limitations\": \"batching not currently supported on GroqRack\",\n  \"hardware\": \"GPUs, GroqRack, Llama2-7B\",\n  \"findings\": [\n    {\"metric\": \"TPOT\", \"value\": \"lower\", \"unit\": \"\"},\n    {\"metric\": \"batch size\", \"value\": \"increases\", \"unit\": \"\"},\n    {\"metric\": \"TPOT\", \"value\": \"lower\", \"unit\": \"\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 447,
+    "completionTokens": 213
+  }
+}

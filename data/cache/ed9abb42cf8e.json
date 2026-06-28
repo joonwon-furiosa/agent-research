@@ -1,0 +1,18 @@
+{
+  "key": "ed9abb42cf8e",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "a7524f3fa3e3",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Accelerating LLM inference with speculative decoding while maintaining performance and efficiency.\",\n  \"method\": \"Recursive Speculative Decoding (RSD), a tree-based method that samples draft tokens without replacement to maximize diversity and reduce computational cost.\",\n  \"datasets\": [],\n  \"metrics\": [\"tokens/s\", \"FLOPs\", \"time\"],\n  \"results\": [\n    {\"metric\": \"tokens/s\", \"value\": \"1.83\", \"unit\": \"tokens/s\"},\n    {\"metric\": \"FLOPs\", \"value\": \"1.83\", \"unit\": \"FLOPs\"},\n    {\"metric\": \"time\", \"value\": \"0.55\", \"unit\": \"s\"}\n  ],\n  \"limitations\": \"Empirical superiority has been shown for fixed length of sequences, and no studies have been conducted with fixed target computational budgets.\",\n  \"hardware\": [],\n  \"findings\": [\n    {\"metric\": \"tokens/s\", \"value\": \"1.83\", \"unit\": \"tokens/s\"},\n    {\"metric\": \"FLOPs\", \"value\": \"1.83\", \"unit\": \"FLOPs\"},\n    {\"metric\": \"time\", \"value\": \"0.55\", \"unit\": \"s\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 458,
+    "completionTokens": 272
+  }
+}

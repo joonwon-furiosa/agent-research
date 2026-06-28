@@ -1,0 +1,18 @@
+{
+  "key": "fec2c978220a",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 1024,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "d849a88537ff",
+  "text": "## Key findings\n* Efficient LLM inference on NPUs can be achieved through various methods, including lossless acceleration, speculative inference, and quantization.\n* Some methods, such as SpecInfer and SARATHI, have achieved speed-ups of up to 2.8x and 10x, respectively.\n* Other methods, such as FineQuant and Agile-Quant, have achieved higher throughput and speed-up, respectively.\n* Some methods, such as InferCept and FlexLLM, have achieved throughput improvements of up to 2x and 1.9-4.8 times, respectively.\n\n## Evidence & numbers\n* SpecInfer achieved a speed-up of 1.5-2.8x in distributed LLM inference and 2.6-3.5x in offloading-based LLM inference [#2].\n* SARATHI achieved a speed-up of up to 10x in decode throughput and 1.33x in end-to-end throughput [#8].\n* FineQuant achieved a throughput of up to 3.65 times higher than the baseline [#7].\n* Agile-Quant achieved a speed-up of 2.55x [#16].\n* InferCept achieved a throughput improvement of up to 2x and a requests per second improvement of up to 2x [#24].\n* FlexLLM achieved a finetuning throughput of 1.9-4.8 times and a requests per second of 20 req/s [#34].\n* QServe achieved a speed improvement of up to 1.2x and a throughput improvement of up to 1.4x [#43].\n* I-LLM achieved a speed improvement of W4A4 and an accuracy comparable to the FP baseline [#44].\n\n## Confidence\nHigh. The evidence from various studies and methods suggests that efficient LLM inference on NPUs is achievable through various techniques.\n\n## Open questions\n* How can we further improve the speed and efficiency of LLM inference on NPUs?\n* What are the optimal methods and techniques for achieving efficient LLM inference on NPUs?\n* How can we balance the trade-offs between speed, efficiency, and accuracy in LLM inference on NPUs?",
+  "usage": {
+    "promptTokens": 5055,
+    "completionTokens": 449
+  }
+}

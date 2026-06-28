@@ -1,0 +1,18 @@
+{
+  "key": "44294c1d158d",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 1024,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "ddab6e0ed407",
+  "text": "<think>\n\n</think>\n\n## Key findings  \n- **Speedup via speculative decoding** is widely reported, with methods like SpecInfer achieving 1.5-2.8x speedup in distributed inference and 2.6-3.5x in offloading-based inference [#2].  \n- **Quantization** consistently improves efficiency, with 4-bit quantization retaining performance comparable to non-quantized models, and some methods achieving up to 3.65x throughput improvements [#7].  \n- **KV cache optimization** significantly reduces memory usage and latency, with techniques like GEAR achieving up to 2.38x throughput improvement and 2.29x peak-memory size reduction [#37].  \n\n## Evidence & numbers  \n- **Speculative decoding** methods, such as SpecInfer and SpecExec, achieve speedups of 1.5-2.8x and 4-6 tokens/s respectively, with some methods achieving up to 3.16x decoding latency reduction [#2][#6][#99].  \n- **Quantization** methods like FineQuant and BitNet achieve throughput improvements of 3.65x and 2.32x, respectively, while maintaining accuracy within 1% of full-precision models [#7][#100].  \n- **KV cache compression** techniques, such as GEAR and KVTC, reduce memory usage by up to 46.9% and achieve compression ratios of 20x, with minimal accuracy loss [#37][#156].  \n\n## Confidence  \n**High** - Multiple independent studies and methods consistently report speedups and efficiency gains, with quantization and speculative decoding being widely validated across different hardware platforms.  \n\n## Open questions  \n- How do different quantization methods affect model accuracy in multilingual settings, especially for languages with limited data?  \n- What are the long-term implications of speculative decoding on model stability and error propagation?  \n- How can we further optimize KV cache management to reduce memory overhead without sacrificing inference speed?",
+  "usage": {
+    "promptTokens": 18216,
+    "completionTokens": 422
+  }
+}

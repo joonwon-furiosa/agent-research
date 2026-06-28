@@ -1,0 +1,18 @@
+{
+  "key": "ce489dcdc671",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "101ad1499b67",
+  "text": "{\n  \"problem\": \"inefficiencies in speculative decoding\",\n  \"method\": \"Cascade Speculative Drafting (CS Drafting)\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 403,
+    "completionTokens": 61
+  }
+}

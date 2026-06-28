@@ -1,0 +1,18 @@
+{
+  "key": "8ac5b46de112",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "55362281a371",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Efficiently accelerating BFP-quantized LLMs across different BFP variants without reconfiguration.\",\n  \"method\": \"Proposing a Flexible Block Floating-Point Quantization (F-BFQ) accelerator that dynamically switches between two BFP quantization variants and performs matrix multiplication operations.\",\n  \"datasets\": [],\n  \"metrics\": [\"inference time\", \"tokens per second\"],\n  \"results\": [\n    {\"metric\": \"inference time\", \"value\": \"1.4x\", \"unit\": \"x\"},\n    {\"metric\": \"tokens per second\", \"value\": \"5.2\", \"unit\": \"tokens/s\"}\n  ],\n  \"limitations\": [],\n  \"hardware\": \"AMD Kria board\",\n  \"findings\": [\n    {\"metric\": \"inference time\", \"value\": \"1.4x\", \"unit\": \"x\"},\n    {\"metric\": \"tokens per second\", \"value\": \"5.2\", \"unit\": \"tokens/s\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 463,
+    "completionTokens": 216
+  }
+}

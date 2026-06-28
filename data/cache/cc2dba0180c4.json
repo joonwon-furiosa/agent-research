@@ -1,0 +1,18 @@
+{
+  "key": "cc2dba0180c4",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "b2d6712b138f",
+  "text": "{\n  \"problem\": \"lossless inference acceleration of LLMs\",\n  \"method\": \"Cascade Adaptive Self-Speculative Decoding (CAS-Spec)\",\n  \"datasets\": \"various LLMs\",\n  \"metrics\": \"speedup, acceptance rates, latency prediction\",\n  \"results\": {\n    \"average speedup\": \"$1.1\\times$ to $2.3\\times$\",\n    \"DyTC improvement\": \"$47\\%$ and $48\\%$\"\n  },\n  \"limitations\": \"high cost of training multiple models\",\n  \"hardware\": \"not specified\",\n  \"findings\": [\n    {\"metric\": \"speedup\", \"value\": \"1.1\", \"unit\": \"x\"},\n    {\"metric\": \"speedup\", \"value\": \"2.3\", \"unit\": \"x\"},\n    {\"metric\": \"DyTC improvement\", \"value\": \"47\", \"unit\": \"%\"},\n    {\"metric\": \"DyTC improvement\", \"value\": \"48\", \"unit\": \"%\"},\n    []\n  ]\n}",
+  "usage": {
+    "promptTokens": 524,
+    "completionTokens": 224
+  }
+}

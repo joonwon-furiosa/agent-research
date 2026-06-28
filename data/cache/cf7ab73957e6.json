@@ -1,0 +1,18 @@
+{
+  "key": "cf7ab73957e6",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "481c467821b3",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Computational inefficiencies in traditional autoregressive decoding due to sequential token generation.\",\n  \"method\": \"Speculative decoding with a two-stage framework: drafting and verification using a smaller and larger model.\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 309,
+    "completionTokens": 83
+  }
+}

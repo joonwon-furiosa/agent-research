@@ -1,0 +1,18 @@
+{
+  "key": "382cf4b05223",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "48e72063648d",
+  "text": "{\n  \"problem\": \"Energy inefficiency in LLM inference clusters\",\n  \"method\": \"DynamoLLM: an energy-management framework for LLM inference environments\",\n  \"datasets\": [],\n  \"metrics\": [\"energy\", \"operational carbon emissions\", \"cost\", \"latency\"],\n  \"results\": {\n    \"energy\": {\"value\": 53, \"unit\": \"%\"},\n    \"operational carbon emissions\": {\"value\": 38, \"unit\": \"%\"},\n    \"cost\": {\"value\": 61, \"unit\": \"%\"},\n    \"latency\": \"meeting the latency SLOs\"\n  },\n  \"limitations\": [],\n  \"hardware\": \"power-hungry GPUs\",\n  \"findings\": [\n    {\"metric\": \"energy\", \"value\": 53, \"unit\": \"%\"},\n    {\"metric\": \"operational carbon emissions\", \"value\": 38, \"unit\": \"%\"},\n    {\"metric\": \"cost\", \"value\": 61, \"unit\": \"%\"},\n    {\"metric\": \"latency\", \"value\": \"meeting the latency SLOs\"},\n    []\n  ]\n}",
+  "usage": {
+    "promptTokens": 466,
+    "completionTokens": 232
+  }
+}

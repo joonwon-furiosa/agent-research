@@ -1,0 +1,18 @@
+{
+  "key": "78f0b61b8eaf",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "564716d20fb6",
+  "text": "{\n  \"problem\": \"Large Language Models (LLMs) energy use\",\n  \"method\": \"Empirical study of LLM inference energy and latency on NVIDIA H100 GPUs\",\n  \"datasets\": [],\n  \"metrics\": [\"energy consumption\", \"latency\"],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": \"NVIDIA H100 GPUs\",\n  \"findings\": [\n    {\"metric\": \"energy\", \"value\": \"100\", \"unit\": \"times\"},\n    {\"metric\": \"energy\", \"value\": \"orders-of-magnitude\", \"unit\": \"\"},\n    {\"metric\": \"energy\", \"value\": \"compute-bound\", \"unit\": \"\"},\n    {\"metric\": \"energy\", \"value\": \"memory-bound\", \"unit\": \"\"},\n    {\"metric\": \"energy\", \"value\": \"up to\", \"unit\": \"\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 426,
+    "completionTokens": 178
+  }
+}

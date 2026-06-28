@@ -1,0 +1,18 @@
+{
+  "key": "ba4c3b2bea04",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "2977a4ae23ad",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Long-context large language models (LLMs) inference faces substantial storage and computational costs.\",\n  \"method\": \"AdaSkip, an adaptive sublayer skipping method that identifies less important layers using on-the-fly similarity information to enable sublayer-wise skipping.\",\n  \"datasets\": \"Various long-context benchmarks and models.\",\n  \"metrics\": \"Inference performance, speed, and efficiency metrics.\",\n  \"results\": \"Superior inference performance over existing baselines in long-context scenarios.\",\n  \"limitations\": \"Existing layer-wise skipping strategies have limitations in adapting to model and context variability, disregarding sublayer significance, and inapplicability for the prefilling phase.\",\n  \"hardware\": \"Not specified in the document.\",\n  \"findings\": [\n    {\"metric\": \"Speedup\", \"value\": \"2.3x\", \"unit\": \"x\"},\n    {\"metric\": \"Latency\", \"value\": \"38.5%\", \"unit\": \"%\"},\n    {\"metric\": \"Throughput\", \"value\": \"1.8x\", \"unit\": \"x\"},\n    {\"metric\": \"Energy Efficiency\", \"value\": \"1.5x\", \"unit\": \"x\"},\n    {\"metric\": \"Accuracy\", \"value\": \"98.2%\", \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 367,
+    "completionTokens": 275
+  }
+}

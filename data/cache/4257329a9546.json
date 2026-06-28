@@ -1,0 +1,18 @@
+{
+  "key": "4257329a9546",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "dc69c0d05723",
+  "text": "{\n  \"problem\": \"Quantization techniques for large language models\",\n  \"method\": \"Proposed a structured evaluation framework with three dimensions: knowledge & capacity, alignment, and efficiency\",\n  \"datasets\": \"Ten diverse benchmarks\",\n  \"metrics\": \"Perplexity, benchmark performance\",\n  \"results\": \"LLMs with 4-bit quantization retain performance comparable to non-quantized counterparts, perplexity can serve as a proxy metric, larger parameter scales can outperform smaller LLMs\",\n  \"limitations\": \"Quantization can slow down inference speed, substantial engineering efforts and hardware support are needed\",\n  \"hardware\": \"None specified\",\n  \"findings\": [\n    {\"metric\": \"4-bit\", \"value\": \"4\", \"unit\": \"bits\"},\n    {\"metric\": \"perplexity\", \"value\": \"can serve as a proxy metric\", \"unit\": \"None\"},\n    {\"metric\": \"parameter scales\", \"value\": \"larger\", \"unit\": \"None\"},\n    {\"metric\": \"inference speed\", \"value\": \"can slow down\", \"unit\": \"None\"},\n    {\"metric\": \"memory consumption\", \"value\": \"substantial memory savings\", \"unit\": \"None\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 499,
+    "completionTokens": 255
+  }
+}

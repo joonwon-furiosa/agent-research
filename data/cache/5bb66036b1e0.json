@@ -1,0 +1,18 @@
+{
+  "key": "5bb66036b1e0",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "95b3a96fe1dc",
+  "text": "{\n  \"problem\": \"efficient inference engine for large language models\",\n  \"method\": \"Inferflow\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": \"multi-GPU\",\n  \"findings\": [\n    {\"metric\": \"3.5-bit\", \"value\": 3.5, \"unit\": \"bit\"},\n    {\"metric\": \"3-bit\", \"value\": 3, \"unit\": \"bit\"},\n    {\"metric\": \"4-bit\", \"value\": 4, \"unit\": \"bit\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 364,
+    "completionTokens": 126
+  }
+}

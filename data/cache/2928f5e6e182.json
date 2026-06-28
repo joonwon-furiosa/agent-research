@@ -1,0 +1,18 @@
+{
+  "key": "2928f5e6e182",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "8b51c7687515",
+  "text": "{\n  \"problem\": \"large compute and memory requirements of LLMs\",\n  \"method\": \"Sparse Decomposed Quantization (SDQ)\",\n  \"datasets\": [],\n  \"metrics\": [\"compute throughput\", \"quality\"],\n  \"results\": {\n    \"effective compute throughput\": \"4x\",\n    \"quality drop\": \"<1%\"\n  },\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": [\n    {\"metric\": \"effective compute throughput\", \"value\": \"4\", \"unit\": \"x\"},\n    {\"metric\": \"quality drop\", \"value\": \"1\", \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 337,
+    "completionTokens": 131
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "0c7b1b868c27",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "8d2b8655b073",
+  "text": "{\n  \"problem\": \"Large Language Models (LLMs) for Generative AI\",\n  \"method\": \"Efficient LLM Inference Serving\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 422,
+    "completionTokens": 64
+  }
+}

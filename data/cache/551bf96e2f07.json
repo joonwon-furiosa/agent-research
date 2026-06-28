@@ -1,0 +1,18 @@
+{
+  "key": "551bf96e2f07",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "47d33b4879b8",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Energy consumption of large language model inference and the impact of efficiency optimizations on real-world workloads.\",\n  \"method\": \"Systematic analysis of energy implications of common inference efficiency optimizations using a binning strategy for input-output token distributions and batch size variations across diverse NLP and generative AI workloads.\",\n  \"datasets\": [],\n  \"metrics\": [\"Energy consumption\", \"Energy efficiency\", \"Workload geometry impact\", \"Software stack impact\", \"Hardware accelerator impact\"],\n  \"results\": \"The proper application of relevant inference efficiency optimizations can reduce total energy use by up to 73% from unoptimized baselines.\",\n  \"limitations\": \"The study focuses on inference efficiency optimizations and does not address training energy consumption or other aspects of model development.\",\n  \"hardware\": \"GPU architectures, model parallelism configurations, and online/offline serving settings.\",\n  \"findings\": [\n    {\"metric\": \"Energy reduction\", \"value\": \"73%\", \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 428,
+    "completionTokens": 210
+  }
+}

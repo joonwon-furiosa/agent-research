@@ -1,0 +1,18 @@
+{
+  "key": "1d30c55afaaf",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "81d25bd020a8",
+  "text": "{\n  \"problem\": \"Improving single-GPU large language model inference efficiency\",\n  \"method\": \"ModeSwitch-LLM: a lightweight request-boundary controller\",\n  \"datasets\": \"Meta-Llama-3.1-8B-Instruct\",\n  \"metrics\": [\"mean latency speedup\", \"mean energy ratio\", \"accuracy\"],\n  \"results\": {\n    \"mean latency speedup\": \"2.10x\",\n    \"mean energy ratio\": \"0.48x\",\n    \"accuracy\": \"+0.17 percentage points\"\n  },\n  \"limitations\": \"lightweight learned routers add routing overhead and select modes that violate quality, energy, or memory constraints\",\n  \"hardware\": \"NVIDIA A100 GPU\",\n  \"findings\": [\n    {\"metric\": \"mean latency speedup\", \"value\": \"2.10\", \"unit\": \"x\"},\n    {\"metric\": \"mean energy ratio\", \"value\": \"0.48\", \"unit\": \"x\"},\n    {\"metric\": \"accuracy\", \"value\": \"0.17\", \"unit\": \"%\"},\n    {\"metric\": \"energy per token\", \"value\": \"51.7\", \"unit\": \"%\"},\n    []\n  ]\n}",
+  "usage": {
+    "promptTokens": 455,
+    "completionTokens": 251
+  }
+}

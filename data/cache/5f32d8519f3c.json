@@ -1,0 +1,18 @@
+{
+  "key": "5f32d8519f3c",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "066261367f71",
+  "text": "{\n  \"problem\": \"GPU Dominance in On-Device LLM Inference\",\n  \"method\": \"Empirical demonstration using a 1-billion-parameter LLM on iPhone 15 Pro\",\n  \"datasets\": \"1-billion-parameter LLM\",\n  \"metrics\": \"tokens per second\",\n  \"results\": {\n    \"CPU-only configuration\": \"17 tokens per second\",\n    \"GPU acceleration\": \"12.8 tokens per second\"\n  },\n  \"limitations\": \"Limited access to low-level profiling tools on iOS\",\n  \"hardware\": \"iPhone 15 Pro\",\n  \"findings\": [\n    {\"metric\": \"tokens/s\", \"value\": \"17\", \"unit\": \"\"},\n    {\"metric\": \"tokens/s\", \"value\": \"12.8\", \"unit\": \"\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 417,
+    "completionTokens": 165
+  }
+}

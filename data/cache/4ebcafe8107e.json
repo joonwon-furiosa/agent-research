@@ -1,0 +1,18 @@
+{
+  "key": "4ebcafe8107e",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 800,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "c9e8cb1fa75b",
+  "text": "<think>\n\n</think>\n\nEfficient LLM inference on NPUs is a critical area, with several papers proposing innovative methods. **SARATHI** achieves up to **10x decode throughput** and **1.33x end-to-end throughput** for LLaMA-13B on A6000 GPU, while **Inferflow** supports **3.5-bit, 3-bit, and 4-bit** quantization. **ChameleonLLM** uses batch-aware clustering for dynamic low-rank adaptation, and **DILEMMA** achieves a **12.75% quantization ratio** with preserved model loss. **SAIL** delivers up to **10.7x speedup** and **19.9x tokens per dollar**, making it one of the strongest results. **P3-LLM** offers **4.9x speedup** on NPU-PIM accelerators. \n\nThe strongest result is **SAIL** with **10.7x speedup** and **19.9x tokens per dollar**. A main disagreement lies in **throughput vs. latency trade-offs**: **Medha** reports **5.7x throughput** but **30x median latency**, while **Orca** and **Sarathi-Serve** are **throughput-optimal**. **LLM-Inference-Bench** and **Etalon** provide benchmarking and evaluation frameworks, highlighting the need for standardized metrics. **FineServe** and **Apt-Serve** improve throughput with **1.8x** and **8.8x** gains, respectively. **KVDirect** reduces **55% per-request latency**. These methods collectively emphasize the importance of **quantization, scheduling, and hardware-aware optimizations** for efficient NPU-based LLM inference.",
+  "usage": {
+    "promptTokens": 4427,
+    "completionTokens": 381
+  }
+}

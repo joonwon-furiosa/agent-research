@@ -1,0 +1,18 @@
+{
+  "key": "e588beb444dc",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "2cff4b8b4023",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"LLMs' inference processes are hindered by substantial time and energy demands due to single-token generation at each decoding step.\",\n  \"method\": \"Multi-token assisted decoding (MTAD), a novel framework designed to accelerate multi-token joint decoding (MTJD) by leveraging a smaller auxiliary model to approximate the joint distribution of a larger model.\",\n  \"datasets\": [],\n  \"metrics\": [\n    \"perplexity\",\n    \"speed-up\",\n    \"energy consumption\"\n  ],\n  \"results\": [\n    {\n      \"metric\": \"perplexity\",\n      \"value\": \"21.2%\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"speed-up\",\n      \"value\": \"1.42x\",\n      \"unit\": \"x\"\n    },\n    {\n      \"metric\": \"energy consumption\",\n      \"value\": \"1.54x\",\n      \"unit\": \"x\"\n    }\n  ],\n  \"limitations\": \"The high cost of sampling from the joint distribution of multiple tokens in MTJD.\",\n  \"hardware\": [],\n  \"findings\": [\n    {\n      \"metric\": \"perplexity\",\n      \"value\": \"21.2%\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"speed-up\",\n      \"value\": \"1.42x\",\n      \"unit\": \"x\"\n    },\n    {\n      \"metric\": \"energy consumption\",\n      \"value\": \"1.54x\",\n      \"unit\": \"x\"\n    }\n  ]\n}",
+  "usage": {
+    "promptTokens": 524,
+    "completionTokens": 326
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "0a38749e538d",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "2caad837a316",
+  "text": "{\n  \"problem\": \"inference latency and GPU memory usage in long-context LLMs\",\n  \"method\": \"Cocktail: Chunk-Adaptive Mixed-Precision Quantization\",\n  \"datasets\": \"various models and datasets\",\n  \"metrics\": \"model accuracy\",\n  \"results\": \"outperforms state-of-the-art KV cache quantization methods\",\n  \"limitations\": \"\",\n  \"hardware\": \"GPU\",\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 417,
+    "completionTokens": 96
+  }
+}

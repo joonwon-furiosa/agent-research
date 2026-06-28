@@ -1,0 +1,18 @@
+{
+  "key": "e9048765d85c",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "fdc986dd5c9d",
+  "text": "{\n  \"problem\": \"Energy cost of Large Language Model (LLM) inference\",\n  \"method\": \"VoltanaLLM: Energy-Efficient and SLO-Aware Disaggregated LLM Serving via Adaptive Frequency Control and State-Space Routing\",\n  \"datasets\": \"multiple models and real-world workloads\",\n  \"metrics\": \"end-to-end energy, SLO attainment\",\n  \"results\": {\n    \"energy reduction\": \"up to 36.3%\"\n  },\n  \"limitations\": \"\",\n  \"hardware\": \"newer GPUs\",\n  \"findings\": [\n    {\"metric\": \"energy reduction\", \"value\": \"36.3\", \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 528,
+    "completionTokens": 145
+  }
+}

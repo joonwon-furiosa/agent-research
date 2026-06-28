@@ -1,0 +1,18 @@
+{
+  "key": "7987039b8ceb",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "691575de2f6f",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"LLMs are conceptualized as passive predictors lacking a tight feedback loop between acting in the world and perceiving the impacts of their actions.\",\n  \"method\": \"Conceptualizing LLMs through the theory of active inference from cognitive science and neuroscience, examining similarities and differences with traditional active inference systems.\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": \"LLMs currently lack a tight feedback loop between acting in the world and perceiving the impacts of their actions.\",\n  \"hardware\": [],\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 309,
+    "completionTokens": 125
+  }
+}

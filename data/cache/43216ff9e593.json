@@ -1,0 +1,18 @@
+{
+  "key": "43216ff9e593",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "04efc549ee89",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"High inference cost of Large Language Models (LLMs) in real-world services, especially under workloads with repeated or near-duplicate queries.\",\n  \"method\": \"MemBoost, a memory-boosted LLM serving framework that reuses previously generated answers, retrieves relevant information, and selectively escalates difficult queries to a stronger model.\",\n  \"datasets\": \"Simulated workloads across multiple models.\",\n  \"metrics\": \"Number of expensive large-model invocations, overall inference cost, answer quality.\",\n  \"results\": \"Substantial reduction in expensive large-model invocations and overall inference cost while maintaining high answer quality comparable to the strong model baseline.\",\n  \"limitations\": \"Not specified in the abstract.\",\n  \"hardware\": \"Not specified in the abstract.\",\n  \"findings\": [\n    {\n      \"metric\": \"Expensive large-model invocations\",\n      \"value\": \"substantial reduction\",\n      \"unit\": \"\"\n    },\n    {\n      \"metric\": \"Overall inference cost\",\n      \"value\": \"substantial reduction\",\n      \"unit\": \"\"\n    },\n    {\n      \"metric\": \"Answer quality\",\n      \"value\": \"high\",\n      \"unit\": \"\"\n    }\n  ]\n}",
+  "usage": {
+    "promptTokens": 339,
+    "completionTokens": 253
+  }
+}

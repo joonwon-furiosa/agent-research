@@ -1,0 +1,18 @@
+{
+  "key": "5b87cc471240",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "7c767603ca08",
+  "text": "{\n  \"problem\": \"efficient support of high-throughput inference for long-context LLMs\",\n  \"method\": \"ShadowKV, a high-throughput long-context LLM inference system\",\n  \"datasets\": \"RULER, LongBench, Needle In A Haystack\",\n  \"metrics\": \"throughput, accuracy\",\n  \"results\": {\n    \"up to 6$\\times$ larger batch sizes\",\n    \"boost throughput by up to 3.04$\\times$\"\n  },\n  \"limitations\": [],\n  \"hardware\": \"A100 GPU\",\n  \"findings\": [\n    {\"metric\": \"batch size\", \"value\": \"6\", \"unit\": \"x\"},\n    {\"metric\": \"throughput\", \"value\": \"3.04\", \"unit\": \"x\"},\n    [],\n    [],\n    []\n  ]\n}",
+  "usage": {
+    "promptTokens": 548,
+    "completionTokens": 174
+  }
+}

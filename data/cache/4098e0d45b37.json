@@ -1,0 +1,18 @@
+{
+  "key": "4098e0d45b37",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 800,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "8e30d3e6cd0c",
+  "text": "**Energy and Performance Trade-offs for Efficient LLM Inference on NPUs**\n\nSeveral papers have explored the theme of energy and performance trade-offs for efficient LLM inference on NPUs. Here, we compare the methods and results of these papers, highlighting the strongest result and main disagreement.\n\n**Strongest Result:**\n\n* **[#116] Energy Considerations of Large Language Model Inference and Efficiency Optimizations** reports a 73% reduction in total energy use from unoptimized to optimized inference efficiency optimizations.\n\n**Main Disagreement:**\n\n* The papers disagree on the optimal approach to energy efficiency. Some papers focus on quantization and pruning strategies (#81, #110), while others explore more complex methods such as adaptive sublayer skipping (#88) or multi-agent game-theoretic reinforcement learning (#188).\n\n**Comparison of Methods:**\n\n* **Simplifying LLM decoder layer, segment KV cache policy, and customized Scaled-Dot-Product-Attention kernel** (#19) achieves up to 7x lower token latency and 27x higher throughput.\n* **Expert Router** (#41) directs prompts to specialized expert models, but results are not provided.\n* **Max-flow problem on directed, weighted graphs with mixed integer linear programming (MILP) algorithm** (#47) improves serving throughput by up to 3.3x and reduces prompting latency by up to 66%.\n* **GenZ** (#48) estimates LLM inference performance metrics based on model architectures and serving optimizations, but results are not provided.\n* **DynamoLLM** (#59) designs an energy-management framework for LLM inference environments, achieving 53% energy reduction, 38% operational carbon emissions reduction, and 61% cost reduction.\n* **LLM-Pilot** (#67) benchmarks, optimizes, and predicts LLM inference services, achieving 33% frequent performance delivery and 60% cost reduction.\n* **FlashInfer** (#87) introduces a customizable and efficient attention engine, reducing inter-token latency by 29-69% and latency by 28-30%.\n* **AdaSkip** (#88) adapts sublayer skipping for accelerating long-context LLM inference, achieving superior inference performance over existing baselines.\n* **SLOs-Serve** (#114) optimizes serving of multi-SLO LLMs using a dynamic programming-based algorithm, achieving 2.2x per-GPU serving capacity.\n* **EnergyLens** (#189) predicts energy-aware exploration for multi-GPU LLM inference optimization, achieving 9.25-13.19% MAPEs for prefill and decode energy and 12.97% SM allocations.\n\n**Conclusion:**\n\nThe papers on energy and performance trade-offs for efficient LLM inference on NPUs demonstrate a range of approaches and results. While some papers focus on quantization and pruning strategies, others explore more complex methods such as adaptive sublayer skipping or multi-agent game-theoretic reinforcement learning. The strongest result is reported by **[#116] Energy Considerations of Large Language Model Inference and Efficiency Optimizations**, which achieves a 73% reduction in total energy use from unoptimized to optimized inference efficiency optimizations.",
+  "usage": {
+    "promptTokens": 2665,
+    "completionTokens": 647
+  }
+}

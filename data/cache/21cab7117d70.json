@@ -1,0 +1,18 @@
+{
+  "key": "21cab7117d70",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "21a4b83aabb2",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Quantization error caused by significant outliers in LLMs when quantizing both weights and activations.\",\n  \"method\": \"Introducing a new metric to measure and visualize quantization difficulty based on channel magnitudes, and proposing a hybrid approach with channel-wise scaling before rotation.\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 312,
+    "completionTokens": 97
+  }
+}

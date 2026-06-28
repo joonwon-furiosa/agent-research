@@ -1,0 +1,18 @@
+{
+  "key": "335cf8761f65",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "a039ac579fa4",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Inference latency challenges in Large Language Models (LLMs) due to autoregressive design and large size.\",\n  \"method\": \"CAST: Inference-Cost-Aware Dynamic Tree Construction for efficient inference in LLMs.\",\n  \"datasets\": \"Six diverse tasks and six distinct LLMs.\",\n  \"metrics\": \"Speed relative to conventional decoding methods and comparison with state-of-the-art techniques.\",\n  \"results\": \"Speeds up to 5.2 times faster than conventional decoding methods; outperforms existing state-of-the-art techniques by 5% to 20%.\",\n  \"limitations\": \"Neglect of system variables such as GPU devices and batch sizes in previous approaches.\",\n  \"hardware\": \"GPU configurations.\",\n  \"findings\": [\n    {\"metric\": \"speed\", \"value\": \"5.2\", \"unit\": \"times\"},\n    {\"metric\": \"speed\", \"value\": \"5\", \"unit\": \"%\"},\n    {\"metric\": \"speed\", \"value\": \"20\", \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 370,
+    "completionTokens": 227
+  }
+}

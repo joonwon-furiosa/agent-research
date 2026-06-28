@@ -1,0 +1,18 @@
+{
+  "key": "4268afe2e37b",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "7ab805e1c844",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"LLM serving faces a tension between stringent latency SLOs and limited GPU memory capacity, leading to HOL blocking under high request rates.\",\n  \"method\": \"SuperInfer introduces RotaSched, a proactive, SLO-aware rotary scheduler, and DuplexKV, an optimized rotation engine for full-duplex transfer over NVLink-C2C.\",\n  \"datasets\": [],\n  \"metrics\": [\"TTFT SLO attainment rates\", \"TBT\", \"throughput\"],\n  \"results\": [\n    {\"metric\": \"TTFT SLO attainment rates\", \"value\": \"74.7%\", \"unit\": \"%\"}\n  ],\n  \"limitations\": \"Prior PCIe-based offloading approaches cannot sustain responsiveness under high request rates, often failing to meet tight TTFT and TBT SLOs.\",\n  \"hardware\": \"NVIDIA GH200 (Superchips) with NVLink-C2C\",\n  \"findings\": [\n    {\"metric\": \"TTFT SLO attainment rates\", \"value\": \"74.7%\", \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 479,
+    "completionTokens": 232
+  }
+}

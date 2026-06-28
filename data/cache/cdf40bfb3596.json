@@ -1,0 +1,18 @@
+{
+  "key": "cdf40bfb3596",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "f4dca0becefc",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Memory overhead introduced by KV Cache during LLMs inference.\",\n  \"method\": \"Proposed KCache technique to alleviate memory bottleneck without training.\",\n  \"datasets\": [],\n  \"metrics\": [\"throughput\"],\n  \"results\": {\n    \"throughput\": \"40% improvement\"\n  },\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": [\n    {\n      \"metric\": \"throughput\",\n      \"value\": \"40%\",\n      \"unit\": \"%\"\n    }\n  ]\n}",
+  "usage": {
+    "promptTokens": 292,
+    "completionTokens": 116
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "85f5878f0720",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "27b4320943da",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Systematic smoothness degradation in extremely quantized LLMs beyond numerical precision loss.\",\n  \"method\": \"Introducing a smoothness-preserving principle in post-training quantization and quantization-aware training based on sequence neighborhood modeling.\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 393,
+    "completionTokens": 89
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "f9764182b882",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "c9ec4068b09a",
+  "text": "{\n  \"problem\": \"CPU-induced slowdowns in multi-GPU LLM inference\",\n  \"method\": \"Detailed study of modern large language model inference and serving workloads\",\n  \"datasets\": [],\n  \"metrics\": [\"time-to-first-token (TTFT) latency\"],\n  \"results\": {\n    \"TTFT latency\": \"1.47--5.15x\"\n  },\n  \"limitations\": [],\n  \"hardware\": \"multi-GPU systems\",\n  \"findings\": [\n    {\"metric\": \"TTFT latency\", \"value\": \"1.47\", \"unit\": \"x\"},\n    {\"metric\": \"TTFT latency\", \"value\": \"5.15\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 429,
+    "completionTokens": 150
+  }
+}

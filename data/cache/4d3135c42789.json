@@ -1,0 +1,18 @@
+{
+  "key": "4d3135c42789",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "2236fc06db2e",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Sub-optimal inference strategies for regression and scoring tasks using autoregressive sampling from LLMs.\",\n  \"method\": \"Regression-aware inference strategies based on Minimum Bayes Risk decoding to estimate Bayes-optimal solutions in closed-form from sampled responses.\",\n  \"datasets\": [],\n  \"metrics\": [\"regression metrics\", \"scoring evaluation metrics\"],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 299,
+    "completionTokens": 103
+  }
+}

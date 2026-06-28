@@ -1,0 +1,18 @@
+{
+  "key": "81a85715e921",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 800,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "a6f0a0bf7ede",
+  "text": "Quantization techniques have been extensively explored to improve the efficiency of Large Language Model (LLM) inference on Neural Processing Units (NPUs). This deep dive compares various papers' methods and results, highlighting the strongest result and main disagreement.\n\n**Strongest Result:** FineQuant (2023) achieves up to 3.65 times higher throughput using Fine-Grained Weight-Only Quantization (#7). This result is notable, as it demonstrates significant performance improvement with minimal accuracy loss.\n\n**Main Disagreement:** The choice of quantization method and its impact on model performance is a topic of ongoing debate. Some papers, such as Atom (2023) (#11), advocate for low-bit quantization, while others, like QServe (2024) (#43), propose mixed-precision quantization. The optimal approach may depend on the specific LLM architecture and inference scenario.\n\n**Comparison of Quantization Methods:**\n\n1.  **Fine-Grained Weight-Only Quantization (FineQuant, 2023)**: Achieves up to 3.65 times higher throughput with minimal accuracy loss.\n2.  **Low-bit Quantization (Atom, 2023)**: Demonstrates 7.7 times higher throughput with negligible accuracy loss.\n3.  **Mixed-Precision Quantization (QServe, 2024)**: Achieves 1.2-1.4 times higher throughput with minimal accuracy loss.\n4.  **Activation-Guided Quantization (Agile-Quant, 2023)**: Shows 2.55 times higher throughput with comparable task performance.\n5.  **Sparse Decomposed Quantization (SDQ, 2024)**: Achieves 4 times higher effective compute throughput with less than 1% quality drop.\n\n**Comparison of Results:**\n\n1.  **Throughput:** FineQuant (2023) achieves the highest throughput, followed by Atom (2023) and QServe (2024).\n2.  **Accuracy:** SDQ (2024) demonstrates the lowest quality drop, followed by Agile-Quant (2023) and FineQuant (2023).\n3.  **Speedup:** Agile-Quant (2023) achieves the highest speedup, followed by QServe (2024) and FineQuant (2023).\n\nIn conclusion, the choice of quantization method and its impact on model performance is a complex issue. While FineQuant (2023) achieves the highest throughput, other methods, such as low-bit quantization and mixed-precision quantization, also demonstrate significant performance improvements. Further research is needed to determine the optimal approach for specific LLM architectures and inference scenarios.",
+  "usage": {
+    "promptTokens": 3805,
+    "completionTokens": 539
+  }
+}

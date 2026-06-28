@@ -1,0 +1,18 @@
+{
+  "key": "f1cf43cd1e13",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "473b779b6829",
+  "text": "{\n  \"problem\": \"Serverless inference for LoRA-Based LLMs\",\n  \"method\": \"ServerlessLoRA\",\n  \"datasets\": \"industrial workloads\",\n  \"metrics\": [\"TTFT\", \"monetary costs\"],\n  \"results\": {\n    \"TTFT\": \"up to 86%\",\n    \"monetary costs\": \"up to 89%\"\n  },\n  \"limitations\": [\n    \"massive parameter redundancy among functions\",\n    \"costly artifact loading latency\",\n    \"magnified resource contention\"\n  ],\n  \"hardware\": \"GPU\",\n  \"findings\": [\n    {\"metric\": \"TTFT\", \"value\": \"86\", \"unit\": \"%\"},\n    {\"metric\": \"monetary costs\", \"value\": \"89\", \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 484,
+    "completionTokens": 168
+  }
+}

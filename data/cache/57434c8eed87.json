@@ -1,0 +1,18 @@
+{
+  "key": "57434c8eed87",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "c32ee24040cd",
+  "text": "{\n  \"problem\": \"large language models (LLM) deployment on resource-constrained hardware\",\n  \"method\": \"Fine-grained Low-Rank Compressor (FLRC)\",\n  \"datasets\": \"diverse benchmarks\",\n  \"metrics\": \"ROUGE-L\",\n  \"results\": {\n    \"findings\": [\n      {\"metric\": \"17%\", \"value\": 17, \"unit\": \"%\"}\n    ]\n  },\n  \"limitations\": \"significant performance degradation, poor decoding performance\",\n  \"hardware\": \"resource-constrained hardware\",\n  \"conclusion\": \"FLRC achieves a more robust and efficient framework to improve LLM inference\"\n}",
+  "usage": {
+    "promptTokens": 366,
+    "completionTokens": 134
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "12ef0c719ee9",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "c81337305d1b",
+  "text": "{\n  \"problem\": \"fixed decoding rules in LLM inference engines\",\n  \"method\": \"entropic-time inference with self-organizing inference architecture\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 360,
+    "completionTokens": 65
+  }
+}

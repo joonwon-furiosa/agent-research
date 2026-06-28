@@ -1,0 +1,18 @@
+{
+  "key": "c57f46995763",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "949841291132",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"LLMs use auto-regressive decoding requiring sequential computation, creating a bottleneck by moving full model parameters from HBM to accelerator's cache.\",\n  \"method\": \"Medusa adds extra decoding heads to predict multiple subsequent tokens in parallel using a tree-based attention mechanism. It includes two fine-tuning procedures (Medusa-1 and Medusa-2) and extensions like self-distillation and acceptance schemes.\",\n  \"datasets\": [],\n  \"metrics\": [\"speedup\", \"generation quality\"],\n  \"results\": [\n    {\"metric\": \"speedup\", \"value\": \"2.2x\", \"unit\": \"x\"},\n    {\"metric\": \"speedup\", \"value\": \"2.3-3.6x\", \"unit\": \"x\"}\n  ],\n  \"limitations\": \"Medusa-2 requires a special training recipe to preserve the backbone model's capabilities.\",\n  \"hardware\": [],\n  \"findings\": [\n    {\"metric\": \"speedup\", \"value\": \"2.2x\", \"unit\": \"x\"},\n    {\"metric\": \"speedup\", \"value\": \"2.3-3.6x\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 540,
+    "completionTokens": 251
+  }
+}

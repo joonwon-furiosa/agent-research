@@ -1,0 +1,18 @@
+{
+  "key": "bc0a8c89cb15",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "752c49920e12",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Memory fragmentation and inefficient scheduling due to varying KV block sizes and resource usage patterns between quantized and non-quantized models in LLM serving.\",\n  \"method\": \"FineServe, an inference serving framework for mixed-precision LLMs, featuring KV Slab for precision-aware memory management and a two-level scheduling framework.\",\n  \"datasets\": [],\n  \"metrics\": [\"SLO attainment\", \"token generation throughput\"],\n  \"results\": [\n    {\"metric\": \"SLO attainment\", \"value\": \"2.2x\", \"unit\": \"x\"},\n    {\"metric\": \"token generation throughput\", \"value\": \"1.8x\", \"unit\": \"x\"}\n  ],\n  \"limitations\": \"The paper does not explicitly mention limitations.\",\n  \"hardware\": \"GPU\",\n  \"findings\": [\n    {\"metric\": \"SLO attainment\", \"value\": \"2.2x\", \"unit\": \"x\"},\n    {\"metric\": \"token generation throughput\", \"value\": \"1.8x\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 456,
+    "completionTokens": 227
+  }
+}

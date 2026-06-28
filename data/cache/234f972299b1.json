@@ -1,0 +1,18 @@
+{
+  "key": "234f972299b1",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "1e1b37577316",
+  "text": "{\n  \"problem\": \"substantial memory overhead in Key-Value (KV) cache of generative large language models (LLMs)\",\n  \"method\": \"TailorKV: a hybrid compression method that integrates quantization and offloading\",\n  \"datasets\": \"long-context evaluations\",\n  \"metrics\": \"lossless performance, decoding time\",\n  \"results\": {\n    \"findings\": [\n      {\"metric\": \"82 ms\", \"value\": 82, \"unit\": \"ms per token\"},\n      {\"metric\": \"128k\", \"value\": 128000, \"unit\": \"context\"},\n      {\"metric\": \"8B\", \"value\": 8, \"unit\": \"billion parameters\"}\n    ]\n  },\n  \"limitations\": \"PCIe bandwidth bottlenecks in CPU-GPU communication, aggressive compression causes performance degradation\",\n  \"hardware\": \"RTX 3090 GPU\",\n  \"findings\": [\n    {\"metric\": \"82 ms\", \"value\": 82, \"unit\": \"ms per token\"},\n    {\"metric\": \"128k\", \"value\": 128000, \"unit\": \"context\"},\n    {\"metric\": \"8B\", \"value\": 8, \"unit\": \"billion parameters\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 450,
+    "completionTokens": 260
+  }
+}

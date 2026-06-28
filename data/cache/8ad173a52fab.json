@@ -1,0 +1,18 @@
+{
+  "key": "8ad173a52fab",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "1f76b150f345",
+  "text": "{\n  \"problem\": \"memory bandwidth constraints in LLM inference\",\n  \"method\": \"FireQ, a co-designed PTQ framework and INT4-FP8 matrix multiplication kernel\",\n  \"datasets\": \"Llama2-7B, Llama3-8B\",\n  \"metrics\": \"inference throughput, accuracy loss, time-to-first-token\",\n  \"results\": {\n    \"1.68x\": {\"metric\": \"faster inference\", \"value\": 1.68, \"unit\": \"x\"},\n    \"1.26x\": {\"metric\": \"faster prefill phase performance\", \"value\": 1.26, \"unit\": \"x\"}\n  },\n  \"limitations\": \"accuracy loss, underflow caused by FP8 quantization scaling factor\",\n  \"hardware\": \"not specified\",\n  \"findings\": [\n    {\"metric\": \"accuracy loss\", \"value\": \"negligible\", \"unit\": \"\"},\n    {\"metric\": \"faster inference\", \"value\": \"1.68x\", \"unit\": \"x\"},\n    {\"metric\": \"faster prefill phase performance\", \"value\": \"1.26x\", \"unit\": \"x\"},\n    {\"metric\": \"time-to-first-token\", \"value\": \"reduced\", \"unit\": \"\"},\n    {\"metric\": \"accuracy loss\", \"value\": \"negligible\", \"unit\": \"\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 502,
+    "completionTokens": 291
+  }
+}

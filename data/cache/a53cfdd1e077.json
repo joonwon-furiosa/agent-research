@@ -1,0 +1,18 @@
+{
+  "key": "a53cfdd1e077",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "013b3279c658",
+  "text": "{\n  \"problem\": \"multi-SLO LLM serving\",\n  \"method\": \"SLO-customized speculative decoding\",\n  \"datasets\": [],\n  \"metrics\": [\"SLO violations\", \"goodput\"],\n  \"results\": {\n    \"SLO violations\": \"up to 4.3$\\times$\",\n    \"goodput\": \"up to 1.9$\\times$\"\n  },\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": [\n    {\"metric\": \"SLO violations\", \"value\": \"4.3\", \"unit\": \"x\"},\n    {\"metric\": \"goodput\", \"value\": \"1.9\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 431,
+    "completionTokens": 148
+  }
+}

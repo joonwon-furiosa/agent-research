@@ -1,0 +1,18 @@
+{
+  "key": "b3c03b90b0d9",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "6a1d8bddb0f2",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Securing user prompts and model confidentiality during LLM inference on untrusted cloud platforms.\",\n  \"method\": \"Petridish, a system using confidential computing and Secure Partitioned Decoding (SPD) to split LLM service into per-user and shared processes.\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": \"Confidential Virtual Machine (CVM) with attestation capability and open-source software stack.\",\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 459,
+    "completionTokens": 114
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "d936df2c0332",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "91067d17fd35",
+  "text": "{\n  \"problem\": \"accelerating large language model inference\",\n  \"method\": \"Smart Parallel Auto-Correct Decoding (SPACE)\",\n  \"datasets\": \"HumanEval-X\",\n  \"metrics\": \"inference speedup, output quality\",\n  \"results\": {\n    \"inference speedup\": \"2.7x-4.0x\"\n  },\n  \"limitations\": \"\",\n  \"hardware\": \"\",\n  \"findings\": [\n    {\"metric\": \"inference speedup\", \"value\": \"2.7\", \"unit\": \"x\"},\n    {\"metric\": \"inference speedup\", \"value\": \"4.0\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 407,
+    "completionTokens": 144
+  }
+}

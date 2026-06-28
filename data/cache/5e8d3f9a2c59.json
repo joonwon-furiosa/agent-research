@@ -1,0 +1,18 @@
+{
+  "key": "5e8d3f9a2c59",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "607de9cb2adf",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Reducing the inference cost of Large Language Models (LLMs) while maintaining performance.\",\n  \"method\": \"BitNet a4.8 employs a hybrid quantization and sparsification strategy, using 4-bit activations for inputs to attention and feed-forward network layers, sparsifying intermediate states, and applying 8-bit quantization.\",\n  \"datasets\": [],\n  \"metrics\": [\"inference speed\", \"training cost\", \"parameter activation rate\", \"KV cache bit support\"],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": \"4-bit (INT4/FP4) kernels\",\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 385,
+    "completionTokens": 141
+  }
+}

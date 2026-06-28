@@ -1,0 +1,18 @@
+{
+  "key": "ef68ac595696",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "dc7d2d6c493a",
+  "text": "{\n  \"problem\": \"Minimizing LLM inference latency\",\n  \"method\": \"Semi-clairvoyant request scheduling algorithm called Least-Attained/Perceived-Service for Speculative Decoding (LAPS-SD)\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": {\n    \"39%\": {\"metric\": \"inference latency reduction\", \"value\": 39, \"unit\": \"%\"}\n  },\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": [\n    {\"metric\": \"inference latency reduction\", \"value\": 39, \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 456,
+    "completionTokens": 132
+  }
+}

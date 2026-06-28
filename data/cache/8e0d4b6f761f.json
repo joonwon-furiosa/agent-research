@@ -1,0 +1,18 @@
+{
+  "key": "8e0d4b6f761f",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "9c88fed07149",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Head-Of-Line (HOL) blocking and reduced throughput and service quality in LLM inference due to FCFS scheduling.\",\n  \"method\": \"Learning to rank for predicting relative ranks of output lengths in a batch of requests, leading to a novel scheduler that approximates shortest-job-first (SJF) scheduling.\",\n  \"datasets\": [],\n  \"metrics\": [\"latency\", \"throughput\"],\n  \"results\": [\n    {\"metric\": \"latency\", \"value\": \"2.8x\", \"unit\": \"x\"},\n    {\"metric\": \"throughput\", \"value\": \"6.5x\", \"unit\": \"x\"}\n  ],\n  \"limitations\": \"The paper does not explicitly mention limitations.\",\n  \"hardware\": [],\n  \"findings\": [\n    {\"metric\": \"latency\", \"value\": \"2.8x\", \"unit\": \"x\"},\n    {\"metric\": \"throughput\", \"value\": \"6.5x\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 408,
+    "completionTokens": 217
+  }
+}

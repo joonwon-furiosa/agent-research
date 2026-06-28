@@ -1,0 +1,18 @@
+{
+  "key": "88f976fe8953",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "d497d717bec2",
+  "text": "{\n  \"problem\": \"large language models (LLMs) increasing in size\",\n  \"method\": \"Huff-LLM, an end-to-end, lossless model compression method\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": \"small, edge devices, cloud, disk, main memory, on-chip memory/buffers\",\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 409,
+    "completionTokens": 91
+  }
+}

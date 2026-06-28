@@ -1,0 +1,18 @@
+{
+  "key": "3dd53b3cb030",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "13d02a0f00a7",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Serving large language models (LLMs) at scale is costly and resource-intensive, with current server-centric systems overlooking consumer-grade GPUs at the edge.\",\n  \"method\": \"SpecEdge uses a speculative decoding scheme to split LLM workloads between edge and server GPUs, exchanging only token outputs over the network. It employs proactive edge drafting and pipeline-aware scheduling to increase server-side throughput.\",\n  \"datasets\": [],\n  \"metrics\": [\n    \"cost efficiency\",\n    \"server throughput\",\n    \"inter token latency\"\n  ],\n  \"results\": {\n    \"cost efficiency\": \"1.91x\",\n    \"server throughput\": \"2.22x\",\n    \"inter token latency\": \"11.24%\"\n  },\n  \"limitations\": [],\n  \"hardware\": \"edge and server GPUs\",\n  \"findings\": [\n    {\"metric\": \"cost efficiency\", \"value\": \"1.91x\", \"unit\": \"x\"},\n    {\"metric\": \"server throughput\", \"value\": \"2.22x\", \"unit\": \"x\"},\n    {\"metric\": \"inter token latency\", \"value\": \"11.24%\", \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 348,
+    "completionTokens": 256
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "0e8db3bef2d0",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 1024,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "998c4f9c5f72",
+  "text": "## Key findings\n* **Quantization techniques** are widely used to improve LLM inference efficiency, with methods like FineQuant, Atom, and Agile-Quant achieving significant speedups (up to 3.65x and 2.55x, respectively) with minimal accuracy loss (less than 1%).\n* **Speculative decoding** is another key approach, with methods like SpecInfer, Staged Speculative Decoding, and Recursive Speculative Decoding achieving speedups of up to 2.8x, 3.16x, and 1.83x, respectively.\n* **Tree-based methods** are also effective, with Medusa and Amphista achieving speedups of up to 2.3-3.6x and 2.75x, respectively.\n* **Cache compression** techniques like GEAR and Dynamic Memory Compression can improve throughput by up to 2.38x and 7x, respectively.\n* **Quantization-aware interleaving** and **conflict-free kernel** techniques like QUICK can improve speedup and throughput gain by up to 1.91x and 1.94x, respectively.\n\n## Evidence & numbers\n* SpecInfer achieves 1.5-2.8x speedup in distributed LLM inference and 2.6-3.5x speedup in offloading-based LLM inference [#2].\n* FineQuant achieves up to 3.65 times higher throughput [#7].\n* Agile-Quant achieves 2.55x speedup and comparable task performance to existing methods [#16].\n* Medusa achieves 2.2x speedup and 2.3-3.6x speedup in different scenarios [#22].\n* GEAR achieves up to 2.38x throughput improvement and up to 2.29x peak-memory size reduction [#37].\n* Dynamic Memory Compression achieves up to 7x throughput increase and up to 4x cache compression [#39].\n* QUICK achieves up to 1.91x speedup and up to 1.94x throughput gain [#27].\n\n## Confidence\nHigh. The evidence from multiple studies and techniques consistently demonstrates the effectiveness of various approaches to improve LLM inference efficiency.\n\n## Open questions\n* How can we further optimize quantization techniques to achieve even higher speedups with minimal accuracy loss?\n* Can we develop more effective speculative decoding methods that can handle complex LLM architectures?\n* How can we better integrate cache compression and quantization-aware interleaving techniques to achieve even higher efficiency gains?",
+  "usage": {
+    "promptTokens": 4174,
+    "completionTokens": 516
+  }
+}

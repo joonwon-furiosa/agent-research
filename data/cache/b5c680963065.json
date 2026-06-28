@@ -1,0 +1,18 @@
+{
+  "key": "b5c680963065",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "2b1790867388",
+  "text": "{\n  \"problem\": \"Compressing large language models (LLMs) for deployment on commodity GPUs\",\n  \"method\": \"FASQ (Flexible Accelerated Subspace Quantization)\",\n  \"datasets\": \"Meta-Llama-3-8B, Qwen3-8B, Qwen3.5-9B-Base\",\n  \"metrics\": \"accuracy, model size, throughput\",\n  \"results\": {\n    \"accuracy\": \"67.1-67.7 avg.\",\n    \"model size\": \"37-42%\",\n    \"throughput\": \"45.2 tok/s, 51.8 tok/s\"\n  },\n  \"limitations\": \"\",\n  \"hardware\": \"RTX 3090\",\n  \"findings\": [\n    {\"metric\": \"tok/s\", \"value\": \"45.2\", \"unit\": \"\"},\n    {\"metric\": \"tok/s\", \"value\": \"51.8\", \"unit\": \"\"},\n    {\"metric\": \"memory reduction\", \"value\": \"2.56x\", \"unit\": \"\"},\n    {\"metric\": \"memory reduction\", \"unit\": \"\", \"value\": \"2.80x\"},\n    {\"metric\": \"throughput\", \"value\": \"1.6\", \"unit\": \"x\"},\n    {\"metric\": \"throughput\", \"value\": \"1.8\", \"unit\": \"x\"},\n    {\"metric\": \"throughput\", \"value\": \"2.5\", \"unit\": \"x\"},\n    {\"metric\": \"throughput\", \"value\": \"4.3\", \"unit\": \"x\"},\n    {\"metric\": \"throughput\", \"value\": \"5\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 604,
+    "completionTokens": 349
+  }
+}

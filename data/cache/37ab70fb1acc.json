@@ -1,0 +1,18 @@
+{
+  "key": "37ab70fb1acc",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "5374f0e54d24",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"The substantial memory bandwidth and computational demands of large language models (LLMs) present critical challenges for efficient inference.\",\n  \"method\": \"P3-LLM introduces a novel NPU-PIM integrated accelerator for edge LLM inference. The method includes a flexible mixed-precision quantization scheme, an efficient PIM accelerator with enhanced compute units, and low-precision dataflow optimization through operator fusion.\",\n  \"datasets\": [],\n  \"metrics\": [\"speedup\", \"accuracy\"],\n  \"results\": [\n    {\n      \"metric\": \"speedup\",\n      \"value\": \"4.9\",\n      \"unit\": \"x\"\n    },\n    {\n      \"metric\": \"speedup\",\n      \"value\": \"2.0\",\n      \"unit\": \"x\"\n    },\n    {\n      \"metric\": \"speedup\",\n      \"value\": \"3.4\",\n      \"unit\": \"x\"\n    }\n  ],\n  \"limitations\": \"The high-precision PIM compute units incur significant area and power overhead in DRAM technology, limiting the effective computation throughput.\",\n  \"hardware\": \"NPU-PIM integrated accelerator\",\n  \"findings\": [\n    {\n      \"metric\": \"speedup\",\n      \"value\": \"4.9\",\n      \"unit\": \"x\"\n    },\n    {\n      \"metric\": \"speedup\",\n      \"value\": \"2.0\",\n      \"unit\": \"x\"\n    },\n    {\n      \"metric\": \"speedup\",\n      \"value\": \"3.4\",\n      \"unit\": \"x\"\n    }\n  ]\n}",
+  "usage": {
+    "promptTokens": 560,
+    "completionTokens": 333
+  }
+}

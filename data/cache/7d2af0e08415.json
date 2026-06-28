@@ -1,0 +1,18 @@
+{
+  "key": "7d2af0e08415",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "f1930d20bd2c",
+  "text": "{\n  \"problem\": \"inefficient generation in LLMs due to key-value cache size\",\n  \"method\": \"Dynamic Memory Compression (DMC)\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": {\n    \"throughput increase\": \"up to 7x\",\n    \"cache compression\": \"up to 4x\"\n  },\n  \"limitations\": [],\n  \"hardware\": \"NVIDIA H100 GPU\",\n  \"findings\": [\n    {\"metric\": \"throughput increase\", \"value\": \"7\", \"unit\": \"x\"},\n    {\"metric\": \"cache compression\", \"value\": \"4\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 465,
+    "completionTokens": 142
+  }
+}

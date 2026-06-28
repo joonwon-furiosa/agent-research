@@ -1,0 +1,18 @@
+{
+  "key": "6e5b3a462ad6",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "698d270fd0dd",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Sequential decoding in autoregressive LLMs is computationally expensive due to executing all transformer layers for each new token.\",\n  \"method\": \"LoRA-Drop applies a temporal compute schedule to a fixed subset of intermediate layers, reusing previous-token hidden states with low-rank LoRA corrections and periodic full model refresh steps.\",\n  \"datasets\": [\"LLaMA2-7B\", \"LLaMA3-8B\", \"Qwen2.5-7B\", \"Qwen2.5-14B\", \"GSM8K\", \"MATH\", \"BBH\", \"HumanEval\", \"MBPP\", \"LongBench\", \"XNLI\", \"XCOPA\"],\n  \"metrics\": [\"decoding speed\", \"KV-cache reduction\", \"accuracy\", \"reasoning accuracy\", \"code generation accuracy\", \"long-context accuracy\", \"multilingual accuracy\"],\n  \"results\": {\n    \"decoding speed\": \"2.6× faster decoding\",\n    \"KV-cache reduction\": \"45--55% KV-cache reduction\",\n    \"accuracy\": \"within 0.5 percentage points (pp) of baseline accuracy\"\n  },\n  \"limitations\": \"The paper does not explicitly mention limitations in the provided text.\",\n  \"hardware\": \"Not specified in the provided text.\",\n  \"findings\": [\n    {\"metric\": \"decoding speed\", \"value\": \"2.6×\", \"unit\": \"x\"},\n    {\"metric\": \"KV-cache reduction\", \"value\": \"45--55%\", \"unit\": \"%\"},\n    {\"metric\": \"accuracy\", \"value\": \"0.5 percentage points (pp)\", \"unit\": \"pp\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 579,
+    "completionTokens": 362
+  }
+}

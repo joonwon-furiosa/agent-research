@@ -1,0 +1,18 @@
+{
+  "key": "8e143ba46e69",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "01ad348b659b",
+  "text": "{\n  \"problem\": \"Achieving speedups in batched settings with multiple parallel clients for Large Language Model inference\",\n  \"method\": \"Mixed-precision Auto-Regressive LINear kernels (MARLIN)\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": [\n    {\"metric\": \"4x\", \"value\": 4, \"unit\": \"quantization speedup\"},\n    {\"metric\": \"2.8x\", \"value\": 2.8, \"unit\": \"end-to-end LLM inference speedup\"},\n    {\"metric\": \"16-32\", \"value\": 16, \"unit\": \"batchsizes\"},\n    {\"metric\": \"64-128\", \"value\": 64, \"unit\": \"batchsizes\"},\n    {\"metric\": \"4\", \"value\": 4, \"unit\": \"bits per element\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 545,
+    "completionTokens": 196
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "f828538b22ac",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "77c92c9bfed8",
+  "text": "{\n  \"problem\": \"increasing server large language model (LLM) inference efficiency\",\n  \"method\": \"quantization method\",\n  \"datasets\": \"all tasks\",\n  \"metrics\": \"performance\",\n  \"results\": {\n    \"performance\": \"98.0%\",\n    \"performance\": \"99.5%\"\n  },\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": [\n    {\"metric\": \"bits\", \"value\": \"4.2\", \"unit\": \"bits\"},\n    {\"metric\": \"performance\", \"value\": \"98.0\", \"unit\": \"%\"},\n    {\"metric\": \"performance\", \"value\": \"99.5\", \"unit\": \"%\"},\n    {\"metric\": \"bits\", \"value\": \"16\", \"unit\": \"bits\"},\n    {\"metric\": \"size\", \"value\": \"27B\", \"unit\": \"B\"},\n    {\"metric\": \"size\", \"value\": \"13B\", \"unit\": \"B\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 369,
+    "completionTokens": 208
+  }
+}

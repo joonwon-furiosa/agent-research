@@ -1,0 +1,18 @@
+{
+  "key": "df5ad69e1165",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "cb60a35cdb4f",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Sustainability of LLM inference serving in cloud datacenter environments, specifically focusing on reducing time-to-first token (TTFT), carbon emissions, water usage, and energy costs.\",\n  \"method\": \"A novel multi-agent game-theoretic reinforcement learning framework called MARLIN to co-optimize TTFT, carbon emissions, water usage, and energy costs.\",\n  \"datasets\": [],\n  \"metrics\": [\n    \"Time-to-first token (TTFT)\",\n    \"Carbon emissions\",\n    \"Water usage\",\n    \"Energy costs\"\n  ],\n  \"results\": [\n    {\n      \"metric\": \"TTFT\",\n      \"value\": \"18%\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"Carbon emissions\",\n      \"value\": \"33%\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"Water usage\",\n      \"value\": \"43%\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"Energy costs\",\n      \"value\": \"11%\",\n      \"unit\": \"%\"\n    }\n  ],\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": [\n    {\n      \"metric\": \"TTFT\",\n      \"value\": \"18%\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"Carbon emissions\",\n      \"value\": \"33%\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"Water usage\",\n      \"value\": \"43%\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"Energy costs\",\n      \"value\": \"11%\",\n      \"unit\": \"%\"\n    }\n  ]\n}",
+  "usage": {
+    "promptTokens": 375,
+    "completionTokens": 353
+  }
+}

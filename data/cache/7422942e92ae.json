@@ -1,0 +1,18 @@
+{
+  "key": "7422942e92ae",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "7794b838dff0",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"LLMs-based text retrieval faces challenges in query inference throughput and resource demands for online deployment.\",\n  \"method\": \"LightRetriever, a novel LLM-based retriever with extremely lightweight query encoders. It retains a full-sized LLM for document encoding and reduces query encoding to an embedding lookup.\",\n  \"datasets\": [],\n  \"metrics\": [\"speedup\", \"end-to-end retrieval throughput\", \"retrieval performance\"],\n  \"results\": [\n    {\"metric\": \"speedup\", \"value\": \"over 1000x\", \"unit\": \"x\"},\n    {\"metric\": \"end-to-end retrieval throughput\", \"value\": \"over 10x\", \"unit\": \"x\"},\n    {\"metric\": \"retrieval performance\", \"value\": \"95%\", \"unit\": \"%\"}\n  ],\n  \"limitations\": \"The paper does not explicitly mention limitations.\",\n  \"hardware\": \"A800 GPU\",\n  \"findings\": [\n    {\"metric\": \"speedup\", \"value\": \"over 1000x\", \"unit\": \"x\"},\n    {\"metric\": \"end-to-end retrieval throughput\", \"value\": \"over 10x\", \"unit\": \"x\"},\n    {\"metric\": \"retrieval performance\", \"value\": \"95%\", \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 389,
+    "completionTokens": 288
+  }
+}

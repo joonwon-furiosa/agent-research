@@ -10,9 +10,9 @@
     "n": 1
   },
   "promptHash": "266c069514bd",
-  "text": "{\n  \"problem\": \"high compute and memory costs during inference of Large language models (LLMs)\",\n  \"method\": \"hardware-software co-design framework that exploits sub-precision redundancy in quantized models\",\n  \"datasets\": \"BitNet 3B, Llama2 7B, Llama3 8B models\",\n  \"metrics\": \"prefill latency, decode latency, prefill energy, decode energy\",\n  \"results\": {\n    \"prefill latency\": \"16-24.3%\",\n    \"decode latency\": \"13.5-23.4%\",\n    \"prefill energy\": \"17-26.7%\",\n    \"decode energy\": \"6.5-14.2%\"\n  },\n  \"limitations\": \"\",\n  \"hardware\": \"accelerator that operates directly on the hybrid format with minimal control overheads\",\n  \"findings\": [\n    {\"metric\": \"prefill latency\", \"value\": \"16\", \"unit\": \"%\"},\n    {\"metric\": \"decode latency\", \"value\": \"24.3\", \"unit\": \"%\"},\n    {\"metric\": \"prefill energy\", \"value\": \"17\", \"unit\": \"%\"},\n    {\"metric\": \"decode energy\", \"value\": \"14.2\", \"unit\": \"%\"},\n    {\"metric\": \"decode latency\", \"value\": \"13.5\", \"unit\": \"%\"}\n  ]\n}",
+  "text": "{\n  \"problem\": \"High compute and memory costs during LLM inference\",\n  \"method\": \"Quantization with sub-precision activation representation\",\n  \"datasets\": \"BitNet 3B, Llama2 7B, Llama3 8B\",\n  \"metrics\": \"prefill latency, decode latency, prefill energy, decode energy\",\n  \"results\": {\n    \"prefill latency\": \"16-24.3%\",\n    \"decode latency\": \"13.5-23.4%\",\n    \"prefill energy\": \"17-26.7%\",\n    \"decode energy\": \"6.5-14.2%\"\n  },\n  \"limitations\": \"\",\n  \"hardware\": \"k-bit datapaths, accelerator\",\n  \"findings\": [\n    {\"metric\": \"prefill latency\", \"value\": \"16\", \"unit\": \"%\"},\n    {\"metric\": \"decode latency\", \"value\": \"24.3\", \"unit\": \"%\"},\n    {\"metric\": \"prefill energy\", \"value\": \"17\", \"unit\": \"%\"},\n    {\"metric\": \"decode energy\", \"value\": \"14.2\", \"unit\": \"%\"},\n    {\"metric\": \"decode latency\", \"value\": \"13.5\", \"unit\": \"%\"}\n  ]\n}",
   "usage": {
     "promptTokens": 568,
-    "completionTokens": 287
+    "completionTokens": 265
   }
 }

@@ -1,0 +1,18 @@
+{
+  "key": "041ce6ae4baf",
+  "endpoint": "main",
+  "model": "furiosa-ai/Qwen3-32B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "949123415259",
+  "text": "<think>\n\n</think>\n\n```json\n[\n  {\"label\": \"Quantization Techniques\", \"keywords\": [\"quantization\", \"weight-only\", \"low-bit\", \"mixed-precision\", \"activation\", \"4-bit\", \"8-bit\", \"quantized\"]},\n  {\"label\": \"Speculative Decoding\", \"keywords\": [\"speculative\", \"decoding\", \"drafting\", \"verification\", \"tree-based\", \"recursive\", \"parallel\", \"token\"]},\n  {\"label\": \"KV Cache Optimization\", \"keywords\": [\"kv cache\", \"compression\", \"quantization\", \"offloading\", \"memory\", \"caching\", \"transform\", \"storage\"]},\n  {\"label\": \"Efficient Inference Systems\", \"keywords\": [\"inference engine\", \"scheduling\", \"batching\", \"pipeline\", \"runtime\", \"system\", \"co-design\", \"accelerator\"]},\n  {\"label\": \"Energy and Performance Trade-offs\", \"keywords\": [\"energy\", \"efficiency\", \"power\", \"latency\", \"throughput\", \"slo\", \"cost\", \"optimization\"]}\n]\n```",
+  "usage": {
+    "promptTokens": 7515,
+    "completionTokens": 227
+  }
+}

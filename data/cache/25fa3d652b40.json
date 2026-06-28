@@ -1,0 +1,18 @@
+{
+  "key": "25fa3d652b40",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "245cfa9e2cc7",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Existing LLM inference kernels and serving systems are GPU-centric and lack efficient mapping to TPU architectures, especially under dynamic and ragged execution patterns.\",\n  \"method\": \"Ragged Paged Attention (RPA) with three key techniques: fine-grained tiling, custom software pipeline for KV cache updates and attention computation, and distribution-aware compilation strategy.\",\n  \"datasets\": [],\n  \"metrics\": [\n    {\n      \"metric\": \"memory bandwidth utilization\",\n      \"value\": \"86%\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"model FLOPs utilization\",\n      \"value\": \"73%\",\n      \"unit\": \"%\"\n    }\n  ],\n  \"results\": \"RPA achieves up to 86% memory bandwidth utilization (MBU) in decode and 73% model FLOPs utilization (MFU) in prefill.\",\n  \"limitations\": \"The paper does not explicitly mention limitations.\",\n  \"hardware\": \"TPU7x\",\n  \"findings\": [\n    {\n      \"metric\": \"memory bandwidth utilization\",\n      \"value\": \"86%\",\n      \"unit\": \"%\"\n    },\n    {\n      \"metric\": \"model FLOPs utilization\",\n      \"value\": \"73%\",\n      \"unit\": \"%\"\n    }\n  ]\n}",
+  "usage": {
+    "promptTokens": 464,
+    "completionTokens": 279
+  }
+}

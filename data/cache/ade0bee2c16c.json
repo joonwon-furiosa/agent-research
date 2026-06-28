@@ -1,0 +1,18 @@
+{
+  "key": "ade0bee2c16c",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "038782fc61f4",
+  "text": "{\n  \"problem\": \"faster and less costly inference for large language models\",\n  \"method\": \"OdysseyLLM with FastGEMM and combined quantization strategies\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": {\n    \"Hugging Face FP16 inference\": \"4$\\times$\",\n    \"TensorRT-LLM in FP16\": \"2.23$\\times$\",\n    \"TensorRT-LLM in INT8\": \"1.45$\\times$\"\n  },\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": [\n    {\"metric\": \"speed boosting\", \"value\": \"4\", \"unit\": \"x\"},\n    {\"metric\": \"speed boosting\", \"value\": \"2.23\", \"unit\": \"x\"},\n    {\"metric\": \"speed boosting\", \"value\": \"1.45\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 470,
+    "completionTokens": 191
+  }
+}

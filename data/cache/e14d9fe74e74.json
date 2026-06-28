@@ -1,0 +1,18 @@
+{
+  "key": "e14d9fe74e74",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "a774bc84a343",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"High computational resource consumption during LLM inference on edge devices.\",\n  \"method\": \"Model quantization, DRAM-Flash hybrid storage, weight and input rearrangement based on mobile CPU/GPU characteristics, multicore load balancing, mixed-precision floating-point operations, and geometric computations.\",\n  \"datasets\": [],\n  \"metrics\": [\"speed increase\"],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": \"Mobile devices\",\n  \"findings\": [\n    {\"metric\": \"speed increase\", \"value\": \"8.6x\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 373,
+    "completionTokens": 131
+  }
+}

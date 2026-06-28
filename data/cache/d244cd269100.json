@@ -1,0 +1,18 @@
+{
+  "key": "d244cd269100",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "e4c6d1292265",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Decoding methods in the era of large language models (LLMs) require thorough examination due to their task-dependent performance and the complexity introduced by recent decoding strategies.\",\n  \"method\": \"Comprehensive and multifaceted analysis of various decoding methods within the context of LLMs, evaluating performance, robustness to hyperparameter changes, and decoding speeds across a wide range of tasks, models, and deployment environments.\",\n  \"datasets\": [],\n  \"metrics\": [\"performance\", \"robustness to hyperparameter changes\", \"decoding speeds\"],\n  \"results\": [],\n  \"limitations\": \"The paper does not provide specific numeric results or metrics in the abstract, and no numeric results are mentioned in the provided text.\",\n  \"hardware\": [],\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 367,
+    "completionTokens": 166
+  }
+}

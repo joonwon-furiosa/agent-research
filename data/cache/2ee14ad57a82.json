@@ -1,0 +1,18 @@
+{
+  "key": "2ee14ad57a82",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "3b474793d93c",
+  "text": "{\n  \"problem\": \"Quantization in large language models\",\n  \"method\": \"QSpec: Speculative Decoding with Complementary Quantization Schemes\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": [\n    {\"metric\": \"speedup\", \"value\": \"1.64\", \"unit\": \"x\"},\n    {\"metric\": \"speedup\", \"value\": \"1.55\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 431,
+    "completionTokens": 112
+  }
+}

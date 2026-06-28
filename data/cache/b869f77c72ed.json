@@ -1,0 +1,18 @@
+{
+  "key": "b869f77c72ed",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "5d26715242c3",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Accurate carbon footprint prediction for LLM inferences is challenging due to variable FLOPS utilization, distinct prefill and decode phases, hardware-specific features, and uncommon inference configurations.\",\n  \"method\": \"LLMCO2, a graph neural network (GNN)-based model\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": \"Existing equation-based models are inaccurate due to lower and highly variable model FLOPS utilization. ML prediction methods lack accuracy or require extensive training data and inefficiently handle prefill and decode phases, hardware-specific features, and uncommon configurations.\",\n  \"hardware\": \"Different GPU types and quantities used by cloud providers\",\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 391,
+    "completionTokens": 156
+  }
+}

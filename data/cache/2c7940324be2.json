@@ -1,0 +1,18 @@
+{
+  "key": "2c7940324be2",
+  "endpoint": "main",
+  "model": "furiosa-ai/Qwen3-32B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "bf170a58764c",
+  "text": "<think>\n\n</think>\n\n```json\n[\n  {\n    \"label\": \"Quantization Techniques\",\n    \"keywords\": [\"quantization\", \"weight-only\", \"low-bit\", \"int4\", \"post-training\", \"activation-guided\", \"any-precision\"]\n  },\n  {\n    \"label\": \"Speculative Decoding\",\n    \"keywords\": [\"speculative\", \"decoding\", \"tree-based\", \"recursive\", \"drafting\", \"parallel\", \"verification\"]\n  },\n  {\n    \"label\": \"Memory Optimization\",\n    \"keywords\": [\"kv cache\", \"memory compression\", \"bandwidth\", \"dynamic\", \"sparse\", \"segment\", \"cache policy\"]\n  },\n  {\n    \"label\": \"Decoding Methods\",\n    \"keywords\": [\"decoding\", \"lookahead\", \"contrastive\", \"auto-correct\", \"parallel\", \"multiple heads\", \"distillation\"]\n  },\n  {\n    \"label\": \"Compiler & Hardware Co-design\",\n    \"keywords\": [\"compiler\", \"dataflow\", \"microscaling\", \"mixed-precision\", \"hardware-aware\", \"algorithm-system\", \"cuda kernels\"]\n  }\n]\n```",
+  "usage": {
+    "promptTokens": 1822,
+    "completionTokens": 234
+  }
+}

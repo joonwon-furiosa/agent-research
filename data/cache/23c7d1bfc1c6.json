@@ -1,0 +1,18 @@
+{
+  "key": "23c7d1bfc1c6",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "35a732ce23dc",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Insufficient understanding of protein structures and unpredictable molecular generation in LLMs for structure-based drug design (SBDD).\",\n  \"method\": \"Exploration-Augmented Latent Inference for LLMs (ELILLM), which reinterprets the LLM generation process as an encoding, latent space exploration, and decoding workflow. Bayesian optimization guides the systematic exploration of latent embeddings, and a position-aware surrogate model predicts binding affinity distributions. Knowledge-guided decoding reduces randomness and imposes chemical validity constraints.\",\n  \"datasets\": \"CrossDocked2020 benchmark\",\n  \"metrics\": \"Binding affinity scores, controlled exploration\",\n  \"results\": \"ELILLM shows strong controlled exploration and high binding affinity scores compared with seven baseline methods.\",\n  \"limitations\": \"The paper does not explicitly mention limitations.\",\n  \"hardware\": \"Not specified in the document.\",\n  \"findings\": [\n    {\n      \"metric\": \"Binding affinity scores\",\n      \"value\": \"high\",\n      \"unit\": \"\"\n    }\n  ]\n}",
+  "usage": {
+    "promptTokens": 399,
+    "completionTokens": 218
+  }
+}

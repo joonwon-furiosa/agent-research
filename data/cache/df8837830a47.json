@@ -1,0 +1,18 @@
+{
+  "key": "df8837830a47",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 800,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "3b8c0eb433d0",
+  "text": "KV Cache Optimization for Efficient LLM Inference on NPUs:\n\nSeveral papers have proposed methods to optimize KV cache for efficient LLM inference on NPUs. Here's a comparison of their methods and results:\n\n1. **SpQR** (2023) [4]: SpQR uses a Sparse-Quantized Representation to identify and isolate outlier weights causing large quantization errors. It achieves near-lossless compression of LLMs with relative accuracy losses of less than 1% and a 15% speedup.\n2. **GEAR** (2024) [37]: GEAR is an efficient KV cache compression framework that achieves up to 2.38x throughput improvement and 2.29x peak-memory size reduction.\n3. **CHAI** (2024) [38]: CHAI combines heads with high correlation for self-attention at runtime to reduce memory usage. It achieves up to 21.4% memory reduction, 1.73x latency reduction, and 3.2% accuracy deviation.\n4. **DMC** (2024) [39]: DMC uses dynamic memory compression to retrofit LLMs for accelerated inference. It achieves up to 7x throughput increase and 4x cache compression.\n5. **KCache** (2024) [42]: KCache alleviates memory bottlenecks without training. It achieves a 40% throughput improvement.\n6. **PQCache** (2024) [57]: PQCache uses product quantization for KV cache management. It achieves a 4.6% score improvement.\n7. **InstInfer** (2024) [63]: InstInfer offloads attention computation and data to computational storage drives. It achieves up to 11.1x throughput improvement.\n8. **DuoAttention** (2024) [70]: DuoAttention applies full KV cache to retrieval heads and uses a lightweight, constant-length KV cache for streaming heads. It achieves up to 2.55x long-context inference memory reduction and 2.18x decoding speedup.\n\n**Strongest Result:** VeriCache (2026) [192] achieves 4X higher throughput than full-KV inference by leveraging parallel verification against the full KV cache.\n\n**Main Disagreement:** The optimal approach for KV cache optimization is still an open question. Some papers focus on compression techniques, while others explore offloading and attention-based methods. A comprehensive comparison of these approaches is needed to determine the most effective method for efficient LLM inference on NPUs.",
+  "usage": {
+    "promptTokens": 2320,
+    "completionTokens": 516
+  }
+}

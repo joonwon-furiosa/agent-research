@@ -1,0 +1,18 @@
+{
+  "key": "5198b153946a",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "aa3c2b8d23fd",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Deploying Large Language Models (LLMs) efficiently on edge devices is constrained by limited memory capacity and high power consumption.\",\n  \"method\": \"TerEffic, an FPGA-based architecture tailored for ternary-quantized LLM inference with reconfigurable hardware.\",\n  \"datasets\": [],\n  \"metrics\": [\"tokens/s\", \"tokens/s/W\"],\n  \"results\": [\n    {\n      \"metric\": \"tokens/s\",\n      \"value\": \"16300\",\n      \"unit\": \"tokens/s\"\n    },\n    {\n      \"metric\": \"tokens/s/W\",\n      \"value\": \"455\",\n      \"unit\": \"tokens/s/W\"\n    },\n    {\n      \"metric\": \"tokens/s\",\n      \"value\": \"727\",\n      \"unit\": \"tokens/s\"\n    },\n    {\n      \"metric\": \"tokens/s/W\",\n      \"value\": \"16\",\n      \"unit\": \"tokens/s/W\"\n    }\n  ],\n  \"limitations\": \"Existing general-purpose architectures and accelerators have not fully exploited the advantages of low-bit quantization due to insufficient specialized hardware support.\",\n  \"hardware\": \"FPGA, HBM-assisted design\",\n  \"findings\": [\n    {\n      \"metric\": \"tokens/s\",\n      \"value\": \"16300\",\n      \"unit\": \"tokens/s\"\n    },\n    {\n      \"metric\": \"tokens/s/W\",\n      \"value\": \"455\",\n      \"unit\": \"tokens/s/W\"\n    },\n    {\n      \"metric\": \"tokens/s\",\n      \"value\": \"727\",\n      \"unit\": \"tokens/s\"\n    },\n    {\n      \"metric\": \"tokens/s/W\",\n      \"value\": \"16\",\n      \"unit\": \"tokens/s/W\"\n    }\n  ]\n}",
+  "usage": {
+    "promptTokens": 511,
+    "completionTokens": 384
+  }
+}

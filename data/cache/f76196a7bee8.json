@@ -1,0 +1,18 @@
+{
+  "key": "f76196a7bee8",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 1024,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "e88f302d3ba6",
+  "text": "## Key findings\n* Efficient LLM inference on NPUs has seen significant advancements in recent years, with various techniques and methods being proposed to improve inference speed, accuracy, and energy efficiency.\n* Quantization and mixed-precision techniques have been widely adopted to reduce the computational complexity and memory requirements of LLMs, leading to improved inference performance and energy efficiency.\n* Speculative decoding and parallel processing have been explored to accelerate LLM inference, with some methods achieving speedups of up to 4.3x.\n* Hybrid and mixed-precision approaches, such as W4A8KV4 and FP6, offer a balance between performance and efficiency, achieving up to 2.65x normalized inference throughput.\n* Edge and mobile inference solutions, such as Bitnet.cpp and TerEffic, demonstrate high efficiency with speedups up to 6.25x and 455 tokens/s/W.\n\n## Evidence & numbers\n* **Speedup**: 4.3x speedup for LLM inference on NPUs [#58]; 3.65x throughput with fine-grained quantization [#7]; 3.16x reduction in decoding latency with staged speculative decoding [#6]; 2.8x speedup with lossless speculative decoding [#156]; 2.65x normalized inference throughput with FP6-LLM [#23].\n* **Throughput**: 27x higher throughput with optimized decoder layers and segment KV cache policy [#19]; 1.33x end-to-end throughput with SARATHI [#8]; 11.1x throughput improvement with InstInfer [#133]; 8.8x effective throughput with Apt-Serve [#112].\n* **Accuracy**: <1% accuracy loss with SpQR [#4]; 24% accuracy improvement with 4-bit precision and Agile-Quant [#5]; 2.4% accuracy improvement with ParoQuant [#160].",
+  "usage": {
+    "promptTokens": 18469,
+    "completionTokens": 383
+  }
+}

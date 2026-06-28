@@ -1,0 +1,18 @@
+{
+  "key": "bf86f5b54a14",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "d8fe9f80516b",
+  "text": "{\n  \"problem\": \"excessive computational and memory demands of large language models (LLMs) on resource-constrained devices\",\n  \"method\": \"Progressive Mixed-Precision Decoding (PMPD)\",\n  \"datasets\": \"diverse language tasks\",\n  \"metrics\": \"speedup, throughput gain, output quality\",\n  \"results\": {\n    \"speedup\": \"1.4$-$12.2$\\times$\",\n    \"throughput gain\": \"3.8$-$8.0$\\times$\",\n    \"output quality\": \"preserved\"\n  },\n  \"limitations\": \"prohibitive performance drop with low precisions (i.e.~2/3-bit)\",\n  \"hardware\": \"Nvidia GPUs, LLM-optimized NPU\",\n  \"findings\": [\n    {\"metric\": \"speedup\", \"value\": \"1.4\", \"unit\": \"x\"},\n    {\"metric\": \"speedup\", \"value\": \"12.2\", \"unit\": \"x\"},\n    {\"metric\": \"throughput gain\", \"value\": \"3.8\", \"unit\": \"x\"},\n    {\"metric\": \"throughput gain\", \"value\": \"8.0\", \"unit\": \"x\"},\n    {\"metric\": \"output quality\", \"value\": \"1.54\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 545,
+    "completionTokens": 282
+  }
+}

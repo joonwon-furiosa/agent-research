@@ -1,0 +1,18 @@
+{
+  "key": "c257fea02dac",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "30fe12bd75b7",
+  "text": "{\n  \"problem\": \"RLLM serving performance and behavior\",\n  \"method\": \"comprehensive study of RLLM service\",\n  \"datasets\": \"real world workload modeled by Gamma distribution\",\n  \"metrics\": \"serving performance, accuracy, memory usage, running time, domain preference\",\n  \"results\": \"existing inference optimization techniques improve service system efficiency with small compromise to RLLM accuracy\",\n  \"limitations\": \"prefix caching, KV cache quantization may degrade accuracy or serving performance for small RLLM\",\n  \"hardware\": \"not specified\",\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 476,
+    "completionTokens": 123
+  }
+}

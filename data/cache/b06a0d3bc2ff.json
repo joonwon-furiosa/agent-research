@@ -1,0 +1,18 @@
+{
+  "key": "b06a0d3bc2ff",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "49a3673a9501",
+  "text": "{\n  \"problem\": \"inference costs and deployment barriers of Large Language Models (LLMs)\",\n  \"method\": \"Convolutional Code Quantization (CCQ)\",\n  \"datasets\": \"various benchmarks\",\n  \"metrics\": \"accuracy, scalability, efficiency\",\n  \"results\": \"compressing LLMs to 2.0-2.75 bits with minimal accuracy loss\",\n  \"limitations\": \"sub-3-bit methods face severe accuracy, scalability, and efficiency degradation\",\n  \"hardware\": \"single-GPU deployment\",\n  \"findings\": [\n    {\"metric\": \"2.0-2.75\", \"value\": \"2.0\", \"unit\": \"bits\"},\n    {\"metric\": \"184GB\", \"value\": \"184\", \"unit\": \"GB\"},\n    {\"metric\": \"89GB\", \"value\": \"89\", \"unit\": \"GB\"},\n    {\"metric\": \"671B\", \"value\": \"671\", \"unit\": \"B\"},\n    {\"metric\": \"300B-A47B\", \"value\": \"300\", \"unit\": \"B\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 497,
+    "completionTokens": 230
+  }
+}

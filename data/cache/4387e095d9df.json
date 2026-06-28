@@ -1,0 +1,18 @@
+{
+  "key": "4387e095d9df",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "15a10a477d39",
+  "text": "{\n  \"problem\": \"memory bound problem in LLM inference\",\n  \"method\": \"GEAR, an efficient KV cache compression framework\",\n  \"datasets\": [],\n  \"metrics\": [\"throughput improvement\", \"peak-memory size\"],\n  \"results\": {\n    \"throughput improvement\": \"up to 2.38x\",\n    \"peak-memory size\": \"up to 2.29x\"\n  },\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": [\n    {\"metric\": \"throughput improvement\", \"value\": \"2.38\", \"unit\": \"x\"},\n    {\"metric\": \"peak-memory size\", \"value\": \"2.29\", \"unit\": \"x\"},\n    {\"metric\": \"bit\", \"value\": \"4\", \"unit\": \"bit\"},\n    []\n  ]\n}",
+  "usage": {
+    "promptTokens": 482,
+    "completionTokens": 172
+  }
+}

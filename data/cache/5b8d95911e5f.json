@@ -1,0 +1,18 @@
+{
+  "key": "5b8d95911e5f",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "029a11838184",
+  "text": "{\n  \"problem\": \"efficient LLM inference acceleration\",\n  \"method\": \"SVD Contextual Sparsity Predictors\",\n  \"datasets\": \"three sparse LLMs\",\n  \"metrics\": \"end-to-end decoding time, benchmark scores\",\n  \"results\": {\n    \"end-to-end decoding time\": \"1.8x reduction\",\n    \"benchmark scores\": \"less than 1% degradation\"\n  },\n  \"limitations\": \"\",\n  \"hardware\": \"CUDA, CANN devices\",\n  \"findings\": [\n    {\"metric\": \"1.8x\", \"value\": 1.8, \"unit\": \"x\"},\n    {\"metric\": \"1%\", \"value\": 1, \"unit\": \"%\"},\n    {\"metric\": \"90%\", \"value\": 90, \"unit\": \"%\"},\n    {\"metric\": \"\", \"value\": \"\", \"unit\": \"\"},\n    {\"metric\": \"\", \"value\": \"\", \"unit\": \"\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 409,
+    "completionTokens": 198
+  }
+}

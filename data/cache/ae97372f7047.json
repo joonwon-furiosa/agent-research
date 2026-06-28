@@ -1,0 +1,18 @@
+{
+  "key": "ae97372f7047",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "aaf3749679b0",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Fragmented understanding of LLM inference performance on GPUs.\",\n  \"method\": \"Comprehensive experiments with a four-dimensional analytical framework: Two-Phase Heterogeneity Observation, Microarchitectural Root Cause Analysis, System Scaling Principles, and Emerging Paradigm Boundaries.\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 307,
+    "completionTokens": 96
+  }
+}

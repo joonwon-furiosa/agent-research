@@ -1,0 +1,18 @@
+{
+  "key": "b14ca4e2e0f9",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "cadb88c4fb84",
+  "text": "{\n  \"problem\": \"Large Language Models (LLMs) memory requirements and inference costs\",\n  \"method\": \"Fine-Grained Weight-Only Quantization\",\n  \"datasets\": \"OPT-175B and internal MoE models\",\n  \"metrics\": \"accuracy, throughput\",\n  \"results\": \"up to 3.65 times higher throughput\",\n  \"limitations\": \"\",\n  \"hardware\": \"GPU\",\n  \"findings\": [\n    {\"metric\": \"throughput\", \"value\": \"3.65\", \"unit\": \"times\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 471,
+    "completionTokens": 117
+  }
+}

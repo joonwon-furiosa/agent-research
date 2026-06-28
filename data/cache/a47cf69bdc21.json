@@ -1,0 +1,18 @@
+{
+  "key": "a47cf69bdc21",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "5cc2b38d8985",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"High inference time in multilingual settings for large language models (LLMs).\",\n  \"method\": \"Speculative decoding with language-specific draft models optimized through a targeted pretrain-and-finetune strategy.\",\n  \"datasets\": [],\n  \"metrics\": [\"inference time\", \"out-of-domain speedup\", \"GPT-4o evaluation\"],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 327,
+    "completionTokens": 103
+  }
+}

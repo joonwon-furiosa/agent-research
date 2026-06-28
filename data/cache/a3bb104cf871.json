@@ -1,0 +1,18 @@
+{
+  "key": "a3bb104cf871",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "ea57cd51e872",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Large Language Models (LLMs) have substantial memory and computational demands, limiting their practical application. Post-training quantization (PTQ) deployment faces challenges: low-bit quantization leads to performance degradation, and GPU limitations restrict effective acceleration of quantized matrix operations with different precisions.\",\n  \"method\": \"ABQ-LLM introduces a novel arbitrary-bit quantization algorithm and inference framework. Key innovations include a distribution correction method for transformer blocks, a bit balance strategy for asymmetric distribution issues, and an innovative quantization acceleration framework based on BTC (Binary TensorCore) equivalents.\",\n  \"datasets\": [\"WikiText2\"],\n  \"metrics\": [\"perplexity\", \"acceleration\", \"memory compression\"],\n  \"results\": [\n    {\"metric\": \"perplexity\", \"value\": \"7.59\", \"unit\": \"\"},\n    {\"metric\": \"acceleration\", \"value\": \"1.6\", \"unit\": \"x\"},\n    {\"metric\": \"memory compression\", \"value\": \"2.7\", \"unit\": \"x\"}\n  ],\n  \"limitations\": \"The paper does not explicitly mention limitations beyond the challenges addressed by ABQ-LLM.\",\n  \"hardware\": \"GPU\",\n  \"findings\": [\n    {\"metric\": \"perplexity\", \"value\": \"7.59\", \"unit\": \"\"},\n    {\"metric\": \"acceleration\", \"value\": \"1.6\", \"unit\": \"x\"},\n    {\"metric\": \"memory compression\", \"value\": \"2.7\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 569,
+    "completionTokens": 330
+  }
+}

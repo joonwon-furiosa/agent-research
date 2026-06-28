@@ -1,0 +1,18 @@
+{
+  "key": "d064e5bb1251",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "4a7c1cc19346",
+  "text": "{\n  \"problem\": \"LLM inference with unknown decode lengths\",\n  \"method\": \"Flow-control framework\",\n  \"datasets\": [],\n  \"metrics\": [\"token throughput\", \"request throughput\", \"average latency\", \"tail latency\", \"KV cache utilization\"],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": [\n    {\"metric\": \"token throughput\", \"value\": \"higher\", \"unit\": \"\"},\n    {\"metric\": \"request throughput\", \"value\": \"higher\", \"unit\": \"\"},\n    {\"metric\": \"average latency\", \"value\": \"lower\", \"unit\": \"\"},\n    {\"metric\": \"tail latency\", \"value\": \"lower\", \"unit\": \"\"},\n    {\"metric\": \"KV cache utilization\", \"value\": \"more stable\", \"unit\": \"\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 363,
+    "completionTokens": 170
+  }
+}

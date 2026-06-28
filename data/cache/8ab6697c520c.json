@@ -1,0 +1,18 @@
+{
+  "key": "8ab6697c520c",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "3c5e5438861a",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Inference latency and energy consumption in large language model (LLM) deployments, which often exceed 90% of total cost.\",\n  \"method\": \"QuickSilver, a modular, token-level framework with four mechanisms: Dynamic Token Halting, KV Cache Skipping, Contextual Token Fusion, and Adaptive Matryoshka Quantization.\",\n  \"datasets\": [\"WikiText-103\", \"C4\"],\n  \"metrics\": [\"FLOP reduction\", \"perplexity degradation\"],\n  \"results\": \"QuickSilver achieves up to 39.6% FLOP reduction with negligible perplexity degradation (<=0.2).\",\n  \"limitations\": \"The paper does not explicitly mention limitations.\",\n  \"hardware\": \"Not specified in the document.\",\n  \"findings\": [\n    {\"metric\": \"FLOP reduction\", \"value\": \"39.6%\", \"unit\": \"%\"},\n    {\"metric\": \"perplexity degradation\", \"value\": \"0.2\", \"unit\": \"\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 457,
+    "completionTokens": 222
+  }
+}

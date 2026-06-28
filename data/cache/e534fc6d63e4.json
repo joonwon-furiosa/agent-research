@@ -1,0 +1,18 @@
+{
+  "key": "e534fc6d63e4",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "91398c6e4f86",
+  "text": "{\n  \"problem\": \"computational difficulties of large language model (LLM) inference\",\n  \"method\": \"SparQ Attention, a technique for increasing the inference throughput of LLMs\",\n  \"datasets\": \"downstream tasks\",\n  \"metrics\": \"accuracy, attention data transfers\",\n  \"results\": \"up to 8x savings in attention data transfers\",\n  \"limitations\": \"substantial drops in accuracy\",\n  \"hardware\": \"not specified\",\n  \"findings\": [\n    {\"metric\": \"accuracy\", \"value\": \"not specified\", \"unit\": \"\"},\n    {\"metric\": \"attention data transfers\", \"value\": \"8x\", \"unit\": \"savings\"},\n    [],\n    [],\n    []\n  ]\n}",
+  "usage": {
+    "promptTokens": 379,
+    "completionTokens": 153
+  }
+}

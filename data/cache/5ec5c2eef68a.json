@@ -1,0 +1,18 @@
+{
+  "key": "5ec5c2eef68a",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "33cd05b34d3b",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Storage and compute challenges of Large Language Models (LLMs) on edge devices.\",\n  \"method\": \"EntroLLM, a compression framework combining mixed quantization and entropy coding to reduce storage while preserving accuracy.\",\n  \"datasets\": [],\n  \"metrics\": [\n    {\"metric\": \"storage savings\", \"unit\": \"%\", \"value\": \"30\"},\n    {\"metric\": \"storage savings\", \"unit\": \"%\", \"value\": \"65\"},\n    {\"metric\": \"inference speedup\", \"unit\": \"%\", \"value\": \"31.9\"},\n    {\"metric\": \"inference speedup\", \"unit\": \"%\", \"value\": \"146.6\"},\n    {\"metric\": \"entropy reduction\", \"unit\": \"x\", \"value\": \"7\"},\n    {\"metric\": \"entropy reduction\", \"unit\": \"x\", \"value\": \"11.3\"}\n  ],\n  \"results\": \"EntroLLM achieves up to 30% storage savings over uint8 and 65% over uint4 models, with 31.9-146.6% faster inference on memory-limited devices like the NVIDIA JETSON P3450.\",\n  \"limitations\": \"The paper does not explicitly mention limitations.\",\n  \"hardware\": \"NVIDIA JETSON P3450\",\n  \"findings\": [\n    {\"metric\": \"storage savings\", \"value\": \"30\", \"unit\": \"%\"},\n    {\"metric\": \"storage savings\", \"value\": \"65\", \"unit\": \"%\"},\n    {\"metric\": \"inference speedup\", \"value\": \"31.9\", \"unit\": \"%\"},\n    {\"metric\": \"inference speedup\", \"value\": \"146.6\", \"unit\": \"%\"},\n    {\"metric\": \"entropy reduction\", \"value\": \"7\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 447,
+    "completionTokens": 408
+  }
+}

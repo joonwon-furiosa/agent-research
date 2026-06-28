@@ -1,0 +1,18 @@
+{
+  "key": "c7936496ecf6",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "78f4d66fa03a",
+  "text": "{\n  \"problem\": \"inference phase of Large Language Models (LLMs) is resource-intensive\",\n  \"method\": \"AdaInfer algorithm\",\n  \"datasets\": \"well-known LLMs like the Llama2 series and OPT\",\n  \"metrics\": \"pruning ratio, performance drop\",\n  \"results\": {\n    \"pruning ratio\": \"17.8%\",\n    \"performance drop\": \"<1%\"\n  },\n  \"limitations\": \"\",\n  \"hardware\": \"\",\n  \"findings\": [\n    {\"metric\": \"pruning ratio\", \"value\": \"17.8\", \"unit\": \"%\"},\n    {\"metric\": \"pruning ratio\", \"value\": \"43\", \"unit\": \"%\"},\n    {\"metric\": \"performance drop\", \"value\": \"1\", \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 433,
+    "completionTokens": 169
+  }
+}

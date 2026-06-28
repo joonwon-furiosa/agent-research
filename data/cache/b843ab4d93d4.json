@@ -1,0 +1,18 @@
+{
+  "key": "b843ab4d93d4",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "16e1d0fe47c3",
+  "text": "{\n  \"problem\": \"multi-node LLM inference\",\n  \"method\": \"multi-node distributed inference, model-parallel strategies, NVRAR algorithm\",\n  \"datasets\": \"none\",\n  \"metrics\": \"latency, end-to-end batch latency\",\n  \"results\": {\n    \"NVRAR vs NCCL\": {\n      \"latency\": \"1.9$\\times$-3.6$\\times$\",\n      \"unit\": \"lower latency\"\n    },\n    \"NVRAR in YALIS\": {\n      \"end-to-end batch latency\": \"1.72$\\times$\",\n      \"unit\": \"reduction\"\n    }\n  },\n  \"limitations\": \"none\",\n  \"hardware\": \"HPE Slingshot, InfiniBand interconnects\",\n  \"findings\": [\n    {\"metric\": \"latency\", \"value\": \"1.9\", \"unit\": \"x\"},\n    {\"metric\": \"latency\", \"value\": \"3.6\", \"unit\": \"x\"},\n    {\"metric\": \"end-to-end batch latency\", \"value\": \"1.72\", \"unit\": \"x\"},\n    {\"metric\": \"message size\", \"value\": \"128 KB\", \"unit\": \"KB\"},\n    {\"metric\": \"message size\", \"value\": \"2 MB\", \"unit\": \"MB\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 462,
+    "completionTokens": 284
+  }
+}

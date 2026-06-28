@@ -91,12 +91,27 @@ def fetch_arxiv(topic: str, n: int) -> list[dict]:
     query = ('(cat:cs.CL OR cat:cs.LG OR cat:cs.AR) AND '
              '(abs:"large language model" OR abs:"language model" OR abs:LLM OR ti:LLM) AND '
              '(abs:inference OR abs:decoding OR abs:serving OR abs:quantization OR ti:inference)')
-    params = {"search_query": query, "start": 0, "max_results": max(n * 4, 80),
+    import time
+    # On-topic survival is ~99%, so a modest over-fetch is enough; large max_results
+    # makes arXiv slow/time out (which would silently fall back to the synthetic corpus).
+    params = {"search_query": query, "start": 0, "max_results": min(max(n * 2, 80), 400),
               "sortBy": "relevance", "sortOrder": "descending"}
-    with httpx.Client(timeout=60, trust_env=False) as client:
-        r = client.get(ARXIV_API, params=params)
-        r.raise_for_status()
-        fetched = parse_arxiv_atom(r.text)
+    fetched: list[dict] = []
+    last_exc: Exception | None = None
+    with httpx.Client(timeout=120, trust_env=False) as client:
+        for attempt in range(5):  # arXiv rate-limits (429); back off and retry
+            try:
+                r = client.get(ARXIV_API, params=params)
+                r.raise_for_status()
+                fetched = parse_arxiv_atom(r.text)
+                if fetched:
+                    break
+            except Exception as exc:  # noqa: BLE001
+                last_exc = exc
+                print(f"[build_db] arXiv attempt {attempt + 1}/5 failed: {exc}")
+            time.sleep(20 * (attempt + 1))
+    if not fetched and last_exc:
+        raise last_exc
 
     on_topic = [p for p in fetched if is_on_topic(p)]
     # dedupe by normalized title, keep first occurrence
@@ -123,6 +138,8 @@ def main() -> None:
     ap.add_argument("--max", type=int, default=50)
     ap.add_argument("--out", default=os.path.join(BASE_DIR, "data", "papers.json"))
     ap.add_argument("--offline", action="store_true")
+    ap.add_argument("--allow-synthetic", action="store_true",
+                    help="permit synthetic fallback when arXiv fetch fails (default: abort)")
     args = ap.parse_args()
 
     source = "arxiv"
@@ -131,7 +148,11 @@ def main() -> None:
         try:
             papers = fetch_arxiv(args.topic, args.max)
         except Exception as exc:
-            print(f"[build_db] arXiv fetch failed ({exc}); using deterministic synthetic corpus")
+            print(f"[build_db] arXiv fetch failed ({exc}).")
+            if not args.allow_synthetic:
+                print("[build_db] keeping existing data/papers.json (use --offline or "
+                      "--allow-synthetic to write a synthetic corpus). Aborting.")
+                raise SystemExit(1)
     if not papers:
         papers = mock.generate_mock_papers(args.topic, args.max)
         for p in papers:

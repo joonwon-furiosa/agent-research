@@ -1,0 +1,18 @@
+{
+  "key": "96a0de3d3d30",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "262d82ded895",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Inefficient inter-node communication in existing systems restricts disaggregated LLM inference to a single node, limiting resource allocation flexibility and reducing service capacity.\",\n  \"method\": \"KVDirect optimizes KV cache transfer through a novel tensor-centric communication mechanism, a custom communication library for dynamic GPU resource scheduling, and a pull-based KV cache transfer strategy.\",\n  \"datasets\": [],\n  \"metrics\": [\"per-request latency\"],\n  \"results\": [\n    {\"metric\": \"per-request latency\", \"value\": \"55%\", \"unit\": \"%\"}\n  ],\n  \"limitations\": \"The paper does not explicitly mention limitations.\",\n  \"hardware\": \"Distributed GPU systems\",\n  \"findings\": [\n    {\"metric\": \"per-request latency\", \"value\": \"55%\", \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 400,
+    "completionTokens": 175
+  }
+}

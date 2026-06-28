@@ -1,0 +1,18 @@
+{
+  "key": "fc3ebbd78b79",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "0f8f44183a0e",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Accessing knowledge in large language models (LLMs) for structured probabilistic inference in a probabilistically coherent manner.\",\n  \"method\": \"Large Language Gibbs, using conditional distributions of an LLM as transition operators for iterative resampling of variables.\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 350,
+    "completionTokens": 92
+  }
+}

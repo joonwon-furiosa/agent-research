@@ -1,0 +1,18 @@
+{
+  "key": "a3a9ce4d4cd1",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "3ca7798fc0e2",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Inference acceleration of Large Language Models (LLMs) through multiple heads decoding.\",\n  \"method\": \"Dynamic tree attention in the context of MEDUSA for multiple head decoding.\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 285,
+    "completionTokens": 78
+  }
+}

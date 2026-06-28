@@ -1,0 +1,18 @@
+{
+  "key": "ce613c664eb7",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 800,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "3a99d9ef0030",
+  "text": "<think>\n\n</think>\n\nSpeculative decoding aims to accelerate LLM inference by predicting future tokens and verifying them, reducing redundant computation. **SpecInfer** [2] uses tree-based speculative inference and verification, achieving **1.5–2.8x** speedup in distributed inference and **2.6–3.5x** in offloading-based inference. **Staged Speculative Decoding** [6] reduces single-batch decoding latency by **3.16x**, showing strong performance in latency-sensitive scenarios. **Medusa** [22] employs multiple decoding heads for parallel token prediction, achieving **2.2x** and **2.3–3.6x** speedups. **Amphista** [50], an enhanced Medusa variant, achieves **2.75x** speedup, outperforming Medusa in some cases. **Recursive Speculative Decoding (RSD)** [30] samples tokens without replacement, achieving **1.83 tokens/s**. **SpecExec** [49] enables interactive inference on consumer devices, achieving **4–6 tokens/s** with 4-bit quantization. **Helix** [47] improves serving throughput by **3.3x** and reduces decoding latency by **24%**. **FlexLLM** [34] co-serves inference and finetuning, achieving **20 req/s** and **1.9–4.8x** finetuning throughput. **Hardware-Aware Parallel Prompt Decoding** [45] offers **2.49x** speedup with minimal memory overhead. The strongest result is **3.16x** latency reduction in **Staged Speculative Decoding** [6]. The main disagreement lies in the effectiveness of tree-based vs. staged approaches, with **SpecInfer** and **Staged** showing contrasting strengths in distributed and latency scenarios.",
+  "usage": {
+    "promptTokens": 1424,
+    "completionTokens": 398
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "574535b51658",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "d4830c4a4222",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"High inference latency in large language models due to large parameter sizes.\",\n  \"method\": \"SPEQ, an algorithm-hardware co-designed speculative decoding method using part of the full-model weight bits to form a quantized draft model.\",\n  \"datasets\": [],\n  \"metrics\": [\"speedup\"],\n  \"results\": {\n    \"speedup\": \"2.07x\",\n    \"speedup\": \"1.53x\",\n    \"speedup\": \"1.45x\"\n  },\n  \"limitations\": \"The method relies on part of the full-model weight bits, which may limit the extent of quantization.\",\n  \"hardware\": \"A reconfigurable processing element array enables efficient execution of both the draft and verification passes.\",\n  \"findings\": [\n    {\"metric\": \"speedup\", \"value\": \"2.07x\", \"unit\": \"x\"},\n    {\"metric\": \"speedup\", \"value\": \"1.53x\", \"unit\": \"x\"},\n    {\"metric\": \"speedup\", \"value\": \"1.45x\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 357,
+    "completionTokens": 244
+  }
+}

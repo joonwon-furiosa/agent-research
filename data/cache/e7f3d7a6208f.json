@@ -1,0 +1,18 @@
+{
+  "key": "e7f3d7a6208f",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "5e2a641698b9",
+  "text": "{\n  \"problem\": \"high latency and significant wastes of the parallel processing power of modern accelerators\",\n  \"method\": \"Lookahead decoding\",\n  \"datasets\": \"MT-bench\",\n  \"metrics\": \"FLOPs, latency\",\n  \"results\": {\n    \"speed up on MT-bench\": \"1.8x\",\n    \"speed up with strong scaling on multiple GPUs\": \"4x\"\n  },\n  \"limitations\": \"none mentioned\",\n  \"hardware\": \"modern accelerators, multiple GPUs\",\n  \"findings\": [\n    {\"metric\": \"speed up on MT-bench\", \"value\": \"1.8\", \"unit\": \"x\"},\n    {\"metric\": \"speed up with strong scaling on multiple GPUs\", \"value\": \"4\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 397,
+    "completionTokens": 169
+  }
+}

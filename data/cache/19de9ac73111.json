@@ -1,0 +1,18 @@
+{
+  "key": "19de9ac73111",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 800,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "208e1ea808d9",
+  "text": "Quantization Techniques for Efficient LLM Inference on NPUs:\n\nSeveral papers have proposed various quantization techniques to improve the efficiency of Large Language Model (LLM) inference on Neural Processing Units (NPUs). Here, we compare the methods and results of some of these papers.\n\n**Lossless Acceleration of Large Language Models (2023) [1]**\nThis paper proposes the LLMA (Lossless LLM accelerator) method, which achieves a 2x speed-up. However, the results are not provided.\n\n**Response Length Perception and Sequence Scheduling (2023) [3]**\nThis paper proposes an LLM-empowered sequence scheduling technique, which achieves an 86% improvement in inference throughput.\n\n**FineQuant: Unlocking Efficiency with Fine-Grained Weight-Only Quantization for LLMs (2023) [7]**\nThis paper proposes Fine-Grained Weight-Only Quantization, which achieves up to 3.65 times higher throughput.\n\n**Atom: Low-bit Quantization for Efficient and Accurate LLM Serving (2023) [11]**\nThis paper proposes Atom: Low-bit Quantization, which achieves 7.7x throughput and 2.5x throughput.\n\n**A Speed Odyssey for Deployable Quantization of LLMs (2023) [13]**\nThis paper proposes OdysseyLLM with FastGEMM and combined quantization strategies, which achieves 4x speed boosting, 2.23x speed boosting, and 1.45x speed boosting.\n\n**Agile-Quant: Activation-Guided Quantization for Faster Inference of LLMs on the Edge (2023) [16]**\nThis paper proposes Agile-Quant, an activation-guided quantization framework, which achieves 2.55x speedup.\n\n**FP6-LLM: Efficiently Serving Large Language Models Through FP6-Centric Algorithm-System Co-Design (2024) [23]**\nThis paper proposes TC-FPx, a full-stack GPU kernel design scheme, which achieves 1.69x-2.65x normalized inference throughput.\n\n**InferCept: Efficient Intercept Support for Augmented Large Language Model Inference (2024) [24]**\nThis paper proposes InferCept, an LLM inference framework, which achieves 1.6x-2x throughput and 2x requests per second.\n\n**QUICK: Quantization-aware Interleaving and Conflict-free Kernel for efficient LLM inference (2024) [27]**\nThis paper proposes QUICK, a group of novel optimized CUDA kernels, which achieves up to 1.91x speedup and 1.94x throughput gain.\n\n**Strongest Result:**\nThe strongest result is achieved by FineQuant, which proposes Fine-Grained Weight-Only Quantization and achieves up to 3.65 times higher throughput.\n\n**Main Disagreement:**\nThe main disagreement is between the papers that propose different quantization techniques, such as FineQuant, Atom, and Agile-Quant, which achieve different levels of throughput and speedup. While FineQuant achieves the highest throughput, Atom achieves a higher speedup, and Agile-Quant achieves a higher speedup on the edge.",
+  "usage": {
+    "promptTokens": 1791,
+    "completionTokens": 657
+  }
+}

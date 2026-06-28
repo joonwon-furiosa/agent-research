@@ -1,0 +1,18 @@
+{
+  "key": "5fa0330a6817",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "98db70603ca3",
+  "text": "{\n  \"problem\": \"Efficient LLM inference using custom microscaling formats\",\n  \"method\": \"MASE compiler for exploring mixed-precision MX formats on dataflow hardware accelerators\",\n  \"datasets\": \"range of LLMs\",\n  \"metrics\": \"accuracy, energy efficiency\",\n  \"results\": {\n    \"Δ accuracy\": \"24%\",\n    \"energy efficiency overhead\": \"3%\"\n  },\n  \"limitations\": \"\",\n  \"hardware\": \"dataflow hardware accelerators\",\n  \"findings\": [\n    {\"metric\": \"precision\", \"value\": \"4\", \"unit\": \"bits\"},\n    {\"metric\": \"accuracy degradation\", \"value\": \"minimal to no\", \"unit\": \"\"},\n    {\"metric\": \"accuracy improvement\", \"value\": \"24\", \"unit\": \"%\"},\n    {\"metric\": \"energy efficiency overhead\", \"value\": \"3\", \"unit\": \"%\"},\n    {\"metric\": \"bitwidth\", \"value\": \"8\", \"unit\": \"bits\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 536,
+    "completionTokens": 208
+  }
+}

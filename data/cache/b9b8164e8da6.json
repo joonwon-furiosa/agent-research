@@ -1,0 +1,18 @@
+{
+  "key": "b9b8164e8da6",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "91543e817103",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Fixed weights in large language models limit their ability to adapt dynamically to real-world data variability during inference.\",\n  \"method\": \"ChameleonLLM uses batch-aware clustering and on-the-fly generation of low-rank updates via a hyper-network to dynamically adapt decoder weights based on clustered batch statistics.\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": \"The method relies on clustering and hyper-networks, which may introduce computational overhead and complexity.\",\n  \"hardware\": [],\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 413,
+    "completionTokens": 119
+  }
+}

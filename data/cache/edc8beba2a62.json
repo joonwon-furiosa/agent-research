@@ -1,0 +1,18 @@
+{
+  "key": "edc8beba2a62",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "29184c515cc0",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"LLM inference systems are designed for standalone models, leading to unnecessary recomputation of contexts during external interactions, accounting for 37-40% of total model forwarding time.\",\n  \"method\": \"InferCept, an LLM inference framework that supports efficient interception of LLM generation to minimize GPU resource waste and improve serving throughput.\",\n  \"datasets\": [],\n  \"metrics\": [\"throughput\", \"requests per second\"],\n  \"results\": [\n    {\"metric\": \"throughput\", \"value\": \"1.6x-2x\", \"unit\": \"x\"},\n    {\"metric\": \"requests per second\", \"value\": \"2x\", \"unit\": \"x\"}\n  ],\n  \"limitations\": [],\n  \"hardware\": [\"GPU\"],\n  \"findings\": [\n    {\"metric\": \"throughput\", \"value\": \"1.6x-2x\", \"unit\": \"x\"},\n    {\"metric\": \"requests per second\", \"value\": \"2x\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 365,
+    "completionTokens": 222
+  }
+}

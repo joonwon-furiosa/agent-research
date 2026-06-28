@@ -1,0 +1,18 @@
+{
+  "key": "bf43996d4431",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "3c06bc108326",
+  "text": "{\n  \"problem\": \"Computational complexity of large language model inference on edge devices\",\n  \"method\": \"Collaborative decoding inference system\",\n  \"datasets\": \"CommonsenseQA\",\n  \"metrics\": \"performance gain\",\n  \"results\": {\n    \"performance gain\": \"60%\",\n    \"tokens generation uploaded\": \"7%\"\n  },\n  \"limitations\": [],\n  \"hardware\": \"M1 MacBook\",\n  \"findings\": [\n    {\"metric\": \"performance gain\", \"value\": \"60\", \"unit\": \"%\"},\n    {\"metric\": \"tokens generation uploaded\", \"value\": \"7\", \"unit\": \"%\"},\n    {\"metric\": \"model size\", \"value\": \"0.5\", \"unit\": \"B\"},\n    [],\n    []\n  ]\n}",
+  "usage": {
+    "promptTokens": 393,
+    "completionTokens": 160
+  }
+}

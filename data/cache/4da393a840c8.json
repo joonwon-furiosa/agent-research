@@ -1,0 +1,18 @@
+{
+  "key": "4da393a840c8",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "0c23b4c32750",
+  "text": "{\n  \"problem\": \"LLM serving is limited by the key-value (KV) cache\",\n  \"method\": \"TokenStack, a vertically heterogeneous HBM-PIM architecture\",\n  \"datasets\": \"production-derived traces across four models\",\n  \"metrics\": \"token throughput, SLO-compliant serving capacity, per-token energy\",\n  \"results\": {\n    \"token throughput\": \"1.62x\",\n    \"SLO-compliant serving capacity\": \"1.70x\",\n    \"per-token energy\": \"30-47%\"\n  },\n  \"limitations\": \"\",\n  \"hardware\": \"HBM4's logic-die substrate, GPU\",\n  \"findings\": [\n    {\"metric\": \"1.62x\", \"value\": 1.62, \"unit\": \"\"},\n    {\"metric\": \"1.70x\", \"value\": 1.70, \"unit\": \"\"},\n    {\"metric\": \"30-47%\", \"value\": 30, \"unit\": \"%\"},\n    {\"metric\": \"30-47%\", \"value\": 47, \"unit\": \"%\"},\n    []\n  ]\n}",
+  "usage": {
+    "promptTokens": 538,
+    "completionTokens": 229
+  }
+}

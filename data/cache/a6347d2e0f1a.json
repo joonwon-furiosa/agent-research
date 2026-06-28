@@ -1,0 +1,18 @@
+{
+  "key": "a6347d2e0f1a",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "2f1e1495e7de",
+  "text": "{\n  \"problem\": \"high compute and memory demands of LLMs\",\n  \"method\": \"HOLA framework with Hierarchical Speculative Decoding (HSD), AdaComp-RAG, and LoBi\",\n  \"datasets\": [\"GSM8K\", \"ARC\"],\n  \"metrics\": [\"EMA\", \"MCA\"],\n  \"results\": {\n    \"EMA on GSM8K\": \"17.6%\",\n    \"MCA on ARC\": \"10.5%\",\n    \"latency\": \"reduced\",\n    \"memory\": \"reduced\"\n  },\n  \"limitations\": [],\n  \"hardware\": [\"Jetson Nano\"],\n  \"findings\": [\n    {\"metric\": \"EMA\", \"value\": 17.6, \"unit\": \"%\"},\n    {\"metric\": \"MCA\", \"value\": 10.5, \"unit\": \"%\"},\n    {\"metric\": \"latency\", \"value\": \"reduced\", \"unit\": \"\"},\n    {\"metric\": \"memory\", \"value\": \"reduced\", \"unit\": \"\"},\n    {\"metric\": \"latency\", \"value\": \"reduced\", \"unit\": \"\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 405,
+    "completionTokens": 238
+  }
+}

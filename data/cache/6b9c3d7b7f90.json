@@ -1,0 +1,18 @@
+{
+  "key": "6b9c3d7b7f90",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "f1d8a4588574",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Cost-efficient training and deployment of Large Language Models (LLMs).\",\n  \"method\": \"Review of training techniques and inference deployment technologies for cost-efficient LLMs.\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 331,
+    "completionTokens": 77
+  }
+}

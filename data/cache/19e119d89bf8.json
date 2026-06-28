@@ -1,0 +1,18 @@
+{
+  "key": "19e119d89bf8",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "0dfd5016a461",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"High inference latency in Large Language Models (LLMs) due to autoregressive decoding.\",\n  \"method\": \"Speculative Decoding, which drafts several future tokens efficiently and verifies them in parallel.\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 359,
+    "completionTokens": 83
+  }
+}

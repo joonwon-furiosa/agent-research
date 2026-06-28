@@ -1,0 +1,18 @@
+{
+  "key": "9d420c3dbd58",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "a6a649533980",
+  "text": "{\n  \"problem\": \"large language model serving in heterogeneous GPU clusters\",\n  \"method\": \"max-flow problem on directed, weighted graphs with mixed integer linear programming (MILP) algorithm\",\n  \"datasets\": \"heterogeneous clusters ranging from 24 to 42 GPU nodes\",\n  \"metrics\": \"serving throughput, prompting and decoding latency\",\n  \"results\": {\n    \"improvement in serving throughput\": \"up to 3.3x\",\n    \"reduction in prompting latency\": \"up to 66%\",\n    \"reduction in decoding latency\": \"up to 24%\"\n  },\n  \"limitations\": [],\n  \"hardware\": \"heterogeneous GPU clusters\",\n  \"findings\": [\n    {\"metric\": \"serving throughput\", \"value\": \"3.3\", \"unit\": \"x\"},\n    {\"metric\": \"prompting latency\", \"value\": \"66\", \"unit\": \"%\"},\n    {\"metric\": \"decoding latency\", \"value\": \"24\", \"unit\": \"%\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 426,
+    "completionTokens": 215
+  }
+}

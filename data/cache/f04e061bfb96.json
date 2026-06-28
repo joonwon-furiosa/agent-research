@@ -1,0 +1,18 @@
+{
+  "key": "f04e061bfb96",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "a39df5403cf3",
+  "text": "{\n  \"problem\": \"activation quantization in LLMs\",\n  \"method\": \"quantile-robust scaling policy and constrained gradient-based optimization\",\n  \"datasets\": \"LLaMA-3.2-1B\",\n  \"metrics\": \"selected-layer error, full-layer mean error\",\n  \"results\": {\n    \"quantile-only policy search\": \"11.1%\",\n    \"joint (alpha, q) search\": \"12%\",\n    \"training\": \"18.5%\",\n    \"reduced full-layer mean error\": \"19.9%\"\n  },\n  \"limitations\": \"\",\n  \"hardware\": \"\",\n  \"findings\": [\n    {\"metric\": \"11.1%\", \"value\": 11.1, \"unit\": \"%\"},\n    {\"metric\": \"12%\", \"value\": 12, \"unit\": \"%\"},\n    {\"metric\": \"18.5%\", \"value\": 18.5, \"unit\": \"%\"},\n    {\"metric\": \"19.9%\", \"value\": 19.9, \"unit\": \"%\"},\n    {\"metric\": \"78.08\", \"value\": 78.08, \"unit\": \"\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 430,
+    "completionTokens": 243
+  }
+}

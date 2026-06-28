@@ -1,0 +1,18 @@
+{
+  "key": "639dac369858",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "8abcabe540f9",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Understanding the behavior of speculative decoding (SD) in production LLM serving systems, particularly how request load and effective batch size impact latency.\",\n  \"method\": \"Developing an interpretable latency model using Little's Law to infer effective batch size from request rate, decomposing per-request demand into load-independent and load-dependent components for prefill, drafting, and verification.\",\n  \"datasets\": \"Extensive measurements from vLLM across various configurations including verifier and drafter model sizes, prefill and decode lengths, request rates, draft lengths, and acceptance probabilities.\",\n  \"metrics\": \"Latency, speedup, effective batch size, acceptance rate, draft length, and service costs.\",\n  \"results\": \"The model accurately describes observed latency, explains diminishing speedups with increasing server load, and characterizes how draft length, acceptance rate, and verifier-drafter size affect latency across serving conditions.\",\n  \"limitations\": \"The model assumes steady-state behavior and may not fully capture dynamic or non-stationary request patterns in real-world serving systems.\",\n  \"hardware\": \"Not explicitly mentioned in the document.\",\n  \"findings\": [\n    {\"metric\": \"Speedup\", \"value\": \"diminishes as server load increases\", \"unit\": \"\"},\n    {\"metric\": \"Effective batch size\", \"value\": \"inferred from request rate\", \"unit\": \"\"},\n    {\"metric\": \"Latency\", \"value\": \"accurately described by the model\", \"unit\": \"\"},\n    {\"metric\": \"Service costs\", \"value\": \"affected by sparse expert activation\", \"unit\": \"\"},\n    {\"metric\": \"Acceptance rate\", \"value\": \"shapes latency across serving conditions\", \"unit\": \"\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 450,
+    "completionTokens": 357
+  }
+}

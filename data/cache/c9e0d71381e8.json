@@ -1,0 +1,18 @@
+{
+  "key": "c9e0d71381e8",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 1024,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "b83138e07c02",
+  "text": "<think>\n\n</think>\n\n## Key findings\n- Efficient LLM inference on NPUs can achieve up to 4.9x speedup with integrated NPU-PIM accelerators [#158].\n- Speculative decoding methods, such as SpecInfer and SpecEdge, reduce decoding latency by 3.16x to 2.22x [#6][#122].\n- Quantization techniques like W4A8KV4 and 4-bit activations enable up to 3.65x throughput improvements and 1.69x-2.65x speedups [#7][#23].\n\n## Evidence & numbers\n- The P3-LLM accelerator achieves 4.9x speedup and 3.4x speedup in different configurations [#158].\n- SpecInfer reduces distributed LLM inference by 1.5-2.8x and offloading-based LLM inference by 2.6-3.5x [#2].\n- SARATHI improves decode throughput by up to 10x for LLaMA-13B on A6000 GPU, accelerates end-to-end throughput by up to 1.33x [#8].\n\n## Confidence\nHigh - Multiple studies provide concrete speedup metrics and throughput improvements across various methods and hardware.\n\n## Open questions\n- How do different quantization methods affect the accuracy of LLMs in real-world applications?\n- What are the long-term energy efficiency implications of speculative decoding on NPUs?\n- How can we further optimize memory bandwidth utilization in NPU-based LLM inference?",
+  "usage": {
+    "promptTokens": 18923,
+    "completionTokens": 331
+  }
+}

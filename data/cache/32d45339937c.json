@@ -1,0 +1,18 @@
+{
+  "key": "32d45339937c",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "7de24505de33",
+  "text": "{\n  \"problem\": \"shared memory bank-conflict problem\",\n  \"method\": \"QUICK, a group of novel optimized CUDA kernels\",\n  \"datasets\": [],\n  \"metrics\": [\"speedup\", \"throughput gain\"],\n  \"results\": {\n    \"speedup\": \"up to 1.91x\",\n    \"throughput gain\": \"up to 1.94x\"\n  },\n  \"limitations\": [],\n  \"hardware\": \"NVIDIA GPU devices\",\n  \"findings\": [\n    {\"metric\": \"speedup\", \"value\": 1.91, \"unit\": \"x\"},\n    {\"metric\": \"throughput gain\", \"value\": 1.94, \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 324,
+    "completionTokens": 153
+  }
+}

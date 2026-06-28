@@ -1,0 +1,18 @@
+{
+  "key": "28fc5b9c5f54",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "7aaaea6012ac",
+  "text": "{\n  \"problem\": \"heterogeneous workloads in LLM inference\",\n  \"method\": \"Medha serving system with fine-grained, preemptive scheduling\",\n  \"datasets\": [],\n  \"metrics\": [\"throughput\", \"latency\"],\n  \"results\": {\n    \"throughput\": \"5.7x\",\n    \"median latency\": \"30x\",\n    \"99th percentile latency\": \"174x\"\n  },\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": [\n    {\"metric\": \"throughput\", \"value\": \"5.7\", \"unit\": \"x\"},\n    {\"metric\": \"median latency\", \"value\": \"30\", \"unit\": \"x\"},\n    {\"metric\": \"99th percentile latency\", \"value\": \"174\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 454,
+    "completionTokens": 173
+  }
+}

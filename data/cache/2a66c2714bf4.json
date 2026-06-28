@@ -1,0 +1,18 @@
+{
+  "key": "2a66c2714bf4",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "0bb1d6f00c6c",
+  "text": "{\n  \"problem\": \"Efficient and accurate LLM serving\",\n  \"method\": \"Atom: Low-bit Quantization\",\n  \"datasets\": [],\n  \"metrics\": [\"throughput\", \"accuracy\", \"latency\"],\n  \"results\": {\n    \"throughput\": {\n      \"metric\": \"throughput\",\n      \"value\": 7.7,\n      \"unit\": \"x\"\n    },\n    \"accuracy\": {\n      \"metric\": \"accuracy\",\n      \"value\": \"negligible\",\n      \"unit\": \"\"\n    },\n    \"latency\": {\n      \"metric\": \"latency\",\n      \"value\": \"same\",\n      \"unit\": \"\"\n    }\n  },\n  \"limitations\": [],\n  \"hardware\": \"GPU\",\n  \"findings\": [\n    {\n      \"metric\": \"throughput\",\n      \"value\": 7.7,\n      \"unit\": \"x\"\n    },\n    {\n      \"metric\": \"throughput\",\n      \"value\": 2.5,\n      \"unit\": \"x\"\n    }\n  ]\n}",
+  "usage": {
+    "promptTokens": 455,
+    "completionTokens": 219
+  }
+}

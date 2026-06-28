@@ -1,0 +1,18 @@
+{
+  "key": "9d717d0b95ec",
+  "endpoint": "sub2",
+  "model": "Qwen/Qwen3-8B-FP8",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "5c4c8f41681b",
+  "text": "<think>\n\n</think>\n\n{\n  \"problem\": \"Serving multi-stage large language model (LLM) requests with application- and stage-specific service level objectives (SLOs).\",\n  \"method\": \"SLOs-Serve uses a multi-SLO dynamic programming-based algorithm to continuously optimize token allocations under SLO constraints by exploring the full design space of chunked prefill and (optional) speculative decoding.\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [\n    {\n      \"metric\": \"per-GPU serving capacity\",\n      \"value\": \"2.2x\",\n      \"unit\": \"x\"\n    }\n  ],\n  \"limitations\": [],\n  \"hardware\": [],\n  \"findings\": [\n    {\n      \"metric\": \"per-GPU serving capacity\",\n      \"value\": \"2.2x\",\n      \"unit\": \"x\"\n    }\n  ]\n}",
+  "usage": {
+    "promptTokens": 380,
+    "completionTokens": 184
+  }
+}

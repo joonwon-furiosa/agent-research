@@ -1,0 +1,18 @@
+{
+  "key": "5a85652148e6",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "9218cb3feb65",
+  "text": "{\n  \"problem\": \"Efficiently running large language models on consumer devices\",\n  \"method\": \"Speculative Decoding with SpecExec\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": {\n    \"4-bit quantization\": \"4-6 tokens per second\",\n    \"16-bit weights\": \"2-3 tokens per second\"\n  },\n  \"limitations\": [],\n  \"hardware\": \"Consumer GPUs with RAM offloading\",\n  \"findings\": [\n    {\"metric\": \"tokens per second\", \"value\": \"4-6\", \"unit\": \"tokens/s\"},\n    {\"metric\": \"tokens per second\", \"value\": \"2-3\", \"unit\": \"tokens/s\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 490,
+    "completionTokens": 151
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "key": "ea3b949c9828",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "34af57e5bff0",
+  "text": "{\n  \"problem\": \"FPGA-based accelerators underperform GPUs in arithmetic-based computation due to fewer computational resources.\",\n  \"method\": \"LUT-LLM: shifting LLM inference from arithmetic-based to memory-based computations through table lookups.\",\n  \"datasets\": \"Qwen 3 1.7B model\",\n  \"metrics\": \"arithmetic operations, generation speed, energy efficiency\",\n  \"results\": {\n    \"arithmetic operations\": \"4x reduction\",\n    \"generation speed\": \"1.10-3.29x faster\",\n    \"energy efficiency\": \"3.05-6.60x higher\"\n  },\n  \"limitations\": \"algorithm and architecture design limitations\",\n  \"hardware\": \"AMD V80 FPGA\",\n  \"findings\": [\n    {\"metric\": \"arithmetic operations\", \"value\": \"4\", \"unit\": \"x\"},\n    {\"metric\": \"generation speed\", \"value\": \"1.10\", \"unit\": \"x\"},\n    {\"metric\": \"energy efficiency\", \"value\": \"3.05\", \"unit\": \"x\"},\n    {\"metric\": \"generation speed\", \"value\": \"3.29\", \"unit\": \"x\"},\n    {\"metric\": \"energy efficiency\", \"value\": \"6.60\", \"unit\": \"x\"}\n  ]\n}",
+  "usage": {
+    "promptTokens": 568,
+    "completionTokens": 272
+  }
+}

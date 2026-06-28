@@ -1,0 +1,18 @@
+{
+  "key": "6c9d5e0a89db",
+  "endpoint": "sub1",
+  "model": "furiosa-ai/Llama-3.1-8B-Instruct",
+  "maxTokens": 512,
+  "decoding": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 0,
+    "n": 1
+  },
+  "promptHash": "ca8f28ca651b",
+  "text": "{\n  \"problem\": \"Cloud-based LLMs latency and privacy concerns\",\n  \"method\": \"Native code and model quantization techniques\",\n  \"datasets\": [],\n  \"metrics\": [],\n  \"results\": [],\n  \"limitations\": [],\n  \"hardware\": \"4GB of memory\",\n  \"findings\": []\n}",
+  "usage": {
+    "promptTokens": 410,
+    "completionTokens": 67
+  }
+}
