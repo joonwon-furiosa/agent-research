@@ -117,9 +117,17 @@ deterministic mock so a laptop can still show the full flow.
 
 ## Running on the real FuriosaAI box
 
-1. Ensure the three vLLM/OpenAI-compatible endpoints are serving (ports 8000/8001/8002 by default) and `furiosa-smi` is on `PATH`.
+1. Install `furiosa-llm`, `screen`, and ensure `furiosa-smi` is on `PATH`.
 2. Set `RESEARCH_MODE=live` (or leave `auto`) and the `*_BASE_URL` / `*_MODEL` in `.env`.
-3. `./run.sh` and open the page; the HUD shows measured power and accumulated Wh.
+3. `./run.sh` — by default this also runs `./serve_models.sh`, which starts the three
+   model endpoints in detached `screen` sessions if they are not already up:
+   - `qwen32b` → Qwen3-32B-FP8 on `:8000` (npu0–3)
+   - `llama8b` → Llama-3.1-8B-Instruct on `:8001` (npu4–5, `-dp 2`)
+   - `qwen8b` → Qwen3-8B-FP8 on `:8002` (npu6–7, `-dp 2`)
+4. Open the page; the HUD shows measured power and accumulated Wh.
+
+Skip model bring-up with `START_MODEL_SERVES=0 ./run.sh`, or run serves alone via
+`./serve_models.sh`. Attach with `screen -r qwen32b` / `llama8b` / `qwen8b`.
 
 ## API
 
@@ -146,6 +154,8 @@ deterministic mock so a laptop can still show the full flow.
 app.py              backend orchestration (phases, telemetry, live/mock)
 build_db.py         canonical DB builder (arXiv/synthetic + text field)
 mock.py             offline dataset + synthetic streaming/power
+serve_models.sh     screen + furiosa-llm serve for :8000/:8001/:8002
+run.sh              optional model bring-up, then uvicorn on :8080
 static/index.html   live demo UI
 static/app.js       SSE consumer + swarm grid + HUD + report
 static/styles.css   dark FuriosaAI theme
@@ -156,7 +166,7 @@ data/runs/          replayable SSE event logs (generated)
 data/cards/         per-run extracted cards (generated)
 data/reports/       per-run final reports (generated)
 data/cache/         deterministic model response cache (generated)
-run.sh  .env.example  requirements.txt
+.env.example  requirements.txt
 ```
 
 ## Roadmap
