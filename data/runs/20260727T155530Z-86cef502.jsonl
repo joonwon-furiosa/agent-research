@@ -1,0 +1,1460 @@
+{"data":{"analysis":{"analystCount":8,"cacheDir":"data/cache","clusterCount":5,"decoding":{"seed":0,"temperature":0.0,"top_p":1.0},"deterministicCache":false,"fingerprint":"75735fde974b","path":"data/analysis.json"},"artifacts":{"cards":"data/cards/20260727T155530Z-86cef502.json","events":"data/runs/20260727T155530Z-86cef502.jsonl","manifest":"data/runs/20260727T155530Z-86cef502.manifest.json","report":"data/reports/20260727T155530Z-86cef502.md"},"db":{"count":200,"fingerprint":"4d3c6d42e168","path":"data/papers.json","present":true,"source":"arxiv","textCount":200,"topic":"efficient LLM inference on NPUs"},"endpoints":{"main":{"base_url":"http://127.0.0.1:8000/v1","devices":["npu0","npu1","npu2","npu3"],"key":"main","label":"Qwen3 32B Master","model":"furiosa-ai/Qwen3-32B-FP8","role":"master"},"sub1":{"base_url":"http://127.0.0.1:8001/v1","devices":["npu4","npu5"],"key":"sub1","label":"Llama 3.1 8B Worker","model":"furiosa-ai/Llama-3.1-8B-Instruct","role":"worker"},"sub2":{"base_url":"http://127.0.0.1:8002/v1","devices":["npu6","npu7"],"key":"sub2","label":"Qwen3 8B Worker","model":"Qwen/Qwen3-8B-FP8","role":"worker"}},"milestones":["plan","map","analyze","synthesize"],"mode":"mock","plannedAgents":75,"power":{"furiosaWatts":1200,"gpuWatts":5600},"runId":"20260727T155530Z-86cef502","topic":"efficient LLM inference on NPUs"},"event":"run_start","seq":1}
+{"data":{"key":"plan"},"event":"milestone_start","seq":2}
+{"data":{"devices":["npu0","npu1","npu2","npu3"],"endpointKey":"main","endpointLabel":"Qwen3 32B Master","group":"master","id":"master","model":"furiosa-ai/Qwen3-32B-FP8","paperId":null,"role":"Chief Orchestrator"},"event":"agent_register","seq":3}
+{"data":{"id":"master","status":"queued"},"event":"agent_status","seq":4}
+{"data":{"id":"master","status":"streaming"},"event":"agent_status","seq":5}
+{"data":{"delta":"Plan: (1) ingest 50 ","id":"master"},"event":"agent_delta","seq":6}
+{"data":{"delta":"papers on efficient LLM ","id":"master"},"event":"agent_delta","seq":7}
+{"data":{"delta":"inference, (2) extract structured ","id":"master"},"event":"agent_delta","seq":8}
+{"data":{"delta":"cards per paper, (3) ","id":"master"},"event":"agent_delta","seq":9}
+{"data":{"delta":"cluster into themes, (4) ","id":"master"},"event":"agent_delta","seq":10}
+{"data":{"delta":"run 8 analyst angles ","id":"master"},"event":"agent_delta","seq":11}
+{"data":{"delta":"plus per-cluster deep-dives, (5) ","id":"master"},"event":"agent_delta","seq":12}
+{"data":{"delta":"synthesize a grounded report. ","id":"master"},"event":"agent_delta","seq":13}
+{"data":{"delta":"Workers: Llama 3.1 8B ","id":"master"},"event":"agent_delta","seq":14}
+{"data":{"delta":"+ Qwen3 8B; master: ","id":"master"},"event":"agent_delta","seq":15}
+{"data":{"delta":"Qwen3 32B. ","id":"master"},"event":"agent_delta","seq":16}
+{"data":{"completionTokens":65,"id":"master","promptTokens":80},"event":"token_usage","seq":17}
+{"data":{"id":"master","status":"done"},"event":"agent_status","seq":18}
+{"data":{"cumTokensIn":80,"cumTokensOut":65,"deltaDynamicEnergyWh":0.0,"deltaEnergyWh":0.0,"deltaTokensIn":80,"deltaTokensOut":65,"deltaTokensTotal":145,"elapsedSeconds":0.26,"energyWh":0.0,"key":"plan","stepSeconds":0.23},"event":"milestone_done","seq":19}
+{"data":{"cached":true,"count":50,"source":"arxiv","topic":"efficient LLM inference on NPUs"},"event":"db_loaded","seq":20}
+{"data":{"id":1,"text_source":"arxiv_abstract","title":"Inference with Reference: Lossless Acceleration of Large Language Models","url":"http://arxiv.org/abs/2304.04487v1","year":"2023"},"event":"paper_found","seq":21}
+{"data":{"id":2,"text_source":"arxiv_abstract","title":"SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification","url":"http://arxiv.org/abs/2305.09781v4","year":"2023"},"event":"paper_found","seq":22}
+{"data":{"id":3,"text_source":"arxiv_abstract","title":"Response Length Perception and Sequence Scheduling: An LLM-Empowered LLM Inference Pipeline","url":"http://arxiv.org/abs/2305.13144v2","year":"2023"},"event":"paper_found","seq":23}
+{"data":{"id":4,"text_source":"arxiv_abstract","title":"SpQR: A Sparse-Quantized Representation for Near-Lossless LLM Weight Compression","url":"http://arxiv.org/abs/2306.03078v1","year":"2023"},"event":"paper_found","seq":24}
+{"data":{"id":5,"text_source":"arxiv_abstract","title":"A Dataflow Compiler for Efficient LLM Inference using Custom Microscaling Formats","url":"http://arxiv.org/abs/2307.15517v2","year":"2023"},"event":"paper_found","seq":25}
+{"data":{"id":6,"text_source":"arxiv_abstract","title":"Accelerating LLM Inference with Staged Speculative Decoding","url":"http://arxiv.org/abs/2308.04623v1","year":"2023"},"event":"paper_found","seq":26}
+{"data":{"id":7,"text_source":"arxiv_abstract","title":"FineQuant: Unlocking Efficiency with Fine-Grained Weight-Only Quantization for LLMs","url":"http://arxiv.org/abs/2308.09723v1","year":"2023"},"event":"paper_found","seq":27}
+{"data":{"id":8,"text_source":"arxiv_abstract","title":"SARATHI: Efficient LLM Inference by Piggybacking Decodes with Chunked Prefills","url":"http://arxiv.org/abs/2308.16369v1","year":"2023"},"event":"paper_found","seq":28}
+{"data":{"id":9,"text_source":"arxiv_abstract","title":"Revolutionizing Mobile Interaction: Enabling a 3 Billion Parameter GPT LLM on Mobile","url":"http://arxiv.org/abs/2310.01434v1","year":"2023"},"event":"paper_found","seq":29}
+{"data":{"id":10,"text_source":"arxiv_abstract","title":"Watermarking LLMs with Weight Quantization","url":"http://arxiv.org/abs/2310.11237v1","year":"2023"},"event":"paper_found","seq":30}
+{"data":{"id":11,"text_source":"arxiv_abstract","title":"Atom: Low-bit Quantization for Efficient and Accurate LLM Serving","url":"http://arxiv.org/abs/2310.19102v3","year":"2023"},"event":"paper_found","seq":31}
+{"data":{"id":12,"text_source":"arxiv_abstract","title":"Efficient LLM Inference on CPUs","url":"http://arxiv.org/abs/2311.00502v2","year":"2023"},"event":"paper_found","seq":32}
+{"data":{"id":13,"text_source":"arxiv_abstract","title":"A Speed Odyssey for Deployable Quantization of LLMs","url":"http://arxiv.org/abs/2311.09550v1","year":"2023"},"event":"paper_found","seq":33}
+{"data":{"id":14,"text_source":"arxiv_abstract","title":"Predictive Minds: LLMs As Atypical Active Inference Agents","url":"http://arxiv.org/abs/2311.10215v1","year":"2023"},"event":"paper_found","seq":34}
+{"data":{"id":15,"text_source":"arxiv_abstract","title":"SparQ Attention: Bandwidth-Efficient LLM Inference","url":"http://arxiv.org/abs/2312.04985v6","year":"2023"},"event":"paper_found","seq":35}
+{"data":{"id":16,"text_source":"arxiv_abstract","title":"Agile-Quant: Activation-Guided Quantization for Faster Inference of LLMs on the Edge","url":"http://arxiv.org/abs/2312.05693v2","year":"2023"},"event":"paper_found","seq":36}
+{"data":{"id":17,"text_source":"arxiv_abstract","title":"Cascade Speculative Drafting for Even Faster LLM Inference","url":"http://arxiv.org/abs/2312.11462v5","year":"2023"},"event":"paper_found","seq":37}
+{"data":{"id":18,"text_source":"arxiv_abstract","title":"Understanding LLMs: A Comprehensive Overview from Training to Inference","url":"http://arxiv.org/abs/2401.02038v2","year":"2024"},"event":"paper_found","seq":38}
+{"data":{"id":19,"text_source":"arxiv_abstract","title":"Efficient LLM inference solution on Intel GPU","url":"http://arxiv.org/abs/2401.05391v2","year":"2023"},"event":"paper_found","seq":39}
+{"data":{"id":20,"text_source":"arxiv_abstract","title":"Unlocking Efficiency in Large Language Model Inference: A Comprehensive Survey of Speculative Decoding","url":"http://arxiv.org/abs/2401.07851v3","year":"2024"},"event":"paper_found","seq":40}
+{"data":{"id":21,"text_source":"arxiv_abstract","title":"Inferflow: an Efficient and Highly Configurable Inference Engine for Large Language Models","url":"http://arxiv.org/abs/2401.08294v1","year":"2024"},"event":"paper_found","seq":41}
+{"data":{"id":22,"text_source":"arxiv_abstract","title":"Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads","url":"http://arxiv.org/abs/2401.10774v3","year":"2024"},"event":"paper_found","seq":42}
+{"data":{"id":23,"text_source":"arxiv_abstract","title":"FP6-LLM: Efficiently Serving Large Language Models Through FP6-Centric Algorithm-System Co-Design","url":"http://arxiv.org/abs/2401.14112v2","year":"2024"},"event":"paper_found","seq":43}
+{"data":{"id":24,"text_source":"arxiv_abstract","title":"InferCept: Efficient Intercept Support for Augmented Large Language Model Inference","url":"http://arxiv.org/abs/2402.01869v2","year":"2024"},"event":"paper_found","seq":44}
+{"data":{"id":25,"text_source":"arxiv_abstract","title":"Break the Sequential Dependency of LLM Inference Using Lookahead Decoding","url":"http://arxiv.org/abs/2402.02057v1","year":"2024"},"event":"paper_found","seq":45}
+{"data":{"id":26,"text_source":"arxiv_abstract","title":"A Thorough Examination of Decoding Methods in the Era of LLMs","url":"http://arxiv.org/abs/2402.06925v3","year":"2024"},"event":"paper_found","seq":46}
+{"data":{"id":27,"text_source":"arxiv_abstract","title":"QUICK: Quantization-aware Interleaving and Conflict-free Kernel for efficient LLM inference","url":"http://arxiv.org/abs/2402.10076v1","year":"2024"},"event":"paper_found","seq":47}
+{"data":{"id":28,"text_source":"arxiv_abstract","title":"Any-Precision LLM: Low-Cost Deployment of Multiple, Different-Sized LLMs","url":"http://arxiv.org/abs/2402.10517v4","year":"2024"},"event":"paper_found","seq":48}
+{"data":{"id":29,"text_source":"arxiv_abstract","title":"Generation Meets Verification: Accelerating Large Language Model Inference with Smart Parallel Auto-Correct Decoding","url":"http://arxiv.org/abs/2402.11809v3","year":"2024"},"event":"paper_found","seq":49}
+{"data":{"id":30,"text_source":"arxiv_abstract","title":"Recursive Speculative Decoding: Accelerating LLM Inference via Sampling Without Replacement","url":"http://arxiv.org/abs/2402.14160v2","year":"2024"},"event":"paper_found","seq":50}
+{"data":{"id":31,"text_source":"arxiv_abstract","title":"Distillation Contrastive Decoding: Improving LLMs Reasoning with Contrastive Decoding and Distillation","url":"http://arxiv.org/abs/2402.14874v2","year":"2024"},"event":"paper_found","seq":51}
+{"data":{"id":32,"text_source":"arxiv_abstract","title":"LLM Inference Unveiled: Survey and Roofline Model Insights","url":"http://arxiv.org/abs/2402.16363v6","year":"2024"},"event":"paper_found","seq":52}
+{"data":{"id":33,"text_source":"arxiv_abstract","title":"A Comprehensive Evaluation of Quantization Strategies for Large Language Models","url":"http://arxiv.org/abs/2402.16775v2","year":"2024"},"event":"paper_found","seq":53}
+{"data":{"id":34,"text_source":"arxiv_abstract","title":"FlexLLM: Token-Level Co-Serving of LLM Inference and Finetuning with SLO Guarantees","url":"http://arxiv.org/abs/2402.18789v3","year":"2024"},"event":"paper_found","seq":54}
+{"data":{"id":35,"text_source":"arxiv_abstract","title":"Not All Layers of LLMs Are Necessary During Inference","url":"http://arxiv.org/abs/2403.02181v3","year":"2024"},"event":"paper_found","seq":55}
+{"data":{"id":36,"text_source":"arxiv_abstract","title":"Regression-aware Inference with LLMs","url":"http://arxiv.org/abs/2403.04182v3","year":"2024"},"event":"paper_found","seq":56}
+{"data":{"id":37,"text_source":"arxiv_abstract","title":"GEAR: An Efficient KV Cache Compression Recipe for Near-Lossless Generative Inference of LLM","url":"http://arxiv.org/abs/2403.05527v4","year":"2024"},"event":"paper_found","seq":57}
+{"data":{"id":38,"text_source":"arxiv_abstract","title":"CHAI: Clustered Head Attention for Efficient LLM Inference","url":"http://arxiv.org/abs/2403.08058v2","year":"2024"},"event":"paper_found","seq":58}
+{"data":{"id":39,"text_source":"arxiv_abstract","title":"Dynamic Memory Compression: Retrofitting LLMs for Accelerated Inference","url":"http://arxiv.org/abs/2403.09636v2","year":"2024"},"event":"paper_found","seq":59}
+{"data":{"id":40,"text_source":"arxiv_abstract","title":"Towards Greener LLMs: Bringing Energy-Efficiency to the Forefront of LLM Inference","url":"http://arxiv.org/abs/2403.20306v1","year":"2024"},"event":"paper_found","seq":60}
+{"data":{"id":41,"text_source":"arxiv_abstract","title":"Performance Characterization of Expert Router for Scalable LLM Inference","url":"http://arxiv.org/abs/2404.15153v2","year":"2024"},"event":"paper_found","seq":61}
+{"data":{"id":42,"text_source":"arxiv_abstract","title":"Efficient LLM Inference with Kcache","url":"http://arxiv.org/abs/2404.18057v1","year":"2024"},"event":"paper_found","seq":62}
+{"data":{"id":43,"text_source":"arxiv_abstract","title":"QServe: W4A8KV4 Quantization and System Co-design for Efficient LLM Serving","url":"http://arxiv.org/abs/2405.04532v3","year":"2024"},"event":"paper_found","seq":63}
+{"data":{"id":44,"text_source":"arxiv_abstract","title":"I-LLM: Efficient Integer-Only Inference for Fully-Quantized Low-Bit Large Language Models","url":"http://arxiv.org/abs/2405.17849v2","year":"2024"},"event":"paper_found","seq":64}
+{"data":{"id":45,"text_source":"arxiv_abstract","title":"Hardware-Aware Parallel Prompt Decoding for Memory-Efficient Acceleration of LLM Inference","url":"http://arxiv.org/abs/2405.18628v3","year":"2024"},"event":"paper_found","seq":65}
+{"data":{"id":46,"text_source":"arxiv_abstract","title":"Conveyor: Efficient Tool-aware LLM Serving with Tool Partial Execution","url":"http://arxiv.org/abs/2406.00059v2","year":"2024"},"event":"paper_found","seq":66}
+{"data":{"id":47,"text_source":"arxiv_abstract","title":"Helix: Serving Large Language Models over Heterogeneous GPUs and Network via Max-Flow","url":"http://arxiv.org/abs/2406.01566v2","year":"2024"},"event":"paper_found","seq":67}
+{"data":{"id":48,"text_source":"arxiv_abstract","title":"Demystifying AI Platform Design for Distributed Inference of Next-Generation LLM models","url":"http://arxiv.org/abs/2406.01698v3","year":"2024"},"event":"paper_found","seq":68}
+{"data":{"id":49,"text_source":"arxiv_abstract","title":"SpecExec: Massively Parallel Speculative Decoding for Interactive LLM Inference on Consumer Devices","url":"http://arxiv.org/abs/2406.02532v3","year":"2024"},"event":"paper_found","seq":69}
+{"data":{"id":50,"text_source":"arxiv_abstract","title":"Amphista: Bi-directional Multi-head Decoding for Accelerating LLM Inference","url":"http://arxiv.org/abs/2406.13170v2","year":"2024"},"event":"paper_found","seq":70}
+{"data":{"key":"map"},"event":"milestone_start","seq":71}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"map","id":"map-1","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":1,"role":"Extractor"},"event":"agent_register","seq":72}
+{"data":{"id":"map-1","status":"queued"},"event":"agent_status","seq":73}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"map","id":"map-2","model":"Qwen/Qwen3-8B-FP8","paperId":2,"role":"Extractor"},"event":"agent_register","seq":74}
+{"data":{"id":"map-2","status":"queued"},"event":"agent_status","seq":75}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"map","id":"map-3","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":3,"role":"Extractor"},"event":"agent_register","seq":76}
+{"data":{"id":"map-3","status":"queued"},"event":"agent_status","seq":77}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"map","id":"map-4","model":"Qwen/Qwen3-8B-FP8","paperId":4,"role":"Extractor"},"event":"agent_register","seq":78}
+{"data":{"id":"map-4","status":"queued"},"event":"agent_status","seq":79}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"map","id":"map-5","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":5,"role":"Extractor"},"event":"agent_register","seq":80}
+{"data":{"id":"map-5","status":"queued"},"event":"agent_status","seq":81}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"map","id":"map-6","model":"Qwen/Qwen3-8B-FP8","paperId":6,"role":"Extractor"},"event":"agent_register","seq":82}
+{"data":{"id":"map-6","status":"queued"},"event":"agent_status","seq":83}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"map","id":"map-7","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":7,"role":"Extractor"},"event":"agent_register","seq":84}
+{"data":{"id":"map-7","status":"queued"},"event":"agent_status","seq":85}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"map","id":"map-8","model":"Qwen/Qwen3-8B-FP8","paperId":8,"role":"Extractor"},"event":"agent_register","seq":86}
+{"data":{"id":"map-8","status":"queued"},"event":"agent_status","seq":87}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"map","id":"map-9","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":9,"role":"Extractor"},"event":"agent_register","seq":88}
+{"data":{"id":"map-9","status":"queued"},"event":"agent_status","seq":89}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"map","id":"map-10","model":"Qwen/Qwen3-8B-FP8","paperId":10,"role":"Extractor"},"event":"agent_register","seq":90}
+{"data":{"id":"map-10","status":"queued"},"event":"agent_status","seq":91}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"map","id":"map-11","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":11,"role":"Extractor"},"event":"agent_register","seq":92}
+{"data":{"id":"map-11","status":"queued"},"event":"agent_status","seq":93}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"map","id":"map-12","model":"Qwen/Qwen3-8B-FP8","paperId":12,"role":"Extractor"},"event":"agent_register","seq":94}
+{"data":{"id":"map-12","status":"queued"},"event":"agent_status","seq":95}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"map","id":"map-13","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":13,"role":"Extractor"},"event":"agent_register","seq":96}
+{"data":{"id":"map-13","status":"queued"},"event":"agent_status","seq":97}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"map","id":"map-14","model":"Qwen/Qwen3-8B-FP8","paperId":14,"role":"Extractor"},"event":"agent_register","seq":98}
+{"data":{"id":"map-14","status":"queued"},"event":"agent_status","seq":99}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"map","id":"map-15","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":15,"role":"Extractor"},"event":"agent_register","seq":100}
+{"data":{"id":"map-15","status":"queued"},"event":"agent_status","seq":101}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"map","id":"map-16","model":"Qwen/Qwen3-8B-FP8","paperId":16,"role":"Extractor"},"event":"agent_register","seq":102}
+{"data":{"id":"map-16","status":"queued"},"event":"agent_status","seq":103}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"map","id":"map-17","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":17,"role":"Extractor"},"event":"agent_register","seq":104}
+{"data":{"id":"map-17","status":"queued"},"event":"agent_status","seq":105}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"map","id":"map-18","model":"Qwen/Qwen3-8B-FP8","paperId":18,"role":"Extractor"},"event":"agent_register","seq":106}
+{"data":{"id":"map-18","status":"queued"},"event":"agent_status","seq":107}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"map","id":"map-19","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":19,"role":"Extractor"},"event":"agent_register","seq":108}
+{"data":{"id":"map-19","status":"queued"},"event":"agent_status","seq":109}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"map","id":"map-20","model":"Qwen/Qwen3-8B-FP8","paperId":20,"role":"Extractor"},"event":"agent_register","seq":110}
+{"data":{"id":"map-20","status":"queued"},"event":"agent_status","seq":111}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"map","id":"map-21","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":21,"role":"Extractor"},"event":"agent_register","seq":112}
+{"data":{"id":"map-21","status":"queued"},"event":"agent_status","seq":113}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"map","id":"map-22","model":"Qwen/Qwen3-8B-FP8","paperId":22,"role":"Extractor"},"event":"agent_register","seq":114}
+{"data":{"id":"map-22","status":"queued"},"event":"agent_status","seq":115}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"map","id":"map-23","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":23,"role":"Extractor"},"event":"agent_register","seq":116}
+{"data":{"id":"map-23","status":"queued"},"event":"agent_status","seq":117}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"map","id":"map-24","model":"Qwen/Qwen3-8B-FP8","paperId":24,"role":"Extractor"},"event":"agent_register","seq":118}
+{"data":{"id":"map-24","status":"queued"},"event":"agent_status","seq":119}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"map","id":"map-25","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":25,"role":"Extractor"},"event":"agent_register","seq":120}
+{"data":{"id":"map-25","status":"queued"},"event":"agent_status","seq":121}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"map","id":"map-26","model":"Qwen/Qwen3-8B-FP8","paperId":26,"role":"Extractor"},"event":"agent_register","seq":122}
+{"data":{"id":"map-26","status":"queued"},"event":"agent_status","seq":123}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"map","id":"map-27","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":27,"role":"Extractor"},"event":"agent_register","seq":124}
+{"data":{"id":"map-27","status":"queued"},"event":"agent_status","seq":125}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"map","id":"map-28","model":"Qwen/Qwen3-8B-FP8","paperId":28,"role":"Extractor"},"event":"agent_register","seq":126}
+{"data":{"id":"map-28","status":"queued"},"event":"agent_status","seq":127}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"map","id":"map-29","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":29,"role":"Extractor"},"event":"agent_register","seq":128}
+{"data":{"id":"map-29","status":"queued"},"event":"agent_status","seq":129}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"map","id":"map-30","model":"Qwen/Qwen3-8B-FP8","paperId":30,"role":"Extractor"},"event":"agent_register","seq":130}
+{"data":{"id":"map-30","status":"queued"},"event":"agent_status","seq":131}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"map","id":"map-31","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":31,"role":"Extractor"},"event":"agent_register","seq":132}
+{"data":{"id":"map-31","status":"queued"},"event":"agent_status","seq":133}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"map","id":"map-32","model":"Qwen/Qwen3-8B-FP8","paperId":32,"role":"Extractor"},"event":"agent_register","seq":134}
+{"data":{"id":"map-32","status":"queued"},"event":"agent_status","seq":135}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"map","id":"map-33","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":33,"role":"Extractor"},"event":"agent_register","seq":136}
+{"data":{"id":"map-33","status":"queued"},"event":"agent_status","seq":137}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"map","id":"map-34","model":"Qwen/Qwen3-8B-FP8","paperId":34,"role":"Extractor"},"event":"agent_register","seq":138}
+{"data":{"id":"map-34","status":"queued"},"event":"agent_status","seq":139}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"map","id":"map-35","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":35,"role":"Extractor"},"event":"agent_register","seq":140}
+{"data":{"id":"map-35","status":"queued"},"event":"agent_status","seq":141}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"map","id":"map-36","model":"Qwen/Qwen3-8B-FP8","paperId":36,"role":"Extractor"},"event":"agent_register","seq":142}
+{"data":{"id":"map-36","status":"queued"},"event":"agent_status","seq":143}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"map","id":"map-37","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":37,"role":"Extractor"},"event":"agent_register","seq":144}
+{"data":{"id":"map-37","status":"queued"},"event":"agent_status","seq":145}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"map","id":"map-38","model":"Qwen/Qwen3-8B-FP8","paperId":38,"role":"Extractor"},"event":"agent_register","seq":146}
+{"data":{"id":"map-38","status":"queued"},"event":"agent_status","seq":147}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"map","id":"map-39","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":39,"role":"Extractor"},"event":"agent_register","seq":148}
+{"data":{"id":"map-39","status":"queued"},"event":"agent_status","seq":149}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"map","id":"map-40","model":"Qwen/Qwen3-8B-FP8","paperId":40,"role":"Extractor"},"event":"agent_register","seq":150}
+{"data":{"id":"map-40","status":"queued"},"event":"agent_status","seq":151}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"map","id":"map-41","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":41,"role":"Extractor"},"event":"agent_register","seq":152}
+{"data":{"id":"map-41","status":"queued"},"event":"agent_status","seq":153}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"map","id":"map-42","model":"Qwen/Qwen3-8B-FP8","paperId":42,"role":"Extractor"},"event":"agent_register","seq":154}
+{"data":{"id":"map-42","status":"queued"},"event":"agent_status","seq":155}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"map","id":"map-43","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":43,"role":"Extractor"},"event":"agent_register","seq":156}
+{"data":{"id":"map-43","status":"queued"},"event":"agent_status","seq":157}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"map","id":"map-44","model":"Qwen/Qwen3-8B-FP8","paperId":44,"role":"Extractor"},"event":"agent_register","seq":158}
+{"data":{"id":"map-44","status":"queued"},"event":"agent_status","seq":159}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"map","id":"map-45","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":45,"role":"Extractor"},"event":"agent_register","seq":160}
+{"data":{"id":"map-45","status":"queued"},"event":"agent_status","seq":161}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"map","id":"map-46","model":"Qwen/Qwen3-8B-FP8","paperId":46,"role":"Extractor"},"event":"agent_register","seq":162}
+{"data":{"id":"map-46","status":"queued"},"event":"agent_status","seq":163}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"map","id":"map-47","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":47,"role":"Extractor"},"event":"agent_register","seq":164}
+{"data":{"id":"map-47","status":"queued"},"event":"agent_status","seq":165}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"map","id":"map-48","model":"Qwen/Qwen3-8B-FP8","paperId":48,"role":"Extractor"},"event":"agent_register","seq":166}
+{"data":{"id":"map-48","status":"queued"},"event":"agent_status","seq":167}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"map","id":"map-49","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":49,"role":"Extractor"},"event":"agent_register","seq":168}
+{"data":{"id":"map-49","status":"queued"},"event":"agent_status","seq":169}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"map","id":"map-50","model":"Qwen/Qwen3-8B-FP8","paperId":50,"role":"Extractor"},"event":"agent_register","seq":170}
+{"data":{"id":"map-50","status":"queued"},"event":"agent_status","seq":171}
+{"data":{"id":"map-1","status":"streaming"},"event":"agent_status","seq":172}
+{"data":{"id":"map-2","status":"streaming"},"event":"agent_status","seq":173}
+{"data":{"id":"map-3","status":"streaming"},"event":"agent_status","seq":174}
+{"data":{"id":"map-4","status":"streaming"},"event":"agent_status","seq":175}
+{"data":{"id":"map-5","status":"streaming"},"event":"agent_status","seq":176}
+{"data":{"id":"map-6","status":"streaming"},"event":"agent_status","seq":177}
+{"data":{"id":"map-7","status":"streaming"},"event":"agent_status","seq":178}
+{"data":{"id":"map-8","status":"streaming"},"event":"agent_status","seq":179}
+{"data":{"id":"map-9","status":"streaming"},"event":"agent_status","seq":180}
+{"data":{"id":"map-10","status":"streaming"},"event":"agent_status","seq":181}
+{"data":{"id":"map-11","status":"streaming"},"event":"agent_status","seq":182}
+{"data":{"id":"map-12","status":"streaming"},"event":"agent_status","seq":183}
+{"data":{"id":"map-13","status":"streaming"},"event":"agent_status","seq":184}
+{"data":{"id":"map-14","status":"streaming"},"event":"agent_status","seq":185}
+{"data":{"id":"map-15","status":"streaming"},"event":"agent_status","seq":186}
+{"data":{"id":"map-16","status":"streaming"},"event":"agent_status","seq":187}
+{"data":{"id":"map-17","status":"streaming"},"event":"agent_status","seq":188}
+{"data":{"id":"map-18","status":"streaming"},"event":"agent_status","seq":189}
+{"data":{"id":"map-19","status":"streaming"},"event":"agent_status","seq":190}
+{"data":{"id":"map-20","status":"streaming"},"event":"agent_status","seq":191}
+{"data":{"id":"map-21","status":"streaming"},"event":"agent_status","seq":192}
+{"data":{"id":"map-22","status":"streaming"},"event":"agent_status","seq":193}
+{"data":{"id":"map-23","status":"streaming"},"event":"agent_status","seq":194}
+{"data":{"id":"map-24","status":"streaming"},"event":"agent_status","seq":195}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Inference ","id":"map-1"},"event":"agent_delta","seq":196}
+{"data":{"delta":"{\"problem\": \"Efficient inference: SpecInfer: ","id":"map-2"},"event":"agent_delta","seq":197}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Response ","id":"map-3"},"event":"agent_delta","seq":198}
+{"data":{"delta":"{\"problem\": \"Efficient inference: SpQR: ","id":"map-4"},"event":"agent_delta","seq":199}
+{"data":{"delta":"{\"problem\": \"Efficient inference: A ","id":"map-5"},"event":"agent_delta","seq":200}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Accelerating ","id":"map-6"},"event":"agent_delta","seq":201}
+{"data":{"delta":"{\"problem\": \"Efficient inference: FineQuant: ","id":"map-7"},"event":"agent_delta","seq":202}
+{"data":{"delta":"{\"problem\": \"Efficient inference: SARATHI: ","id":"map-8"},"event":"agent_delta","seq":203}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Revolutionizing ","id":"map-9"},"event":"agent_delta","seq":204}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Watermarking ","id":"map-10"},"event":"agent_delta","seq":205}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Atom: ","id":"map-11"},"event":"agent_delta","seq":206}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Efficient ","id":"map-12"},"event":"agent_delta","seq":207}
+{"data":{"delta":"{\"problem\": \"Efficient inference: A ","id":"map-13"},"event":"agent_delta","seq":208}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Predictive ","id":"map-14"},"event":"agent_delta","seq":209}
+{"data":{"delta":"{\"problem\": \"Efficient inference: SparQ ","id":"map-15"},"event":"agent_delta","seq":210}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Agile-Quant: ","id":"map-16"},"event":"agent_delta","seq":211}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Cascade ","id":"map-17"},"event":"agent_delta","seq":212}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Understanding ","id":"map-18"},"event":"agent_delta","seq":213}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Efficient ","id":"map-19"},"event":"agent_delta","seq":214}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Unlocking ","id":"map-20"},"event":"agent_delta","seq":215}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Inferflow: ","id":"map-21"},"event":"agent_delta","seq":216}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Medusa: ","id":"map-22"},"event":"agent_delta","seq":217}
+{"data":{"delta":"{\"problem\": \"Efficient inference: FP6-LLM: ","id":"map-23"},"event":"agent_delta","seq":218}
+{"data":{"delta":"{\"problem\": \"Efficient inference: InferCept: ","id":"map-24"},"event":"agent_delta","seq":219}
+{"data":{"delta":"with Reference: Lossless Acceleration ","id":"map-1"},"event":"agent_delta","seq":220}
+{"data":{"delta":"Accelerating Generative Large Language ","id":"map-2"},"event":"agent_delta","seq":221}
+{"data":{"delta":"Length Perception and Sequence ","id":"map-3"},"event":"agent_delta","seq":222}
+{"data":{"delta":"A Sparse-Quantized Representation for ","id":"map-4"},"event":"agent_delta","seq":223}
+{"data":{"delta":"Dataflow Compiler for Efficient ","id":"map-5"},"event":"agent_delta","seq":224}
+{"data":{"delta":"LLM Inference with Staged ","id":"map-6"},"event":"agent_delta","seq":225}
+{"data":{"delta":"Unlocking Efficiency with Fine-Grained ","id":"map-7"},"event":"agent_delta","seq":226}
+{"data":{"delta":"Efficient LLM Inference by ","id":"map-8"},"event":"agent_delta","seq":227}
+{"data":{"delta":"Mobile Interaction: Enabling a ","id":"map-9"},"event":"agent_delta","seq":228}
+{"data":{"delta":"LLMs with Weight Quantization\", ","id":"map-10"},"event":"agent_delta","seq":229}
+{"data":{"delta":"Low-bit Quantization for Efficient ","id":"map-11"},"event":"agent_delta","seq":230}
+{"data":{"delta":"LLM Inference on CPUs\", ","id":"map-12"},"event":"agent_delta","seq":231}
+{"data":{"delta":"Speed Odyssey for Deployable ","id":"map-13"},"event":"agent_delta","seq":232}
+{"data":{"delta":"Minds: LLMs As Atypical ","id":"map-14"},"event":"agent_delta","seq":233}
+{"data":{"delta":"Attention: Bandwidth-Efficient LLM Inference\", ","id":"map-15"},"event":"agent_delta","seq":234}
+{"data":{"delta":"Activation-Guided Quantization for Faster ","id":"map-16"},"event":"agent_delta","seq":235}
+{"data":{"delta":"Speculative Drafting for Even ","id":"map-17"},"event":"agent_delta","seq":236}
+{"data":{"delta":"LLMs: A Comprehensive Overview ","id":"map-18"},"event":"agent_delta","seq":237}
+{"data":{"delta":"LLM inference solution on ","id":"map-19"},"event":"agent_delta","seq":238}
+{"data":{"delta":"Efficiency in Large Language ","id":"map-20"},"event":"agent_delta","seq":239}
+{"data":{"delta":"an Efficient and Highly ","id":"map-21"},"event":"agent_delta","seq":240}
+{"data":{"delta":"Simple LLM Inference Acceleration ","id":"map-22"},"event":"agent_delta","seq":241}
+{"data":{"delta":"Efficiently Serving Large Language ","id":"map-23"},"event":"agent_delta","seq":242}
+{"data":{"delta":"Efficient Intercept Support for ","id":"map-24"},"event":"agent_delta","seq":243}
+{"data":{"delta":"of Large Language Models\", ","id":"map-1"},"event":"agent_delta","seq":244}
+{"data":{"delta":"Model Serving with Tree-based ","id":"map-2"},"event":"agent_delta","seq":245}
+{"data":{"delta":"Scheduling: An LLM-Empowered LLM ","id":"map-3"},"event":"agent_delta","seq":246}
+{"data":{"delta":"Near-Lossless LLM Weight Compression\", ","id":"map-4"},"event":"agent_delta","seq":247}
+{"data":{"delta":"LLM Inference using Custom ","id":"map-5"},"event":"agent_delta","seq":248}
+{"data":{"delta":"Speculative Decoding\", \"method\": \"Accelerating ","id":"map-6"},"event":"agent_delta","seq":249}
+{"data":{"delta":"Weight-Only Quantization for LLMs\", ","id":"map-7"},"event":"agent_delta","seq":250}
+{"data":{"delta":"Piggybacking Decodes with Chunked ","id":"map-8"},"event":"agent_delta","seq":251}
+{"data":{"delta":"3 Billion Parameter GPT ","id":"map-9"},"event":"agent_delta","seq":252}
+{"data":{"delta":"\"method\": \"Watermarking LLMs with ","id":"map-10"},"event":"agent_delta","seq":253}
+{"data":{"delta":"and Accurate LLM Serving\", ","id":"map-11"},"event":"agent_delta","seq":254}
+{"data":{"delta":"\"method\": \"Efficient LLM Inference ","id":"map-12"},"event":"agent_delta","seq":255}
+{"data":{"delta":"Quantization of LLMs\", \"method\": ","id":"map-13"},"event":"agent_delta","seq":256}
+{"data":{"delta":"Active Inference Agents\", \"method\": ","id":"map-14"},"event":"agent_delta","seq":257}
+{"data":{"delta":"\"method\": \"SparQ Attention: Bandwidth-Efficient ","id":"map-15"},"event":"agent_delta","seq":258}
+{"data":{"delta":"Inference of LLMs on ","id":"map-16"},"event":"agent_delta","seq":259}
+{"data":{"delta":"Faster LLM Inference\", \"method\": ","id":"map-17"},"event":"agent_delta","seq":260}
+{"data":{"delta":"from Training to Inference\", ","id":"map-18"},"event":"agent_delta","seq":261}
+{"data":{"delta":"Intel GPU\", \"method\": \"Efficient ","id":"map-19"},"event":"agent_delta","seq":262}
+{"data":{"delta":"Model Inference: A Comprehensive ","id":"map-20"},"event":"agent_delta","seq":263}
+{"data":{"delta":"Configurable Inference Engine for ","id":"map-21"},"event":"agent_delta","seq":264}
+{"data":{"delta":"Framework with Multiple Decoding ","id":"map-22"},"event":"agent_delta","seq":265}
+{"data":{"delta":"Models Through FP6-Centric Algorithm-System ","id":"map-23"},"event":"agent_delta","seq":266}
+{"data":{"delta":"Augmented Large Language Model ","id":"map-24"},"event":"agent_delta","seq":267}
+{"data":{"delta":"\"method\": \"Inference with Reference: ","id":"map-1"},"event":"agent_delta","seq":268}
+{"data":{"delta":"Speculative Inference and Verification\", ","id":"map-2"},"event":"agent_delta","seq":269}
+{"data":{"delta":"Inference Pipeline\", \"method\": \"Response ","id":"map-3"},"event":"agent_delta","seq":270}
+{"data":{"delta":"\"method\": \"SpQR: A Sparse-Quantized ","id":"map-4"},"event":"agent_delta","seq":271}
+{"data":{"delta":"Microscaling Formats\", \"method\": \"A ","id":"map-5"},"event":"agent_delta","seq":272}
+{"data":{"delta":"LLM Inference with Staged ","id":"map-6"},"event":"agent_delta","seq":273}
+{"data":{"delta":"\"method\": \"FineQuant: Unlocking Efficiency ","id":"map-7"},"event":"agent_delta","seq":274}
+{"data":{"delta":"Prefills\", \"method\": \"SARATHI: Efficient ","id":"map-8"},"event":"agent_delta","seq":275}
+{"data":{"delta":"LLM on Mobile\", \"method\": ","id":"map-9"},"event":"agent_delta","seq":276}
+{"data":{"delta":"Weight Quantization\", \"datasets\": \"WikiText-103, ","id":"map-10"},"event":"agent_delta","seq":277}
+{"data":{"delta":"\"method\": \"Atom: Low-bit Quantization ","id":"map-11"},"event":"agent_delta","seq":278}
+{"data":{"delta":"on CPUs\", \"datasets\": \"WikiText-103, ","id":"map-12"},"event":"agent_delta","seq":279}
+{"data":{"delta":"\"A Speed Odyssey for ","id":"map-13"},"event":"agent_delta","seq":280}
+{"data":{"delta":"\"Predictive Minds: LLMs As ","id":"map-14"},"event":"agent_delta","seq":281}
+{"data":{"delta":"LLM Inference\", \"datasets\": \"WikiText-103, ","id":"map-15"},"event":"agent_delta","seq":282}
+{"data":{"delta":"the Edge\", \"method\": \"Agile-Quant: ","id":"map-16"},"event":"agent_delta","seq":283}
+{"data":{"delta":"\"Cascade Speculative Drafting for ","id":"map-17"},"event":"agent_delta","seq":284}
+{"data":{"delta":"\"method\": \"Understanding LLMs: A ","id":"map-18"},"event":"agent_delta","seq":285}
+{"data":{"delta":"LLM inference solution on ","id":"map-19"},"event":"agent_delta","seq":286}
+{"data":{"delta":"Survey of Speculative Decoding\", ","id":"map-20"},"event":"agent_delta","seq":287}
+{"data":{"delta":"Large Language Models\", \"method\": ","id":"map-21"},"event":"agent_delta","seq":288}
+{"data":{"delta":"Heads\", \"method\": \"Medusa: Simple ","id":"map-22"},"event":"agent_delta","seq":289}
+{"data":{"delta":"Co-Design\", \"method\": \"FP6-LLM: Efficiently ","id":"map-23"},"event":"agent_delta","seq":290}
+{"data":{"delta":"Inference\", \"method\": \"InferCept: Efficient ","id":"map-24"},"event":"agent_delta","seq":291}
+{"data":{"delta":"Lossless Acceleration of Large ","id":"map-1"},"event":"agent_delta","seq":292}
+{"data":{"delta":"\"method\": \"SpecInfer: Accelerating Generative ","id":"map-2"},"event":"agent_delta","seq":293}
+{"data":{"delta":"Length Perception and Sequence ","id":"map-3"},"event":"agent_delta","seq":294}
+{"data":{"delta":"Representation for Near-Lossless LLM ","id":"map-4"},"event":"agent_delta","seq":295}
+{"data":{"delta":"Dataflow Compiler for Efficient ","id":"map-5"},"event":"agent_delta","seq":296}
+{"data":{"delta":"Speculative Decoding\", \"datasets\": \"WikiText-103, ","id":"map-6"},"event":"agent_delta","seq":297}
+{"data":{"delta":"with Fine-Grained Weight-Only Quantization ","id":"map-7"},"event":"agent_delta","seq":298}
+{"data":{"delta":"LLM Inference by Piggybacking ","id":"map-8"},"event":"agent_delta","seq":299}
+{"data":{"delta":"\"Revolutionizing Mobile Interaction: Enabling ","id":"map-9"},"event":"agent_delta","seq":300}
+{"data":{"delta":"MMLU, LongBench\", \"metrics\": \"latency, ","id":"map-10"},"event":"agent_delta","seq":301}
+{"data":{"delta":"for Efficient and Accurate ","id":"map-11"},"event":"agent_delta","seq":302}
+{"data":{"delta":"MMLU, LongBench\", \"metrics\": \"latency, ","id":"map-12"},"event":"agent_delta","seq":303}
+{"data":{"delta":"Deployable Quantization of LLMs\", ","id":"map-13"},"event":"agent_delta","seq":304}
+{"data":{"delta":"Atypical Active Inference Agents\", ","id":"map-14"},"event":"agent_delta","seq":305}
+{"data":{"delta":"MMLU, LongBench\", \"metrics\": \"latency, ","id":"map-15"},"event":"agent_delta","seq":306}
+{"data":{"delta":"Activation-Guided Quantization for Faster ","id":"map-16"},"event":"agent_delta","seq":307}
+{"data":{"delta":"Even Faster LLM Inference\", ","id":"map-17"},"event":"agent_delta","seq":308}
+{"data":{"delta":"Comprehensive Overview from Training ","id":"map-18"},"event":"agent_delta","seq":309}
+{"data":{"delta":"Intel GPU\", \"datasets\": \"WikiText-103, ","id":"map-19"},"event":"agent_delta","seq":310}
+{"data":{"delta":"\"method\": \"Unlocking Efficiency in ","id":"map-20"},"event":"agent_delta","seq":311}
+{"data":{"delta":"\"Inferflow: an Efficient and ","id":"map-21"},"event":"agent_delta","seq":312}
+{"data":{"delta":"LLM Inference Acceleration Framework ","id":"map-22"},"event":"agent_delta","seq":313}
+{"data":{"delta":"Serving Large Language Models ","id":"map-23"},"event":"agent_delta","seq":314}
+{"data":{"delta":"Intercept Support for Augmented ","id":"map-24"},"event":"agent_delta","seq":315}
+{"data":{"delta":"Language Models\", \"datasets\": \"WikiText-103, ","id":"map-1"},"event":"agent_delta","seq":316}
+{"data":{"delta":"Large Language Model Serving ","id":"map-2"},"event":"agent_delta","seq":317}
+{"data":{"delta":"Scheduling: An LLM-Empowered LLM ","id":"map-3"},"event":"agent_delta","seq":318}
+{"data":{"delta":"Weight Compression\", \"datasets\": \"WikiText-103, ","id":"map-4"},"event":"agent_delta","seq":319}
+{"data":{"delta":"LLM Inference using Custom ","id":"map-5"},"event":"agent_delta","seq":320}
+{"data":{"delta":"MMLU, LongBench\", \"metrics\": \"latency, ","id":"map-6"},"event":"agent_delta","seq":321}
+{"data":{"delta":"for LLMs\", \"datasets\": \"WikiText-103, ","id":"map-7"},"event":"agent_delta","seq":322}
+{"data":{"delta":"Decodes with Chunked Prefills\", ","id":"map-8"},"event":"agent_delta","seq":323}
+{"data":{"delta":"a 3 Billion Parameter ","id":"map-9"},"event":"agent_delta","seq":324}
+{"data":{"delta":"throughput, memory, accuracy\", \"results\": ","id":"map-10"},"event":"agent_delta","seq":325}
+{"data":{"delta":"LLM Serving\", \"datasets\": \"WikiText-103, ","id":"map-11"},"event":"agent_delta","seq":326}
+{"data":{"delta":"throughput, memory, accuracy\", \"results\": ","id":"map-12"},"event":"agent_delta","seq":327}
+{"data":{"delta":"\"datasets\": \"WikiText-103, MMLU, LongBench\", ","id":"map-13"},"event":"agent_delta","seq":328}
+{"data":{"delta":"\"datasets\": \"WikiText-103, MMLU, LongBench\", ","id":"map-14"},"event":"agent_delta","seq":329}
+{"data":{"delta":"throughput, memory, accuracy\", \"results\": ","id":"map-15"},"event":"agent_delta","seq":330}
+{"data":{"delta":"Inference of LLMs on ","id":"map-16"},"event":"agent_delta","seq":331}
+{"data":{"delta":"\"datasets\": \"WikiText-103, MMLU, LongBench\", ","id":"map-17"},"event":"agent_delta","seq":332}
+{"data":{"delta":"to Inference\", \"datasets\": \"WikiText-103, ","id":"map-18"},"event":"agent_delta","seq":333}
+{"data":{"delta":"MMLU, LongBench\", \"metrics\": \"latency, ","id":"map-19"},"event":"agent_delta","seq":334}
+{"data":{"delta":"Large Language Model Inference: ","id":"map-20"},"event":"agent_delta","seq":335}
+{"data":{"delta":"Highly Configurable Inference Engine ","id":"map-21"},"event":"agent_delta","seq":336}
+{"data":{"delta":"with Multiple Decoding Heads\", ","id":"map-22"},"event":"agent_delta","seq":337}
+{"data":{"delta":"Through FP6-Centric Algorithm-System Co-Design\", ","id":"map-23"},"event":"agent_delta","seq":338}
+{"data":{"delta":"Large Language Model Inference\", ","id":"map-24"},"event":"agent_delta","seq":339}
+{"data":{"delta":"MMLU, LongBench\", \"metrics\": \"latency, ","id":"map-1"},"event":"agent_delta","seq":340}
+{"data":{"delta":"with Tree-based Speculative Inference ","id":"map-2"},"event":"agent_delta","seq":341}
+{"data":{"delta":"Inference Pipeline\", \"datasets\": \"WikiText-103, ","id":"map-3"},"event":"agent_delta","seq":342}
+{"data":{"delta":"MMLU, LongBench\", \"metrics\": \"latency, ","id":"map-4"},"event":"agent_delta","seq":343}
+{"data":{"delta":"Microscaling Formats\", \"datasets\": \"WikiText-103, ","id":"map-5"},"event":"agent_delta","seq":344}
+{"data":{"delta":"throughput, memory, accuracy\", \"results\": ","id":"map-6"},"event":"agent_delta","seq":345}
+{"data":{"delta":"MMLU, LongBench\", \"metrics\": \"latency, ","id":"map-7"},"event":"agent_delta","seq":346}
+{"data":{"delta":"\"datasets\": \"WikiText-103, MMLU, LongBench\", ","id":"map-8"},"event":"agent_delta","seq":347}
+{"data":{"delta":"GPT LLM on Mobile\", ","id":"map-9"},"event":"agent_delta","seq":348}
+{"data":{"delta":"\"2.0x speedup, 40% memory ","id":"map-10"},"event":"agent_delta","seq":349}
+{"data":{"delta":"MMLU, LongBench\", \"metrics\": \"latency, ","id":"map-11"},"event":"agent_delta","seq":350}
+{"data":{"delta":"\"2.0x speedup, 40% memory ","id":"map-12"},"event":"agent_delta","seq":351}
+{"data":{"delta":"\"metrics\": \"latency, throughput, memory, ","id":"map-13"},"event":"agent_delta","seq":352}
+{"data":{"delta":"\"metrics\": \"latency, throughput, memory, ","id":"map-14"},"event":"agent_delta","seq":353}
+{"data":{"delta":"\"2.0x speedup, 40% memory ","id":"map-15"},"event":"agent_delta","seq":354}
+{"data":{"delta":"the Edge\", \"datasets\": \"WikiText-103, ","id":"map-16"},"event":"agent_delta","seq":355}
+{"data":{"delta":"\"metrics\": \"latency, throughput, memory, ","id":"map-17"},"event":"agent_delta","seq":356}
+{"data":{"delta":"MMLU, LongBench\", \"metrics\": \"latency, ","id":"map-18"},"event":"agent_delta","seq":357}
+{"data":{"delta":"throughput, memory, accuracy\", \"results\": ","id":"map-19"},"event":"agent_delta","seq":358}
+{"data":{"delta":"A Comprehensive Survey of ","id":"map-20"},"event":"agent_delta","seq":359}
+{"data":{"delta":"for Large Language Models\", ","id":"map-21"},"event":"agent_delta","seq":360}
+{"data":{"delta":"\"datasets\": \"WikiText-103, MMLU, LongBench\", ","id":"map-22"},"event":"agent_delta","seq":361}
+{"data":{"delta":"\"datasets\": \"WikiText-103, MMLU, LongBench\", ","id":"map-23"},"event":"agent_delta","seq":362}
+{"data":{"delta":"\"datasets\": \"WikiText-103, MMLU, LongBench\", ","id":"map-24"},"event":"agent_delta","seq":363}
+{"data":{"delta":"throughput, memory, accuracy\", \"results\": ","id":"map-1"},"event":"agent_delta","seq":364}
+{"data":{"delta":"and Verification\", \"datasets\": \"WikiText-103, ","id":"map-2"},"event":"agent_delta","seq":365}
+{"data":{"delta":"MMLU, LongBench\", \"metrics\": \"latency, ","id":"map-3"},"event":"agent_delta","seq":366}
+{"data":{"delta":"throughput, memory, accuracy\", \"results\": ","id":"map-4"},"event":"agent_delta","seq":367}
+{"data":{"delta":"MMLU, LongBench\", \"metrics\": \"latency, ","id":"map-5"},"event":"agent_delta","seq":368}
+{"data":{"delta":"\"2.0x speedup, 40% memory ","id":"map-6"},"event":"agent_delta","seq":369}
+{"data":{"delta":"throughput, memory, accuracy\", \"results\": ","id":"map-7"},"event":"agent_delta","seq":370}
+{"data":{"delta":"\"metrics\": \"latency, throughput, memory, ","id":"map-8"},"event":"agent_delta","seq":371}
+{"data":{"delta":"\"datasets\": \"WikiText-103, MMLU, LongBench\", ","id":"map-9"},"event":"agent_delta","seq":372}
+{"data":{"delta":"cut\", \"limitations\": \"accuracy drop ","id":"map-10"},"event":"agent_delta","seq":373}
+{"data":{"delta":"throughput, memory, accuracy\", \"results\": ","id":"map-11"},"event":"agent_delta","seq":374}
+{"data":{"delta":"cut\", \"limitations\": \"accuracy drop ","id":"map-12"},"event":"agent_delta","seq":375}
+{"data":{"delta":"accuracy\", \"results\": \"2.0x speedup, ","id":"map-13"},"event":"agent_delta","seq":376}
+{"data":{"delta":"accuracy\", \"results\": \"2.0x speedup, ","id":"map-14"},"event":"agent_delta","seq":377}
+{"data":{"delta":"cut\", \"limitations\": \"accuracy drop ","id":"map-15"},"event":"agent_delta","seq":378}
+{"data":{"delta":"MMLU, LongBench\", \"metrics\": \"latency, ","id":"map-16"},"event":"agent_delta","seq":379}
+{"data":{"delta":"accuracy\", \"results\": \"2.0x speedup, ","id":"map-17"},"event":"agent_delta","seq":380}
+{"data":{"delta":"throughput, memory, accuracy\", \"results\": ","id":"map-18"},"event":"agent_delta","seq":381}
+{"data":{"delta":"\"2.0x speedup, 40% memory ","id":"map-19"},"event":"agent_delta","seq":382}
+{"data":{"delta":"Speculative Decoding\", \"datasets\": \"WikiText-103, ","id":"map-20"},"event":"agent_delta","seq":383}
+{"data":{"delta":"\"datasets\": \"WikiText-103, MMLU, LongBench\", ","id":"map-21"},"event":"agent_delta","seq":384}
+{"data":{"delta":"\"metrics\": \"latency, throughput, memory, ","id":"map-22"},"event":"agent_delta","seq":385}
+{"data":{"delta":"\"metrics\": \"latency, throughput, memory, ","id":"map-23"},"event":"agent_delta","seq":386}
+{"data":{"delta":"\"metrics\": \"latency, throughput, memory, ","id":"map-24"},"event":"agent_delta","seq":387}
+{"data":{"delta":"\"2.0x speedup, 40% memory ","id":"map-1"},"event":"agent_delta","seq":388}
+{"data":{"delta":"MMLU, LongBench\", \"metrics\": \"latency, ","id":"map-2"},"event":"agent_delta","seq":389}
+{"data":{"delta":"throughput, memory, accuracy\", \"results\": ","id":"map-3"},"event":"agent_delta","seq":390}
+{"data":{"delta":"\"2.0x speedup, 40% memory ","id":"map-4"},"event":"agent_delta","seq":391}
+{"data":{"delta":"throughput, memory, accuracy\", \"results\": ","id":"map-5"},"event":"agent_delta","seq":392}
+{"data":{"delta":"cut\", \"limitations\": \"accuracy drop ","id":"map-6"},"event":"agent_delta","seq":393}
+{"data":{"delta":"\"2.0x speedup, 40% memory ","id":"map-7"},"event":"agent_delta","seq":394}
+{"data":{"delta":"accuracy\", \"results\": \"2.0x speedup, ","id":"map-8"},"event":"agent_delta","seq":395}
+{"data":{"delta":"\"metrics\": \"latency, throughput, memory, ","id":"map-9"},"event":"agent_delta","seq":396}
+{"data":{"delta":"on long-context; calibration sensitive\", ","id":"map-10"},"event":"agent_delta","seq":397}
+{"data":{"delta":"\"2.0x speedup, 40% memory ","id":"map-11"},"event":"agent_delta","seq":398}
+{"data":{"delta":"on long-context; calibration sensitive\", ","id":"map-12"},"event":"agent_delta","seq":399}
+{"data":{"delta":"40% memory cut\", \"limitations\": ","id":"map-13"},"event":"agent_delta","seq":400}
+{"data":{"delta":"40% memory cut\", \"limitations\": ","id":"map-14"},"event":"agent_delta","seq":401}
+{"data":{"delta":"on long-context; calibration sensitive\", ","id":"map-15"},"event":"agent_delta","seq":402}
+{"data":{"delta":"throughput, memory, accuracy\", \"results\": ","id":"map-16"},"event":"agent_delta","seq":403}
+{"data":{"delta":"40% memory cut\", \"limitations\": ","id":"map-17"},"event":"agent_delta","seq":404}
+{"data":{"delta":"\"2.0x speedup, 40% memory ","id":"map-18"},"event":"agent_delta","seq":405}
+{"data":{"delta":"cut\", \"limitations\": \"accuracy drop ","id":"map-19"},"event":"agent_delta","seq":406}
+{"data":{"delta":"MMLU, LongBench\", \"metrics\": \"latency, ","id":"map-20"},"event":"agent_delta","seq":407}
+{"data":{"delta":"\"metrics\": \"latency, throughput, memory, ","id":"map-21"},"event":"agent_delta","seq":408}
+{"data":{"delta":"accuracy\", \"results\": \"2.0x speedup, ","id":"map-22"},"event":"agent_delta","seq":409}
+{"data":{"delta":"accuracy\", \"results\": \"2.0x speedup, ","id":"map-23"},"event":"agent_delta","seq":410}
+{"data":{"delta":"accuracy\", \"results\": \"2.0x speedup, ","id":"map-24"},"event":"agent_delta","seq":411}
+{"data":{"delta":"cut\", \"limitations\": \"accuracy drop ","id":"map-1"},"event":"agent_delta","seq":412}
+{"data":{"delta":"throughput, memory, accuracy\", \"results\": ","id":"map-2"},"event":"agent_delta","seq":413}
+{"data":{"delta":"\"2.0x speedup, 40% memory ","id":"map-3"},"event":"agent_delta","seq":414}
+{"data":{"delta":"cut\", \"limitations\": \"accuracy drop ","id":"map-4"},"event":"agent_delta","seq":415}
+{"data":{"delta":"\"2.0x speedup, 40% memory ","id":"map-5"},"event":"agent_delta","seq":416}
+{"data":{"delta":"on long-context; calibration sensitive\", ","id":"map-6"},"event":"agent_delta","seq":417}
+{"data":{"delta":"cut\", \"limitations\": \"accuracy drop ","id":"map-7"},"event":"agent_delta","seq":418}
+{"data":{"delta":"40% memory cut\", \"limitations\": ","id":"map-8"},"event":"agent_delta","seq":419}
+{"data":{"delta":"accuracy\", \"results\": \"2.0x speedup, ","id":"map-9"},"event":"agent_delta","seq":420}
+{"data":{"delta":"\"hardware\": \"NPU / GPU ","id":"map-10"},"event":"agent_delta","seq":421}
+{"data":{"delta":"cut\", \"limitations\": \"accuracy drop ","id":"map-11"},"event":"agent_delta","seq":422}
+{"data":{"delta":"\"hardware\": \"NPU / GPU ","id":"map-12"},"event":"agent_delta","seq":423}
+{"data":{"delta":"\"accuracy drop on long-context; ","id":"map-13"},"event":"agent_delta","seq":424}
+{"data":{"delta":"\"accuracy drop on long-context; ","id":"map-14"},"event":"agent_delta","seq":425}
+{"data":{"delta":"\"hardware\": \"NPU / GPU ","id":"map-15"},"event":"agent_delta","seq":426}
+{"data":{"delta":"\"2.0x speedup, 40% memory ","id":"map-16"},"event":"agent_delta","seq":427}
+{"data":{"delta":"\"accuracy drop on long-context; ","id":"map-17"},"event":"agent_delta","seq":428}
+{"data":{"delta":"cut\", \"limitations\": \"accuracy drop ","id":"map-18"},"event":"agent_delta","seq":429}
+{"data":{"delta":"on long-context; calibration sensitive\", ","id":"map-19"},"event":"agent_delta","seq":430}
+{"data":{"delta":"throughput, memory, accuracy\", \"results\": ","id":"map-20"},"event":"agent_delta","seq":431}
+{"data":{"delta":"accuracy\", \"results\": \"2.0x speedup, ","id":"map-21"},"event":"agent_delta","seq":432}
+{"data":{"delta":"40% memory cut\", \"limitations\": ","id":"map-22"},"event":"agent_delta","seq":433}
+{"data":{"delta":"40% memory cut\", \"limitations\": ","id":"map-23"},"event":"agent_delta","seq":434}
+{"data":{"delta":"40% memory cut\", \"limitations\": ","id":"map-24"},"event":"agent_delta","seq":435}
+{"data":{"delta":"on long-context; calibration sensitive\", ","id":"map-1"},"event":"agent_delta","seq":436}
+{"data":{"delta":"\"2.0x speedup, 40% memory ","id":"map-2"},"event":"agent_delta","seq":437}
+{"data":{"delta":"cut\", \"limitations\": \"accuracy drop ","id":"map-3"},"event":"agent_delta","seq":438}
+{"data":{"delta":"on long-context; calibration sensitive\", ","id":"map-4"},"event":"agent_delta","seq":439}
+{"data":{"delta":"cut\", \"limitations\": \"accuracy drop ","id":"map-5"},"event":"agent_delta","seq":440}
+{"data":{"delta":"\"hardware\": \"NPU / GPU ","id":"map-6"},"event":"agent_delta","seq":441}
+{"data":{"delta":"on long-context; calibration sensitive\", ","id":"map-7"},"event":"agent_delta","seq":442}
+{"data":{"delta":"\"accuracy drop on long-context; ","id":"map-8"},"event":"agent_delta","seq":443}
+{"data":{"delta":"40% memory cut\", \"limitations\": ","id":"map-9"},"event":"agent_delta","seq":444}
+{"data":{"delta":"A100 / edge\"} ","id":"map-10"},"event":"agent_delta","seq":445}
+{"data":{"completionTokens":95,"id":"map-10","promptTokens":368},"event":"token_usage","seq":446}
+{"data":{"id":"map-10","status":"done"},"event":"agent_status","seq":447}
+{"data":{"agentId":"map-10","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Watermarking LLMs with Weight Quantization","metrics":"latency, throughput, memory, accuracy","modelKey":"sub2","paperId":10,"problem":"Efficient inference: Watermarking LLMs with Weight Quantization","results":"2.0x speedup, 40% memory cut","title":"Watermarking LLMs with Weight Quantization","url":"http://arxiv.org/abs/2310.11237v1","year":"2023"}},"event":"card_done","seq":448}
+{"data":{"completed":1,"total":50},"event":"map_progress","seq":449}
+{"data":{"id":"map-25","status":"streaming"},"event":"agent_status","seq":450}
+{"data":{"delta":"on long-context; calibration sensitive\", ","id":"map-11"},"event":"agent_delta","seq":451}
+{"data":{"delta":"A100 / edge\"} ","id":"map-12"},"event":"agent_delta","seq":452}
+{"data":{"completionTokens":90,"id":"map-12","promptTokens":346},"event":"token_usage","seq":453}
+{"data":{"id":"map-12","status":"done"},"event":"agent_status","seq":454}
+{"data":{"agentId":"map-12","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Efficient LLM Inference on CPUs","metrics":"latency, throughput, memory, accuracy","modelKey":"sub2","paperId":12,"problem":"Efficient inference: Efficient LLM Inference on CPUs","results":"2.0x speedup, 40% memory cut","title":"Efficient LLM Inference on CPUs","url":"http://arxiv.org/abs/2311.00502v2","year":"2023"}},"event":"card_done","seq":455}
+{"data":{"completed":2,"total":50},"event":"map_progress","seq":456}
+{"data":{"delta":"calibration sensitive\", \"hardware\": \"NPU ","id":"map-13"},"event":"agent_delta","seq":457}
+{"data":{"id":"map-26","status":"streaming"},"event":"agent_status","seq":458}
+{"data":{"delta":"calibration sensitive\", \"hardware\": \"NPU ","id":"map-14"},"event":"agent_delta","seq":459}
+{"data":{"delta":"A100 / edge\"} ","id":"map-15"},"event":"agent_delta","seq":460}
+{"data":{"completionTokens":99,"id":"map-15","promptTokens":384},"event":"token_usage","seq":461}
+{"data":{"id":"map-15","status":"done"},"event":"agent_status","seq":462}
+{"data":{"agentId":"map-15","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"SparQ Attention: Bandwidth-Efficient LLM Inference","metrics":"latency, throughput, memory, accuracy","modelKey":"sub1","paperId":15,"problem":"Efficient inference: SparQ Attention: Bandwidth-Efficient LLM Inference","results":"2.0x speedup, 40% memory cut","title":"SparQ Attention: Bandwidth-Efficient LLM Inference","url":"http://arxiv.org/abs/2312.04985v6","year":"2023"}},"event":"card_done","seq":463}
+{"data":{"completed":3,"total":50},"event":"map_progress","seq":464}
+{"data":{"delta":"cut\", \"limitations\": \"accuracy drop ","id":"map-16"},"event":"agent_delta","seq":465}
+{"data":{"delta":"calibration sensitive\", \"hardware\": \"NPU ","id":"map-17"},"event":"agent_delta","seq":466}
+{"data":{"delta":"on long-context; calibration sensitive\", ","id":"map-18"},"event":"agent_delta","seq":467}
+{"data":{"delta":"\"hardware\": \"NPU / GPU ","id":"map-19"},"event":"agent_delta","seq":468}
+{"data":{"delta":"\"2.0x speedup, 40% memory ","id":"map-20"},"event":"agent_delta","seq":469}
+{"data":{"delta":"40% memory cut\", \"limitations\": ","id":"map-21"},"event":"agent_delta","seq":470}
+{"data":{"delta":"\"accuracy drop on long-context; ","id":"map-22"},"event":"agent_delta","seq":471}
+{"data":{"delta":"\"accuracy drop on long-context; ","id":"map-23"},"event":"agent_delta","seq":472}
+{"data":{"delta":"\"accuracy drop on long-context; ","id":"map-24"},"event":"agent_delta","seq":473}
+{"data":{"id":"map-27","status":"streaming"},"event":"agent_status","seq":474}
+{"data":{"cumDynamicWh":0.08,"cumWh":0.08,"devices":[],"dynamicWatts":575.7,"idleWatts":0.0,"ts":1785167730.862514,"watts":575.7},"event":"power_sample","seq":475}
+{"data":{"delta":"\"hardware\": \"NPU / GPU ","id":"map-1"},"event":"agent_delta","seq":476}
+{"data":{"delta":"cut\", \"limitations\": \"accuracy drop ","id":"map-2"},"event":"agent_delta","seq":477}
+{"data":{"delta":"on long-context; calibration sensitive\", ","id":"map-3"},"event":"agent_delta","seq":478}
+{"data":{"delta":"\"hardware\": \"NPU / GPU ","id":"map-4"},"event":"agent_delta","seq":479}
+{"data":{"delta":"on long-context; calibration sensitive\", ","id":"map-5"},"event":"agent_delta","seq":480}
+{"data":{"delta":"A100 / edge\"} ","id":"map-6"},"event":"agent_delta","seq":481}
+{"data":{"completionTokens":104,"id":"map-6","promptTokens":305},"event":"token_usage","seq":482}
+{"data":{"id":"map-6","status":"done"},"event":"agent_status","seq":483}
+{"data":{"agentId":"map-6","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Accelerating LLM Inference with Staged Speculative Decoding","metrics":"latency, throughput, memory, accuracy","modelKey":"sub2","paperId":6,"problem":"Efficient inference: Accelerating LLM Inference with Staged Speculative Decoding","results":"2.0x speedup, 40% memory cut","title":"Accelerating LLM Inference with Staged Speculative Decoding","url":"http://arxiv.org/abs/2308.04623v1","year":"2023"}},"event":"card_done","seq":484}
+{"data":{"completed":4,"total":50},"event":"map_progress","seq":485}
+{"data":{"delta":"\"hardware\": \"NPU / GPU ","id":"map-7"},"event":"agent_delta","seq":486}
+{"data":{"delta":"calibration sensitive\", \"hardware\": \"NPU ","id":"map-8"},"event":"agent_delta","seq":487}
+{"data":{"delta":"\"accuracy drop on long-context; ","id":"map-9"},"event":"agent_delta","seq":488}
+{"data":{"id":"map-28","status":"streaming"},"event":"agent_status","seq":489}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Break ","id":"map-25"},"event":"agent_delta","seq":490}
+{"data":{"delta":"\"hardware\": \"NPU / GPU ","id":"map-11"},"event":"agent_delta","seq":491}
+{"data":{"delta":"/ GPU A100 / ","id":"map-13"},"event":"agent_delta","seq":492}
+{"data":{"delta":"{\"problem\": \"Efficient inference: A ","id":"map-26"},"event":"agent_delta","seq":493}
+{"data":{"delta":"/ GPU A100 / ","id":"map-14"},"event":"agent_delta","seq":494}
+{"data":{"delta":"on long-context; calibration sensitive\", ","id":"map-16"},"event":"agent_delta","seq":495}
+{"data":{"delta":"/ GPU A100 / ","id":"map-17"},"event":"agent_delta","seq":496}
+{"data":{"delta":"\"hardware\": \"NPU / GPU ","id":"map-18"},"event":"agent_delta","seq":497}
+{"data":{"delta":"A100 / edge\"} ","id":"map-19"},"event":"agent_delta","seq":498}
+{"data":{"completionTokens":97,"id":"map-19","promptTokens":454},"event":"token_usage","seq":499}
+{"data":{"id":"map-19","status":"done"},"event":"agent_status","seq":500}
+{"data":{"agentId":"map-19","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Efficient LLM inference solution on Intel GPU","metrics":"latency, throughput, memory, accuracy","modelKey":"sub1","paperId":19,"problem":"Efficient inference: Efficient LLM inference solution on Intel GPU","results":"2.0x speedup, 40% memory cut","title":"Efficient LLM inference solution on Intel GPU","url":"http://arxiv.org/abs/2401.05391v2","year":"2023"}},"event":"card_done","seq":501}
+{"data":{"completed":5,"total":50},"event":"map_progress","seq":502}
+{"data":{"delta":"cut\", \"limitations\": \"accuracy drop ","id":"map-20"},"event":"agent_delta","seq":503}
+{"data":{"delta":"\"accuracy drop on long-context; ","id":"map-21"},"event":"agent_delta","seq":504}
+{"data":{"delta":"calibration sensitive\", \"hardware\": \"NPU ","id":"map-22"},"event":"agent_delta","seq":505}
+{"data":{"delta":"calibration sensitive\", \"hardware\": \"NPU ","id":"map-23"},"event":"agent_delta","seq":506}
+{"data":{"delta":"calibration sensitive\", \"hardware\": \"NPU ","id":"map-24"},"event":"agent_delta","seq":507}
+{"data":{"id":"map-29","status":"streaming"},"event":"agent_status","seq":508}
+{"data":{"delta":"{\"problem\": \"Efficient inference: QUICK: ","id":"map-27"},"event":"agent_delta","seq":509}
+{"data":{"delta":"A100 / edge\"} ","id":"map-1"},"event":"agent_delta","seq":510}
+{"data":{"completionTokens":110,"id":"map-1","promptTokens":362},"event":"token_usage","seq":511}
+{"data":{"id":"map-1","status":"done"},"event":"agent_status","seq":512}
+{"data":{"agentId":"map-1","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Inference with Reference: Lossless Acceleration of Large Language Models","metrics":"latency, throughput, memory, accuracy","modelKey":"sub1","paperId":1,"problem":"Efficient inference: Inference with Reference: Lossless Acceleration of Large Language Models","results":"2.0x speedup, 40% memory cut","title":"Inference with Reference: Lossless Acceleration of Large Language Models","url":"http://arxiv.org/abs/2304.04487v1","year":"2023"}},"event":"card_done","seq":513}
+{"data":{"completed":6,"total":50},"event":"map_progress","seq":514}
+{"data":{"delta":"on long-context; calibration sensitive\", ","id":"map-2"},"event":"agent_delta","seq":515}
+{"data":{"delta":"\"hardware\": \"NPU / GPU ","id":"map-3"},"event":"agent_delta","seq":516}
+{"data":{"delta":"A100 / edge\"} ","id":"map-4"},"event":"agent_delta","seq":517}
+{"data":{"completionTokens":114,"id":"map-4","promptTokens":568},"event":"token_usage","seq":518}
+{"data":{"id":"map-4","status":"done"},"event":"agent_status","seq":519}
+{"data":{"agentId":"map-4","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"SpQR: A Sparse-Quantized Representation for Near-Lossless LLM Weight Compression","metrics":"latency, throughput, memory, accuracy","modelKey":"sub2","paperId":4,"problem":"Efficient inference: SpQR: A Sparse-Quantized Representation for Near-Lossless LLM Weight Compression","results":"2.0x speedup, 40% memory cut","title":"SpQR: A Sparse-Quantized Representation for Near-Lossless LLM Weight Compression","url":"http://arxiv.org/abs/2306.03078v1","year":"2023"}},"event":"card_done","seq":520}
+{"data":{"completed":7,"total":50},"event":"map_progress","seq":521}
+{"data":{"delta":"\"hardware\": \"NPU / GPU ","id":"map-5"},"event":"agent_delta","seq":522}
+{"data":{"id":"map-30","status":"streaming"},"event":"agent_status","seq":523}
+{"data":{"id":"map-31","status":"streaming"},"event":"agent_status","seq":524}
+{"data":{"delta":"A100 / edge\"} ","id":"map-7"},"event":"agent_delta","seq":525}
+{"data":{"completionTokens":116,"id":"map-7","promptTokens":521},"event":"token_usage","seq":526}
+{"data":{"id":"map-7","status":"done"},"event":"agent_status","seq":527}
+{"data":{"agentId":"map-7","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"FineQuant: Unlocking Efficiency with Fine-Grained Weight-Only Quantization for LLMs","metrics":"latency, throughput, memory, accuracy","modelKey":"sub1","paperId":7,"problem":"Efficient inference: FineQuant: Unlocking Efficiency with Fine-Grained Weight-Only Quantization for LLMs","results":"2.0x speedup, 40% memory cut","title":"FineQuant: Unlocking Efficiency with Fine-Grained Weight-Only Quantization for LLMs","url":"http://arxiv.org/abs/2308.09723v1","year":"2023"}},"event":"card_done","seq":528}
+{"data":{"completed":8,"total":50},"event":"map_progress","seq":529}
+{"data":{"delta":"/ GPU A100 / ","id":"map-8"},"event":"agent_delta","seq":530}
+{"data":{"delta":"calibration sensitive\", \"hardware\": \"NPU ","id":"map-9"},"event":"agent_delta","seq":531}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Any-Precision ","id":"map-28"},"event":"agent_delta","seq":532}
+{"data":{"delta":"the Sequential Dependency of ","id":"map-25"},"event":"agent_delta","seq":533}
+{"data":{"id":"map-32","status":"streaming"},"event":"agent_status","seq":534}
+{"data":{"delta":"A100 / edge\"} ","id":"map-11"},"event":"agent_delta","seq":535}
+{"data":{"completionTokens":107,"id":"map-11","promptTokens":478},"event":"token_usage","seq":536}
+{"data":{"id":"map-11","status":"done"},"event":"agent_status","seq":537}
+{"data":{"agentId":"map-11","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Atom: Low-bit Quantization for Efficient and Accurate LLM Serving","metrics":"latency, throughput, memory, accuracy","modelKey":"sub1","paperId":11,"problem":"Efficient inference: Atom: Low-bit Quantization for Efficient and Accurate LLM Serving","results":"2.0x speedup, 40% memory cut","title":"Atom: Low-bit Quantization for Efficient and Accurate LLM Serving","url":"http://arxiv.org/abs/2310.19102v3","year":"2023"}},"event":"card_done","seq":538}
+{"data":{"completed":9,"total":50},"event":"map_progress","seq":539}
+{"data":{"delta":"edge\"} ","id":"map-13"},"event":"agent_delta","seq":540}
+{"data":{"completionTokens":100,"id":"map-13","promptTokens":484},"event":"token_usage","seq":541}
+{"data":{"id":"map-13","status":"done"},"event":"agent_status","seq":542}
+{"data":{"agentId":"map-13","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"A Speed Odyssey for Deployable Quantization of LLMs","metrics":"latency, throughput, memory, accuracy","modelKey":"sub1","paperId":13,"problem":"Efficient inference: A Speed Odyssey for Deployable Quantization of LLMs","results":"2.0x speedup, 40% memory cut","title":"A Speed Odyssey for Deployable Quantization of LLMs","url":"http://arxiv.org/abs/2311.09550v1","year":"2023"}},"event":"card_done","seq":543}
+{"data":{"completed":10,"total":50},"event":"map_progress","seq":544}
+{"data":{"delta":"Thorough Examination of Decoding ","id":"map-26"},"event":"agent_delta","seq":545}
+{"data":{"id":"map-33","status":"streaming"},"event":"agent_status","seq":546}
+{"data":{"id":"map-34","status":"streaming"},"event":"agent_status","seq":547}
+{"data":{"delta":"edge\"} ","id":"map-14"},"event":"agent_delta","seq":548}
+{"data":{"completionTokens":103,"id":"map-14","promptTokens":327},"event":"token_usage","seq":549}
+{"data":{"id":"map-14","status":"done"},"event":"agent_status","seq":550}
+{"data":{"agentId":"map-14","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Predictive Minds: LLMs As Atypical Active Inference Agents","metrics":"latency, throughput, memory, accuracy","modelKey":"sub2","paperId":14,"problem":"Efficient inference: Predictive Minds: LLMs As Atypical Active Inference Agents","results":"2.0x speedup, 40% memory cut","title":"Predictive Minds: LLMs As Atypical Active Inference Agents","url":"http://arxiv.org/abs/2311.10215v1","year":"2023"}},"event":"card_done","seq":551}
+{"data":{"completed":11,"total":50},"event":"map_progress","seq":552}
+{"data":{"delta":"\"hardware\": \"NPU / GPU ","id":"map-16"},"event":"agent_delta","seq":553}
+{"data":{"delta":"edge\"} ","id":"map-17"},"event":"agent_delta","seq":554}
+{"data":{"completionTokens":103,"id":"map-17","promptTokens":440},"event":"token_usage","seq":555}
+{"data":{"id":"map-17","status":"done"},"event":"agent_status","seq":556}
+{"data":{"agentId":"map-17","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Cascade Speculative Drafting for Even Faster LLM Inference","metrics":"latency, throughput, memory, accuracy","modelKey":"sub1","paperId":17,"problem":"Efficient inference: Cascade Speculative Drafting for Even Faster LLM Inference","results":"2.0x speedup, 40% memory cut","title":"Cascade Speculative Drafting for Even Faster LLM Inference","url":"http://arxiv.org/abs/2312.11462v5","year":"2023"}},"event":"card_done","seq":557}
+{"data":{"completed":12,"total":50},"event":"map_progress","seq":558}
+{"data":{"delta":"A100 / edge\"} ","id":"map-18"},"event":"agent_delta","seq":559}
+{"data":{"completionTokens":110,"id":"map-18","promptTokens":376},"event":"token_usage","seq":560}
+{"data":{"id":"map-18","status":"done"},"event":"agent_status","seq":561}
+{"data":{"agentId":"map-18","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Understanding LLMs: A Comprehensive Overview from Training to Inference","metrics":"latency, throughput, memory, accuracy","modelKey":"sub2","paperId":18,"problem":"Efficient inference: Understanding LLMs: A Comprehensive Overview from Training to Inference","results":"2.0x speedup, 40% memory cut","title":"Understanding LLMs: A Comprehensive Overview from Training to Inference","url":"http://arxiv.org/abs/2401.02038v2","year":"2024"}},"event":"card_done","seq":562}
+{"data":{"completed":13,"total":50},"event":"map_progress","seq":563}
+{"data":{"id":"map-35","status":"streaming"},"event":"agent_status","seq":564}
+{"data":{"id":"map-36","status":"streaming"},"event":"agent_status","seq":565}
+{"data":{"id":"map-37","status":"streaming"},"event":"agent_status","seq":566}
+{"data":{"delta":"on long-context; calibration sensitive\", ","id":"map-20"},"event":"agent_delta","seq":567}
+{"data":{"delta":"calibration sensitive\", \"hardware\": \"NPU ","id":"map-21"},"event":"agent_delta","seq":568}
+{"data":{"delta":"/ GPU A100 / ","id":"map-22"},"event":"agent_delta","seq":569}
+{"data":{"delta":"/ GPU A100 / ","id":"map-23"},"event":"agent_delta","seq":570}
+{"data":{"delta":"/ GPU A100 / ","id":"map-24"},"event":"agent_delta","seq":571}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Generation ","id":"map-29"},"event":"agent_delta","seq":572}
+{"data":{"delta":"Quantization-aware Interleaving and Conflict-free ","id":"map-27"},"event":"agent_delta","seq":573}
+{"data":{"delta":"\"hardware\": \"NPU / GPU ","id":"map-2"},"event":"agent_delta","seq":574}
+{"data":{"delta":"A100 / edge\"} ","id":"map-3"},"event":"agent_delta","seq":575}
+{"data":{"completionTokens":120,"id":"map-3","promptTokens":406},"event":"token_usage","seq":576}
+{"data":{"id":"map-3","status":"done"},"event":"agent_status","seq":577}
+{"data":{"agentId":"map-3","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Response Length Perception and Sequence Scheduling: An LLM-Empowered LLM Inference Pipeline","metrics":"latency, throughput, memory, accuracy","modelKey":"sub1","paperId":3,"problem":"Efficient inference: Response Length Perception and Sequence Scheduling: An LLM-Empowered LLM Inference Pipeline","results":"2.0x speedup, 40% memory cut","title":"Response Length Perception and Sequence Scheduling: An LLM-Empowered LLM Inference Pipeline","url":"http://arxiv.org/abs/2305.13144v2","year":"2023"}},"event":"card_done","seq":578}
+{"data":{"completed":14,"total":50},"event":"map_progress","seq":579}
+{"data":{"id":"map-38","status":"streaming"},"event":"agent_status","seq":580}
+{"data":{"delta":"A100 / edge\"} ","id":"map-5"},"event":"agent_delta","seq":581}
+{"data":{"completionTokens":115,"id":"map-5","promptTokens":587},"event":"token_usage","seq":582}
+{"data":{"id":"map-5","status":"done"},"event":"agent_status","seq":583}
+{"data":{"agentId":"map-5","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"A Dataflow Compiler for Efficient LLM Inference using Custom Microscaling Formats","metrics":"latency, throughput, memory, accuracy","modelKey":"sub1","paperId":5,"problem":"Efficient inference: A Dataflow Compiler for Efficient LLM Inference using Custom Microscaling Formats","results":"2.0x speedup, 40% memory cut","title":"A Dataflow Compiler for Efficient LLM Inference using Custom Microscaling Formats","url":"http://arxiv.org/abs/2307.15517v2","year":"2023"}},"event":"card_done","seq":584}
+{"data":{"completed":15,"total":50},"event":"map_progress","seq":585}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Recursive ","id":"map-30"},"event":"agent_delta","seq":586}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Distillation ","id":"map-31"},"event":"agent_delta","seq":587}
+{"data":{"id":"map-39","status":"streaming"},"event":"agent_status","seq":588}
+{"data":{"delta":"edge\"} ","id":"map-8"},"event":"agent_delta","seq":589}
+{"data":{"completionTokens":113,"id":"map-8","promptTokens":602},"event":"token_usage","seq":590}
+{"data":{"id":"map-8","status":"done"},"event":"agent_status","seq":591}
+{"data":{"agentId":"map-8","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"SARATHI: Efficient LLM Inference by Piggybacking Decodes with Chunked Prefills","metrics":"latency, throughput, memory, accuracy","modelKey":"sub2","paperId":8,"problem":"Efficient inference: SARATHI: Efficient LLM Inference by Piggybacking Decodes with Chunked Prefills","results":"2.0x speedup, 40% memory cut","title":"SARATHI: Efficient LLM Inference by Piggybacking Decodes with Chunked Prefills","url":"http://arxiv.org/abs/2308.16369v1","year":"2023"}},"event":"card_done","seq":592}
+{"data":{"completed":16,"total":50},"event":"map_progress","seq":593}
+{"data":{"delta":"/ GPU A100 / ","id":"map-9"},"event":"agent_delta","seq":594}
+{"data":{"delta":"LLM: Low-Cost Deployment of ","id":"map-28"},"event":"agent_delta","seq":595}
+{"data":{"delta":"LLM Inference Using Lookahead ","id":"map-25"},"event":"agent_delta","seq":596}
+{"data":{"id":"map-40","status":"streaming"},"event":"agent_status","seq":597}
+{"data":{"delta":"{\"problem\": \"Efficient inference: LLM ","id":"map-32"},"event":"agent_delta","seq":598}
+{"data":{"delta":"Methods in the Era ","id":"map-26"},"event":"agent_delta","seq":599}
+{"data":{"delta":"{\"problem\": \"Efficient inference: A ","id":"map-33"},"event":"agent_delta","seq":600}
+{"data":{"delta":"{\"problem\": \"Efficient inference: FlexLLM: ","id":"map-34"},"event":"agent_delta","seq":601}
+{"data":{"delta":"A100 / edge\"} ","id":"map-16"},"event":"agent_delta","seq":602}
+{"data":{"completionTokens":116,"id":"map-16","promptTokens":623},"event":"token_usage","seq":603}
+{"data":{"id":"map-16","status":"done"},"event":"agent_status","seq":604}
+{"data":{"agentId":"map-16","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Agile-Quant: Activation-Guided Quantization for Faster Inference of LLMs on the Edge","metrics":"latency, throughput, memory, accuracy","modelKey":"sub2","paperId":16,"problem":"Efficient inference: Agile-Quant: Activation-Guided Quantization for Faster Inference of LLMs on the Edge","results":"2.0x speedup, 40% memory cut","title":"Agile-Quant: Activation-Guided Quantization for Faster Inference of LLMs on the Edge","url":"http://arxiv.org/abs/2312.05693v2","year":"2023"}},"event":"card_done","seq":605}
+{"data":{"completed":17,"total":50},"event":"map_progress","seq":606}
+{"data":{"id":"map-41","status":"streaming"},"event":"agent_status","seq":607}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Not ","id":"map-35"},"event":"agent_delta","seq":608}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Regression-aware ","id":"map-36"},"event":"agent_delta","seq":609}
+{"data":{"delta":"{\"problem\": \"Efficient inference: GEAR: ","id":"map-37"},"event":"agent_delta","seq":610}
+{"data":{"delta":"\"hardware\": \"NPU / GPU ","id":"map-20"},"event":"agent_delta","seq":611}
+{"data":{"delta":"/ GPU A100 / ","id":"map-21"},"event":"agent_delta","seq":612}
+{"data":{"delta":"edge\"} ","id":"map-22"},"event":"agent_delta","seq":613}
+{"data":{"completionTokens":114,"id":"map-22","promptTokens":623},"event":"token_usage","seq":614}
+{"data":{"id":"map-22","status":"done"},"event":"agent_status","seq":615}
+{"data":{"agentId":"map-22","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads","metrics":"latency, throughput, memory, accuracy","modelKey":"sub2","paperId":22,"problem":"Efficient inference: Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads","results":"2.0x speedup, 40% memory cut","title":"Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads","url":"http://arxiv.org/abs/2401.10774v3","year":"2024"}},"event":"card_done","seq":616}
+{"data":{"completed":18,"total":50},"event":"map_progress","seq":617}
+{"data":{"id":"map-42","status":"streaming"},"event":"agent_status","seq":618}
+{"data":{"delta":"edge\"} ","id":"map-23"},"event":"agent_delta","seq":619}
+{"data":{"completionTokens":123,"id":"map-23","promptTokens":454},"event":"token_usage","seq":620}
+{"data":{"id":"map-23","status":"done"},"event":"agent_status","seq":621}
+{"data":{"agentId":"map-23","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"FP6-LLM: Efficiently Serving Large Language Models Through FP6-Centric Algorithm-System Co-Design","metrics":"latency, throughput, memory, accuracy","modelKey":"sub1","paperId":23,"problem":"Efficient inference: FP6-LLM: Efficiently Serving Large Language Models Through FP6-Centric Algorithm-System Co-Design","results":"2.0x speedup, 40% memory cut","title":"FP6-LLM: Efficiently Serving Large Language Models Through FP6-Centric Algorithm-System Co-Design","url":"http://arxiv.org/abs/2401.14112v2","year":"2024"}},"event":"card_done","seq":622}
+{"data":{"completed":19,"total":50},"event":"map_progress","seq":623}
+{"data":{"delta":"edge\"} ","id":"map-24"},"event":"agent_delta","seq":624}
+{"data":{"completionTokens":116,"id":"map-24","promptTokens":387},"event":"token_usage","seq":625}
+{"data":{"id":"map-24","status":"done"},"event":"agent_status","seq":626}
+{"data":{"agentId":"map-24","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"InferCept: Efficient Intercept Support for Augmented Large Language Model Inference","metrics":"latency, throughput, memory, accuracy","modelKey":"sub2","paperId":24,"problem":"Efficient inference: InferCept: Efficient Intercept Support for Augmented Large Language Model Inference","results":"2.0x speedup, 40% memory cut","title":"InferCept: Efficient Intercept Support for Augmented Large Language Model Inference","url":"http://arxiv.org/abs/2402.01869v2","year":"2024"}},"event":"card_done","seq":627}
+{"data":{"completed":20,"total":50},"event":"map_progress","seq":628}
+{"data":{"delta":"Meets Verification: Accelerating Large ","id":"map-29"},"event":"agent_delta","seq":629}
+{"data":{"delta":"Kernel for efficient LLM ","id":"map-27"},"event":"agent_delta","seq":630}
+{"data":{"id":"map-43","status":"streaming"},"event":"agent_status","seq":631}
+{"data":{"id":"map-44","status":"streaming"},"event":"agent_status","seq":632}
+{"data":{"delta":"A100 / edge\"} ","id":"map-2"},"event":"agent_delta","seq":633}
+{"data":{"completionTokens":133,"id":"map-2","promptTokens":432},"event":"token_usage","seq":634}
+{"data":{"id":"map-2","status":"done"},"event":"agent_status","seq":635}
+{"data":{"agentId":"map-2","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification","metrics":"latency, throughput, memory, accuracy","modelKey":"sub2","paperId":2,"problem":"Efficient inference: SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification","results":"2.0x speedup, 40% memory cut","title":"SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification","url":"http://arxiv.org/abs/2305.09781v4","year":"2023"}},"event":"card_done","seq":636}
+{"data":{"completed":21,"total":50},"event":"map_progress","seq":637}
+{"data":{"delta":"{\"problem\": \"Efficient inference: CHAI: ","id":"map-38"},"event":"agent_delta","seq":638}
+{"data":{"id":"map-45","status":"streaming"},"event":"agent_status","seq":639}
+{"data":{"delta":"Speculative Decoding: Accelerating LLM ","id":"map-30"},"event":"agent_delta","seq":640}
+{"data":{"delta":"Contrastive Decoding: Improving LLMs ","id":"map-31"},"event":"agent_delta","seq":641}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Dynamic ","id":"map-39"},"event":"agent_delta","seq":642}
+{"data":{"delta":"edge\"} ","id":"map-9"},"event":"agent_delta","seq":643}
+{"data":{"completionTokens":116,"id":"map-9","promptTokens":459},"event":"token_usage","seq":644}
+{"data":{"id":"map-9","status":"done"},"event":"agent_status","seq":645}
+{"data":{"agentId":"map-9","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Revolutionizing Mobile Interaction: Enabling a 3 Billion Parameter GPT LLM on Mobile","metrics":"latency, throughput, memory, accuracy","modelKey":"sub1","paperId":9,"problem":"Efficient inference: Revolutionizing Mobile Interaction: Enabling a 3 Billion Parameter GPT LLM on Mobile","results":"2.0x speedup, 40% memory cut","title":"Revolutionizing Mobile Interaction: Enabling a 3 Billion Parameter GPT LLM on Mobile","url":"http://arxiv.org/abs/2310.01434v1","year":"2023"}},"event":"card_done","seq":646}
+{"data":{"completed":22,"total":50},"event":"map_progress","seq":647}
+{"data":{"delta":"Multiple, Different-Sized LLMs\", \"method\": ","id":"map-28"},"event":"agent_delta","seq":648}
+{"data":{"delta":"Decoding\", \"method\": \"Break the ","id":"map-25"},"event":"agent_delta","seq":649}
+{"data":{"id":"map-46","status":"streaming"},"event":"agent_status","seq":650}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Towards ","id":"map-40"},"event":"agent_delta","seq":651}
+{"data":{"delta":"Inference Unveiled: Survey and ","id":"map-32"},"event":"agent_delta","seq":652}
+{"data":{"delta":"of LLMs\", \"method\": \"A ","id":"map-26"},"event":"agent_delta","seq":653}
+{"data":{"delta":"Comprehensive Evaluation of Quantization ","id":"map-33"},"event":"agent_delta","seq":654}
+{"data":{"delta":"Token-Level Co-Serving of LLM ","id":"map-34"},"event":"agent_delta","seq":655}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Performance ","id":"map-41"},"event":"agent_delta","seq":656}
+{"data":{"delta":"All Layers of LLMs ","id":"map-35"},"event":"agent_delta","seq":657}
+{"data":{"delta":"Inference with LLMs\", \"method\": ","id":"map-36"},"event":"agent_delta","seq":658}
+{"data":{"delta":"An Efficient KV Cache ","id":"map-37"},"event":"agent_delta","seq":659}
+{"data":{"delta":"A100 / edge\"} ","id":"map-20"},"event":"agent_delta","seq":660}
+{"data":{"completionTokens":125,"id":"map-20","promptTokens":410},"event":"token_usage","seq":661}
+{"data":{"id":"map-20","status":"done"},"event":"agent_status","seq":662}
+{"data":{"agentId":"map-20","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Unlocking Efficiency in Large Language Model Inference: A Comprehensive Survey of Speculative Decoding","metrics":"latency, throughput, memory, accuracy","modelKey":"sub2","paperId":20,"problem":"Efficient inference: Unlocking Efficiency in Large Language Model Inference: A Comprehensive Survey of Speculative Decoding","results":"2.0x speedup, 40% memory cut","title":"Unlocking Efficiency in Large Language Model Inference: A Comprehensive Survey of Speculative Decoding","url":"http://arxiv.org/abs/2401.07851v3","year":"2024"}},"event":"card_done","seq":663}
+{"data":{"completed":23,"total":50},"event":"map_progress","seq":664}
+{"data":{"delta":"edge\"} ","id":"map-21"},"event":"agent_delta","seq":665}
+{"data":{"completionTokens":119,"id":"map-21","promptTokens":365},"event":"token_usage","seq":666}
+{"data":{"id":"map-21","status":"done"},"event":"agent_status","seq":667}
+{"data":{"agentId":"map-21","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Inferflow: an Efficient and Highly Configurable Inference Engine for Large Language Models","metrics":"latency, throughput, memory, accuracy","modelKey":"sub1","paperId":21,"problem":"Efficient inference: Inferflow: an Efficient and Highly Configurable Inference Engine for Large Language Models","results":"2.0x speedup, 40% memory cut","title":"Inferflow: an Efficient and Highly Configurable Inference Engine for Large Language Models","url":"http://arxiv.org/abs/2401.08294v1","year":"2024"}},"event":"card_done","seq":668}
+{"data":{"completed":24,"total":50},"event":"map_progress","seq":669}
+{"data":{"id":"map-47","status":"streaming"},"event":"agent_status","seq":670}
+{"data":{"id":"map-48","status":"streaming"},"event":"agent_status","seq":671}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Efficient ","id":"map-42"},"event":"agent_delta","seq":672}
+{"data":{"delta":"Language Model Inference with ","id":"map-29"},"event":"agent_delta","seq":673}
+{"data":{"delta":"inference\", \"method\": \"QUICK: Quantization-aware ","id":"map-27"},"event":"agent_delta","seq":674}
+{"data":{"delta":"{\"problem\": \"Efficient inference: QServe: ","id":"map-43"},"event":"agent_delta","seq":675}
+{"data":{"delta":"{\"problem\": \"Efficient inference: I-LLM: ","id":"map-44"},"event":"agent_delta","seq":676}
+{"data":{"delta":"Clustered Head Attention for ","id":"map-38"},"event":"agent_delta","seq":677}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Hardware-Aware ","id":"map-45"},"event":"agent_delta","seq":678}
+{"data":{"delta":"Inference via Sampling Without ","id":"map-30"},"event":"agent_delta","seq":679}
+{"data":{"delta":"Reasoning with Contrastive Decoding ","id":"map-31"},"event":"agent_delta","seq":680}
+{"data":{"delta":"Memory Compression: Retrofitting LLMs ","id":"map-39"},"event":"agent_delta","seq":681}
+{"data":{"delta":"\"Any-Precision LLM: Low-Cost Deployment ","id":"map-28"},"event":"agent_delta","seq":682}
+{"data":{"delta":"Sequential Dependency of LLM ","id":"map-25"},"event":"agent_delta","seq":683}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Conveyor: ","id":"map-46"},"event":"agent_delta","seq":684}
+{"data":{"delta":"Greener LLMs: Bringing Energy-Efficiency ","id":"map-40"},"event":"agent_delta","seq":685}
+{"data":{"delta":"Roofline Model Insights\", \"method\": ","id":"map-32"},"event":"agent_delta","seq":686}
+{"data":{"delta":"Thorough Examination of Decoding ","id":"map-26"},"event":"agent_delta","seq":687}
+{"data":{"delta":"Strategies for Large Language ","id":"map-33"},"event":"agent_delta","seq":688}
+{"data":{"delta":"Inference and Finetuning with ","id":"map-34"},"event":"agent_delta","seq":689}
+{"data":{"delta":"Characterization of Expert Router ","id":"map-41"},"event":"agent_delta","seq":690}
+{"data":{"delta":"Are Necessary During Inference\", ","id":"map-35"},"event":"agent_delta","seq":691}
+{"data":{"delta":"\"Regression-aware Inference with LLMs\", ","id":"map-36"},"event":"agent_delta","seq":692}
+{"data":{"delta":"Compression Recipe for Near-Lossless ","id":"map-37"},"event":"agent_delta","seq":693}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Helix: ","id":"map-47"},"event":"agent_delta","seq":694}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Demystifying ","id":"map-48"},"event":"agent_delta","seq":695}
+{"data":{"delta":"LLM Inference with Kcache\", ","id":"map-42"},"event":"agent_delta","seq":696}
+{"data":{"delta":"Smart Parallel Auto-Correct Decoding\", ","id":"map-29"},"event":"agent_delta","seq":697}
+{"data":{"delta":"Interleaving and Conflict-free Kernel ","id":"map-27"},"event":"agent_delta","seq":698}
+{"data":{"delta":"W4A8KV4 Quantization and System ","id":"map-43"},"event":"agent_delta","seq":699}
+{"data":{"delta":"Efficient Integer-Only Inference for ","id":"map-44"},"event":"agent_delta","seq":700}
+{"data":{"delta":"Efficient LLM Inference\", \"method\": ","id":"map-38"},"event":"agent_delta","seq":701}
+{"data":{"delta":"Parallel Prompt Decoding for ","id":"map-45"},"event":"agent_delta","seq":702}
+{"data":{"delta":"Replacement\", \"method\": \"Recursive Speculative ","id":"map-30"},"event":"agent_delta","seq":703}
+{"data":{"delta":"and Distillation\", \"method\": \"Distillation ","id":"map-31"},"event":"agent_delta","seq":704}
+{"data":{"delta":"for Accelerated Inference\", \"method\": ","id":"map-39"},"event":"agent_delta","seq":705}
+{"data":{"delta":"of Multiple, Different-Sized LLMs\", ","id":"map-28"},"event":"agent_delta","seq":706}
+{"data":{"delta":"Inference Using Lookahead Decoding\", ","id":"map-25"},"event":"agent_delta","seq":707}
+{"data":{"delta":"Efficient Tool-aware LLM Serving ","id":"map-46"},"event":"agent_delta","seq":708}
+{"data":{"delta":"to the Forefront of ","id":"map-40"},"event":"agent_delta","seq":709}
+{"data":{"delta":"\"LLM Inference Unveiled: Survey ","id":"map-32"},"event":"agent_delta","seq":710}
+{"data":{"delta":"Methods in the Era ","id":"map-26"},"event":"agent_delta","seq":711}
+{"data":{"delta":"Models\", \"method\": \"A Comprehensive ","id":"map-33"},"event":"agent_delta","seq":712}
+{"data":{"delta":"SLO Guarantees\", \"method\": \"FlexLLM: ","id":"map-34"},"event":"agent_delta","seq":713}
+{"data":{"delta":"for Scalable LLM Inference\", ","id":"map-41"},"event":"agent_delta","seq":714}
+{"data":{"delta":"\"method\": \"Not All Layers ","id":"map-35"},"event":"agent_delta","seq":715}
+{"data":{"delta":"\"datasets\": \"WikiText-103, MMLU, LongBench\", ","id":"map-36"},"event":"agent_delta","seq":716}
+{"data":{"delta":"Generative Inference of LLM\", ","id":"map-37"},"event":"agent_delta","seq":717}
+{"data":{"delta":"Serving Large Language Models ","id":"map-47"},"event":"agent_delta","seq":718}
+{"data":{"delta":"AI Platform Design for ","id":"map-48"},"event":"agent_delta","seq":719}
+{"data":{"delta":"\"method\": \"Efficient LLM Inference ","id":"map-42"},"event":"agent_delta","seq":720}
+{"data":{"delta":"\"method\": \"Generation Meets Verification: ","id":"map-29"},"event":"agent_delta","seq":721}
+{"data":{"delta":"for efficient LLM inference\", ","id":"map-27"},"event":"agent_delta","seq":722}
+{"data":{"delta":"Co-design for Efficient LLM ","id":"map-43"},"event":"agent_delta","seq":723}
+{"data":{"delta":"Fully-Quantized Low-Bit Large Language ","id":"map-44"},"event":"agent_delta","seq":724}
+{"data":{"delta":"\"CHAI: Clustered Head Attention ","id":"map-38"},"event":"agent_delta","seq":725}
+{"data":{"delta":"Memory-Efficient Acceleration of LLM ","id":"map-45"},"event":"agent_delta","seq":726}
+{"data":{"delta":"Decoding: Accelerating LLM Inference ","id":"map-30"},"event":"agent_delta","seq":727}
+{"data":{"delta":"Contrastive Decoding: Improving LLMs ","id":"map-31"},"event":"agent_delta","seq":728}
+{"data":{"delta":"\"Dynamic Memory Compression: Retrofitting ","id":"map-39"},"event":"agent_delta","seq":729}
+{"data":{"delta":"\"datasets\": \"WikiText-103, MMLU, LongBench\", ","id":"map-28"},"event":"agent_delta","seq":730}
+{"data":{"delta":"\"datasets\": \"WikiText-103, MMLU, LongBench\", ","id":"map-25"},"event":"agent_delta","seq":731}
+{"data":{"delta":"with Tool Partial Execution\", ","id":"map-46"},"event":"agent_delta","seq":732}
+{"data":{"delta":"LLM Inference\", \"method\": \"Towards ","id":"map-40"},"event":"agent_delta","seq":733}
+{"data":{"delta":"and Roofline Model Insights\", ","id":"map-32"},"event":"agent_delta","seq":734}
+{"data":{"delta":"of LLMs\", \"datasets\": \"WikiText-103, ","id":"map-26"},"event":"agent_delta","seq":735}
+{"data":{"delta":"Evaluation of Quantization Strategies ","id":"map-33"},"event":"agent_delta","seq":736}
+{"data":{"delta":"Token-Level Co-Serving of LLM ","id":"map-34"},"event":"agent_delta","seq":737}
+{"data":{"delta":"\"method\": \"Performance Characterization of ","id":"map-41"},"event":"agent_delta","seq":738}
+{"data":{"delta":"of LLMs Are Necessary ","id":"map-35"},"event":"agent_delta","seq":739}
+{"data":{"delta":"\"metrics\": \"latency, throughput, memory, ","id":"map-36"},"event":"agent_delta","seq":740}
+{"data":{"delta":"\"method\": \"GEAR: An Efficient ","id":"map-37"},"event":"agent_delta","seq":741}
+{"data":{"delta":"over Heterogeneous GPUs and ","id":"map-47"},"event":"agent_delta","seq":742}
+{"data":{"delta":"Distributed Inference of Next-Generation ","id":"map-48"},"event":"agent_delta","seq":743}
+{"data":{"delta":"with Kcache\", \"datasets\": \"WikiText-103, ","id":"map-42"},"event":"agent_delta","seq":744}
+{"data":{"delta":"Accelerating Large Language Model ","id":"map-29"},"event":"agent_delta","seq":745}
+{"data":{"delta":"\"datasets\": \"WikiText-103, MMLU, LongBench\", ","id":"map-27"},"event":"agent_delta","seq":746}
+{"data":{"delta":"Serving\", \"method\": \"QServe: W4A8KV4 ","id":"map-43"},"event":"agent_delta","seq":747}
+{"data":{"delta":"Models\", \"method\": \"I-LLM: Efficient ","id":"map-44"},"event":"agent_delta","seq":748}
+{"data":{"delta":"for Efficient LLM Inference\", ","id":"map-38"},"event":"agent_delta","seq":749}
+{"data":{"delta":"Inference\", \"method\": \"Hardware-Aware Parallel ","id":"map-45"},"event":"agent_delta","seq":750}
+{"data":{"delta":"via Sampling Without Replacement\", ","id":"map-30"},"event":"agent_delta","seq":751}
+{"data":{"delta":"Reasoning with Contrastive Decoding ","id":"map-31"},"event":"agent_delta","seq":752}
+{"data":{"delta":"LLMs for Accelerated Inference\", ","id":"map-39"},"event":"agent_delta","seq":753}
+{"data":{"delta":"\"metrics\": \"latency, throughput, memory, ","id":"map-28"},"event":"agent_delta","seq":754}
+{"data":{"delta":"\"metrics\": \"latency, throughput, memory, ","id":"map-25"},"event":"agent_delta","seq":755}
+{"data":{"delta":"\"method\": \"Conveyor: Efficient Tool-aware ","id":"map-46"},"event":"agent_delta","seq":756}
+{"data":{"delta":"Greener LLMs: Bringing Energy-Efficiency ","id":"map-40"},"event":"agent_delta","seq":757}
+{"data":{"delta":"\"datasets\": \"WikiText-103, MMLU, LongBench\", ","id":"map-32"},"event":"agent_delta","seq":758}
+{"data":{"delta":"MMLU, LongBench\", \"metrics\": \"latency, ","id":"map-26"},"event":"agent_delta","seq":759}
+{"data":{"delta":"for Large Language Models\", ","id":"map-33"},"event":"agent_delta","seq":760}
+{"data":{"delta":"Inference and Finetuning with ","id":"map-34"},"event":"agent_delta","seq":761}
+{"data":{"delta":"Expert Router for Scalable ","id":"map-41"},"event":"agent_delta","seq":762}
+{"data":{"delta":"During Inference\", \"datasets\": \"WikiText-103, ","id":"map-35"},"event":"agent_delta","seq":763}
+{"data":{"delta":"accuracy\", \"results\": \"2.0x speedup, ","id":"map-36"},"event":"agent_delta","seq":764}
+{"data":{"delta":"KV Cache Compression Recipe ","id":"map-37"},"event":"agent_delta","seq":765}
+{"data":{"delta":"Network via Max-Flow\", \"method\": ","id":"map-47"},"event":"agent_delta","seq":766}
+{"data":{"delta":"LLM models\", \"method\": \"Demystifying ","id":"map-48"},"event":"agent_delta","seq":767}
+{"data":{"delta":"MMLU, LongBench\", \"metrics\": \"latency, ","id":"map-42"},"event":"agent_delta","seq":768}
+{"data":{"delta":"Inference with Smart Parallel ","id":"map-29"},"event":"agent_delta","seq":769}
+{"data":{"delta":"\"metrics\": \"latency, throughput, memory, ","id":"map-27"},"event":"agent_delta","seq":770}
+{"data":{"delta":"Quantization and System Co-design ","id":"map-43"},"event":"agent_delta","seq":771}
+{"data":{"delta":"Integer-Only Inference for Fully-Quantized ","id":"map-44"},"event":"agent_delta","seq":772}
+{"data":{"delta":"\"datasets\": \"WikiText-103, MMLU, LongBench\", ","id":"map-38"},"event":"agent_delta","seq":773}
+{"data":{"delta":"Prompt Decoding for Memory-Efficient ","id":"map-45"},"event":"agent_delta","seq":774}
+{"data":{"delta":"\"datasets\": \"WikiText-103, MMLU, LongBench\", ","id":"map-30"},"event":"agent_delta","seq":775}
+{"data":{"delta":"and Distillation\", \"datasets\": \"WikiText-103, ","id":"map-31"},"event":"agent_delta","seq":776}
+{"data":{"delta":"\"datasets\": \"WikiText-103, MMLU, LongBench\", ","id":"map-39"},"event":"agent_delta","seq":777}
+{"data":{"delta":"accuracy\", \"results\": \"2.0x speedup, ","id":"map-28"},"event":"agent_delta","seq":778}
+{"data":{"delta":"accuracy\", \"results\": \"2.0x speedup, ","id":"map-25"},"event":"agent_delta","seq":779}
+{"data":{"delta":"LLM Serving with Tool ","id":"map-46"},"event":"agent_delta","seq":780}
+{"data":{"delta":"to the Forefront of ","id":"map-40"},"event":"agent_delta","seq":781}
+{"data":{"delta":"\"metrics\": \"latency, throughput, memory, ","id":"map-32"},"event":"agent_delta","seq":782}
+{"data":{"delta":"throughput, memory, accuracy\", \"results\": ","id":"map-26"},"event":"agent_delta","seq":783}
+{"data":{"delta":"\"datasets\": \"WikiText-103, MMLU, LongBench\", ","id":"map-33"},"event":"agent_delta","seq":784}
+{"data":{"delta":"SLO Guarantees\", \"datasets\": \"WikiText-103, ","id":"map-34"},"event":"agent_delta","seq":785}
+{"data":{"delta":"LLM Inference\", \"datasets\": \"WikiText-103, ","id":"map-41"},"event":"agent_delta","seq":786}
+{"data":{"delta":"MMLU, LongBench\", \"metrics\": \"latency, ","id":"map-35"},"event":"agent_delta","seq":787}
+{"data":{"delta":"40% memory cut\", \"limitations\": ","id":"map-36"},"event":"agent_delta","seq":788}
+{"data":{"delta":"for Near-Lossless Generative Inference ","id":"map-37"},"event":"agent_delta","seq":789}
+{"data":{"delta":"\"Helix: Serving Large Language ","id":"map-47"},"event":"agent_delta","seq":790}
+{"data":{"delta":"AI Platform Design for ","id":"map-48"},"event":"agent_delta","seq":791}
+{"data":{"delta":"throughput, memory, accuracy\", \"results\": ","id":"map-42"},"event":"agent_delta","seq":792}
+{"data":{"delta":"Auto-Correct Decoding\", \"datasets\": \"WikiText-103, ","id":"map-29"},"event":"agent_delta","seq":793}
+{"data":{"delta":"accuracy\", \"results\": \"2.0x speedup, ","id":"map-27"},"event":"agent_delta","seq":794}
+{"data":{"delta":"for Efficient LLM Serving\", ","id":"map-43"},"event":"agent_delta","seq":795}
+{"data":{"delta":"Low-Bit Large Language Models\", ","id":"map-44"},"event":"agent_delta","seq":796}
+{"data":{"delta":"\"metrics\": \"latency, throughput, memory, ","id":"map-38"},"event":"agent_delta","seq":797}
+{"data":{"delta":"Acceleration of LLM Inference\", ","id":"map-45"},"event":"agent_delta","seq":798}
+{"data":{"delta":"\"metrics\": \"latency, throughput, memory, ","id":"map-30"},"event":"agent_delta","seq":799}
+{"data":{"delta":"MMLU, LongBench\", \"metrics\": \"latency, ","id":"map-31"},"event":"agent_delta","seq":800}
+{"data":{"delta":"\"metrics\": \"latency, throughput, memory, ","id":"map-39"},"event":"agent_delta","seq":801}
+{"data":{"delta":"40% memory cut\", \"limitations\": ","id":"map-28"},"event":"agent_delta","seq":802}
+{"data":{"delta":"40% memory cut\", \"limitations\": ","id":"map-25"},"event":"agent_delta","seq":803}
+{"data":{"delta":"Partial Execution\", \"datasets\": \"WikiText-103, ","id":"map-46"},"event":"agent_delta","seq":804}
+{"data":{"delta":"LLM Inference\", \"datasets\": \"WikiText-103, ","id":"map-40"},"event":"agent_delta","seq":805}
+{"data":{"delta":"accuracy\", \"results\": \"2.0x speedup, ","id":"map-32"},"event":"agent_delta","seq":806}
+{"data":{"delta":"\"2.0x speedup, 40% memory ","id":"map-26"},"event":"agent_delta","seq":807}
+{"data":{"delta":"\"metrics\": \"latency, throughput, memory, ","id":"map-33"},"event":"agent_delta","seq":808}
+{"data":{"delta":"MMLU, LongBench\", \"metrics\": \"latency, ","id":"map-34"},"event":"agent_delta","seq":809}
+{"data":{"delta":"MMLU, LongBench\", \"metrics\": \"latency, ","id":"map-41"},"event":"agent_delta","seq":810}
+{"data":{"delta":"throughput, memory, accuracy\", \"results\": ","id":"map-35"},"event":"agent_delta","seq":811}
+{"data":{"delta":"\"accuracy drop on long-context; ","id":"map-36"},"event":"agent_delta","seq":812}
+{"data":{"delta":"of LLM\", \"datasets\": \"WikiText-103, ","id":"map-37"},"event":"agent_delta","seq":813}
+{"data":{"delta":"Models over Heterogeneous GPUs ","id":"map-47"},"event":"agent_delta","seq":814}
+{"data":{"delta":"Distributed Inference of Next-Generation ","id":"map-48"},"event":"agent_delta","seq":815}
+{"data":{"delta":"\"2.0x speedup, 40% memory ","id":"map-42"},"event":"agent_delta","seq":816}
+{"data":{"delta":"MMLU, LongBench\", \"metrics\": \"latency, ","id":"map-29"},"event":"agent_delta","seq":817}
+{"data":{"delta":"40% memory cut\", \"limitations\": ","id":"map-27"},"event":"agent_delta","seq":818}
+{"data":{"delta":"\"datasets\": \"WikiText-103, MMLU, LongBench\", ","id":"map-43"},"event":"agent_delta","seq":819}
+{"data":{"delta":"\"datasets\": \"WikiText-103, MMLU, LongBench\", ","id":"map-44"},"event":"agent_delta","seq":820}
+{"data":{"delta":"accuracy\", \"results\": \"2.0x speedup, ","id":"map-38"},"event":"agent_delta","seq":821}
+{"data":{"delta":"\"datasets\": \"WikiText-103, MMLU, LongBench\", ","id":"map-45"},"event":"agent_delta","seq":822}
+{"data":{"delta":"accuracy\", \"results\": \"2.0x speedup, ","id":"map-30"},"event":"agent_delta","seq":823}
+{"data":{"delta":"throughput, memory, accuracy\", \"results\": ","id":"map-31"},"event":"agent_delta","seq":824}
+{"data":{"delta":"accuracy\", \"results\": \"2.0x speedup, ","id":"map-39"},"event":"agent_delta","seq":825}
+{"data":{"delta":"\"accuracy drop on long-context; ","id":"map-28"},"event":"agent_delta","seq":826}
+{"data":{"delta":"\"accuracy drop on long-context; ","id":"map-25"},"event":"agent_delta","seq":827}
+{"data":{"delta":"MMLU, LongBench\", \"metrics\": \"latency, ","id":"map-46"},"event":"agent_delta","seq":828}
+{"data":{"delta":"MMLU, LongBench\", \"metrics\": \"latency, ","id":"map-40"},"event":"agent_delta","seq":829}
+{"data":{"delta":"40% memory cut\", \"limitations\": ","id":"map-32"},"event":"agent_delta","seq":830}
+{"data":{"delta":"cut\", \"limitations\": \"accuracy drop ","id":"map-26"},"event":"agent_delta","seq":831}
+{"data":{"delta":"accuracy\", \"results\": \"2.0x speedup, ","id":"map-33"},"event":"agent_delta","seq":832}
+{"data":{"delta":"throughput, memory, accuracy\", \"results\": ","id":"map-34"},"event":"agent_delta","seq":833}
+{"data":{"delta":"throughput, memory, accuracy\", \"results\": ","id":"map-41"},"event":"agent_delta","seq":834}
+{"data":{"delta":"\"2.0x speedup, 40% memory ","id":"map-35"},"event":"agent_delta","seq":835}
+{"data":{"delta":"calibration sensitive\", \"hardware\": \"NPU ","id":"map-36"},"event":"agent_delta","seq":836}
+{"data":{"delta":"MMLU, LongBench\", \"metrics\": \"latency, ","id":"map-37"},"event":"agent_delta","seq":837}
+{"data":{"delta":"and Network via Max-Flow\", ","id":"map-47"},"event":"agent_delta","seq":838}
+{"data":{"delta":"LLM models\", \"datasets\": \"WikiText-103, ","id":"map-48"},"event":"agent_delta","seq":839}
+{"data":{"delta":"cut\", \"limitations\": \"accuracy drop ","id":"map-42"},"event":"agent_delta","seq":840}
+{"data":{"delta":"throughput, memory, accuracy\", \"results\": ","id":"map-29"},"event":"agent_delta","seq":841}
+{"data":{"delta":"\"accuracy drop on long-context; ","id":"map-27"},"event":"agent_delta","seq":842}
+{"data":{"delta":"\"metrics\": \"latency, throughput, memory, ","id":"map-43"},"event":"agent_delta","seq":843}
+{"data":{"delta":"\"metrics\": \"latency, throughput, memory, ","id":"map-44"},"event":"agent_delta","seq":844}
+{"data":{"delta":"40% memory cut\", \"limitations\": ","id":"map-38"},"event":"agent_delta","seq":845}
+{"data":{"delta":"\"metrics\": \"latency, throughput, memory, ","id":"map-45"},"event":"agent_delta","seq":846}
+{"data":{"delta":"40% memory cut\", \"limitations\": ","id":"map-30"},"event":"agent_delta","seq":847}
+{"data":{"delta":"\"2.0x speedup, 40% memory ","id":"map-31"},"event":"agent_delta","seq":848}
+{"data":{"delta":"40% memory cut\", \"limitations\": ","id":"map-39"},"event":"agent_delta","seq":849}
+{"data":{"delta":"calibration sensitive\", \"hardware\": \"NPU ","id":"map-28"},"event":"agent_delta","seq":850}
+{"data":{"delta":"calibration sensitive\", \"hardware\": \"NPU ","id":"map-25"},"event":"agent_delta","seq":851}
+{"data":{"delta":"throughput, memory, accuracy\", \"results\": ","id":"map-46"},"event":"agent_delta","seq":852}
+{"data":{"delta":"throughput, memory, accuracy\", \"results\": ","id":"map-40"},"event":"agent_delta","seq":853}
+{"data":{"delta":"\"accuracy drop on long-context; ","id":"map-32"},"event":"agent_delta","seq":854}
+{"data":{"delta":"on long-context; calibration sensitive\", ","id":"map-26"},"event":"agent_delta","seq":855}
+{"data":{"delta":"40% memory cut\", \"limitations\": ","id":"map-33"},"event":"agent_delta","seq":856}
+{"data":{"delta":"\"2.0x speedup, 40% memory ","id":"map-34"},"event":"agent_delta","seq":857}
+{"data":{"delta":"\"2.0x speedup, 40% memory ","id":"map-41"},"event":"agent_delta","seq":858}
+{"data":{"delta":"cut\", \"limitations\": \"accuracy drop ","id":"map-35"},"event":"agent_delta","seq":859}
+{"data":{"delta":"/ GPU A100 / ","id":"map-36"},"event":"agent_delta","seq":860}
+{"data":{"delta":"throughput, memory, accuracy\", \"results\": ","id":"map-37"},"event":"agent_delta","seq":861}
+{"data":{"delta":"\"datasets\": \"WikiText-103, MMLU, LongBench\", ","id":"map-47"},"event":"agent_delta","seq":862}
+{"data":{"delta":"MMLU, LongBench\", \"metrics\": \"latency, ","id":"map-48"},"event":"agent_delta","seq":863}
+{"data":{"delta":"on long-context; calibration sensitive\", ","id":"map-42"},"event":"agent_delta","seq":864}
+{"data":{"delta":"\"2.0x speedup, 40% memory ","id":"map-29"},"event":"agent_delta","seq":865}
+{"data":{"delta":"calibration sensitive\", \"hardware\": \"NPU ","id":"map-27"},"event":"agent_delta","seq":866}
+{"data":{"delta":"accuracy\", \"results\": \"2.0x speedup, ","id":"map-43"},"event":"agent_delta","seq":867}
+{"data":{"delta":"accuracy\", \"results\": \"2.0x speedup, ","id":"map-44"},"event":"agent_delta","seq":868}
+{"data":{"delta":"\"accuracy drop on long-context; ","id":"map-38"},"event":"agent_delta","seq":869}
+{"data":{"delta":"accuracy\", \"results\": \"2.0x speedup, ","id":"map-45"},"event":"agent_delta","seq":870}
+{"data":{"delta":"\"accuracy drop on long-context; ","id":"map-30"},"event":"agent_delta","seq":871}
+{"data":{"delta":"cut\", \"limitations\": \"accuracy drop ","id":"map-31"},"event":"agent_delta","seq":872}
+{"data":{"delta":"\"accuracy drop on long-context; ","id":"map-39"},"event":"agent_delta","seq":873}
+{"data":{"delta":"/ GPU A100 / ","id":"map-28"},"event":"agent_delta","seq":874}
+{"data":{"delta":"/ GPU A100 / ","id":"map-25"},"event":"agent_delta","seq":875}
+{"data":{"delta":"\"2.0x speedup, 40% memory ","id":"map-46"},"event":"agent_delta","seq":876}
+{"data":{"delta":"\"2.0x speedup, 40% memory ","id":"map-40"},"event":"agent_delta","seq":877}
+{"data":{"delta":"calibration sensitive\", \"hardware\": \"NPU ","id":"map-32"},"event":"agent_delta","seq":878}
+{"data":{"delta":"\"hardware\": \"NPU / GPU ","id":"map-26"},"event":"agent_delta","seq":879}
+{"data":{"delta":"\"accuracy drop on long-context; ","id":"map-33"},"event":"agent_delta","seq":880}
+{"data":{"delta":"cut\", \"limitations\": \"accuracy drop ","id":"map-34"},"event":"agent_delta","seq":881}
+{"data":{"delta":"cut\", \"limitations\": \"accuracy drop ","id":"map-41"},"event":"agent_delta","seq":882}
+{"data":{"delta":"on long-context; calibration sensitive\", ","id":"map-35"},"event":"agent_delta","seq":883}
+{"data":{"delta":"edge\"} ","id":"map-36"},"event":"agent_delta","seq":884}
+{"data":{"completionTokens":92,"id":"map-36","promptTokens":312},"event":"token_usage","seq":885}
+{"data":{"id":"map-36","status":"done"},"event":"agent_status","seq":886}
+{"data":{"agentId":"map-36","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Regression-aware Inference with LLMs","metrics":"latency, throughput, memory, accuracy","modelKey":"sub2","paperId":36,"problem":"Efficient inference: Regression-aware Inference with LLMs","results":"2.0x speedup, 40% memory cut","title":"Regression-aware Inference with LLMs","url":"http://arxiv.org/abs/2403.04182v3","year":"2024"}},"event":"card_done","seq":887}
+{"data":{"completed":25,"total":50},"event":"map_progress","seq":888}
+{"data":{"delta":"\"2.0x speedup, 40% memory ","id":"map-37"},"event":"agent_delta","seq":889}
+{"data":{"delta":"\"metrics\": \"latency, throughput, memory, ","id":"map-47"},"event":"agent_delta","seq":890}
+{"data":{"id":"map-49","status":"streaming"},"event":"agent_status","seq":891}
+{"data":{"delta":"throughput, memory, accuracy\", \"results\": ","id":"map-48"},"event":"agent_delta","seq":892}
+{"data":{"delta":"\"hardware\": \"NPU / GPU ","id":"map-42"},"event":"agent_delta","seq":893}
+{"data":{"delta":"cut\", \"limitations\": \"accuracy drop ","id":"map-29"},"event":"agent_delta","seq":894}
+{"data":{"delta":"/ GPU A100 / ","id":"map-27"},"event":"agent_delta","seq":895}
+{"data":{"delta":"40% memory cut\", \"limitations\": ","id":"map-43"},"event":"agent_delta","seq":896}
+{"data":{"delta":"40% memory cut\", \"limitations\": ","id":"map-44"},"event":"agent_delta","seq":897}
+{"data":{"delta":"calibration sensitive\", \"hardware\": \"NPU ","id":"map-38"},"event":"agent_delta","seq":898}
+{"data":{"delta":"40% memory cut\", \"limitations\": ","id":"map-45"},"event":"agent_delta","seq":899}
+{"data":{"delta":"calibration sensitive\", \"hardware\": \"NPU ","id":"map-30"},"event":"agent_delta","seq":900}
+{"data":{"delta":"on long-context; calibration sensitive\", ","id":"map-31"},"event":"agent_delta","seq":901}
+{"data":{"delta":"calibration sensitive\", \"hardware\": \"NPU ","id":"map-39"},"event":"agent_delta","seq":902}
+{"data":{"delta":"edge\"} ","id":"map-28"},"event":"agent_delta","seq":903}
+{"data":{"completionTokens":110,"id":"map-28","promptTokens":462},"event":"token_usage","seq":904}
+{"data":{"id":"map-28","status":"done"},"event":"agent_status","seq":905}
+{"data":{"agentId":"map-28","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Any-Precision LLM: Low-Cost Deployment of Multiple, Different-Sized LLMs","metrics":"latency, throughput, memory, accuracy","modelKey":"sub2","paperId":28,"problem":"Efficient inference: Any-Precision LLM: Low-Cost Deployment of Multiple, Different-Sized LLMs","results":"2.0x speedup, 40% memory cut","title":"Any-Precision LLM: Low-Cost Deployment of Multiple, Different-Sized LLMs","url":"http://arxiv.org/abs/2402.10517v4","year":"2024"}},"event":"card_done","seq":906}
+{"data":{"completed":26,"total":50},"event":"map_progress","seq":907}
+{"data":{"delta":"edge\"} ","id":"map-25"},"event":"agent_delta","seq":908}
+{"data":{"completionTokens":111,"id":"map-25","promptTokens":397},"event":"token_usage","seq":909}
+{"data":{"id":"map-25","status":"done"},"event":"agent_status","seq":910}
+{"data":{"agentId":"map-25","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Break the Sequential Dependency of LLM Inference Using Lookahead Decoding","metrics":"latency, throughput, memory, accuracy","modelKey":"sub1","paperId":25,"problem":"Efficient inference: Break the Sequential Dependency of LLM Inference Using Lookahead Decoding","results":"2.0x speedup, 40% memory cut","title":"Break the Sequential Dependency of LLM Inference Using Lookahead Decoding","url":"http://arxiv.org/abs/2402.02057v1","year":"2024"}},"event":"card_done","seq":911}
+{"data":{"completed":27,"total":50},"event":"map_progress","seq":912}
+{"data":{"delta":"cut\", \"limitations\": \"accuracy drop ","id":"map-46"},"event":"agent_delta","seq":913}
+{"data":{"id":"map-50","status":"streaming"},"event":"agent_status","seq":914}
+{"data":{"delta":"cut\", \"limitations\": \"accuracy drop ","id":"map-40"},"event":"agent_delta","seq":915}
+{"data":{"delta":"/ GPU A100 / ","id":"map-32"},"event":"agent_delta","seq":916}
+{"data":{"delta":"A100 / edge\"} ","id":"map-26"},"event":"agent_delta","seq":917}
+{"data":{"completionTokens":105,"id":"map-26","promptTokens":419},"event":"token_usage","seq":918}
+{"data":{"id":"map-26","status":"done"},"event":"agent_status","seq":919}
+{"data":{"agentId":"map-26","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"A Thorough Examination of Decoding Methods in the Era of LLMs","metrics":"latency, throughput, memory, accuracy","modelKey":"sub2","paperId":26,"problem":"Efficient inference: A Thorough Examination of Decoding Methods in the Era of LLMs","results":"2.0x speedup, 40% memory cut","title":"A Thorough Examination of Decoding Methods in the Era of LLMs","url":"http://arxiv.org/abs/2402.06925v3","year":"2024"}},"event":"card_done","seq":920}
+{"data":{"completed":28,"total":50},"event":"map_progress","seq":921}
+{"data":{"delta":"calibration sensitive\", \"hardware\": \"NPU ","id":"map-33"},"event":"agent_delta","seq":922}
+{"data":{"delta":"on long-context; calibration sensitive\", ","id":"map-34"},"event":"agent_delta","seq":923}
+{"data":{"delta":"on long-context; calibration sensitive\", ","id":"map-41"},"event":"agent_delta","seq":924}
+{"data":{"delta":"\"hardware\": \"NPU / GPU ","id":"map-35"},"event":"agent_delta","seq":925}
+{"data":{"delta":"cut\", \"limitations\": \"accuracy drop ","id":"map-37"},"event":"agent_delta","seq":926}
+{"data":{"delta":"accuracy\", \"results\": \"2.0x speedup, ","id":"map-47"},"event":"agent_delta","seq":927}
+{"data":{"delta":"{\"problem\": \"Efficient inference: SpecExec: ","id":"map-49"},"event":"agent_delta","seq":928}
+{"data":{"delta":"\"2.0x speedup, 40% memory ","id":"map-48"},"event":"agent_delta","seq":929}
+{"data":{"delta":"A100 / edge\"} ","id":"map-42"},"event":"agent_delta","seq":930}
+{"data":{"completionTokens":92,"id":"map-42","promptTokens":311},"event":"token_usage","seq":931}
+{"data":{"id":"map-42","status":"done"},"event":"agent_status","seq":932}
+{"data":{"agentId":"map-42","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Efficient LLM Inference with Kcache","metrics":"latency, throughput, memory, accuracy","modelKey":"sub2","paperId":42,"problem":"Efficient inference: Efficient LLM Inference with Kcache","results":"2.0x speedup, 40% memory cut","title":"Efficient LLM Inference with Kcache","url":"http://arxiv.org/abs/2404.18057v1","year":"2024"}},"event":"card_done","seq":933}
+{"data":{"completed":29,"total":50},"event":"map_progress","seq":934}
+{"data":{"delta":"on long-context; calibration sensitive\", ","id":"map-29"},"event":"agent_delta","seq":935}
+{"data":{"delta":"edge\"} ","id":"map-27"},"event":"agent_delta","seq":936}
+{"data":{"completionTokens":120,"id":"map-27","promptTokens":299},"event":"token_usage","seq":937}
+{"data":{"id":"map-27","status":"done"},"event":"agent_status","seq":938}
+{"data":{"agentId":"map-27","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"QUICK: Quantization-aware Interleaving and Conflict-free Kernel for efficient LLM inference","metrics":"latency, throughput, memory, accuracy","modelKey":"sub1","paperId":27,"problem":"Efficient inference: QUICK: Quantization-aware Interleaving and Conflict-free Kernel for efficient LLM inference","results":"2.0x speedup, 40% memory cut","title":"QUICK: Quantization-aware Interleaving and Conflict-free Kernel for efficient LLM inference","url":"http://arxiv.org/abs/2402.10076v1","year":"2024"}},"event":"card_done","seq":939}
+{"data":{"completed":30,"total":50},"event":"map_progress","seq":940}
+{"data":{"delta":"\"accuracy drop on long-context; ","id":"map-43"},"event":"agent_delta","seq":941}
+{"data":{"delta":"\"accuracy drop on long-context; ","id":"map-44"},"event":"agent_delta","seq":942}
+{"data":{"delta":"/ GPU A100 / ","id":"map-38"},"event":"agent_delta","seq":943}
+{"data":{"delta":"\"accuracy drop on long-context; ","id":"map-45"},"event":"agent_delta","seq":944}
+{"data":{"delta":"/ GPU A100 / ","id":"map-30"},"event":"agent_delta","seq":945}
+{"data":{"delta":"\"hardware\": \"NPU / GPU ","id":"map-31"},"event":"agent_delta","seq":946}
+{"data":{"delta":"/ GPU A100 / ","id":"map-39"},"event":"agent_delta","seq":947}
+{"data":{"delta":"on long-context; calibration sensitive\", ","id":"map-46"},"event":"agent_delta","seq":948}
+{"data":{"delta":"{\"problem\": \"Efficient inference: Amphista: ","id":"map-50"},"event":"agent_delta","seq":949}
+{"data":{"delta":"on long-context; calibration sensitive\", ","id":"map-40"},"event":"agent_delta","seq":950}
+{"data":{"delta":"edge\"} ","id":"map-32"},"event":"agent_delta","seq":951}
+{"data":{"completionTokens":103,"id":"map-32","promptTokens":549},"event":"token_usage","seq":952}
+{"data":{"id":"map-32","status":"done"},"event":"agent_status","seq":953}
+{"data":{"agentId":"map-32","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"LLM Inference Unveiled: Survey and Roofline Model Insights","metrics":"latency, throughput, memory, accuracy","modelKey":"sub2","paperId":32,"problem":"Efficient inference: LLM Inference Unveiled: Survey and Roofline Model Insights","results":"2.0x speedup, 40% memory cut","title":"LLM Inference Unveiled: Survey and Roofline Model Insights","url":"http://arxiv.org/abs/2402.16363v6","year":"2024"}},"event":"card_done","seq":954}
+{"data":{"completed":31,"total":50},"event":"map_progress","seq":955}
+{"data":{"delta":"/ GPU A100 / ","id":"map-33"},"event":"agent_delta","seq":956}
+{"data":{"delta":"\"hardware\": \"NPU / GPU ","id":"map-34"},"event":"agent_delta","seq":957}
+{"data":{"delta":"\"hardware\": \"NPU / GPU ","id":"map-41"},"event":"agent_delta","seq":958}
+{"data":{"delta":"A100 / edge\"} ","id":"map-35"},"event":"agent_delta","seq":959}
+{"data":{"completionTokens":101,"id":"map-35","promptTokens":423},"event":"token_usage","seq":960}
+{"data":{"id":"map-35","status":"done"},"event":"agent_status","seq":961}
+{"data":{"agentId":"map-35","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Not All Layers of LLMs Are Necessary During Inference","metrics":"latency, throughput, memory, accuracy","modelKey":"sub1","paperId":35,"problem":"Efficient inference: Not All Layers of LLMs Are Necessary During Inference","results":"2.0x speedup, 40% memory cut","title":"Not All Layers of LLMs Are Necessary During Inference","url":"http://arxiv.org/abs/2403.02181v3","year":"2024"}},"event":"card_done","seq":962}
+{"data":{"completed":32,"total":50},"event":"map_progress","seq":963}
+{"data":{"delta":"on long-context; calibration sensitive\", ","id":"map-37"},"event":"agent_delta","seq":964}
+{"data":{"delta":"40% memory cut\", \"limitations\": ","id":"map-47"},"event":"agent_delta","seq":965}
+{"data":{"delta":"Massively Parallel Speculative Decoding ","id":"map-49"},"event":"agent_delta","seq":966}
+{"data":{"delta":"cut\", \"limitations\": \"accuracy drop ","id":"map-48"},"event":"agent_delta","seq":967}
+{"data":{"delta":"\"hardware\": \"NPU / GPU ","id":"map-29"},"event":"agent_delta","seq":968}
+{"data":{"delta":"calibration sensitive\", \"hardware\": \"NPU ","id":"map-43"},"event":"agent_delta","seq":969}
+{"data":{"delta":"calibration sensitive\", \"hardware\": \"NPU ","id":"map-44"},"event":"agent_delta","seq":970}
+{"data":{"delta":"edge\"} ","id":"map-38"},"event":"agent_delta","seq":971}
+{"data":{"completionTokens":103,"id":"map-38","promptTokens":421},"event":"token_usage","seq":972}
+{"data":{"id":"map-38","status":"done"},"event":"agent_status","seq":973}
+{"data":{"agentId":"map-38","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"CHAI: Clustered Head Attention for Efficient LLM Inference","metrics":"latency, throughput, memory, accuracy","modelKey":"sub2","paperId":38,"problem":"Efficient inference: CHAI: Clustered Head Attention for Efficient LLM Inference","results":"2.0x speedup, 40% memory cut","title":"CHAI: Clustered Head Attention for Efficient LLM Inference","url":"http://arxiv.org/abs/2403.08058v2","year":"2024"}},"event":"card_done","seq":974}
+{"data":{"completed":33,"total":50},"event":"map_progress","seq":975}
+{"data":{"delta":"calibration sensitive\", \"hardware\": \"NPU ","id":"map-45"},"event":"agent_delta","seq":976}
+{"data":{"delta":"edge\"} ","id":"map-30"},"event":"agent_delta","seq":977}
+{"data":{"completionTokens":120,"id":"map-30","promptTokens":527},"event":"token_usage","seq":978}
+{"data":{"id":"map-30","status":"done"},"event":"agent_status","seq":979}
+{"data":{"agentId":"map-30","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Recursive Speculative Decoding: Accelerating LLM Inference via Sampling Without Replacement","metrics":"latency, throughput, memory, accuracy","modelKey":"sub2","paperId":30,"problem":"Efficient inference: Recursive Speculative Decoding: Accelerating LLM Inference via Sampling Without Replacement","results":"2.0x speedup, 40% memory cut","title":"Recursive Speculative Decoding: Accelerating LLM Inference via Sampling Without Replacement","url":"http://arxiv.org/abs/2402.14160v2","year":"2024"}},"event":"card_done","seq":980}
+{"data":{"completed":34,"total":50},"event":"map_progress","seq":981}
+{"data":{"delta":"A100 / edge\"} ","id":"map-31"},"event":"agent_delta","seq":982}
+{"data":{"completionTokens":125,"id":"map-31","promptTokens":381},"event":"token_usage","seq":983}
+{"data":{"id":"map-31","status":"done"},"event":"agent_status","seq":984}
+{"data":{"agentId":"map-31","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Distillation Contrastive Decoding: Improving LLMs Reasoning with Contrastive Decoding and Distillation","metrics":"latency, throughput, memory, accuracy","modelKey":"sub1","paperId":31,"problem":"Efficient inference: Distillation Contrastive Decoding: Improving LLMs Reasoning with Contrastive Decoding and Distillation","results":"2.0x speedup, 40% memory cut","title":"Distillation Contrastive Decoding: Improving LLMs Reasoning with Contrastive Decoding and Distillation","url":"http://arxiv.org/abs/2402.14874v2","year":"2024"}},"event":"card_done","seq":985}
+{"data":{"completed":35,"total":50},"event":"map_progress","seq":986}
+{"data":{"delta":"edge\"} ","id":"map-39"},"event":"agent_delta","seq":987}
+{"data":{"completionTokens":110,"id":"map-39","promptTokens":459},"event":"token_usage","seq":988}
+{"data":{"id":"map-39","status":"done"},"event":"agent_status","seq":989}
+{"data":{"agentId":"map-39","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Dynamic Memory Compression: Retrofitting LLMs for Accelerated Inference","metrics":"latency, throughput, memory, accuracy","modelKey":"sub1","paperId":39,"problem":"Efficient inference: Dynamic Memory Compression: Retrofitting LLMs for Accelerated Inference","results":"2.0x speedup, 40% memory cut","title":"Dynamic Memory Compression: Retrofitting LLMs for Accelerated Inference","url":"http://arxiv.org/abs/2403.09636v2","year":"2024"}},"event":"card_done","seq":990}
+{"data":{"completed":36,"total":50},"event":"map_progress","seq":991}
+{"data":{"delta":"\"hardware\": \"NPU / GPU ","id":"map-46"},"event":"agent_delta","seq":992}
+{"data":{"delta":"Bi-directional Multi-head Decoding for ","id":"map-50"},"event":"agent_delta","seq":993}
+{"data":{"delta":"\"hardware\": \"NPU / GPU ","id":"map-40"},"event":"agent_delta","seq":994}
+{"data":{"delta":"edge\"} ","id":"map-33"},"event":"agent_delta","seq":995}
+{"data":{"completionTokens":114,"id":"map-33","promptTokens":553},"event":"token_usage","seq":996}
+{"data":{"id":"map-33","status":"done"},"event":"agent_status","seq":997}
+{"data":{"agentId":"map-33","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"A Comprehensive Evaluation of Quantization Strategies for Large Language Models","metrics":"latency, throughput, memory, accuracy","modelKey":"sub1","paperId":33,"problem":"Efficient inference: A Comprehensive Evaluation of Quantization Strategies for Large Language Models","results":"2.0x speedup, 40% memory cut","title":"A Comprehensive Evaluation of Quantization Strategies for Large Language Models","url":"http://arxiv.org/abs/2402.16775v2","year":"2024"}},"event":"card_done","seq":998}
+{"data":{"completed":37,"total":50},"event":"map_progress","seq":999}
+{"data":{"delta":"A100 / edge\"} ","id":"map-34"},"event":"agent_delta","seq":1000}
+{"data":{"completionTokens":116,"id":"map-34","promptTokens":450},"event":"token_usage","seq":1001}
+{"data":{"id":"map-34","status":"done"},"event":"agent_status","seq":1002}
+{"data":{"agentId":"map-34","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"FlexLLM: Token-Level Co-Serving of LLM Inference and Finetuning with SLO Guarantees","metrics":"latency, throughput, memory, accuracy","modelKey":"sub2","paperId":34,"problem":"Efficient inference: FlexLLM: Token-Level Co-Serving of LLM Inference and Finetuning with SLO Guarantees","results":"2.0x speedup, 40% memory cut","title":"FlexLLM: Token-Level Co-Serving of LLM Inference and Finetuning with SLO Guarantees","url":"http://arxiv.org/abs/2402.18789v3","year":"2024"}},"event":"card_done","seq":1003}
+{"data":{"completed":38,"total":50},"event":"map_progress","seq":1004}
+{"data":{"delta":"A100 / edge\"} ","id":"map-41"},"event":"agent_delta","seq":1005}
+{"data":{"completionTokens":110,"id":"map-41","promptTokens":476},"event":"token_usage","seq":1006}
+{"data":{"id":"map-41","status":"done"},"event":"agent_status","seq":1007}
+{"data":{"agentId":"map-41","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Performance Characterization of Expert Router for Scalable LLM Inference","metrics":"latency, throughput, memory, accuracy","modelKey":"sub1","paperId":41,"problem":"Efficient inference: Performance Characterization of Expert Router for Scalable LLM Inference","results":"2.0x speedup, 40% memory cut","title":"Performance Characterization of Expert Router for Scalable LLM Inference","url":"http://arxiv.org/abs/2404.15153v2","year":"2024"}},"event":"card_done","seq":1008}
+{"data":{"completed":39,"total":50},"event":"map_progress","seq":1009}
+{"data":{"delta":"\"hardware\": \"NPU / GPU ","id":"map-37"},"event":"agent_delta","seq":1010}
+{"data":{"delta":"\"accuracy drop on long-context; ","id":"map-47"},"event":"agent_delta","seq":1011}
+{"data":{"delta":"for Interactive LLM Inference ","id":"map-49"},"event":"agent_delta","seq":1012}
+{"data":{"delta":"on long-context; calibration sensitive\", ","id":"map-48"},"event":"agent_delta","seq":1013}
+{"data":{"delta":"A100 / edge\"} ","id":"map-29"},"event":"agent_delta","seq":1014}
+{"data":{"completionTokens":132,"id":"map-29","promptTokens":406},"event":"token_usage","seq":1015}
+{"data":{"id":"map-29","status":"done"},"event":"agent_status","seq":1016}
+{"data":{"agentId":"map-29","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Generation Meets Verification: Accelerating Large Language Model Inference with Smart Parallel Auto-Correct Decoding","metrics":"latency, throughput, memory, accuracy","modelKey":"sub1","paperId":29,"problem":"Efficient inference: Generation Meets Verification: Accelerating Large Language Model Inference with Smart Parallel Auto-Correct Decoding","results":"2.0x speedup, 40% memory cut","title":"Generation Meets Verification: Accelerating Large Language Model Inference with Smart Parallel Auto-Correct Decoding","url":"http://arxiv.org/abs/2402.11809v3","year":"2024"}},"event":"card_done","seq":1017}
+{"data":{"completed":40,"total":50},"event":"map_progress","seq":1018}
+{"data":{"delta":"/ GPU A100 / ","id":"map-43"},"event":"agent_delta","seq":1019}
+{"data":{"delta":"/ GPU A100 / ","id":"map-44"},"event":"agent_delta","seq":1020}
+{"data":{"delta":"/ GPU A100 / ","id":"map-45"},"event":"agent_delta","seq":1021}
+{"data":{"delta":"A100 / edge\"} ","id":"map-46"},"event":"agent_delta","seq":1022}
+{"data":{"completionTokens":109,"id":"map-46","promptTokens":331},"event":"token_usage","seq":1023}
+{"data":{"id":"map-46","status":"done"},"event":"agent_status","seq":1024}
+{"data":{"agentId":"map-46","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Conveyor: Efficient Tool-aware LLM Serving with Tool Partial Execution","metrics":"latency, throughput, memory, accuracy","modelKey":"sub2","paperId":46,"problem":"Efficient inference: Conveyor: Efficient Tool-aware LLM Serving with Tool Partial Execution","results":"2.0x speedup, 40% memory cut","title":"Conveyor: Efficient Tool-aware LLM Serving with Tool Partial Execution","url":"http://arxiv.org/abs/2406.00059v2","year":"2024"}},"event":"card_done","seq":1025}
+{"data":{"completed":41,"total":50},"event":"map_progress","seq":1026}
+{"data":{"delta":"Accelerating LLM Inference\", \"method\": ","id":"map-50"},"event":"agent_delta","seq":1027}
+{"data":{"delta":"A100 / edge\"} ","id":"map-40"},"event":"agent_delta","seq":1028}
+{"data":{"completionTokens":115,"id":"map-40","promptTokens":416},"event":"token_usage","seq":1029}
+{"data":{"id":"map-40","status":"done"},"event":"agent_status","seq":1030}
+{"data":{"agentId":"map-40","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Towards Greener LLMs: Bringing Energy-Efficiency to the Forefront of LLM Inference","metrics":"latency, throughput, memory, accuracy","modelKey":"sub2","paperId":40,"problem":"Efficient inference: Towards Greener LLMs: Bringing Energy-Efficiency to the Forefront of LLM Inference","results":"2.0x speedup, 40% memory cut","title":"Towards Greener LLMs: Bringing Energy-Efficiency to the Forefront of LLM Inference","url":"http://arxiv.org/abs/2403.20306v1","year":"2024"}},"event":"card_done","seq":1031}
+{"data":{"completed":42,"total":50},"event":"map_progress","seq":1032}
+{"data":{"delta":"A100 / edge\"} ","id":"map-37"},"event":"agent_delta","seq":1033}
+{"data":{"completionTokens":120,"id":"map-37","promptTokens":512},"event":"token_usage","seq":1034}
+{"data":{"id":"map-37","status":"done"},"event":"agent_status","seq":1035}
+{"data":{"agentId":"map-37","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"GEAR: An Efficient KV Cache Compression Recipe for Near-Lossless Generative Inference of LLM","metrics":"latency, throughput, memory, accuracy","modelKey":"sub1","paperId":37,"problem":"Efficient inference: GEAR: An Efficient KV Cache Compression Recipe for Near-Lossless Generative Inference of LLM","results":"2.0x speedup, 40% memory cut","title":"GEAR: An Efficient KV Cache Compression Recipe for Near-Lossless Generative Inference of LLM","url":"http://arxiv.org/abs/2403.05527v4","year":"2024"}},"event":"card_done","seq":1036}
+{"data":{"completed":43,"total":50},"event":"map_progress","seq":1037}
+{"data":{"delta":"calibration sensitive\", \"hardware\": \"NPU ","id":"map-47"},"event":"agent_delta","seq":1038}
+{"data":{"delta":"on Consumer Devices\", \"method\": ","id":"map-49"},"event":"agent_delta","seq":1039}
+{"data":{"delta":"\"hardware\": \"NPU / GPU ","id":"map-48"},"event":"agent_delta","seq":1040}
+{"data":{"delta":"edge\"} ","id":"map-43"},"event":"agent_delta","seq":1041}
+{"data":{"completionTokens":112,"id":"map-43","promptTokens":632},"event":"token_usage","seq":1042}
+{"data":{"id":"map-43","status":"done"},"event":"agent_status","seq":1043}
+{"data":{"agentId":"map-43","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"QServe: W4A8KV4 Quantization and System Co-design for Efficient LLM Serving","metrics":"latency, throughput, memory, accuracy","modelKey":"sub1","paperId":43,"problem":"Efficient inference: QServe: W4A8KV4 Quantization and System Co-design for Efficient LLM Serving","results":"2.0x speedup, 40% memory cut","title":"QServe: W4A8KV4 Quantization and System Co-design for Efficient LLM Serving","url":"http://arxiv.org/abs/2405.04532v3","year":"2024"}},"event":"card_done","seq":1044}
+{"data":{"completed":44,"total":50},"event":"map_progress","seq":1045}
+{"data":{"delta":"edge\"} ","id":"map-44"},"event":"agent_delta","seq":1046}
+{"data":{"completionTokens":119,"id":"map-44","promptTokens":598},"event":"token_usage","seq":1047}
+{"data":{"id":"map-44","status":"done"},"event":"agent_status","seq":1048}
+{"data":{"agentId":"map-44","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"I-LLM: Efficient Integer-Only Inference for Fully-Quantized Low-Bit Large Language Models","metrics":"latency, throughput, memory, accuracy","modelKey":"sub2","paperId":44,"problem":"Efficient inference: I-LLM: Efficient Integer-Only Inference for Fully-Quantized Low-Bit Large Language Models","results":"2.0x speedup, 40% memory cut","title":"I-LLM: Efficient Integer-Only Inference for Fully-Quantized Low-Bit Large Language Models","url":"http://arxiv.org/abs/2405.17849v2","year":"2024"}},"event":"card_done","seq":1049}
+{"data":{"completed":45,"total":50},"event":"map_progress","seq":1050}
+{"data":{"delta":"edge\"} ","id":"map-45"},"event":"agent_delta","seq":1051}
+{"data":{"completionTokens":119,"id":"map-45","promptTokens":588},"event":"token_usage","seq":1052}
+{"data":{"id":"map-45","status":"done"},"event":"agent_status","seq":1053}
+{"data":{"agentId":"map-45","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Hardware-Aware Parallel Prompt Decoding for Memory-Efficient Acceleration of LLM Inference","metrics":"latency, throughput, memory, accuracy","modelKey":"sub1","paperId":45,"problem":"Efficient inference: Hardware-Aware Parallel Prompt Decoding for Memory-Efficient Acceleration of LLM Inference","results":"2.0x speedup, 40% memory cut","title":"Hardware-Aware Parallel Prompt Decoding for Memory-Efficient Acceleration of LLM Inference","url":"http://arxiv.org/abs/2405.18628v3","year":"2024"}},"event":"card_done","seq":1054}
+{"data":{"completed":46,"total":50},"event":"map_progress","seq":1055}
+{"data":{"delta":"\"Amphista: Bi-directional Multi-head Decoding ","id":"map-50"},"event":"agent_delta","seq":1056}
+{"data":{"delta":"/ GPU A100 / ","id":"map-47"},"event":"agent_delta","seq":1057}
+{"data":{"delta":"\"SpecExec: Massively Parallel Speculative ","id":"map-49"},"event":"agent_delta","seq":1058}
+{"data":{"delta":"A100 / edge\"} ","id":"map-48"},"event":"agent_delta","seq":1059}
+{"data":{"completionTokens":118,"id":"map-48","promptTokens":644},"event":"token_usage","seq":1060}
+{"data":{"id":"map-48","status":"done"},"event":"agent_status","seq":1061}
+{"data":{"agentId":"map-48","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Demystifying AI Platform Design for Distributed Inference of Next-Generation LLM models","metrics":"latency, throughput, memory, accuracy","modelKey":"sub2","paperId":48,"problem":"Efficient inference: Demystifying AI Platform Design for Distributed Inference of Next-Generation LLM models","results":"2.0x speedup, 40% memory cut","title":"Demystifying AI Platform Design for Distributed Inference of Next-Generation LLM models","url":"http://arxiv.org/abs/2406.01698v3","year":"2024"}},"event":"card_done","seq":1062}
+{"data":{"completed":47,"total":50},"event":"map_progress","seq":1063}
+{"data":{"delta":"for Accelerating LLM Inference\", ","id":"map-50"},"event":"agent_delta","seq":1064}
+{"data":{"delta":"edge\"} ","id":"map-47"},"event":"agent_delta","seq":1065}
+{"data":{"completionTokens":117,"id":"map-47","promptTokens":420},"event":"token_usage","seq":1066}
+{"data":{"id":"map-47","status":"done"},"event":"agent_status","seq":1067}
+{"data":{"agentId":"map-47","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Helix: Serving Large Language Models over Heterogeneous GPUs and Network via Max-Flow","metrics":"latency, throughput, memory, accuracy","modelKey":"sub1","paperId":47,"problem":"Efficient inference: Helix: Serving Large Language Models over Heterogeneous GPUs and Network via Max-Flow","results":"2.0x speedup, 40% memory cut","title":"Helix: Serving Large Language Models over Heterogeneous GPUs and Network via Max-Flow","url":"http://arxiv.org/abs/2406.01566v2","year":"2024"}},"event":"card_done","seq":1068}
+{"data":{"completed":48,"total":50},"event":"map_progress","seq":1069}
+{"data":{"delta":"Decoding for Interactive LLM ","id":"map-49"},"event":"agent_delta","seq":1070}
+{"data":{"delta":"\"datasets\": \"WikiText-103, MMLU, LongBench\", ","id":"map-50"},"event":"agent_delta","seq":1071}
+{"data":{"delta":"Inference on Consumer Devices\", ","id":"map-49"},"event":"agent_delta","seq":1072}
+{"data":{"delta":"\"metrics\": \"latency, throughput, memory, ","id":"map-50"},"event":"agent_delta","seq":1073}
+{"data":{"delta":"\"datasets\": \"WikiText-103, MMLU, LongBench\", ","id":"map-49"},"event":"agent_delta","seq":1074}
+{"data":{"delta":"accuracy\", \"results\": \"2.0x speedup, ","id":"map-50"},"event":"agent_delta","seq":1075}
+{"data":{"delta":"\"metrics\": \"latency, throughput, memory, ","id":"map-49"},"event":"agent_delta","seq":1076}
+{"data":{"delta":"40% memory cut\", \"limitations\": ","id":"map-50"},"event":"agent_delta","seq":1077}
+{"data":{"delta":"accuracy\", \"results\": \"2.0x speedup, ","id":"map-49"},"event":"agent_delta","seq":1078}
+{"data":{"delta":"\"accuracy drop on long-context; ","id":"map-50"},"event":"agent_delta","seq":1079}
+{"data":{"delta":"40% memory cut\", \"limitations\": ","id":"map-49"},"event":"agent_delta","seq":1080}
+{"data":{"cumDynamicWh":0.1044,"cumWh":0.1044,"devices":[],"dynamicWatts":175.5,"idleWatts":0.0,"ts":1785167731.3641238,"watts":175.5},"event":"power_sample","seq":1081}
+{"data":{"delta":"calibration sensitive\", \"hardware\": \"NPU ","id":"map-50"},"event":"agent_delta","seq":1082}
+{"data":{"delta":"\"accuracy drop on long-context; ","id":"map-49"},"event":"agent_delta","seq":1083}
+{"data":{"delta":"/ GPU A100 / ","id":"map-50"},"event":"agent_delta","seq":1084}
+{"data":{"delta":"calibration sensitive\", \"hardware\": \"NPU ","id":"map-49"},"event":"agent_delta","seq":1085}
+{"data":{"delta":"edge\"} ","id":"map-50"},"event":"agent_delta","seq":1086}
+{"data":{"completionTokens":112,"id":"map-50","promptTokens":453},"event":"token_usage","seq":1087}
+{"data":{"id":"map-50","status":"done"},"event":"agent_status","seq":1088}
+{"data":{"agentId":"map-50","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"Amphista: Bi-directional Multi-head Decoding for Accelerating LLM Inference","metrics":"latency, throughput, memory, accuracy","modelKey":"sub2","paperId":50,"problem":"Efficient inference: Amphista: Bi-directional Multi-head Decoding for Accelerating LLM Inference","results":"2.0x speedup, 40% memory cut","title":"Amphista: Bi-directional Multi-head Decoding for Accelerating LLM Inference","url":"http://arxiv.org/abs/2406.13170v2","year":"2024"}},"event":"card_done","seq":1089}
+{"data":{"completed":49,"total":50},"event":"map_progress","seq":1090}
+{"data":{"delta":"/ GPU A100 / ","id":"map-49"},"event":"agent_delta","seq":1091}
+{"data":{"delta":"edge\"} ","id":"map-49"},"event":"agent_delta","seq":1092}
+{"data":{"completionTokens":124,"id":"map-49","promptTokens":504},"event":"token_usage","seq":1093}
+{"data":{"id":"map-49","status":"done"},"event":"agent_status","seq":1094}
+{"data":{"agentId":"map-49","card":{"datasets":"WikiText-103, MMLU, LongBench","findings":[],"hardware":"NPU / GPU A100 / edge","limitations":"accuracy drop on long-context; calibration sensitive","method":"SpecExec: Massively Parallel Speculative Decoding for Interactive LLM Inference on Consumer Devices","metrics":"latency, throughput, memory, accuracy","modelKey":"sub1","paperId":49,"problem":"Efficient inference: SpecExec: Massively Parallel Speculative Decoding for Interactive LLM Inference on Consumer Devices","results":"2.0x speedup, 40% memory cut","title":"SpecExec: Massively Parallel Speculative Decoding for Interactive LLM Inference on Consumer Devices","url":"http://arxiv.org/abs/2406.02532v3","year":"2024"}},"event":"card_done","seq":1095}
+{"data":{"completed":50,"total":50},"event":"map_progress","seq":1096}
+{"data":{"cumTokensIn":22784,"cumTokensOut":5652,"deltaDynamicEnergyWh":0.1044,"deltaEnergyWh":0.1044,"deltaTokensIn":22704,"deltaTokensOut":5587,"deltaTokensTotal":28291,"elapsedSeconds":1.11,"energyWh":0.1044,"key":"map","stepSeconds":0.83},"event":"milestone_done","seq":1097}
+{"data":{"key":"analyze"},"event":"milestone_start","seq":1098}
+{"data":{"devices":["npu0","npu1","npu2","npu3"],"endpointKey":"main","endpointLabel":"Qwen3 32B Master","group":"master","id":"taxonomy","model":"furiosa-ai/Qwen3-32B-FP8","paperId":null,"role":"Taxonomy Architect"},"event":"agent_register","seq":1099}
+{"data":{"id":"taxonomy","status":"queued"},"event":"agent_status","seq":1100}
+{"data":{"id":"taxonomy","status":"streaming"},"event":"agent_status","seq":1101}
+{"data":{"delta":"Plan: (1) ingest 50 ","id":"taxonomy"},"event":"agent_delta","seq":1102}
+{"data":{"delta":"papers on efficient LLM ","id":"taxonomy"},"event":"agent_delta","seq":1103}
+{"data":{"delta":"inference, (2) extract structured ","id":"taxonomy"},"event":"agent_delta","seq":1104}
+{"data":{"delta":"cards per paper, (3) ","id":"taxonomy"},"event":"agent_delta","seq":1105}
+{"data":{"delta":"cluster into themes, (4) ","id":"taxonomy"},"event":"agent_delta","seq":1106}
+{"data":{"delta":"run 8 analyst angles ","id":"taxonomy"},"event":"agent_delta","seq":1107}
+{"data":{"delta":"plus per-cluster deep-dives, (5) ","id":"taxonomy"},"event":"agent_delta","seq":1108}
+{"data":{"delta":"synthesize a grounded report. ","id":"taxonomy"},"event":"agent_delta","seq":1109}
+{"data":{"delta":"Workers: Llama 3.1 8B ","id":"taxonomy"},"event":"agent_delta","seq":1110}
+{"data":{"delta":"+ Qwen3 8B; master: ","id":"taxonomy"},"event":"agent_delta","seq":1111}
+{"data":{"delta":"Qwen3 32B. ","id":"taxonomy"},"event":"agent_delta","seq":1112}
+{"data":{"completionTokens":65,"id":"taxonomy","promptTokens":2011},"event":"token_usage","seq":1113}
+{"data":{"id":"taxonomy","status":"done"},"event":"agent_status","seq":1114}
+{"data":{"clusters":[{"id":1,"label":"Other","paperIds":[1,3,5,8,9,12,14,18,19,21,22,23,24,25,26,28,29,32,34,35,36,37,39,40,41,42,44,45,46,47,48,50]},{"id":2,"label":"Quantization","paperIds":[7,10,11,13,16,27,33,43]},{"id":3,"label":"Speculative","paperIds":[2,6,17,20,30,49]},{"id":4,"label":"Attention","paperIds":[15,38]},{"id":5,"label":"Sparse","paperIds":[4]}]},"event":"cluster_done","seq":1115}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"analyst","id":"an-methodology","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":null,"role":"Methodology Analyst"},"event":"agent_register","seq":1116}
+{"data":{"id":"an-methodology","status":"queued"},"event":"agent_status","seq":1117}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"analyst","id":"an-benchmarks","model":"Qwen/Qwen3-8B-FP8","paperId":null,"role":"Benchmark Aggregator"},"event":"agent_register","seq":1118}
+{"data":{"id":"an-benchmarks","status":"queued"},"event":"agent_status","seq":1119}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"analyst","id":"an-trends","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":null,"role":"Trend & Timeline Analyst"},"event":"agent_register","seq":1120}
+{"data":{"id":"an-trends","status":"queued"},"event":"agent_status","seq":1121}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"analyst","id":"an-consensus","model":"Qwen/Qwen3-8B-FP8","paperId":null,"role":"Consensus vs Conflict Finder"},"event":"agent_register","seq":1122}
+{"data":{"id":"an-consensus","status":"queued"},"event":"agent_status","seq":1123}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"analyst","id":"an-gaps","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":null,"role":"Gap & Open-Problem Finder"},"event":"agent_register","seq":1124}
+{"data":{"id":"an-gaps","status":"queued"},"event":"agent_status","seq":1125}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"analyst","id":"an-reproducibility","model":"Qwen/Qwen3-8B-FP8","paperId":null,"role":"Reproducibility Checker"},"event":"agent_register","seq":1126}
+{"data":{"id":"an-reproducibility","status":"queued"},"event":"agent_status","seq":1127}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"analyst","id":"an-taxonomy","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":null,"role":"Taxonomy / Clustering"},"event":"agent_register","seq":1128}
+{"data":{"id":"an-taxonomy","status":"queued"},"event":"agent_status","seq":1129}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"analyst","id":"an-grounding","model":"Qwen/Qwen3-8B-FP8","paperId":null,"role":"Evidence-Grounding Critic"},"event":"agent_register","seq":1130}
+{"data":{"id":"an-grounding","status":"queued"},"event":"agent_status","seq":1131}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"deepdive","id":"dd-1","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":null,"role":"Deep-dive: Other"},"event":"agent_register","seq":1132}
+{"data":{"id":"dd-1","status":"queued"},"event":"agent_status","seq":1133}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"deepdive","id":"dd-2","model":"Qwen/Qwen3-8B-FP8","paperId":null,"role":"Deep-dive: Quantization"},"event":"agent_register","seq":1134}
+{"data":{"id":"dd-2","status":"queued"},"event":"agent_status","seq":1135}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"deepdive","id":"dd-3","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":null,"role":"Deep-dive: Speculative"},"event":"agent_register","seq":1136}
+{"data":{"id":"dd-3","status":"queued"},"event":"agent_status","seq":1137}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"deepdive","id":"dd-4","model":"Qwen/Qwen3-8B-FP8","paperId":null,"role":"Deep-dive: Attention"},"event":"agent_register","seq":1138}
+{"data":{"id":"dd-4","status":"queued"},"event":"agent_status","seq":1139}
+{"data":{"devices":["npu4","npu5"],"endpointKey":"sub1","endpointLabel":"Llama 3.1 8B Worker","group":"deepdive","id":"dd-5","model":"furiosa-ai/Llama-3.1-8B-Instruct","paperId":null,"role":"Deep-dive: Sparse"},"event":"agent_register","seq":1140}
+{"data":{"id":"dd-5","status":"queued"},"event":"agent_status","seq":1141}
+{"data":{"devices":["npu6","npu7"],"endpointKey":"sub2","endpointLabel":"Qwen3 8B Worker","group":"grounding","id":"grounding","model":"Qwen/Qwen3-8B-FP8","paperId":null,"role":"Grounding Critic"},"event":"agent_register","seq":1142}
+{"data":{"id":"grounding","status":"queued"},"event":"agent_status","seq":1143}
+{"data":{"id":"an-methodology","status":"streaming"},"event":"agent_status","seq":1144}
+{"data":{"id":"an-benchmarks","status":"streaming"},"event":"agent_status","seq":1145}
+{"data":{"id":"an-trends","status":"streaming"},"event":"agent_status","seq":1146}
+{"data":{"id":"an-consensus","status":"streaming"},"event":"agent_status","seq":1147}
+{"data":{"id":"an-gaps","status":"streaming"},"event":"agent_status","seq":1148}
+{"data":{"id":"an-reproducibility","status":"streaming"},"event":"agent_status","seq":1149}
+{"data":{"id":"an-taxonomy","status":"streaming"},"event":"agent_status","seq":1150}
+{"data":{"id":"an-grounding","status":"streaming"},"event":"agent_status","seq":1151}
+{"data":{"delta":"Methodology Analyst: Across the ","id":"an-methodology"},"event":"agent_delta","seq":1152}
+{"data":{"delta":"Benchmark Aggregator: Across the ","id":"an-benchmarks"},"event":"agent_delta","seq":1153}
+{"data":{"delta":"Trend & Timeline Analyst: ","id":"an-trends"},"event":"agent_delta","seq":1154}
+{"data":{"delta":"Consensus vs Conflict Finder: ","id":"an-consensus"},"event":"agent_delta","seq":1155}
+{"data":{"delta":"Gap & Open-Problem Finder: ","id":"an-gaps"},"event":"agent_delta","seq":1156}
+{"data":{"delta":"Reproducibility Checker: Across the ","id":"an-reproducibility"},"event":"agent_delta","seq":1157}
+{"data":{"delta":"Taxonomy / Clustering: Across ","id":"an-taxonomy"},"event":"agent_delta","seq":1158}
+{"data":{"delta":"Evidence-Grounding Critic: Across the ","id":"an-grounding"},"event":"agent_delta","seq":1159}
+{"data":{"delta":"corpus, methods converge on ","id":"an-methodology"},"event":"agent_delta","seq":1160}
+{"data":{"delta":"corpus, methods converge on ","id":"an-benchmarks"},"event":"agent_delta","seq":1161}
+{"data":{"delta":"Across the corpus, methods ","id":"an-trends"},"event":"agent_delta","seq":1162}
+{"data":{"delta":"Across the corpus, methods ","id":"an-consensus"},"event":"agent_delta","seq":1163}
+{"data":{"delta":"Across the corpus, methods ","id":"an-gaps"},"event":"agent_delta","seq":1164}
+{"data":{"delta":"corpus, methods converge on ","id":"an-reproducibility"},"event":"agent_delta","seq":1165}
+{"data":{"delta":"the corpus, methods converge ","id":"an-taxonomy"},"event":"agent_delta","seq":1166}
+{"data":{"delta":"corpus, methods converge on ","id":"an-grounding"},"event":"agent_delta","seq":1167}
+{"data":{"delta":"quantization and KV-cache compression ","id":"an-methodology"},"event":"agent_delta","seq":1168}
+{"data":{"delta":"quantization and KV-cache compression ","id":"an-benchmarks"},"event":"agent_delta","seq":1169}
+{"data":{"delta":"converge on quantization and ","id":"an-trends"},"event":"agent_delta","seq":1170}
+{"data":{"delta":"converge on quantization and ","id":"an-consensus"},"event":"agent_delta","seq":1171}
+{"data":{"delta":"converge on quantization and ","id":"an-gaps"},"event":"agent_delta","seq":1172}
+{"data":{"delta":"quantization and KV-cache compression ","id":"an-reproducibility"},"event":"agent_delta","seq":1173}
+{"data":{"delta":"on quantization and KV-cache ","id":"an-taxonomy"},"event":"agent_delta","seq":1174}
+{"data":{"delta":"quantization and KV-cache compression ","id":"an-grounding"},"event":"agent_delta","seq":1175}
+{"data":{"delta":"[#3][#11]; speculative decoding shows ","id":"an-methodology"},"event":"agent_delta","seq":1176}
+{"data":{"delta":"[#3][#11]; speculative decoding shows ","id":"an-benchmarks"},"event":"agent_delta","seq":1177}
+{"data":{"delta":"KV-cache compression [#3][#11]; speculative ","id":"an-trends"},"event":"agent_delta","seq":1178}
+{"data":{"delta":"KV-cache compression [#3][#11]; speculative ","id":"an-consensus"},"event":"agent_delta","seq":1179}
+{"data":{"delta":"KV-cache compression [#3][#11]; speculative ","id":"an-gaps"},"event":"agent_delta","seq":1180}
+{"data":{"delta":"[#3][#11]; speculative decoding shows ","id":"an-reproducibility"},"event":"agent_delta","seq":1181}
+{"data":{"delta":"compression [#3][#11]; speculative decoding ","id":"an-taxonomy"},"event":"agent_delta","seq":1182}
+{"data":{"delta":"[#3][#11]; speculative decoding shows ","id":"an-grounding"},"event":"agent_delta","seq":1183}
+{"data":{"delta":"the largest latency gains ","id":"an-methodology"},"event":"agent_delta","seq":1184}
+{"data":{"delta":"the largest latency gains ","id":"an-benchmarks"},"event":"agent_delta","seq":1185}
+{"data":{"delta":"decoding shows the largest ","id":"an-trends"},"event":"agent_delta","seq":1186}
+{"data":{"delta":"decoding shows the largest ","id":"an-consensus"},"event":"agent_delta","seq":1187}
+{"data":{"delta":"decoding shows the largest ","id":"an-gaps"},"event":"agent_delta","seq":1188}
+{"data":{"delta":"the largest latency gains ","id":"an-reproducibility"},"event":"agent_delta","seq":1189}
+{"data":{"delta":"shows the largest latency ","id":"an-taxonomy"},"event":"agent_delta","seq":1190}
+{"data":{"delta":"the largest latency gains ","id":"an-grounding"},"event":"agent_delta","seq":1191}
+{"data":{"delta":"[#7]. Trade-offs center on ","id":"an-methodology"},"event":"agent_delta","seq":1192}
+{"data":{"delta":"[#7]. Trade-offs center on ","id":"an-benchmarks"},"event":"agent_delta","seq":1193}
+{"data":{"delta":"latency gains [#7]. Trade-offs ","id":"an-trends"},"event":"agent_delta","seq":1194}
+{"data":{"delta":"latency gains [#7]. Trade-offs ","id":"an-consensus"},"event":"agent_delta","seq":1195}
+{"data":{"delta":"latency gains [#7]. Trade-offs ","id":"an-gaps"},"event":"agent_delta","seq":1196}
+{"data":{"delta":"[#7]. Trade-offs center on ","id":"an-reproducibility"},"event":"agent_delta","seq":1197}
+{"data":{"delta":"gains [#7]. Trade-offs center ","id":"an-taxonomy"},"event":"agent_delta","seq":1198}
+{"data":{"delta":"[#7]. Trade-offs center on ","id":"an-grounding"},"event":"agent_delta","seq":1199}
+{"data":{"delta":"accuracy under aggressive compression. ","id":"an-methodology"},"event":"agent_delta","seq":1200}
+{"data":{"delta":"accuracy under aggressive compression. ","id":"an-benchmarks"},"event":"agent_delta","seq":1201}
+{"data":{"delta":"center on accuracy under ","id":"an-trends"},"event":"agent_delta","seq":1202}
+{"data":{"delta":"center on accuracy under ","id":"an-consensus"},"event":"agent_delta","seq":1203}
+{"data":{"delta":"center on accuracy under ","id":"an-gaps"},"event":"agent_delta","seq":1204}
+{"data":{"delta":"accuracy under aggressive compression. ","id":"an-reproducibility"},"event":"agent_delta","seq":1205}
+{"data":{"delta":"on accuracy under aggressive ","id":"an-taxonomy"},"event":"agent_delta","seq":1206}
+{"data":{"delta":"accuracy under aggressive compression. ","id":"an-grounding"},"event":"agent_delta","seq":1207}
+{"data":{"delta":"Hardware-aware variants report the ","id":"an-methodology"},"event":"agent_delta","seq":1208}
+{"data":{"delta":"Hardware-aware variants report the ","id":"an-benchmarks"},"event":"agent_delta","seq":1209}
+{"data":{"delta":"aggressive compression. Hardware-aware variants ","id":"an-trends"},"event":"agent_delta","seq":1210}
+{"data":{"delta":"aggressive compression. Hardware-aware variants ","id":"an-consensus"},"event":"agent_delta","seq":1211}
+{"data":{"delta":"aggressive compression. Hardware-aware variants ","id":"an-gaps"},"event":"agent_delta","seq":1212}
+{"data":{"delta":"Hardware-aware variants report the ","id":"an-reproducibility"},"event":"agent_delta","seq":1213}
+{"data":{"delta":"compression. Hardware-aware variants report ","id":"an-taxonomy"},"event":"agent_delta","seq":1214}
+{"data":{"delta":"Hardware-aware variants report the ","id":"an-grounding"},"event":"agent_delta","seq":1215}
+{"data":{"delta":"best throughput-per-watt [#21]. ","id":"an-methodology"},"event":"agent_delta","seq":1216}
+{"data":{"completionTokens":73,"id":"an-methodology","promptTokens":2803},"event":"token_usage","seq":1217}
+{"data":{"id":"an-methodology","status":"done"},"event":"agent_status","seq":1218}
+{"data":{"delta":"best throughput-per-watt [#21]. ","id":"an-benchmarks"},"event":"agent_delta","seq":1219}
+{"data":{"completionTokens":74,"id":"an-benchmarks","promptTokens":2803},"event":"token_usage","seq":1220}
+{"data":{"id":"an-benchmarks","status":"done"},"event":"agent_status","seq":1221}
+{"data":{"delta":"report the best throughput-per-watt ","id":"an-trends"},"event":"agent_delta","seq":1222}
+{"data":{"delta":"report the best throughput-per-watt ","id":"an-consensus"},"event":"agent_delta","seq":1223}
+{"data":{"delta":"report the best throughput-per-watt ","id":"an-gaps"},"event":"agent_delta","seq":1224}
+{"data":{"delta":"best throughput-per-watt [#21]. ","id":"an-reproducibility"},"event":"agent_delta","seq":1225}
+{"data":{"completionTokens":74,"id":"an-reproducibility","promptTokens":2802},"event":"token_usage","seq":1226}
+{"data":{"id":"an-reproducibility","status":"done"},"event":"agent_status","seq":1227}
+{"data":{"delta":"the best throughput-per-watt [#21]. ","id":"an-taxonomy"},"event":"agent_delta","seq":1228}
+{"data":{"completionTokens":74,"id":"an-taxonomy","promptTokens":2801},"event":"token_usage","seq":1229}
+{"data":{"id":"an-taxonomy","status":"done"},"event":"agent_status","seq":1230}
+{"data":{"delta":"best throughput-per-watt [#21]. ","id":"an-grounding"},"event":"agent_delta","seq":1231}
+{"data":{"completionTokens":75,"id":"an-grounding","promptTokens":2804},"event":"token_usage","seq":1232}
+{"data":{"id":"an-grounding","status":"done"},"event":"agent_status","seq":1233}
+{"data":{"cumDynamicWh":0.1312,"cumWh":0.1312,"devices":[],"dynamicWatts":192.1,"idleWatts":0.0,"ts":1785167731.8650315,"watts":192.1},"event":"power_sample","seq":1234}
+{"data":{"delta":"[#21]. ","id":"an-trends"},"event":"agent_delta","seq":1235}
+{"data":{"completionTokens":75,"id":"an-trends","promptTokens":2802},"event":"token_usage","seq":1236}
+{"data":{"id":"an-trends","status":"done"},"event":"agent_status","seq":1237}
+{"data":{"delta":"[#21]. ","id":"an-consensus"},"event":"agent_delta","seq":1238}
+{"data":{"completionTokens":76,"id":"an-consensus","promptTokens":2803},"event":"token_usage","seq":1239}
+{"data":{"id":"an-consensus","status":"done"},"event":"agent_status","seq":1240}
+{"data":{"delta":"[#21]. ","id":"an-gaps"},"event":"agent_delta","seq":1241}
+{"data":{"completionTokens":75,"id":"an-gaps","promptTokens":2801},"event":"token_usage","seq":1242}
+{"data":{"id":"an-gaps","status":"done"},"event":"agent_status","seq":1243}
+{"data":{"id":"dd-1","status":"streaming"},"event":"agent_status","seq":1244}
+{"data":{"id":"dd-2","status":"streaming"},"event":"agent_status","seq":1245}
+{"data":{"id":"dd-3","status":"streaming"},"event":"agent_status","seq":1246}
+{"data":{"id":"dd-4","status":"streaming"},"event":"agent_status","seq":1247}
+{"data":{"id":"dd-5","status":"streaming"},"event":"agent_status","seq":1248}
+{"data":{"delta":"Other: Across the corpus, ","id":"dd-1"},"event":"agent_delta","seq":1249}
+{"data":{"delta":"Quantization: Across the corpus, ","id":"dd-2"},"event":"agent_delta","seq":1250}
+{"data":{"delta":"Speculative: Across the corpus, ","id":"dd-3"},"event":"agent_delta","seq":1251}
+{"data":{"delta":"Attention: Across the corpus, ","id":"dd-4"},"event":"agent_delta","seq":1252}
+{"data":{"delta":"Sparse: Across the corpus, ","id":"dd-5"},"event":"agent_delta","seq":1253}
+{"data":{"delta":"methods converge on quantization ","id":"dd-1"},"event":"agent_delta","seq":1254}
+{"data":{"delta":"methods converge on quantization ","id":"dd-2"},"event":"agent_delta","seq":1255}
+{"data":{"delta":"methods converge on quantization ","id":"dd-3"},"event":"agent_delta","seq":1256}
+{"data":{"delta":"methods converge on quantization ","id":"dd-4"},"event":"agent_delta","seq":1257}
+{"data":{"delta":"methods converge on quantization ","id":"dd-5"},"event":"agent_delta","seq":1258}
+{"data":{"delta":"and KV-cache compression [#3][#11]; ","id":"dd-1"},"event":"agent_delta","seq":1259}
+{"data":{"delta":"and KV-cache compression [#3][#11]; ","id":"dd-2"},"event":"agent_delta","seq":1260}
+{"data":{"delta":"and KV-cache compression [#3][#11]; ","id":"dd-3"},"event":"agent_delta","seq":1261}
+{"data":{"delta":"and KV-cache compression [#3][#11]; ","id":"dd-4"},"event":"agent_delta","seq":1262}
+{"data":{"delta":"and KV-cache compression [#3][#11]; ","id":"dd-5"},"event":"agent_delta","seq":1263}
+{"data":{"delta":"speculative decoding shows the ","id":"dd-1"},"event":"agent_delta","seq":1264}
+{"data":{"delta":"speculative decoding shows the ","id":"dd-2"},"event":"agent_delta","seq":1265}
+{"data":{"delta":"speculative decoding shows the ","id":"dd-3"},"event":"agent_delta","seq":1266}
+{"data":{"delta":"speculative decoding shows the ","id":"dd-4"},"event":"agent_delta","seq":1267}
+{"data":{"delta":"speculative decoding shows the ","id":"dd-5"},"event":"agent_delta","seq":1268}
+{"data":{"delta":"largest latency gains [#7]. ","id":"dd-1"},"event":"agent_delta","seq":1269}
+{"data":{"delta":"largest latency gains [#7]. ","id":"dd-2"},"event":"agent_delta","seq":1270}
+{"data":{"delta":"largest latency gains [#7]. ","id":"dd-3"},"event":"agent_delta","seq":1271}
+{"data":{"delta":"largest latency gains [#7]. ","id":"dd-4"},"event":"agent_delta","seq":1272}
+{"data":{"delta":"largest latency gains [#7]. ","id":"dd-5"},"event":"agent_delta","seq":1273}
+{"data":{"delta":"Trade-offs center on accuracy ","id":"dd-1"},"event":"agent_delta","seq":1274}
+{"data":{"delta":"Trade-offs center on accuracy ","id":"dd-2"},"event":"agent_delta","seq":1275}
+{"data":{"delta":"Trade-offs center on accuracy ","id":"dd-3"},"event":"agent_delta","seq":1276}
+{"data":{"delta":"Trade-offs center on accuracy ","id":"dd-4"},"event":"agent_delta","seq":1277}
+{"data":{"delta":"Trade-offs center on accuracy ","id":"dd-5"},"event":"agent_delta","seq":1278}
+{"data":{"delta":"under aggressive compression. Hardware-aware ","id":"dd-1"},"event":"agent_delta","seq":1279}
+{"data":{"delta":"under aggressive compression. Hardware-aware ","id":"dd-2"},"event":"agent_delta","seq":1280}
+{"data":{"delta":"under aggressive compression. Hardware-aware ","id":"dd-3"},"event":"agent_delta","seq":1281}
+{"data":{"delta":"under aggressive compression. Hardware-aware ","id":"dd-4"},"event":"agent_delta","seq":1282}
+{"data":{"delta":"under aggressive compression. Hardware-aware ","id":"dd-5"},"event":"agent_delta","seq":1283}
+{"data":{"delta":"variants report the best ","id":"dd-1"},"event":"agent_delta","seq":1284}
+{"data":{"delta":"variants report the best ","id":"dd-2"},"event":"agent_delta","seq":1285}
+{"data":{"delta":"variants report the best ","id":"dd-3"},"event":"agent_delta","seq":1286}
+{"data":{"delta":"variants report the best ","id":"dd-4"},"event":"agent_delta","seq":1287}
+{"data":{"delta":"variants report the best ","id":"dd-5"},"event":"agent_delta","seq":1288}
+{"data":{"delta":"throughput-per-watt [#21]. ","id":"dd-1"},"event":"agent_delta","seq":1289}
+{"data":{"completionTokens":70,"id":"dd-1","promptTokens":1755},"event":"token_usage","seq":1290}
+{"data":{"id":"dd-1","status":"done"},"event":"agent_status","seq":1291}
+{"data":{"delta":"throughput-per-watt [#21]. ","id":"dd-2"},"event":"agent_delta","seq":1292}
+{"data":{"completionTokens":72,"id":"dd-2","promptTokens":472},"event":"token_usage","seq":1293}
+{"data":{"id":"dd-2","status":"done"},"event":"agent_status","seq":1294}
+{"data":{"delta":"throughput-per-watt [#21]. ","id":"dd-3"},"event":"agent_delta","seq":1295}
+{"data":{"completionTokens":71,"id":"dd-3","promptTokens":417},"event":"token_usage","seq":1296}
+{"data":{"id":"dd-3","status":"done"},"event":"agent_status","seq":1297}
+{"data":{"delta":"throughput-per-watt [#21]. ","id":"dd-4"},"event":"agent_delta","seq":1298}
+{"data":{"completionTokens":71,"id":"dd-4","promptTokens":143},"event":"token_usage","seq":1299}
+{"data":{"id":"dd-4","status":"done"},"event":"agent_status","seq":1300}
+{"data":{"delta":"throughput-per-watt [#21]. ","id":"dd-5"},"event":"agent_delta","seq":1301}
+{"data":{"completionTokens":70,"id":"dd-5","promptTokens":112},"event":"token_usage","seq":1302}
+{"data":{"id":"dd-5","status":"done"},"event":"agent_status","seq":1303}
+{"data":{"id":"grounding","status":"streaming"},"event":"agent_status","seq":1304}
+{"data":{"delta":"grounding: Across the corpus, ","id":"grounding"},"event":"agent_delta","seq":1305}
+{"data":{"delta":"methods converge on quantization ","id":"grounding"},"event":"agent_delta","seq":1306}
+{"data":{"delta":"and KV-cache compression [#3][#11]; ","id":"grounding"},"event":"agent_delta","seq":1307}
+{"data":{"delta":"speculative decoding shows the ","id":"grounding"},"event":"agent_delta","seq":1308}
+{"data":{"delta":"largest latency gains [#7]. ","id":"grounding"},"event":"agent_delta","seq":1309}
+{"data":{"delta":"Trade-offs center on accuracy ","id":"grounding"},"event":"agent_delta","seq":1310}
+{"data":{"delta":"under aggressive compression. Hardware-aware ","id":"grounding"},"event":"agent_delta","seq":1311}
+{"data":{"delta":"variants report the best ","id":"grounding"},"event":"agent_delta","seq":1312}
+{"data":{"delta":"throughput-per-watt [#21]. ","id":"grounding"},"event":"agent_delta","seq":1313}
+{"data":{"completionTokens":71,"id":"grounding","promptTokens":721},"event":"token_usage","seq":1314}
+{"data":{"id":"grounding","status":"done"},"event":"agent_status","seq":1315}
+{"data":{"id":"an-methodology","status":"streaming"},"event":"agent_status","seq":1316}
+{"data":{"id":"an-benchmarks","status":"streaming"},"event":"agent_status","seq":1317}
+{"data":{"id":"an-trends","status":"streaming"},"event":"agent_status","seq":1318}
+{"data":{"id":"an-consensus","status":"streaming"},"event":"agent_status","seq":1319}
+{"data":{"id":"an-gaps","status":"streaming"},"event":"agent_status","seq":1320}
+{"data":{"id":"an-reproducibility","status":"streaming"},"event":"agent_status","seq":1321}
+{"data":{"id":"an-taxonomy","status":"streaming"},"event":"agent_status","seq":1322}
+{"data":{"id":"an-grounding","status":"streaming"},"event":"agent_status","seq":1323}
+{"data":{"delta":"Methodology Analyst: Across the ","id":"an-methodology"},"event":"agent_delta","seq":1324}
+{"data":{"delta":"Benchmark Aggregator: Across the ","id":"an-benchmarks"},"event":"agent_delta","seq":1325}
+{"data":{"delta":"Trend & Timeline Analyst: ","id":"an-trends"},"event":"agent_delta","seq":1326}
+{"data":{"delta":"Consensus vs Conflict Finder: ","id":"an-consensus"},"event":"agent_delta","seq":1327}
+{"data":{"delta":"Gap & Open-Problem Finder: ","id":"an-gaps"},"event":"agent_delta","seq":1328}
+{"data":{"delta":"Reproducibility Checker: Across the ","id":"an-reproducibility"},"event":"agent_delta","seq":1329}
+{"data":{"delta":"Taxonomy / Clustering: Across ","id":"an-taxonomy"},"event":"agent_delta","seq":1330}
+{"data":{"delta":"Evidence-Grounding Critic: Across the ","id":"an-grounding"},"event":"agent_delta","seq":1331}
+{"data":{"delta":"corpus, methods converge on ","id":"an-methodology"},"event":"agent_delta","seq":1332}
+{"data":{"delta":"corpus, methods converge on ","id":"an-benchmarks"},"event":"agent_delta","seq":1333}
+{"data":{"delta":"Across the corpus, methods ","id":"an-trends"},"event":"agent_delta","seq":1334}
+{"data":{"delta":"Across the corpus, methods ","id":"an-consensus"},"event":"agent_delta","seq":1335}
+{"data":{"delta":"Across the corpus, methods ","id":"an-gaps"},"event":"agent_delta","seq":1336}
+{"data":{"delta":"corpus, methods converge on ","id":"an-reproducibility"},"event":"agent_delta","seq":1337}
+{"data":{"delta":"the corpus, methods converge ","id":"an-taxonomy"},"event":"agent_delta","seq":1338}
+{"data":{"delta":"corpus, methods converge on ","id":"an-grounding"},"event":"agent_delta","seq":1339}
+{"data":{"delta":"quantization and KV-cache compression ","id":"an-methodology"},"event":"agent_delta","seq":1340}
+{"data":{"delta":"quantization and KV-cache compression ","id":"an-benchmarks"},"event":"agent_delta","seq":1341}
+{"data":{"delta":"converge on quantization and ","id":"an-trends"},"event":"agent_delta","seq":1342}
+{"data":{"delta":"converge on quantization and ","id":"an-consensus"},"event":"agent_delta","seq":1343}
+{"data":{"delta":"converge on quantization and ","id":"an-gaps"},"event":"agent_delta","seq":1344}
+{"data":{"delta":"quantization and KV-cache compression ","id":"an-reproducibility"},"event":"agent_delta","seq":1345}
+{"data":{"delta":"on quantization and KV-cache ","id":"an-taxonomy"},"event":"agent_delta","seq":1346}
+{"data":{"delta":"quantization and KV-cache compression ","id":"an-grounding"},"event":"agent_delta","seq":1347}
+{"data":{"delta":"[#3][#11]; speculative decoding shows ","id":"an-methodology"},"event":"agent_delta","seq":1348}
+{"data":{"delta":"[#3][#11]; speculative decoding shows ","id":"an-benchmarks"},"event":"agent_delta","seq":1349}
+{"data":{"delta":"KV-cache compression [#3][#11]; speculative ","id":"an-trends"},"event":"agent_delta","seq":1350}
+{"data":{"delta":"KV-cache compression [#3][#11]; speculative ","id":"an-consensus"},"event":"agent_delta","seq":1351}
+{"data":{"delta":"KV-cache compression [#3][#11]; speculative ","id":"an-gaps"},"event":"agent_delta","seq":1352}
+{"data":{"delta":"[#3][#11]; speculative decoding shows ","id":"an-reproducibility"},"event":"agent_delta","seq":1353}
+{"data":{"delta":"compression [#3][#11]; speculative decoding ","id":"an-taxonomy"},"event":"agent_delta","seq":1354}
+{"data":{"delta":"[#3][#11]; speculative decoding shows ","id":"an-grounding"},"event":"agent_delta","seq":1355}
+{"data":{"delta":"the largest latency gains ","id":"an-methodology"},"event":"agent_delta","seq":1356}
+{"data":{"delta":"the largest latency gains ","id":"an-benchmarks"},"event":"agent_delta","seq":1357}
+{"data":{"delta":"decoding shows the largest ","id":"an-trends"},"event":"agent_delta","seq":1358}
+{"data":{"delta":"decoding shows the largest ","id":"an-consensus"},"event":"agent_delta","seq":1359}
+{"data":{"delta":"decoding shows the largest ","id":"an-gaps"},"event":"agent_delta","seq":1360}
+{"data":{"delta":"the largest latency gains ","id":"an-reproducibility"},"event":"agent_delta","seq":1361}
+{"data":{"delta":"shows the largest latency ","id":"an-taxonomy"},"event":"agent_delta","seq":1362}
+{"data":{"delta":"the largest latency gains ","id":"an-grounding"},"event":"agent_delta","seq":1363}
+{"data":{"cumDynamicWh":0.1722,"cumWh":0.1722,"devices":[],"dynamicWatts":294.7,"idleWatts":0.0,"ts":1785167732.3658893,"watts":294.7},"event":"power_sample","seq":1364}
+{"data":{"delta":"[#7]. Trade-offs center on ","id":"an-methodology"},"event":"agent_delta","seq":1365}
+{"data":{"delta":"[#7]. Trade-offs center on ","id":"an-benchmarks"},"event":"agent_delta","seq":1366}
+{"data":{"delta":"latency gains [#7]. Trade-offs ","id":"an-trends"},"event":"agent_delta","seq":1367}
+{"data":{"delta":"latency gains [#7]. Trade-offs ","id":"an-consensus"},"event":"agent_delta","seq":1368}
+{"data":{"delta":"latency gains [#7]. Trade-offs ","id":"an-gaps"},"event":"agent_delta","seq":1369}
+{"data":{"delta":"[#7]. Trade-offs center on ","id":"an-reproducibility"},"event":"agent_delta","seq":1370}
+{"data":{"delta":"gains [#7]. Trade-offs center ","id":"an-taxonomy"},"event":"agent_delta","seq":1371}
+{"data":{"delta":"[#7]. Trade-offs center on ","id":"an-grounding"},"event":"agent_delta","seq":1372}
+{"data":{"delta":"accuracy under aggressive compression. ","id":"an-methodology"},"event":"agent_delta","seq":1373}
+{"data":{"delta":"accuracy under aggressive compression. ","id":"an-benchmarks"},"event":"agent_delta","seq":1374}
+{"data":{"delta":"center on accuracy under ","id":"an-trends"},"event":"agent_delta","seq":1375}
+{"data":{"delta":"center on accuracy under ","id":"an-consensus"},"event":"agent_delta","seq":1376}
+{"data":{"delta":"center on accuracy under ","id":"an-gaps"},"event":"agent_delta","seq":1377}
+{"data":{"delta":"accuracy under aggressive compression. ","id":"an-reproducibility"},"event":"agent_delta","seq":1378}
+{"data":{"delta":"on accuracy under aggressive ","id":"an-taxonomy"},"event":"agent_delta","seq":1379}
+{"data":{"delta":"accuracy under aggressive compression. ","id":"an-grounding"},"event":"agent_delta","seq":1380}
+{"data":{"delta":"Hardware-aware variants report the ","id":"an-methodology"},"event":"agent_delta","seq":1381}
+{"data":{"delta":"Hardware-aware variants report the ","id":"an-benchmarks"},"event":"agent_delta","seq":1382}
+{"data":{"delta":"aggressive compression. Hardware-aware variants ","id":"an-trends"},"event":"agent_delta","seq":1383}
+{"data":{"delta":"aggressive compression. Hardware-aware variants ","id":"an-consensus"},"event":"agent_delta","seq":1384}
+{"data":{"delta":"aggressive compression. Hardware-aware variants ","id":"an-gaps"},"event":"agent_delta","seq":1385}
+{"data":{"delta":"Hardware-aware variants report the ","id":"an-reproducibility"},"event":"agent_delta","seq":1386}
+{"data":{"delta":"compression. Hardware-aware variants report ","id":"an-taxonomy"},"event":"agent_delta","seq":1387}
+{"data":{"delta":"Hardware-aware variants report the ","id":"an-grounding"},"event":"agent_delta","seq":1388}
+{"data":{"delta":"best throughput-per-watt [#21]. ","id":"an-methodology"},"event":"agent_delta","seq":1389}
+{"data":{"completionTokens":73,"id":"an-methodology","promptTokens":2914},"event":"token_usage","seq":1390}
+{"data":{"id":"an-methodology","status":"done"},"event":"agent_status","seq":1391}
+{"data":{"delta":"best throughput-per-watt [#21]. ","id":"an-benchmarks"},"event":"agent_delta","seq":1392}
+{"data":{"completionTokens":74,"id":"an-benchmarks","promptTokens":2914},"event":"token_usage","seq":1393}
+{"data":{"id":"an-benchmarks","status":"done"},"event":"agent_status","seq":1394}
+{"data":{"delta":"report the best throughput-per-watt ","id":"an-trends"},"event":"agent_delta","seq":1395}
+{"data":{"delta":"report the best throughput-per-watt ","id":"an-consensus"},"event":"agent_delta","seq":1396}
+{"data":{"delta":"report the best throughput-per-watt ","id":"an-gaps"},"event":"agent_delta","seq":1397}
+{"data":{"delta":"best throughput-per-watt [#21]. ","id":"an-reproducibility"},"event":"agent_delta","seq":1398}
+{"data":{"completionTokens":74,"id":"an-reproducibility","promptTokens":2916},"event":"token_usage","seq":1399}
+{"data":{"id":"an-reproducibility","status":"done"},"event":"agent_status","seq":1400}
+{"data":{"delta":"the best throughput-per-watt [#21]. ","id":"an-taxonomy"},"event":"agent_delta","seq":1401}
+{"data":{"completionTokens":74,"id":"an-taxonomy","promptTokens":2915},"event":"token_usage","seq":1402}
+{"data":{"id":"an-taxonomy","status":"done"},"event":"agent_status","seq":1403}
+{"data":{"delta":"best throughput-per-watt [#21]. ","id":"an-grounding"},"event":"agent_delta","seq":1404}
+{"data":{"completionTokens":75,"id":"an-grounding","promptTokens":2917},"event":"token_usage","seq":1405}
+{"data":{"id":"an-grounding","status":"done"},"event":"agent_status","seq":1406}
+{"data":{"delta":"[#21]. ","id":"an-trends"},"event":"agent_delta","seq":1407}
+{"data":{"completionTokens":75,"id":"an-trends","promptTokens":2916},"event":"token_usage","seq":1408}
+{"data":{"id":"an-trends","status":"done"},"event":"agent_status","seq":1409}
+{"data":{"delta":"[#21]. ","id":"an-consensus"},"event":"agent_delta","seq":1410}
+{"data":{"completionTokens":76,"id":"an-consensus","promptTokens":2918},"event":"token_usage","seq":1411}
+{"data":{"id":"an-consensus","status":"done"},"event":"agent_status","seq":1412}
+{"data":{"delta":"[#21]. ","id":"an-gaps"},"event":"agent_delta","seq":1413}
+{"data":{"completionTokens":75,"id":"an-gaps","promptTokens":2917},"event":"token_usage","seq":1414}
+{"data":{"id":"an-gaps","status":"done"},"event":"agent_status","seq":1415}
+{"data":{"analyst":"methodology","name":"Methodology Analyst","text":"Methodology Analyst: Across the corpus, methods converge on quantization and KV-cache compression [#3][#11]; speculative decoding shows the largest latency gains [#7]. Trade-offs center on accuracy under aggressive compression. Hardware-aware variants report the best throughput-per-watt [#21]. "},"event":"analyst_done","seq":1416}
+{"data":{"analyst":"benchmarks","name":"Benchmark Aggregator","text":"Benchmark Aggregator: Across the corpus, methods converge on quantization and KV-cache compression [#3][#11]; speculative decoding shows the largest latency gains [#7]. Trade-offs center on accuracy under aggressive compression. Hardware-aware variants report the best throughput-per-watt [#21]. "},"event":"analyst_done","seq":1417}
+{"data":{"analyst":"trends","name":"Trend & Timeline Analyst","text":"Trend & Timeline Analyst: Across the corpus, methods converge on quantization and KV-cache compression [#3][#11]; speculative decoding shows the largest latency gains [#7]. Trade-offs center on accuracy under aggressive compression. Hardware-aware variants report the best throughput-per-watt [#21]. "},"event":"analyst_done","seq":1418}
+{"data":{"analyst":"consensus","name":"Consensus vs Conflict Finder","text":"Consensus vs Conflict Finder: Across the corpus, methods converge on quantization and KV-cache compression [#3][#11]; speculative decoding shows the largest latency gains [#7]. Trade-offs center on accuracy under aggressive compression. Hardware-aware variants report the best throughput-per-watt [#21]. "},"event":"analyst_done","seq":1419}
+{"data":{"analyst":"gaps","name":"Gap & Open-Problem Finder","text":"Gap & Open-Problem Finder: Across the corpus, methods converge on quantization and KV-cache compression [#3][#11]; speculative decoding shows the largest latency gains [#7]. Trade-offs center on accuracy under aggressive compression. Hardware-aware variants report the best throughput-per-watt [#21]. "},"event":"analyst_done","seq":1420}
+{"data":{"analyst":"reproducibility","name":"Reproducibility Checker","text":"Reproducibility Checker: Across the corpus, methods converge on quantization and KV-cache compression [#3][#11]; speculative decoding shows the largest latency gains [#7]. Trade-offs center on accuracy under aggressive compression. Hardware-aware variants report the best throughput-per-watt [#21]. "},"event":"analyst_done","seq":1421}
+{"data":{"analyst":"taxonomy","name":"Taxonomy / Clustering","text":"Taxonomy / Clustering: Across the corpus, methods converge on quantization and KV-cache compression [#3][#11]; speculative decoding shows the largest latency gains [#7]. Trade-offs center on accuracy under aggressive compression. Hardware-aware variants report the best throughput-per-watt [#21]. "},"event":"analyst_done","seq":1422}
+{"data":{"analyst":"grounding","name":"Evidence-Grounding Critic","text":"Evidence-Grounding Critic: Across the corpus, methods converge on quantization and KV-cache compression [#3][#11]; speculative decoding shows the largest latency gains [#7]. Trade-offs center on accuracy under aggressive compression. Hardware-aware variants report the best throughput-per-watt [#21]. "},"event":"analyst_done","seq":1423}
+{"data":{"analyst":"cluster:1","name":"Deep-dive: Other","text":"Other: Across the corpus, methods converge on quantization and KV-cache compression [#3][#11]; speculative decoding shows the largest latency gains [#7]. Trade-offs center on accuracy under aggressive compression. Hardware-aware variants report the best throughput-per-watt [#21]. "},"event":"analyst_done","seq":1424}
+{"data":{"analyst":"cluster:2","name":"Deep-dive: Quantization","text":"Quantization: Across the corpus, methods converge on quantization and KV-cache compression [#3][#11]; speculative decoding shows the largest latency gains [#7]. Trade-offs center on accuracy under aggressive compression. Hardware-aware variants report the best throughput-per-watt [#21]. "},"event":"analyst_done","seq":1425}
+{"data":{"analyst":"cluster:3","name":"Deep-dive: Speculative","text":"Speculative: Across the corpus, methods converge on quantization and KV-cache compression [#3][#11]; speculative decoding shows the largest latency gains [#7]. Trade-offs center on accuracy under aggressive compression. Hardware-aware variants report the best throughput-per-watt [#21]. "},"event":"analyst_done","seq":1426}
+{"data":{"analyst":"cluster:4","name":"Deep-dive: Attention","text":"Attention: Across the corpus, methods converge on quantization and KV-cache compression [#3][#11]; speculative decoding shows the largest latency gains [#7]. Trade-offs center on accuracy under aggressive compression. Hardware-aware variants report the best throughput-per-watt [#21]. "},"event":"analyst_done","seq":1427}
+{"data":{"analyst":"cluster:5","name":"Deep-dive: Sparse","text":"Sparse: Across the corpus, methods converge on quantization and KV-cache compression [#3][#11]; speculative decoding shows the largest latency gains [#7]. Trade-offs center on accuracy under aggressive compression. Hardware-aware variants report the best throughput-per-watt [#21]. "},"event":"analyst_done","seq":1428}
+{"data":{"cumTokensIn":74161,"cumTokensOut":7334,"deltaDynamicEnergyWh":0.0677,"deltaEnergyWh":0.0677,"deltaTokensIn":51377,"deltaTokensOut":1682,"deltaTokensTotal":53059,"elapsedSeconds":2.14,"energyWh":0.1722,"key":"analyze","stepSeconds":1.03},"event":"milestone_done","seq":1429}
+{"data":{"key":"synthesize"},"event":"milestone_start","seq":1430}
+{"data":{"devices":["npu0","npu1","npu2","npu3"],"endpointKey":"main","endpointLabel":"Qwen3 32B Master","group":"synthesis","id":"synth","model":"furiosa-ai/Qwen3-32B-FP8","paperId":null,"role":"Report Synthesizer"},"event":"agent_register","seq":1431}
+{"data":{"id":"synth","status":"queued"},"event":"agent_status","seq":1432}
+{"data":{"id":"synth","status":"streaming"},"event":"agent_status","seq":1433}
+{"data":{"delta":"# Efficient LLM Inference ","id":"synth"},"event":"agent_delta","seq":1434}
+{"data":{"delta":"# Efficient LLM Inference "},"event":"report_delta","seq":1435}
+{"data":{"delta":"— Synthesized Review\n\n## Executive ","id":"synth"},"event":"agent_delta","seq":1436}
+{"data":{"delta":"— Synthesized Review\n\n## Executive "},"event":"report_delta","seq":1437}
+{"data":{"delta":"summary\nThe field clusters into ","id":"synth"},"event":"agent_delta","seq":1438}
+{"data":{"delta":"summary\nThe field clusters into "},"event":"report_delta","seq":1439}
+{"data":{"delta":"quantization, KV-cache compression, speculative ","id":"synth"},"event":"agent_delta","seq":1440}
+{"data":{"delta":"quantization, KV-cache compression, speculative "},"event":"report_delta","seq":1441}
+{"data":{"delta":"decoding, and MoE routing. ","id":"synth"},"event":"agent_delta","seq":1442}
+{"data":{"delta":"decoding, and MoE routing. "},"event":"report_delta","seq":1443}
+{"data":{"delta":"Reported speedups range 1.3–4.8x ","id":"synth"},"event":"agent_delta","seq":1444}
+{"data":{"delta":"Reported speedups range 1.3–4.8x "},"event":"report_delta","seq":1445}
+{"data":{"delta":"[#3][#7][#21].\n\n## Trends\nFP8 and hardware-aware ","id":"synth"},"event":"agent_delta","seq":1446}
+{"data":{"delta":"[#3][#7][#21].\n\n## Trends\nFP8 and hardware-aware "},"event":"report_delta","seq":1447}
+{"data":{"delta":"kernels dominate 2024–2025.\n\n## Gaps\nLong-context ","id":"synth"},"event":"agent_delta","seq":1448}
+{"data":{"delta":"kernels dominate 2024–2025.\n\n## Gaps\nLong-context "},"event":"report_delta","seq":1449}
+{"data":{"delta":"accuracy under compression remains ","id":"synth"},"event":"agent_delta","seq":1450}
+{"data":{"delta":"accuracy under compression remains "},"event":"report_delta","seq":1451}
+{"data":{"delta":"open.\n ","id":"synth"},"event":"agent_delta","seq":1452}
+{"data":{"delta":"open.\n "},"event":"report_delta","seq":1453}
+{"data":{"completionTokens":85,"id":"synth","promptTokens":1241},"event":"token_usage","seq":1454}
+{"data":{"id":"synth","status":"done"},"event":"agent_status","seq":1455}
+{"data":{"rows":0,"warnings":["empty table"]},"event":"table_audit","seq":1456}
+{"data":{"agent":"synth"},"event":"synthesis_complete","seq":1457}
+{"data":{"cumTokensIn":75402,"cumTokensOut":7419,"deltaDynamicEnergyWh":0.0,"deltaEnergyWh":0.0,"deltaTokensIn":1241,"deltaTokensOut":85,"deltaTokensTotal":1326,"elapsedSeconds":2.35,"energyWh":0.1722,"key":"synthesize","stepSeconds":0.21},"event":"milestone_done","seq":1458}
+{"data":{"citedPapers":3,"clusterCoverage":0.98,"coverage":1.0,"groundedRate":0.06,"invalidCitations":0,"pass":false,"reason":"weak grounding → re-analyze weak themes","themes":5},"event":"gate_result","seq":1459}
+{"data":{"agentCount":67,"artifacts":{"cards":"data/cards/20260727T155530Z-86cef502.json","events":"data/runs/20260727T155530Z-86cef502.jsonl","manifest":"data/runs/20260727T155530Z-86cef502.manifest.json","report":"data/reports/20260727T155530Z-86cef502.md"},"dynamicEnergyWh":0.1722,"elapsedSeconds":2.35,"energyWh":0.1722,"idleWatts":0.0,"mode":"mock","paperCount":50,"runId":"20260727T155530Z-86cef502","totalTokensIn":75402,"totalTokensOut":7419},"event":"run_complete","seq":1460}

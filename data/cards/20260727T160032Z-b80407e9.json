@@ -1,0 +1,173 @@
+{
+  "runId": "20260727T160032Z-b80407e9",
+  "cards": [
+    {
+      "paperId": 1,
+      "title": "Inference with Reference: Lossless Acceleration of Large Language Models",
+      "year": "2023",
+      "url": "http://arxiv.org/abs/2304.04487v1",
+      "modelKey": "sub1",
+      "findings": [
+        {
+          "metric": "speed-up",
+          "value": "2",
+          "unit": "x"
+        }
+      ],
+      "problem": "LLM inference speed-up",
+      "method": "LLMA (Lossless LLM accelerator)",
+      "datasets": [],
+      "metrics": [],
+      "results": [],
+      "limitations": [],
+      "hardware": []
+    },
+    {
+      "paperId": 2,
+      "title": "SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification",
+      "year": "2023",
+      "url": "http://arxiv.org/abs/2305.09781v4",
+      "modelKey": "sub2",
+      "findings": [
+        {
+          "metric": "distributed LLM inference",
+          "value": "1.5-2.8x",
+          "unit": "x"
+        },
+        {
+          "metric": "offloading-based LLM inference",
+          "value": "2.6-3.5x",
+          "unit": "x"
+        }
+      ],
+      "problem": "Accelerating generative large language model (LLM) serving with tree-based speculative inference and verification.",
+      "method": "SpecInfer uses tree-based speculative inference and verification, leveraging small speculative models to predict LLM outputs and verifying candidate token sequences in parallel using a novel tree-based parallel decoding mechanism.",
+      "datasets": [],
+      "metrics": [
+        "end-to-end latency",
+        "computational requirement",
+        "generative performance"
+      ],
+      "results": [
+        {
+          "metric": "distributed LLM inference",
+          "value": "1.5-2.8x",
+          "unit": "x"
+        },
+        {
+          "metric": "offloading-based LLM inference",
+          "value": "2.6-3.5x",
+          "unit": "x"
+        },
+        {
+          "metric": "generative performance",
+          "value": "same",
+          "unit": ""
+        }
+      ],
+      "limitations": [],
+      "hardware": []
+    },
+    {
+      "paperId": 3,
+      "title": "Response Length Perception and Sequence Scheduling: An LLM-Empowered LLM Inference Pipeline",
+      "year": "2023",
+      "url": "http://arxiv.org/abs/2305.13144v2",
+      "modelKey": "sub1",
+      "findings": [
+        {
+          "metric": "86%",
+          "value": "86",
+          "unit": "%"
+        }
+      ],
+      "problem": "efficient LLM inference pipeline",
+      "method": "LLM-empowered sequence scheduling technique",
+      "datasets": "real-world instruction datasets",
+      "metrics": "inference throughput, effectiveness",
+      "results": {
+        "86%": {
+          "metric": "improvement in inference throughput",
+          "value": 86,
+          "unit": "%"
+        }
+      },
+      "limitations": [],
+      "hardware": []
+    },
+    {
+      "paperId": 4,
+      "title": "SpQR: A Sparse-Quantized Representation for Near-Lossless LLM Weight Compression",
+      "year": "2023",
+      "url": "http://arxiv.org/abs/2306.03078v1",
+      "modelKey": "sub2",
+      "findings": [
+        {
+          "metric": "accuracy loss",
+          "value": "less than 1%",
+          "unit": "%"
+        },
+        {
+          "metric": "speedup",
+          "value": "15%",
+          "unit": "x"
+        },
+        {
+          "metric": "memory compression gain",
+          "value": "more than 4x",
+          "unit": "x"
+        }
+      ],
+      "problem": "Accuracy loss in LLMs when compressed to 3-4 bits per parameter, especially for smaller models.",
+      "method": "Sparse-Quantized Representation (SpQR), which identifies and isolates outlier weights causing large quantization errors, storing them in higher precision while compressing others to 3-4 bits.",
+      "datasets": [],
+      "metrics": [
+        "perplexity",
+        "speedup",
+        "memory compression gain"
+      ],
+      "results": "SpQR enables near-lossless compression of LLMs across model scales with relative accuracy losses of less than 1% in perplexity for LLaMA and Falcon LLMs. It allows running 33B parameter LLM on a single 24 GB consumer GPU with 15% speedup. Memory compression gains of more than 4x are achieved.",
+      "limitations": "The paper does not explicitly mention limitations.",
+      "hardware": "Single 24 GB consumer GPU"
+    },
+    {
+      "paperId": 5,
+      "title": "A Dataflow Compiler for Efficient LLM Inference using Custom Microscaling Formats",
+      "year": "2023",
+      "url": "http://arxiv.org/abs/2307.15517v2",
+      "modelKey": "sub1",
+      "findings": [
+        {
+          "metric": "precision",
+          "value": "4",
+          "unit": "bits"
+        },
+        {
+          "metric": "accuracy improvement",
+          "value": "24",
+          "unit": "%"
+        },
+        {
+          "metric": "energy efficiency overhead",
+          "value": "3",
+          "unit": "%"
+        },
+        {
+          "metric": "bitwidth",
+          "value": "8",
+          "unit": "bits"
+        }
+      ],
+      "problem": "Efficient LLM inference using custom microscaling formats",
+      "method": "MASE compiler for exploring mixed-precision MX formats on dataflow hardware accelerators",
+      "datasets": "range of LLMs",
+      "metrics": "accuracy, energy efficiency",
+      "results": {
+        "Δ accuracy": "24%",
+        "energy efficiency overhead": "3%"
+      },
+      "limitations": "",
+      "hardware": "dataflow hardware accelerators"
+    }
+  ]
+}
